@@ -161,6 +161,8 @@ GUNUNG<em>KEBUN</em>
 <a href="index.html">Harga TBS Hari Ini</a>
 <a href="kalkulator.html">Kalkulator Hasil Panen</a>
 <a href="tren.html" class="active">Tren Pasar Sawit</a>
+<a href="cpo.html">Harga CPO Global</a>
+<a href="harga-resmi.html">Harga TBS Resmi per Provinsi</a>
 <a href="kemitraan.html">Kemitraan Pabrik Kelapa Sawit</a>
 <a href="bantuan.html">Pusat Bantuan &amp; Konsultasi</a>
 </div>
@@ -201,7 +203,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 </a>
 <p class="footer-text"><strong>Hadir</strong> membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami</p>
 </div>
-<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="bantuan.html">Bantuan</a></div>
+<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="bantuan.html">Bantuan</a></div>
 </div>
 <div class="copyright"><span>© 2026 GUNUNGKEBUN.COM — All Right Reserved&nbsp; Aditya Subarna-Creator </span><span>Contact team@gunungkebun.com</span><span>● Active</span></div>
 </footer>
@@ -228,7 +230,7 @@ function showToast(msg,ok=true){
 function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
 </script>
 <script>
-const URL_API_TREN="";
+const URL_API_TREN="https://script.google.com/macros/s/AKfycby7Neph2HMxlhaapyN42YR1pvqowOJ2zbQYBgPSgyM0ClF48KDniDRdolvHHeLP2U80/exec";
 const $=id=>document.getElementById(id);
 const BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
 let rows=[],rangeN=26,seriKey="tbs_10_20";
