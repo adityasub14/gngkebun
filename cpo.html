@@ -125,6 +125,11 @@ select,input{height:46px}
 .stat.dark .chg.down{background:rgba(255,196,168,.12);color:#FFC4A8;border-color:rgba(255,196,168,.3)}
 .chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .range{display:flex;gap:6px;flex-wrap:wrap}
+.live-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font:600 9.5px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green-deep);background:var(--green-bg);border:1px solid rgba(20,153,69,.2);vertical-align:middle;margin-left:8px}
+.live-badge i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(20,153,69,.5);animation:livePulse 1.8s infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(20,153,69,.5)}70%{box-shadow:0 0 0 8px rgba(20,153,69,0)}100%{box-shadow:0 0 0 0 rgba(20,153,69,0)}}
+.tv-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font:500 10.5px var(--font-mono);color:var(--muted);letter-spacing:.03em}
+.tv-meta b{color:var(--forest)}
 .range .btn{height:30px;padding:0 11px;font-size:9.5px}
 .chart-block + .chart-block{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}
 .chart-title{font:600 14px var(--font-grot);color:var(--forest);margin:0}
@@ -190,6 +195,39 @@ td a{color:var(--green-deep);font:600 11px var(--font-mono)}
 @media (max-width:980px){.chart-grid,.finding-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}}
 @media (max-width:560px){.steps,.form-grid{grid-template-columns:1fr}.result-big{font-size:28px}}
 </style>
+<style id="ringkas-lega">
+/* 2026-12-15: kartu lebih ringkas, teks penjelasan lebih lega */
+.stat-row{gap:14px;margin-bottom:22px}
+.stat{padding:14px 16px;border-radius:14px}
+.stat-value{font-size:22px;margin:8px 0 6px}
+.panel,.dark-card{padding:20px 22px;border-radius:16px}
+.panel + .panel,.two-col{margin-top:22px}
+.two-col{gap:22px}
+.panel-title{font-size:18px;margin-bottom:14px}
+.panel-lead{font-size:14px;line-height:1.85;margin:-2px 0 20px;max-width:720px}
+.src-note{line-height:1.8;margin-top:18px}
+.finding-grid,.info-grid{gap:18px}
+.finding,.info{padding:16px 18px;border-radius:14px}
+.finding h4{font-size:15px;margin:10px 0 8px}
+.finding p,.info{font-size:13px;line-height:1.8}
+.finding .metric{font-size:16px;margin-top:12px}
+.info b{font-size:14px;margin-bottom:8px}
+.steps{gap:18px}
+.steps li{padding:16px 18px;border-radius:14px;line-height:1.8}
+.steps li::before{font-size:18px;margin-bottom:8px}
+.steps li b{margin-bottom:6px}
+.legend-list{gap:12px;line-height:1.75}
+.thesis-cite{padding:16px 18px;line-height:1.8;margin-top:20px}
+.ref-list{line-height:1.85}
+.ref-list li + li{margin-top:4px}
+.dark-card p{line-height:1.8}
+.result-big{font-size:30px}
+.doc{padding:12px 14px;border-radius:14px}
+.doc-list{gap:12px}
+.chart-grid .chart{height:190px}
+@media (max-width:800px){.panel,.dark-card{padding:18px 16px}}
+@media (max-width:560px){.result-big{font-size:26px}.stat-value{font-size:20px}}
+</style>
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -205,6 +243,7 @@ GUNUNG<em>KEBUN</em>
 <a href="tren.html">Tren Pasar Sawit</a>
 <a href="cpo.html" class="active">Harga CPO Global</a>
 <a href="harga-resmi.html">Harga TBS Resmi per Provinsi</a>
+<a href="berita.html">Berita Sawit Terbaru</a>
 <a href="kemitraan.html">Kemitraan Pabrik Kelapa Sawit</a>
 <a href="bantuan.html">Pusat Bantuan &amp; Konsultasi</a>
 </div>
@@ -222,6 +261,15 @@ GUNUNG<em>KEBUN</em>
 <div class="stat"><div class="stat-label">Bursa Malaysia · FCPO</div><div class="stat-value" id="sFcpo">-</div><div class="stat-sub" id="sFcpoSub"></div></div>
 <div class="stat"><div class="stat-label">Rotterdam · kontrak Des</div><div class="stat-value" id="sRtd">-</div><div class="stat-sub" id="sRtdSub"></div></div>
 </div>
+
+<section class="panel" id="live">
+<div class="chart-head">
+<div><div class="eyebrow">Seperti IHSG, bergerak setiap saat</div><h3 class="panel-title" style="margin:6px 0 0">Grafik live Bursa Malaysia (FCPO)<span class="live-badge"><i></i>Live</span></h3><div class="panel-sub" style="margin:6px 0 0">KONTRAK BERJANGKA CPO · RINGGIT PER TON · TERTUNDA ±10–15 MENIT</div></div>
+<div class="range"><a class="btn btn-lime" href="https://id.tradingview.com/chart/?symbol=MYX%3AFCPO1%21" rel="noopener" target="_blank">BUKA DI TRADINGVIEW ↗</a><a class="btn btn-ghost" href="https://id.investing.com/commodities/palm-oil" rel="noopener" target="_blank">INVESTING.COM ↗</a></div>
+</div>
+<p class="panel-lead" style="margin-top:12px">Harga FCPO bergerak menit demi menit selama jam bursa, seperti IHSG. Bursa Malaysia tidak mengizinkan grafiknya dipasang langsung di situs lain secara gratis, jadi grafik live dibuka di halaman TradingView atau Investing.com. Grafik di bawah memakai harga penutupan harian.</p>
+<div class="tv-meta"><span>Jam bursa (WIB): <b>09.30–11.30</b> dan <b>13.30–17.00</b>, sesi malam <b>20.00–22.30</b></span><span>Di luar jam itu harga diam di penutupan terakhir</span></div>
+</section>
 
 <section class="panel">
 <div class="chart-head">
@@ -316,7 +364,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 </a>
 <p class="footer-text"><strong>Hadir</strong> membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami</p>
 </div>
-<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="bantuan.html">Bantuan</a></div>
+<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Bantuan</a></div>
 </div>
 <div class="copyright"><span>© 2026 GUNUNGKEBUN.COM — All Right Reserved&nbsp; Aditya Subarna-Creator </span><span>Contact team@gunungkebun.com</span><span>● Active</span></div>
 </footer>
