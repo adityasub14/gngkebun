@@ -6,7 +6,7 @@
 <link href="logoNEWgngkebun.png" rel="icon" type="image/png">
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=JetBrains+Mono:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-99MW2W8BW9"></script>
 <script> window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config', 'G-99MW2W8BW9');</script>
@@ -22,8 +22,8 @@ function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config', 
 --sh-sm:0 2px 8px rgba(20,32,26,.06),0 12px 30px -14px rgba(20,32,26,.18);
 --sh-md:0 18px 44px -20px rgba(14,33,23,.25);
 --sh-lg:0 36px 90px -30px rgba(14,33,23,.38);
---font-display:"Fraunces",serif; --font-sans:"Plus Jakarta Sans",system-ui,sans-serif;
---font-mono:"JetBrains Mono",monospace; --font-grot:"Space Grotesk",sans-serif;
+--font-display:"Playfair Display",Georgia,"Times New Roman",serif; --font-sans:"Playfair Display",Georgia,"Times New Roman",serif;
+--font-mono:"JetBrains Mono",monospace; --font-grot:"Playfair Display",Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip;background:var(--bg)}
@@ -34,21 +34,21 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
 a{color:inherit;text-decoration:none}
 button,select,input,textarea{font:inherit}
 button{cursor:pointer}
-::selection{background:var(--forest);color:var(--lime)}
-header{background:rgba(243,239,225,.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(20,32,26,.1);position:sticky;top:0;z-index:20;transition:.3s}
-header.scrolled{box-shadow:0 12px 32px -16px rgba(14,33,23,.25);background:rgba(243,239,225,.94)}
+::selection{background:var(--solid);color:var(--lime)}
+header{background:var(--hdr,rgba(243,239,225,.84));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(20,32,26,.1);position:sticky;top:0;z-index:20;transition:.3s}
+header.scrolled{box-shadow:0 12px 32px -16px rgba(14,33,23,.25);background:var(--hdr-2,rgba(243,239,225,.94))}
 .nav{max-width:1200px;margin:auto;padding:0 28px;height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--font-grot);font-weight:700;font-size:18px;letter-spacing:-.06em;flex-shrink:0}
 .logo img{width:58px;height:58px;object-fit:contain;border-radius:12px;display:block;background:var(--paper);border:1px solid var(--line);box-shadow:var(--sh-sm)}
 .logo em{font-style:normal;color:var(--green-deep);font-weight:700}
 .menu-wrap{position:relative;display:flex;align-items:center}
 .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--paper);border:1px solid var(--line);color:var(--forest);transition:.2s;box-shadow:var(--sh-xs)}
-.menu-btn:hover{border-color:var(--forest);background:#fff}
+.menu-btn:hover{border-color:var(--forest);background:var(--card-w,#fff)}
 .menu-list{display:none;position:absolute;right:0;top:54px;width:280px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-lg);padding:12px;z-index:100}
 .menu-list.open{display:flex;flex-direction:column;gap:4px}
 .menu-list a{display:block;padding:12px 16px;border-radius:10px;color:var(--forest);font-size:13.5px;font-weight:600;transition:background .2s}
-.menu-list a:hover{background:#F3F0E3}
-.menu-list a.active{background:var(--forest);color:var(--paper)}
+.menu-list a:hover{background:var(--soft,#F3F0E3)}
+.menu-list a.active{background:var(--solid);color:var(--on-solid)}
 .page-hero{max-width:1200px;width:100%;margin:0 auto;padding:52px 28px 24px;position:relative;z-index:1}
 .eyebrow{font:600 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green-deep)}
 .page-hero h1{max-width:760px;margin:14px 0 14px;font-family:var(--font-display);font-size:clamp(34px,5vw,50px);line-height:.95;letter-spacing:-.04em;font-weight:600}
@@ -63,19 +63,19 @@ header.scrolled{box-shadow:0 12px 32px -16px rgba(14,33,23,.25);background:rgba(
 .field label{font:600 9.5px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-left:2px}
 .select-wrap{position:relative}
 .select-wrap::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--forest);border-bottom:2px solid var(--forest);transform:translateY(-70%) rotate(45deg);pointer-events:none;opacity:.6}
-select,input,textarea{width:100%;min-width:0;border:1px solid var(--line);background:#FAF7EC;color:var(--ink);font-size:13px;font-weight:600;border-radius:12px;outline:none;transition:.2s}
+select,input,textarea{width:100%;min-width:0;border:1px solid var(--line);background:var(--field,#FAF7EC);color:var(--ink);font-size:13px;font-weight:600;border-radius:12px;outline:none;transition:.2s}
 select,input{height:42px;padding:0 13px}
 select{appearance:none;padding-right:34px;cursor:pointer;text-overflow:ellipsis;white-space:nowrap}
 textarea{padding:11px 13px;min-height:110px;resize:vertical;line-height:1.55}
-select:focus,input:focus,textarea:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(20,153,69,.12)}
-select:disabled{opacity:.55;cursor:not-allowed;background:#EEEAD8}
-.btn{height:36px;padding:0 15px;border-radius:10px;background:var(--forest);color:var(--paper);border:1px solid var(--forest);font-weight:800;font-size:10.5px;letter-spacing:.08em;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.25s;white-space:nowrap}
+select:focus,input:focus,textarea:focus{border-color:var(--green);background:var(--card-w,#fff);box-shadow:0 0 0 3px rgba(20,153,69,.12)}
+select:disabled{opacity:.55;cursor:not-allowed;background:var(--soft-2,#EEEAD8)}
+.btn{height:36px;padding:0 15px;border-radius:10px;background:var(--solid);color:var(--on-solid);border:1px solid var(--forest);font-weight:800;font-size:10.5px;letter-spacing:.08em;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.25s;white-space:nowrap}
 .btn:hover{background:var(--forest-2);transform:translateY(-1px)}
-.btn-lime{background:var(--lime);color:var(--forest);border-color:var(--lime-deep)}
+.btn-lime{background:var(--lime);color:var(--on-lime);border-color:var(--lime-deep)}
 .btn-lime:hover{background:#c1e52a}
 .btn-ghost{background:transparent;color:var(--forest);border-color:var(--line)}
-.btn-ghost:hover{background:#F3F0E3}
-.btn-ghost.active{background:var(--forest);color:var(--paper);border-color:var(--forest)}
+.btn-ghost:hover{background:var(--soft,#F3F0E3)}
+.btn-ghost.active{background:var(--solid);color:var(--on-solid);border-color:var(--forest)}
 .form-actions{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
 .form-note{font:500 11px var(--font-mono);color:var(--muted);letter-spacing:.03em}
 .dark-card{background:linear-gradient(165deg, #0F261B 0%, #163927 55%, #0D1F15 100%);border:1px solid rgba(217,255,61,.26);border-radius:20px;padding:22px;color:#F3F7E8;position:relative;overflow:hidden;box-shadow:var(--sh-lg), inset 0 1px 0 rgba(255,255,255,.14)}
@@ -91,12 +91,12 @@ footer::before{content:"GUNUNGKEBUN";position:absolute;bottom:-18px;left:50%;tra
 .footer-text strong{color:var(--lime)}
 .footer-links{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
 .footer-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(217,255,61,.25);color:#F3F7E8;font-size:13px;font-weight:700;letter-spacing:.02em;transition:.25s}
-.footer-links a:hover{color:var(--forest);background:var(--lime);border-color:var(--lime)}
+.footer-links a:hover{color:var(--on-lime);background:var(--lime);border-color:var(--lime)}
 .copyright{max-width:300px;margin:auto;border-top:1px solid rgba(255,255,255,.08);padding:15px 28px;color:#7A857B;font:500 9px var(--font-mono);letter-spacing:.06em;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
 .copyright span:last-child{color:var(--lime);opacity:.7}
-.toast{position:fixed;z-index:50;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--forest);border:1px solid rgba(217,255,61,.3);box-shadow:var(--sh-lg);padding:11px 18px 11px 11px;color:#F3F7E8;font-size:11.5px;font-weight:600;border-radius:999px;opacity:0;transition:.35s cubic-bezier(.2,.9,.3,1.2);white-space:nowrap;display:flex;align-items:center;gap:10px;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast{position:fixed;z-index:50;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--solid);border:1px solid rgba(217,255,61,.3);box-shadow:var(--sh-lg);padding:11px 18px 11px 11px;color:#F3F7E8;font-size:11.5px;font-weight:600;border-radius:999px;opacity:0;transition:.35s cubic-bezier(.2,.9,.3,1.2);white-space:nowrap;display:flex;align-items:center;gap:10px;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 .toast.show{transform:translate(-50%,0);opacity:1}
-.toast-dot{width:26px;height:26px;border-radius:50%;background:var(--lime);color:var(--forest);display:grid;place-items:center;font-size:13px;font-weight:800;flex-shrink:0}
+.toast-dot{width:26px;height:26px;border-radius:50%;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;font-size:13px;font-weight:800;flex-shrink:0}
 @media (max-width:800px){
 .nav{height:66px;padding:0 18px}
 .logo img{width:48px;height:48px}
@@ -119,8 +119,8 @@ select,input{height:46px}
 .stat-sub{font:500 11px var(--font-mono);letter-spacing:.03em;opacity:.8}
 .chg{display:inline-block;padding:2px 8px;border-radius:999px;font:600 10px var(--font-mono);border:1px solid transparent}
 .chg.up{color:var(--green-deep);background:var(--green-bg);border-color:rgba(20,153,69,.2)}
-.chg.down{color:var(--orange);background:#FFF1EA;border-color:rgba(194,65,12,.2)}
-.chg.flat{color:var(--muted);background:#F3F0E3;border-color:var(--line)}
+.chg.down{color:var(--orange);background:var(--warn-bg,#FFF1EA);border-color:rgba(194,65,12,.2)}
+.chg.flat{color:var(--muted);background:var(--soft,#F3F0E3);border-color:var(--line)}
 .stat.dark .chg.up{background:rgba(217,255,61,.14);color:var(--lime);border-color:rgba(217,255,61,.3)}
 .stat.dark .chg.down{background:rgba(255,196,168,.12);color:#FFC4A8;border-color:rgba(255,196,168,.3)}
 .chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px}
@@ -133,7 +133,7 @@ select,input{height:46px}
 .chart svg{display:block;width:100%;height:100%;overflow:visible}
 .chart .grid line{stroke:rgba(20,32,26,.08);stroke-width:1}
 .chart .axis text{font:500 10px var(--font-mono);fill:#6B726B}
-.tip{position:absolute;pointer-events:none;background:var(--forest);color:#F3F7E8;border-radius:10px;padding:8px 10px;font:500 11px var(--font-mono);white-space:nowrap;box-shadow:var(--sh-md);opacity:0;transition:opacity .12s;transform:translate(-50%,-110%);z-index:2}
+.tip{position:absolute;pointer-events:none;background:var(--solid);color:#F3F7E8;border-radius:10px;padding:8px 10px;font:500 11px var(--font-mono);white-space:nowrap;box-shadow:var(--sh-md);opacity:0;transition:opacity .12s;transform:translate(-50%,-110%);z-index:2}
 .tip b{display:block;font:700 13px var(--font-grot);color:var(--lime);margin-top:2px}
 .table-wrap{overflow-x:auto;margin-top:4px}
 table{width:100%;border-collapse:collapse;min-width:560px}
@@ -156,20 +156,20 @@ td a{color:var(--green-deep);font:600 11px var(--font-mono)}
 .rank-row{display:grid;grid-template-columns:190px 1fr 120px;gap:14px;align-items:center}
 .rank-name{font-size:13px;font-weight:700;line-height:1.3}
 .rank-name small{display:block;font:500 10px var(--font-mono);color:var(--muted);letter-spacing:.03em;font-weight:500;margin-top:2px}
-.rank-track{height:14px;background:#F3F0E3;border-radius:999px;overflow:hidden;border:1px solid var(--line-soft)}
+.rank-track{height:14px;background:var(--soft,#F3F0E3);border-radius:999px;overflow:hidden;border:1px solid var(--line-soft)}
 .rank-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--green-deep));transition:width .5s}
 .rank-row.top .rank-fill{background:linear-gradient(90deg,var(--lime-deep),var(--green))}
 .rank-val{font:700 15px var(--font-grot);text-align:right;letter-spacing:-.02em}
 .rank-val small{font:500 9.5px var(--font-mono);color:var(--muted);margin-left:2px}
-.tag-jenis{display:inline-block;padding:2px 8px;border-radius:999px;font:600 9.5px var(--font-mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);background:#F3F0E3;color:var(--muted)}
+.tag-jenis{display:inline-block;padding:2px 8px;border-radius:999px;font:600 9.5px var(--font-mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);background:var(--soft,#F3F0E3);color:var(--muted)}
 .tag-jenis.plasma{color:var(--green-deep);background:var(--green-bg);border-color:rgba(20,153,69,.2)}
-.tag-jenis.swadaya{color:#7A5B00;background:#FFF6D6;border-color:rgba(122,91,0,.2)}
+.tag-jenis.swadaya{color:#7A5B00;background:var(--note-bg,#FFF6D6);border-color:rgba(122,91,0,.2)}
 .fresh{font:500 10px var(--font-mono);color:var(--muted)}
 .fresh.old{color:var(--orange)}
 .missing{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.missing span{padding:5px 10px;border-radius:999px;border:1px dashed var(--line);font:600 11px var(--font-sans);color:var(--muted);background:#FAF7EC}
+.missing span{padding:5px 10px;border-radius:999px;border:1px dashed var(--line);font:600 11px var(--font-sans);color:var(--muted);background:var(--field,#FAF7EC)}
 .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.info{background:#FAF7EC;border:1px solid var(--line);border-radius:16px;padding:16px;font-size:13px;line-height:1.6;color:var(--moss)}
+.info{background:var(--field,#FAF7EC);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:13px;line-height:1.6;color:var(--moss)}
 .info b{display:block;color:var(--forest);font:600 15px var(--font-display);margin-bottom:4px}
 .search{max-width:260px}
 td .sub{display:block;font:500 10px var(--font-mono);color:var(--muted);margin-top:2px;font-weight:500}
@@ -177,12 +177,12 @@ td .sub{display:block;font:500 10px var(--font-mono);color:var(--muted);margin-t
 .doc-head{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
 .doc-head .field{flex:1;min-width:220px;max-width:360px}
 .doc-list{display:grid;gap:10px;margin-top:16px}
-.doc{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--sh-xs)}
-.doc-ico{width:54px;height:54px;border-radius:14px;background:var(--forest);color:var(--lime);display:grid;place-items:center;font:700 11px var(--font-mono);letter-spacing:.05em}
+.doc{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;background:var(--card-w,#FFFFFF);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--sh-xs)}
+.doc-ico{width:54px;height:54px;border-radius:14px;background:var(--solid);color:var(--lime);display:grid;place-items:center;font:700 11px var(--font-mono);letter-spacing:.05em}
 .doc-title{font-weight:700;font-size:14px;line-height:1.35}
 .doc-meta{margin-top:4px;font:500 10.5px var(--font-mono);color:var(--muted);letter-spacing:.03em;line-height:1.6}
 .doc-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.doc-empty{margin-top:16px;padding:22px;border:1px dashed var(--line);border-radius:16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6;background:#FAF7EC}
+.doc-empty{margin-top:16px;padding:22px;border:1px dashed var(--line);border-radius:16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6;background:var(--field,#FAF7EC)}
 .doc-empty b{display:block;color:var(--forest);font:600 16px var(--font-display);margin-bottom:4px}
 @media (max-width:640px){.doc{grid-template-columns:44px 1fr}.doc-ico{width:44px;height:44px;font-size:10px}.doc-actions{grid-column:1/-1;justify-content:flex-start}}
 </style>
@@ -219,6 +219,96 @@ td .sub{display:block;font:500 10px var(--font-mono);color:var(--muted);margin-t
 @media (max-width:800px){.panel,.dark-card{padding:18px 16px}}
 @media (max-width:560px){.result-big{font-size:26px}.stat-value{font-size:20px}}
 </style>
+<style id="tbs-daerah">
+/* 2026-12-15: sebaran per pulau, kalkulator panen, FAQ */
+.stat-row{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.stat-row{grid-template-columns:1fr 1fr}.stat-row .stat:last-child{grid-column:auto}}
+@media (max-width:560px){.stat-row{grid-template-columns:1fr}}
+.pulau-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:4px}
+.pulau{background:var(--card-w,#FFFFFF);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:.2s;text-align:left;font:inherit;color:inherit}
+.pulau:hover,.pulau.on{border-color:var(--green);box-shadow:0 0 0 3px rgba(20,153,69,.12)}
+.pulau-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pulau-name{font:600 16px var(--font-display);color:var(--forest)}
+.pulau-n{font:600 10px var(--font-mono);color:var(--muted);letter-spacing:.06em}
+.pulau-avg{margin-top:8px;font:700 20px/1 var(--font-grot);letter-spacing:-.03em}
+.pulau-avg small{font:500 10px var(--font-mono);color:var(--muted);margin-left:3px}
+.pulau-range{margin-top:5px;font:500 10.5px var(--font-mono);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.chip{padding:4px 8px;border-radius:8px;font:600 10px var(--font-mono);letter-spacing:.02em;border:1px solid rgba(20,153,69,.18)}
+.heat-legend{display:flex;align-items:center;gap:10px;margin-top:16px;font:500 10.5px var(--font-mono);color:var(--muted)}
+.heat-bar{flex:0 0 160px;height:8px;border-radius:999px;background:linear-gradient(90deg,#EAF4DF,#7FC27A,#0C7A36)}
+.calc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:22px}
+.calc .field{margin-bottom:14px}
+.calc label{display:block;font:600 10px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin-bottom:6px}
+.calc select,.calc input{width:100%;height:42px;border-radius:10px;border:1px solid rgba(217,255,61,.28);background:rgba(255,255,255,.06);color:#F3F7E8;padding:0 12px;font:600 14px var(--font-sans)}
+.calc select option{color:var(--ink)}
+.calc .select-wrap::after{border-color:var(--lime)}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.quick button{height:28px;padding:0 10px;border-radius:8px;border:1px solid rgba(217,255,61,.28);background:transparent;color:#F3F7E8;font:600 10px var(--font-mono)}
+.quick button.on{background:var(--lime);color:var(--on-lime);border-color:var(--lime)}
+.calc-out{margin-top:16px;padding:16px;border-radius:14px;background:rgba(217,255,61,.08);border:1px dashed rgba(217,255,61,.35)}
+.calc-out .lbl{font:600 10px var(--font-mono);letter-spacing:.1em;color:var(--lime)}
+.calc-out .big{margin-top:8px;font:700 28px/1 var(--font-grot);letter-spacing:-.03em;color:#fff}
+.calc-out .rumus{margin-top:8px;font:500 10.5px var(--font-mono);opacity:.8;line-height:1.6}
+.faq details{border:1px solid var(--line);border-radius:14px;background:var(--card-w,#FFFFFF);padding:0 16px}
+.faq details + details{margin-top:10px}
+.faq summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:700 16px var(--font-grot);color:var(--green-deep)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 14px;font-size:13px;line-height:1.8;color:var(--moss)}
+#unduh{margin-top:22px}
+.tag-rekap{display:inline-block;margin-left:4px;padding:2px 7px;border-radius:999px;font:600 9px var(--font-mono);letter-spacing:.05em;background:var(--note-bg,#FFF6D6);color:#7A5B00;border:1px solid rgba(122,91,0,.2)}
+@media (max-width:900px){.calc-grid{grid-template-columns:1fr}}
+</style>
+<style id="tanpa-badge">
+/* 2026-12-15: pemilik tidak mau tampilan badge, semua label jadi teks biasa */
+.ticker .up,.hero-badges span,.stamp-float,.stamp-top span:last-child,.stamp-change,.stamp-price small:first-child,.wilayah-pills span,.section-header p strong,.board-location-text small em,.updated,.rise,.neutral,.step-index,.pc-badge,.pc-code,.chip,.topik-item i,
+.chg,.stat.dark .chg,.live-badge,.status,.tag-jenis,.tag-rekap,.tag-kat,.missing span,.pks-cap,.lang,.result-big small,.info-card span[style*="width: 22px"]{background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;outline:0!important}
+.stamp-float{color:var(--forest)!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.stamp-change,.stamp-price small:first-child,.result-big small{color:var(--lime)!important}
+.board-location-text small em,.section-header p strong{color:var(--green-deep)!important}
+.pc-code{display:block!important;height:auto!important;text-align:left;font:700 11px var(--font-mono)!important;color:var(--green-deep)!important}
+.chip{color:var(--forest)!important;font-weight:600!important}
+.chips{gap:4px 12px!important}
+.topik-item i{flex:0 0 auto!important;width:auto!important;height:auto!important;display:inline!important;color:var(--green-deep)!important;padding-top:1px!important}
+.missing{gap:4px 0!important}
+.missing span:not(:last-child)::after{content:" · ";white-space:pre}
+.tag-jenis,.tag-rekap{text-transform:lowercase!important;letter-spacing:.02em!important;margin-left:2px!important}
+.info-card span[style*="width: 22px"]{width:auto!important;color:var(--forest)!important;min-width:16px}
+.live-badge .dot,.live-badge::before{display:none}
+</style>
+<style id="font-playfair">
+/* Font situs: Playfair Display (2026-12-15). Penyesuaian agar teks kecil tetap terbaca. */
+body{font-size:16.5px;line-height:1.62;font-variant-numeric:lining-nums;letter-spacing:.005em}
+h1,h2,h3,h4{letter-spacing:-.01em!important;line-height:1.12!important}
+p,li,td,label,input,select,textarea,button{line-height:1.6}
+input,select,textarea,button{font-family:var(--font-sans)}
+.logo{letter-spacing:-.01em!important}
+</style>
+<style id="stat-rapi">
+/* 2026-12-15: kotak statistik dirapikan, tanpa badge */
+.stat-row{grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-row .stat{background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--line);border-top:3px solid var(--st,var(--green));border-radius:14px;padding:16px 18px 15px;box-shadow:var(--sh-sm);display:flex;flex-direction:column;min-height:132px}
+.st-top{--st:var(--green)}.st-low{--st:#C2410C}.st-avg{--st:var(--forest)}.st-gap{--st:var(--lime-deep)}
+.st-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.stat-row .stat-label{font:600 12.5px var(--font-sans);letter-spacing:0;text-transform:none;opacity:1;color:var(--muted)}
+.st-ico{flex:0 0 18px;color:var(--st)}
+.stat-row .stat-value{margin:12px 0 0;font:700 25px/1.05 var(--font-grot);letter-spacing:-.02em;color:var(--forest)}
+.stat-row .stat-value small{font:500 12px var(--font-sans);letter-spacing:0;opacity:1;color:var(--muted);margin-left:3px}
+.stat-row .stat-sub{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line-soft);font:500 12px/1.5 var(--font-sans);letter-spacing:0;opacity:1;color:var(--muted)}
+.stat-row .stat-sub b{display:block;font-weight:700;color:var(--forest);font-size:13px}
+.stat-row .stat-value{margin-bottom:12px}
+@media (max-width:900px){.stat-row{grid-template-columns:1fr 1fr}.stat-row .stat:last-child{grid-column:auto}}
+@media (max-width:560px){.stat-row{grid-template-columns:1fr}.stat-row .stat{min-height:0}.stat-row .stat-value{font-size:22px}}
+</style>
+<script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
+<style>.gk-lang-wait body{opacity:0}</style>
+<script defer src="lang-en.js"></script>
+<script defer src="lang.js"></script>
+<script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link href="theme.css" rel="stylesheet">
+<script defer src="theme.js"></script>
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -248,10 +338,19 @@ GUNUNG<em>KEBUN</em>
 </section>
 <main class="page-main">
 <div class="stat-row">
-<div class="stat dark"><div class="stat-label">Harga tertinggi</div><div class="stat-value" id="sTop">-</div><div class="stat-sub" id="sTopSub"></div></div>
-<div class="stat"><div class="stat-label">Harga terendah</div><div class="stat-value" id="sLow">-</div><div class="stat-sub" id="sLowSub"></div></div>
-<div class="stat"><div class="stat-label">Rata-rata provinsi</div><div class="stat-value" id="sAvg">-</div><div class="stat-sub" id="sAvgSub"></div></div>
+<div class="stat st-top"><div class="st-head"><span class="stat-label">Harga plasma tertinggi</span><svg class="st-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></div><div class="stat-value" id="sTop">-</div><div class="stat-sub" id="sTopSub"></div></div>
+<div class="stat st-low"><div class="st-head"><span class="stat-label">Harga plasma terendah</span><svg class="st-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 7 9 13 13 9 21 17"/><polyline points="15 17 21 17 21 11"/></svg></div><div class="stat-value" id="sLow">-</div><div class="stat-sub" id="sLowSub"></div></div>
+<div class="stat st-avg"><div class="st-head"><span class="stat-label">Rata-rata nasional</span><svg class="st-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="13"/><line x1="12" y1="20" x2="12" y2="8"/><line x1="18" y1="20" x2="18" y2="4"/></svg></div><div class="stat-value" id="sAvg">-</div><div class="stat-sub" id="sAvgSub"></div></div>
+<div class="stat st-gap"><div class="st-head"><span class="stat-label">Selisih antar provinsi</span><svg class="st-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"/><polyline points="8 7 12 3 16 7"/><polyline points="8 17 12 21 16 17"/></svg></div><div class="stat-value" id="sGap">-</div><div class="stat-sub" id="sGapSub">Tertinggi dikurangi terendah</div></div>
 </div>
+
+<section class="panel" id="sebaran">
+<div class="chart-head">
+<div><h3 class="panel-title" style="margin:0">Sebaran harga per pulau</h3><div class="panel-sub" style="margin:4px 0 0">RATA-RATA PROVINSI · ANGKA DALAM RIBU RUPIAH PER KG</div></div>
+</div>
+<div class="pulau-grid" id="pulauGrid"><div class="empty">Memuat data</div></div>
+<div class="heat-legend"><span>Terendah <b id="heatMin">-</b> · tertinggi <b id="heatMax">-</b></span><span style="margin-left:auto">Klik kartu pulau untuk menyaring peringkat dan tabel</span></div>
+</section>
 
 <section class="panel">
 <div class="chart-head">
@@ -261,12 +360,14 @@ GUNUNG<em>KEBUN</em>
 <button class="btn btn-ghost" data-pulau="Sumatera" type="button">SUMATERA</button>
 <button class="btn btn-ghost" data-pulau="Kalimantan" type="button">KALIMANTAN</button>
 <button class="btn btn-ghost" data-pulau="Sulawesi" type="button">SULAWESI</button>
+<button class="btn btn-ghost" data-pulau="Papua" type="button">PAPUA</button>
+<button class="btn btn-ghost" data-pulau="Jawa" type="button">JAWA</button>
 </div>
 </div>
 <div class="rank" id="rank" style="margin-top:16px"><div class="empty">Memuat data</div></div>
 </section>
 
-<section class="panel">
+<section class="panel" id="rincian">
 <div class="chart-head">
 <h3 class="panel-title" style="margin:0">Rincian penetapan</h3>
 <div class="field search"><input id="cari" placeholder="Cari provinsi" type="search" aria-label="Cari provinsi"></div>
@@ -275,6 +376,26 @@ GUNUNG<em>KEBUN</em>
 <div class="src-note">Tanggal merah berarti penetapan sudah lebih dari 14 hari dan mungkin sudah ada periode baru. Perubahan dihitung dari periode sebelumnya untuk kelompok umur yang sama, tanda strip berarti sumber tidak menyebut angka periode lalu.</div>
 <div style="margin-top:16px"><div class="form-note">PROVINSI YANG BELUM TERCATAT</div><div class="missing" id="missing"></div></div>
 </section>
+
+<div class="calc-grid">
+<section class="dark-card calc" id="hitung">
+<div class="dark-label" style="font:600 10px var(--font-mono);letter-spacing:.12em;color:var(--lime);text-transform:uppercase">Simulasi</div>
+<h3 style="margin:6px 0 16px;font:600 22px var(--font-display);color:#fff">Hitung nilai panen dengan harga resmi</h3>
+<div class="field"><label for="cProv">Provinsi</label><div class="select-wrap"><select id="cProv"></select></div></div>
+<div class="field"><label for="cTon">Berat panen (ton)</label><input id="cTon" inputmode="decimal" type="number" min="0" step="0.1" value="5">
+<div class="quick" id="cQuick"><button type="button" data-t="1">1 T</button><button type="button" data-t="5" class="on">5 T</button><button type="button" data-t="10">10 T</button><button type="button" data-t="25">25 T</button></div></div>
+<div class="calc-out"><div class="lbl">PERKIRAAN NILAI PANEN KOTOR</div><div class="big" id="cHasil">-</div><div class="rumus" id="cRumus"></div></div>
+<p style="margin:14px 0 0;font:500 10.5px var(--font-mono);opacity:.75;line-height:1.7">Belum dipotong sortasi, susut, dan ongkos angkut. Untuk hitungan rinci per umur tanaman pakai <a href="kalkulator.html" style="color:var(--lime);font-weight:700">Kalkulator Hasil Panen</a>.</p>
+</section>
+<section class="panel faq" style="margin-top:0">
+<h3 class="panel-title">Pertanyaan yang sering muncul</h3>
+<details open><summary>Siapa yang menetapkan harga TBS resmi?</summary><p>Tim penetapan harga TBS di tiap provinsi, dipimpin Dinas Perkebunan dan melibatkan perusahaan, asosiasi petani, dan pemerintah daerah. Dasarnya Permentan Nomor 13 Tahun 2024 dan peraturan gubernur masing-masing.</p></details>
+<details><summary>Apa itu indeks K?</summary><p>Indeks K adalah persentase bagian harga yang diterima petani dari nilai CPO dan inti sawit, setelah dikurangi biaya olah, pemasaran, dan penyusutan pabrik. Makin besar indeks K, makin besar bagian petani.</p></details>
+<details><summary>Kenapa harga di kebun saya lebih rendah?</summary><p>Harga resmi berlaku bagi petani plasma dan petani yang bermitra dengan pabrik. Petani yang menjual lewat pengepul biasanya menerima harga lebih rendah karena ada ongkos angkut, sortasi, dan margin pengepul.</p></details>
+<details><summary>Kenapa ada provinsi bertanda REKAP?</summary><p>Untuk provinsi yang dokumen penetapannya belum kami terima, kami memakai rekap 22 provinsi dari APKASINDO yang dimuat media. Angkanya bulat dan tanpa rincian CPO atau indeks K. Tanda ini hilang begitu angka resmi Disbun lengkap tercatat.</p></details>
+<details><summary>Seberapa sering harga diperbarui?</summary><p>Mengikuti jadwal tiap provinsi: ada yang setiap minggu, dua minggu, atau sebulan sekali. Lihat kolom periode di tabel rincian.</p></details>
+</section>
+</div>
 
 <section class="panel" id="unduh">
 <div class="eyebrow">Unduh dokumen</div>
@@ -320,24 +441,13 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 })();
 </script>
 <script src="dokumen-harga.js"></script>
+<script src="harga-resmi-data.js"></script>
 <script>
 /* Isi URL Apps Script bila tab "resmi" sudah dibuat di Google Sheet.
-   Kolom: provinsi, pulau, wilayah, jenis, periode, tanggal_akhir (YYYY-MM-DD), harga, harga_lalu, cpo, indeks_k, sumber.
-   Selama kosong, halaman memakai data bawaan di bawah. */
+   Kolom: provinsi, pulau, wilayah, jenis, periode, tanggal_akhir (YYYY-MM-DD), harga, harga_lalu, cpo, indeks_k, sumber, rekap.
+   Selama kosong, halaman memakai data bawaan di harga-resmi-data.js. */
 const URL_API_RESMI="";
-const DATA_BAWAAN=[
- {provinsi:"Sumatera Barat",pulau:"Sumatera",wilayah:"",jenis:"plasma",periode:"8–14 Des 2026",tanggal_akhir:"2026-12-14",harga:3574.09,harga_lalu:3541.19,cpo:14145.00,indeks_k:92.56,sumber:"https://infosawit.com/2026/12/11/harga-tbs-sawit-sumbar-periode-ii-desember-2026-naik-umur-10-20-tahun-tembus-rp3-57409-per-kg/"},
- {provinsi:"Sumatera Utara",pulau:"Sumatera",wilayah:"",jenis:"plasma",periode:"9–15 Des 2026",tanggal_akhir:"2026-12-15",harga:3555.57,harga_lalu:null,cpo:14369.37,indeks_k:91.42,sumber:"https://jambiekspres.disway.id/kelapa-sawit/read/727960/harga-tbs-sawit-sumut-per-915-desember-2026-naik-jadi-rp356012kg-berikut-daftar-lengkapnya"},
- {provinsi:"Riau",pulau:"Sumatera",wilayah:"",jenis:"plasma",periode:"2–8 Des 2026",tanggal_akhir:"2026-12-08",harga:3494.25,harga_lalu:null,cpo:13961.36,indeks_k:93.14,sumber:"https://www.palmoilmagazine.com/ffb-price/2026/12/02/riau-plasma-ffb-prices-fall-idr-162-to-idr-3512-kg-for-2-8-december-2026/"},
- {provinsi:"Jambi",pulau:"Sumatera",wilayah:"",jenis:"plasma",periode:"4–10 Des 2026",tanggal_akhir:"2026-12-10",harga:3465.63,harga_lalu:3409.28,cpo:13651.92,indeks_k:93.36,sumber:"https://www.infosawit.com/2026/12/06/harga-tbs-sawit-jambi-periode-4-10-desember-2026-naik-rp5635-per-kg/"},
- {provinsi:"Riau",pulau:"Sumatera",wilayah:"",jenis:"swadaya",periode:"9–15 Des 2026",tanggal_akhir:"2026-12-15",harga:3443.76,harga_lalu:null,cpo:14246,indeks_k:93.17,sumber:"https://sawitindonesia.com/kabar-baik-petani-riau-harga-tbs-sawit-mitra-swadaya-kembali-naik-menjadi-rp3-480-01-per-kilogram-untuk-periode-9-15-desember-2026"},
- {provinsi:"Sumatera Selatan",pulau:"Sumatera",wilayah:"",jenis:"plasma",periode:"Periode I Des 2026",tanggal_akhir:"2026-12-15",harga:3415.58,harga_lalu:null,cpo:13706.93,indeks_k:91.47,sumber:"https://infosawit.com/2026/12/10/harga-tbs-sawit-sumsel-periode-i-desember-2026-sebesar-rp3-41558-kg-ini-daftar-lengkapnya/"},
- {provinsi:"Kalimantan Timur",pulau:"Kalimantan",wilayah:"",jenis:"mitra",periode:"16–30 Nov 2026",tanggal_akhir:"2026-11-30",harga:3400.21,harga_lalu:3453.26,cpo:14511.83,indeks_k:89.58,sumber:"https://www.palmoilmagazine.com/ffb-price/2026/12/06/east-kalimantan-ffb-prices-fall-idr-53-05-kg-10-20-year-old-palms-at-idr-3400-21/"},
- {provinsi:"Aceh",pulau:"Sumatera",wilayah:"Wilayah timur",jenis:"plasma",periode:"Minggu I–III Des 2026",tanggal_akhir:"2026-12-21",harga:3327,harga_lalu:3419,cpo:13997.20,indeks_k:88.95,sumber:"https://www.harianaceh.co.id/2026/12/05/harga-tbs-sawit-aceh-turun-petani-tertekan/"},
- {provinsi:"Aceh",pulau:"Sumatera",wilayah:"Wilayah barat",jenis:"plasma",periode:"Minggu I–III Des 2026",tanggal_akhir:"2026-12-21",harga:3291,harga_lalu:3383,cpo:13997.20,indeks_k:88.12,sumber:"https://www.harianaceh.co.id/2026/12/05/harga-tbs-sawit-aceh-turun-petani-tertekan/"},
- {provinsi:"Bengkulu",pulau:"Sumatera",wilayah:"",jenis:"mitra",periode:"1–15 Des 2026",tanggal_akhir:"2026-12-15",harga:3246.47,harga_lalu:null,cpo:null,indeks_k:null,sumber:"https://jambiekspres.disway.id/kelapa-sawit/read/727430/harga-tbs-sawit-bengkulu-periode-115-desember-2026-tembus-rp324647kg-ini-rincian-lengkapnya"},
- {provinsi:"Kalimantan Barat",pulau:"Kalimantan",wilayah:"",jenis:"mitra",periode:"1–7 Des 2026",tanggal_akhir:"2026-12-07",harga:3235.36,harga_lalu:3342.85,cpo:13573.81,indeks_k:91.27,sumber:"https://jambiekspres.disway.id/kelapa-sawit/read/727704/harga-tbs-sawit-kalbar-periode-i-desember-2026-turun-jadi-rp3235kg-ini-rincian-harga-tbs-selengkapnya"}
-];
+const DATA_BAWAAN=(typeof HARGA_RESMI!=="undefined"?HARGA_RESMI:[]).filter(r=>String(r.jenis).toLowerCase()!=="swadaya");
 const PROVINSI_SAWIT=["Aceh","Sumatera Utara","Sumatera Barat","Riau","Kepulauan Riau","Jambi","Sumatera Selatan","Bengkulu","Lampung","Bangka Belitung","Banten","Jawa Barat","Kalimantan Barat","Kalimantan Tengah","Kalimantan Selatan","Kalimantan Timur","Kalimantan Utara","Sulawesi Barat","Sulawesi Tengah","Sulawesi Selatan","Sulawesi Tenggara","Gorontalo","Papua","Papua Barat"];
 const HARI_LAMA=14;
 
@@ -363,12 +473,14 @@ function renderStat(){
   const s=rows.slice().sort((a,b)=>b.harga-a.harga);
   if(!s.length)return;
   const top=s[0],low=s[s.length-1];
-  $('sTop').innerHTML=rp(top.harga)+'<small>/KG</small>';$('sTopSub').textContent=nama(top)+" · "+top.periode;
-  $('sLow').innerHTML=rp(low.harga)+'<small>/KG</small>';$('sLowSub').textContent=nama(low)+" · "+low.periode;
+  $('sTop').innerHTML=rp(top.harga)+'<small>/kg</small>';$('sTopSub').innerHTML='<b>'+esc(nama(top))+'</b>'+esc(top.periode)+(top.rekap?' · rekap APKASINDO':'');
+  $('sLow').innerHTML=rp(low.harga)+'<small>/kg</small>';$('sLowSub').innerHTML='<b>'+esc(nama(low))+'</b>'+esc(low.periode)+(low.rekap?' · rekap APKASINDO':'');
   const perProv={};rows.forEach(r=>{(perProv[r.provinsi]=perProv[r.provinsi]||[]).push(r.harga);});
   const avg=Object.values(perProv).map(a=>a.reduce((x,y)=>x+y,0)/a.length);
-  $('sAvg').innerHTML=rp(avg.reduce((x,y)=>x+y,0)/avg.length)+'<small>/KG</small>';
-  $('sAvgSub').textContent=avg.length+" provinsi · selisih "+rp(top.harga-low.harga);
+  $('sAvg').innerHTML=rp(avg.reduce((x,y)=>x+y,0)/avg.length)+'<small>/kg</small>';
+  $('sAvgSub').innerHTML='<b>'+avg.length+' provinsi</b>Penetapan terbaru tiap provinsi';
+  $('sGap').innerHTML=rp(top.harga-low.harga)+'<small>/kg</small>';
+  $('sGapSub').innerHTML='<b>'+esc(top.provinsi)+' dan '+esc(low.provinsi)+'</b>Tertinggi dikurangi terendah';
 }
 function renderRank(){
   const list=tampil().slice().sort((a,b)=>b.harga-a.harga);
@@ -382,7 +494,7 @@ function renderTable(){
   $('tBody').innerHTML=list.map(r=>{
     let host="";try{host=r.sumber?new URL(r.sumber).hostname.replace(/^www\./,""):"";}catch(e){}
     const lama=umurHari(r.tanggal_akhir)>HARI_LAMA;
-    return '<tr><td>'+esc(nama(r))+' '+tagJenis(r.jenis)+'<span class="sub fresh'+(lama?' old':'')+'">'+esc(r.periode)+'</span></td><td class="num">'+rp(r.harga)+'</td><td>'+chg(r.harga,r.harga_lalu)+'</td><td class="num">'+(r.cpo!=null?rp(r.cpo):"-")+'</td><td class="num">'+(r.indeks_k!=null?angka(r.indeks_k)+"%":"-")+'</td><td>'+(host?'<a href="'+esc(r.sumber)+'" rel="noopener" target="_blank">'+esc(host)+'</a>':"-")+'</td></tr>';
+    return '<tr><td>'+esc(nama(r))+' '+tagJenis(r.jenis)+(r.rekap?'<span class="tag-rekap">· rekap APKASINDO</span>':'')+'<span class="sub fresh'+(lama?' old':'')+'">'+esc(r.periode)+'</span></td><td class="num">'+rp(r.harga)+'</td><td>'+chg(r.harga,r.harga_lalu)+'</td><td class="num">'+(r.cpo!=null?rp(r.cpo):"-")+'</td><td class="num">'+(r.indeks_k!=null?angka(r.indeks_k)+"%":"-")+'</td><td>'+(host?'<a href="'+esc(r.sumber)+'" rel="noopener" target="_blank">'+esc(host)+'</a>':"-")+'</td></tr>';
   }).join('');
 }
 function renderMissing(){
@@ -391,17 +503,63 @@ function renderMissing(){
   $('missing').innerHTML=kurang.length?kurang.map(p=>'<span>'+esc(p)+'</span>').join(''):'<span>Semua provinsi sudah tercatat</span>';
 }
 function mulai(data){
-  rows=data.map(r=>({provinsi:String(r.provinsi||"").trim(),pulau:String(r.pulau||"").trim(),wilayah:String(r.wilayah||"").trim(),jenis:String(r.jenis||"").trim().toLowerCase(),periode:String(r.periode||"").trim(),tanggal_akhir:String(r.tanggal_akhir||"").slice(0,10),harga:num(r.harga),harga_lalu:num(r.harga_lalu),cpo:num(r.cpo),indeks_k:num(r.indeks_k),sumber:String(r.sumber||"").trim()}))
-    .filter(r=>r.provinsi&&r.harga);
+  rows=data.map(r=>({provinsi:String(r.provinsi||"").trim(),pulau:String(r.pulau||"").trim(),wilayah:String(r.wilayah||"").trim(),jenis:String(r.jenis||"").trim().toLowerCase(),periode:String(r.periode||"").trim(),tanggal_akhir:String(r.tanggal_akhir||"").slice(0,10),harga:num(r.harga),harga_lalu:num(r.harga_lalu),cpo:num(r.cpo),indeks_k:num(r.indeks_k),sumber:String(r.sumber||"").trim(),rekap:r.rekap===true||String(r.rekap).toLowerCase()==="true"}))
+    .filter(r=>r.provinsi&&r.harga&&r.jenis!=="swadaya");
   document.querySelectorAll('#filters .btn').forEach(b=>{if(b.dataset.pulau)b.style.display=rows.some(r=>r.pulau===b.dataset.pulau)?'':'none';});
-  renderStat();renderRank();renderTable();renderMissing();
+  renderStat();renderRank();renderTable();renderMissing();renderPulau();siapkanHitung();
+  const h=decodeURIComponent((location.hash.match(/cari=([^&]+)/)||[])[1]||"");
+  if(h){$('cari').value=h;kata=h.toLowerCase();renderTable();setTimeout(()=>$('rincian').scrollIntoView({behavior:'smooth'}),300);}
+}
+function pilihPulau(p){
+  pulau=p;
+  document.querySelectorAll('#filters .btn').forEach(x=>x.classList.toggle('active',x.dataset.pulau===p));
+  document.querySelectorAll('#pulauGrid .pulau').forEach(x=>x.classList.toggle('on',x.dataset.pulau===p));
+  renderRank();renderTable();
 }
 $('filters').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  pulau=b.dataset.pulau;
-  document.querySelectorAll('#filters .btn').forEach(x=>x.classList.toggle('active',x===b));
-  renderRank();renderTable();
+  pilihPulau(b.dataset.pulau);
 });
+function perProvinsi(){
+  const m={};rows.forEach(r=>{(m[r.provinsi]=m[r.provinsi]||{provinsi:r.provinsi,pulau:r.pulau,h:[]}).h.push(r.harga);});
+  return Object.values(m).map(o=>Object.assign(o,{harga:o.h.reduce((a,b)=>a+b,0)/o.h.length}));
+}
+function renderPulau(){
+  const prov=perProvinsi();if(!prov.length)return;
+  const mn=Math.min(...prov.map(p=>p.harga)),mx=Math.max(...prov.map(p=>p.harga));
+  const warna=h=>{const t=mx>mn?(h-mn)/(mx-mn):1;const c=[[234,244,223],[127,194,122],[12,122,54]];const i=t<.5?0:1,f=t<.5?t*2:(t-.5)*2;const a=c[i],b=c[i+1];return 'rgb('+a.map((v,k)=>Math.round(v+(b[k]-v)*f)).join(',')+')';};
+  const urut=["Sumatera","Kalimantan","Sulawesi","Papua","Jawa"];
+  const grup=urut.map(u=>({nama:u,list:prov.filter(p=>p.pulau===u).sort((a,b)=>b.harga-a.harga)})).filter(g=>g.list.length);
+  $('pulauGrid').innerHTML=grup.map(g=>{
+    const avg=g.list.reduce((a,b)=>a+b.harga,0)/g.list.length;
+    return '<button class="pulau" type="button" data-pulau="'+g.nama+'"><div class="pulau-top"><span class="pulau-name">'+g.nama+'</span><span class="pulau-n">'+g.list.length+' PROVINSI</span></div>'+
+      '<div class="pulau-avg">'+rp(avg).replace(/,\d+$/,"")+'<small>/KG RATA-RATA</small></div>'+
+      '<div class="pulau-range">'+(g.list.length>1?angka(g.list[g.list.length-1].harga,0)+' – '+angka(g.list[0].harga,0):'satu provinsi')+'</div>'+
+      '<div class="chips">'+g.list.map(p=>{const t=mx>mn?(p.harga-mn)/(mx-mn):1;return '<span class="chip" title="'+esc(p.provinsi)+' '+rp(p.harga)+'" style="background:'+warna(p.harga)+';color:'+(t>.55?'#fff':'var(--forest)')+'">'+esc(p.provinsi.replace("Sumatera","Sum.").replace("Kalimantan","Kal.").replace("Sulawesi","Sul.").replace("Bangka Belitung","Babel"))+' '+angka(p.harga/1000,2)+'</span>';}).join('')+'</div></button>';
+  }).join('');
+  $('heatMin').textContent=rp(mn).replace(/,\d+$/,"");$('heatMax').textContent=rp(mx).replace(/,\d+$/,"");
+  $('pulauGrid').querySelectorAll('.pulau').forEach(b=>b.addEventListener('click',()=>{pilihPulau(pulau===b.dataset.pulau?"":b.dataset.pulau);$('rank').scrollIntoView({behavior:'smooth',block:'center'});}));
+}
+let hitungSiap=false;
+function siapkanHitung(){
+  const list=rows.slice().sort((a,b)=>a.provinsi<b.provinsi?-1:1);
+  $('cProv').innerHTML=list.map((r,i)=>'<option value="'+rows.indexOf(r)+'">'+esc(nama(r))+' · '+rp(r.harga).replace(/,\d+$/,"")+'/kg</option>').join('');
+  const top=rows.slice().sort((a,b)=>b.harga-a.harga)[0];$('cProv').value=String(rows.indexOf(top));
+  if(!hitungSiap){
+    hitungSiap=true;
+    $('cProv').addEventListener('change',hitung);
+    $('cTon').addEventListener('input',()=>{document.querySelectorAll('#cQuick button').forEach(b=>b.classList.toggle('on',b.dataset.t===$('cTon').value));hitung();});
+    $('cQuick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('cTon').value=b.dataset.t;document.querySelectorAll('#cQuick button').forEach(x=>x.classList.toggle('on',x===b));hitung();});
+  }
+  hitung();
+}
+function hitung(){
+  const r=rows[+$('cProv').value],t=parseFloat(String($('cTon').value).replace(",","."));
+  if(!r||!(t>0)){$('cHasil').textContent='-';$('cRumus').textContent='Isi berat panen dalam ton';return;}
+  const kg=t*1000;
+  $('cHasil').textContent=rp(Math.round(kg*r.harga)).replace(/,\d+$/,"");
+  $('cRumus').textContent=angka(t,t%1?1:0)+' TON ('+angka(kg,0)+' KG) × '+rp(r.harga)+'/KG · '+r.provinsi.toUpperCase()+' '+r.periode.toUpperCase();
+}
 $('cari').addEventListener('input',e=>{kata=e.target.value.trim().toLowerCase();renderTable();});
 
 /* ---------- Unduh dokumen per provinsi (daftar di dokumen-harga.js) ---------- */
