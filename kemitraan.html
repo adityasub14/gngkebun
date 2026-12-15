@@ -157,8 +157,141 @@ input,select,textarea,button{font-family:var(--font-sans)}
 <script defer src="lang-en.js"></script>
 <script defer src="lang.js"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link href="theme.css" rel="stylesheet">
-<script defer src="theme.js"></script>
+<style id="gk-tema">
+/* =========================================================
+   GunungKebun - mode gelap / terang
+   Dipakai semua halaman. Tombol dibuat oleh theme.js.
+   Pilihan disimpan di localStorage ("gk_theme"); tanpa pilihan,
+   mengikuti pengaturan perangkat.
+   ========================================================= */
+:root{--gk-foto:url("https://lh3.googleusercontent.com/aida-public/AB6AXuBV0iySi_P63lrvC5uOOSe_gDqr7o5i3YDXsFsjFdqEwi1OLmoC_35AaMUJvk6ZFtOWOX1AVmrThEPaHlbLELRSk8QuR25MdcHTbPIPbmoGrq3c639ro3zEm4jQFl-XVrwFt34wM-4YJNNTIPbIcezRjkvwC5e7i_WzDZDK_D0kbEFL_lNRk3fWXU7uAvU8BD88jsAkCWxQoWwDKuZK3MToTXvZOa_NUluKqVmyEpuxFYXe53ANg0fZ0iferHizvYQs3g");--solid:#0E2117;--on-solid:#FFFEF8;--on-lime:#0E2117;color-scheme:light}
+html[data-theme="dark"]{
+--bg:#0A1810; --bg-2:#13241A; --paper:#132319; --card:#16281D; --card-w:#16281D;
+--ink:#E5ECDD; --forest:#E8F1DC; --forest-2:#1F3D2B; --forest-3:#06120B;
+--moss:#C9D4C1; --muted:#AEBBA6; --line:#30483A; --line-soft:#223629;
+--lime-soft:#26391B; --green:#55CF7E; --green-deep:#86DFA3; --green-bg:#16351F;
+--field:#0F1E15; --soft:#1D3226; --soft-2:#213829; --warn-bg:#3A2619; --note-bg:#333019;
+--solid:#2B5A3D; --on-solid:#F3F7E8;
+--sh-xs:0 1px 2px rgba(0,0,0,.35);
+--sh-sm:0 2px 8px rgba(0,0,0,.25),0 12px 30px -14px rgba(0,0,0,.55);
+--sh-md:0 18px 44px -20px rgba(0,0,0,.6);
+--sh-lg:0 36px 90px -30px rgba(0,0,0,.7);
+color-scheme:dark}
+html[data-theme="dark"]::before{background:linear-gradient(rgba(6,16,10,.80) 0%,rgba(8,20,13,.84) 55%,rgba(5,13,8,.9) 100%),radial-gradient(circle at 50% 25%,rgba(175,213,23,.06),transparent 75%),var(--gk-foto) center top/cover no-repeat!important}
+html[data-theme="dark"] body::before{opacity:.45}
+html[data-theme="dark"] body{color:var(--ink)}
+html[data-theme="dark"] .highlight{background:linear-gradient(transparent 62%, rgba(175,213,23,.42) 62%, rgba(175,213,23,.42) 90%, transparent 90%)}
+html[data-theme="dark"] h1 .highlight::after{opacity:.45}
+html[data-theme="dark"] select,html[data-theme="dark"] input,html[data-theme="dark"] textarea{background-color:var(--field);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#8A9A85}
+html[data-theme="dark"] .btn,html[data-theme="dark"] .nav-cta,html[data-theme="dark"] .search-btn{border-color:var(--solid)}
+html[data-theme="dark"] .btn-lime{border-color:var(--lime-deep)}
+html[data-theme="dark"] .btn-ghost{border-color:var(--line)}
+html[data-theme="dark"] .menu-btn:hover,html[data-theme="dark"] #navMenuBtn:hover{background:var(--soft)!important}
+html,body,.panel,.stat,.menu-list,.menu-btn,select,input{transition:background-color .25s,color .25s,border-color .25s}
+
+/* tombol tema: ikon polos, tanpa latar / bingkai */
+.theme-switch{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:10px;cursor:pointer;color:var(--forest);opacity:.75;transition:opacity .2s;flex-shrink:0}
+.theme-switch:hover{opacity:1}
+.theme-switch:focus-visible{outline:2px solid var(--lime-deep);outline-offset:2px;border-radius:6px}
+.theme-switch svg{width:18px;height:18px;display:block}
+.theme-switch .ico-sun{display:none}
+html[data-theme="dark"] .theme-switch .ico-sun{display:block}
+html[data-theme="dark"] .theme-switch .ico-moon{display:none}
+@media(max-width:560px){.theme-switch{margin-right:6px;width:28px}}
+html[data-theme="dark"]{--hdr:rgba(9,22,15,.86);--hdr-2:rgba(9,22,15,.95);--glass:rgba(19,35,25,.72);--text-2:#C3CEBB;--text-3:#A3B19C}
+html[data-theme="dark"] header{border-bottom-color:rgba(255,255,255,.08)}
+
+/* ---- kerapian layar HP: header muat dalam satu baris ---- */
+@media(max-width:430px){
+  .nav{gap:8px!important;padding-left:14px!important;padding-right:14px!important}
+  .logo{gap:7px!important;font-size:15.5px!important;min-width:0;flex-shrink:1!important}
+  .logo img{width:40px!important;height:40px!important}
+  .lang-switch{margin-right:2px!important}
+  .theme-switch{margin-right:4px}
+  .menu-btn,#navMenuBtn{width:40px!important;height:40px!important}
+}
+@media(max-width:350px){.logo{font-size:14px!important}.logo img{width:36px!important;height:36px!important}}
+html[data-theme="dark"] h2 span{background:linear-gradient(transparent 62%, rgba(175,213,23,.42) 62%, rgba(175,213,23,.42) 92%, transparent 92%)}
+html[data-theme="dark"] .board-top{background:linear-gradient(180deg,#1A3122,#14271B)}
+@media(max-width:1240px){.hero-orb.o1{right:0!important;width:300px!important;height:300px!important}.hero-orb.o2{left:0!important}}
+
+/* ---- tabel di HP: kolom pertama tetap terlihat saat digeser, angka tidak patah ---- */
+@media(max-width:600px){
+  .table-wrap{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .table-wrap th,.table-wrap td{padding:10px 9px}
+  .table-wrap th{white-space:nowrap}
+  .table-wrap th:first-child,.table-wrap td:first-child{position:sticky;left:0;z-index:1;background:var(--paper);box-shadow:1px 0 0 var(--line-soft)}
+  .table-wrap td:first-child{min-width:132px;max-width:168px}
+}
+.table-wrap td.num{white-space:nowrap}
+
+/* ---- keterbacaan teks (2026-12-15 malam) ---- */
+/* lapisan krem di atas foto sawit dibuat lebih rapat agar teks di atas foto jelas */
+html:not([data-theme="dark"])::before{background:linear-gradient(rgba(247,246,238,.66) 0%,rgba(239,233,216,.72) 55%,rgba(230,222,201,.8) 100%),radial-gradient(circle at 50% 25%,rgba(255,255,255,.22),transparent 75%),var(--gk-foto) center top/cover no-repeat!important}
+@media(max-width:1024px){html:not([data-theme="dark"])::before{background:linear-gradient(rgba(247,246,238,.8) 0%,rgba(241,236,221,.84) 55%,rgba(234,227,208,.88) 100%),var(--gk-foto) center top/cover no-repeat!important}}
+html[data-theme="dark"]::before{background:linear-gradient(rgba(6,16,10,.84) 0%,rgba(8,20,13,.88) 55%,rgba(5,13,8,.92) 100%),var(--gk-foto) center top/cover no-repeat!important}
+.hero-copy,.lead,.eyebrow,.section-header p{text-shadow:0 0 14px rgba(247,246,238,.9),0 0 2px rgba(247,246,238,.8)}
+html[data-theme="dark"] .hero-copy,html[data-theme="dark"] .lead,html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .section-header p{text-shadow:0 0 12px rgba(6,16,10,.9),0 0 2px rgba(6,16,10,.8)}
+.hero-copy{font-weight:500}
+.lang-switch button{opacity:.72!important}
+.lang-switch button.on{opacity:1!important}
+.theme-switch{opacity:.9}
+.chg,.stamp-region-label,#stampRegionLabel{opacity:1!important}
+.pc-news .no{color:var(--green-deep)!important}
+html[data-theme="dark"]{--orange:#FF8F62}
+html[data-theme="dark"] .pc-news .no{color:var(--lime)!important}
+html[data-theme="dark"] .tag-rekap,html[data-theme="dark"] .tag-kat.k-cpo{color:#E6C15A!important}
+html[data-theme="dark"] .tag-kat.k-kebijakan{color:#8CC2F2!important;background:transparent!important}
+html[data-theme="dark"] .tag-kat.k-riset{color:#C5A8F0!important;background:transparent!important}
+html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
+/* label kecil yang sebelumnya dibuat samar (opacity .6–.75) dibuat lebih tegas */
+.stat-sub,.stat-label,.card-label,.dark-label,.dark-card p,.info-card p,.stamp-top,.stamp-spark div,.stamp-price small,.stat-value small,.trend-value small,.board-footer span,.result-big small,.copyright span:last-child{opacity:.95!important}
+@media(max-width:600px){.stamp-spark div,.board-footer span,.hero-img-card span{font-size:9.5px!important}.hero-img-card::after{font-size:8.5px!important}}
+
+</style>
+<script id="gk-tema-js">
+/* =========================================================
+   GunungKebun - tombol mode gelap / terang
+   Kalimat pendek di <head> sudah memasang data-theme sebelum
+   halaman tampil (anti kedip). Berkas ini menambah tombolnya.
+   ========================================================= */
+(function(){
+  'use strict';
+  var KEY='gk_theme', root=document.documentElement;
+  var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  function saved(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+  function cur(){ return root.getAttribute('data-theme')==='dark'?'dark':'light'; }
+  function label(btn){
+    var d=cur()==='dark', t=d?'Ganti ke mode terang':'Ganti ke mode gelap';
+    btn.setAttribute('title',t); btn.setAttribute('aria-label',t); btn.setAttribute('aria-pressed',d?'true':'false');
+  }
+  function set(t,keep){
+    root.setAttribute('data-theme',t);
+    if(keep){ try{ localStorage.setItem(KEY,t); }catch(e){} }
+    var b=document.querySelector('.theme-switch'); if(b) label(b);
+    var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content',t==='dark'?'#0A1810':'#F7F6EE');
+    try{ document.dispatchEvent(new CustomEvent('gk:theme',{detail:t})); }catch(e){}
+  }
+  if(!root.hasAttribute('data-theme')) set(saved()||(mq&&mq.matches?'dark':'light'));
+  if(mq){ var f=function(e){ if(!saved()) set(e.matches?'dark':'light'); };
+    if(mq.addEventListener) mq.addEventListener('change',f); else if(mq.addListener) mq.addListener(f); }
+
+  function add(){
+    if(document.querySelector('.theme-switch')) return;
+    var b=document.createElement('button'); b.type='button'; b.className='theme-switch';
+    b.innerHTML='<svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'+
+      '<svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>';
+    label(b);
+    b.addEventListener('click',function(){ set(cur()==='dark'?'light':'dark',true); });
+    var menu=document.getElementById('menuBtn')||document.getElementById('navMenuBtn');
+    if(menu && menu.parentNode){ menu.parentNode.insertBefore(b,menu); }
+    else { var nav=document.querySelector('nav'); if(nav) nav.appendChild(b); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add();
+})();
+
+</script>
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
