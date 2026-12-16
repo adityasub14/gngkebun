@@ -27,7 +27,7 @@ function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config', 
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip;background:var(--bg)}
-html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(247,246,238,.52) 0%,rgba(239,233,216,.58) 55%,rgba(230,222,201,.7) 100%),radial-gradient(circle at 50% 25%,rgba(255,255,255,.18),transparent 75%),url("https://lh3.googleusercontent.com/aida-public/AB6AXuBV0iySi_P63lrvC5uOOSe_gDqr7o5i3YDXsFsjFdqEwi1OLmoC_35AaMUJvk6ZFtOWOX1AVmrThEPaHlbLELRSk8QuR25MdcHTbPIPbmoGrq3c639ro3zEm4jQFl-XVrwFt34wM-4YJNNTIPbIcezRjkvwC5e7i_WzDZDK_D0kbEFL_lNRk3fWXU7uAvU8BD88jsAkCWxQoWwDKuZK3MToTXvZOa_NUluKqVmyEpuxFYXe53ANg0fZ0iferHizvYQs3g") center top/cover no-repeat}
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(247,246,238,.52) 0%,rgba(239,233,216,.58) 55%,rgba(230,222,201,.7) 100%),radial-gradient(circle at 50% 25%,rgba(255,255,255,.18),transparent 75%),url("https://lh3.googleusercontent.com/aida-public/AB6AXuBV0iySi_P63lrvC5uOOSe_gDqr7o5i3YDXsFsjFdqEwi1OLmoC_35AaMUJvk6ZFtOWOX1AVmrThEPaHlbLELRSk8QuR25MdcHTbPIPbmoGrq3c639ro3zEm4jQFl-XVrwFt34wM-4YJNNTIPbIcezRjkvwC5e7i_WzDZDK_D0kbEFL_lNRk3fWXU7uAvU8BD88jsAkCWxQoWwDKuZK3MToTXvZOa_NUluKqVmyEpuxFYXe53ANg0fZ0iferHizvYQs3g=s0") center top/cover no-repeat}
 body{margin:0;color:var(--ink);background:transparent;font-family:var(--font-sans);overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(900px 520px at 12% -6%, rgba(217,255,61,.24), transparent 60%),radial-gradient(820px 620px at 96% 12%, rgba(20,153,69,.14), transparent 60%)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;background-image:linear-gradient(rgba(20,32,26,.05) 1px, transparent 1px),linear-gradient(90deg, rgba(20,32,26,.05) 1px, transparent 1px);background-size:46px 46px;mask-image:radial-gradient(920px 520px at 50% 0%, black 28%, transparent 76%)}
@@ -265,7 +265,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
    Pilihan disimpan di localStorage ("gk_theme"); tanpa pilihan,
    mengikuti pengaturan perangkat.
    ========================================================= */
-:root{--gk-foto:url("https://lh3.googleusercontent.com/aida-public/AB6AXuBV0iySi_P63lrvC5uOOSe_gDqr7o5i3YDXsFsjFdqEwi1OLmoC_35AaMUJvk6ZFtOWOX1AVmrThEPaHlbLELRSk8QuR25MdcHTbPIPbmoGrq3c639ro3zEm4jQFl-XVrwFt34wM-4YJNNTIPbIcezRjkvwC5e7i_WzDZDK_D0kbEFL_lNRk3fWXU7uAvU8BD88jsAkCWxQoWwDKuZK3MToTXvZOa_NUluKqVmyEpuxFYXe53ANg0fZ0iferHizvYQs3g");--solid:#0E2117;--on-solid:#FFFEF8;--on-lime:#0E2117;color-scheme:light}
+:root{--gk-foto:url("https://lh3.googleusercontent.com/aida-public/AB6AXuBV0iySi_P63lrvC5uOOSe_gDqr7o5i3YDXsFsjFdqEwi1OLmoC_35AaMUJvk6ZFtOWOX1AVmrThEPaHlbLELRSk8QuR25MdcHTbPIPbmoGrq3c639ro3zEm4jQFl-XVrwFt34wM-4YJNNTIPbIcezRjkvwC5e7i_WzDZDK_D0kbEFL_lNRk3fWXU7uAvU8BD88jsAkCWxQoWwDKuZK3MToTXvZOa_NUluKqVmyEpuxFYXe53ANg0fZ0iferHizvYQs3g=s0");--solid:#0E2117;--on-solid:#FFFEF8;--on-lime:#0E2117;color-scheme:light}
 html[data-theme="dark"]{
 --bg:#0A1810; --bg-2:#13241A; --paper:#132319; --card:#16281D; --card-w:#16281D;
 --ink:#E5ECDD; --forest:#E8F1DC; --forest-2:#1F3D2B; --forest-3:#06120B;
@@ -330,7 +330,7 @@ html[data-theme="dark"] .board-top{background:linear-gradient(180deg,#1A3122,#14
 /* ---- keterbacaan teks (2026-12-15 malam) ---- */
 /* lapisan krem di atas foto sawit dibuat lebih rapat agar teks di atas foto jelas */
 html:not([data-theme="dark"])::before{background:linear-gradient(rgba(247,246,238,.66) 0%,rgba(239,233,216,.72) 55%,rgba(230,222,201,.8) 100%),radial-gradient(circle at 50% 25%,rgba(255,255,255,.22),transparent 75%),var(--gk-foto) center top/cover no-repeat!important}
-@media(max-width:1024px){html:not([data-theme="dark"])::before{background:linear-gradient(rgba(247,246,238,.8) 0%,rgba(241,236,221,.84) 55%,rgba(234,227,208,.88) 100%),var(--gk-foto) center top/cover no-repeat!important}}
+@media(max-width:1024px){html:not([data-theme="dark"])::before{background:linear-gradient(rgba(247,246,238,.6) 0%,rgba(239,233,216,.66) 55%,rgba(230,222,201,.76) 100%),radial-gradient(circle at 50% 25%,rgba(255,255,255,.16),transparent 75%),var(--gk-foto) center top/cover no-repeat!important}}
 html[data-theme="dark"]::before{background:linear-gradient(rgba(6,16,10,.84) 0%,rgba(8,20,13,.88) 55%,rgba(5,13,8,.92) 100%),var(--gk-foto) center top/cover no-repeat!important}
 .hero-copy,.lead,.eyebrow,.section-header p{text-shadow:0 0 14px rgba(247,246,238,.9),0 0 2px rgba(247,246,238,.8)}
 html[data-theme="dark"] .hero-copy,html[data-theme="dark"] .lead,html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .section-header p{text-shadow:0 0 12px rgba(6,16,10,.9),0 0 2px rgba(6,16,10,.8)}
@@ -537,7 +537,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 </div>
 <div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Bantuan</a></div>
 </div>
-<div class="copyright"><span>© 2026 GUNUNGKEBUN.COM — All Right Reserved&nbsp; Aditya Subarna-Creator </span><span>Contact team@gunungkebun.com</span><span>● Active</span></div>
+<div class="copyright"><span>© 2026 GUNUNGKEBUN.COM — All Rights Reserved&nbsp; Aditya Subarna-Creator </span><span>Contact team@gunungkebun.com</span><span>● Active</span></div>
 </footer>
 <div class="toast" id="toast"><span class="toast-dot">✓</span><span id="toastText"></span></div>
 <script>

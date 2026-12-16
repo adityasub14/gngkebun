@@ -27,7 +27,7 @@ window.GK_EN={
 "Bantuan":"Help",
 "Kemitraan":"Partnerships",
 "Pusat Bantuan":"Help Center",
-"© 2026 GUNUNGKEBUN.COM — All Right Reserved Aditya Subarna-Creator":"© 2026 GUNUNGKEBUN.COM — All Rights Reserved · Aditya Subarna, Creator",
+"© 2026 GUNUNGKEBUN.COM — All Rights Reserved Aditya Subarna-Creator":"© 2026 GUNUNGKEBUN.COM — All Rights Reserved · Aditya Subarna, Creator",
 "GunungKebun beranda":"GunungKebun home",
 "Logo GunungKebun":"GunungKebun logo",
 "Buka menu navigasi":"Open navigation menu",
@@ -509,6 +509,10 @@ window.GK_EN_HTML={
     [/^(\d[\d.,]*) dokumen$/,'$1 documents'],
     [/\bsetiap minggu\b/g,'weekly'],
     [/\bdua minggu\b/g,'two weeks'],
-    [/\bdan\b(?=\s+\d)/g,'and']
+    [/\bdan\b(?=\s+\d)/g,'and'],
+    [/^(Penetapan Disbun & harga petani|KPBN, Bursa Malaysia, Rotterdam|Ekspor, pungutan, biodiesel|Plasma, koperasi, peremajaan|Produksi, teknologi, riset)(?= ·)/,function(m){return (window.GK_EN&&window.GK_EN[m])||m;}],
+    [/\bPeriode (I{1,3}|IV)\b/g,'Period $1'],
+    [/\bMinggu (I{1,3}|IV)[–\-](I{1,3}|IV)\b/g,'Weeks $1–$2'],
+    [/^PERIODE /,'PERIOD ']
   ];
 })();
