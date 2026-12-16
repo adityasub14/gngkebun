@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="id"><head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>GunungKebun - Kalkulator Hasil Panen</title>
-<meta content="Hitung perkiraan hasil penjualan TBS kelapa sawit berdasarkan harga di kecamatan Anda" name="description">
+<title>GunungKebun - Kalkulator Hasil Panen Sawit</title>
+<meta content="Kalkulator hasil panen kelapa sawit: perkiraan TBS dari luas dan umur kebun, rotasi panen, harga TBS resmi provinsi, biaya, dan hasil bersih" name="description">
 <link href="logoNEWgngkebun.png" rel="icon" type="image/png">
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
@@ -124,6 +124,22 @@ select,input{height:46px}
 .result-row span:last-child{font-family:var(--font-grot);font-weight:600;text-align:right}
 .result-row.minus span:last-child{color:#FFC4A8}
 .result-note{position:relative;margin:14px 0 0;font-size:12px;line-height:1.6;opacity:.75}
+.mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.mode-tabs .btn{height:38px}
+[hidden]{display:none!important}
+.calc-layout > div{display:grid;gap:16px;min-width:0}
+.ringkas .panel-title{font-size:17px;margin-bottom:12px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line-soft);border-radius:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font:600 9.5px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;background:var(--soft,#F3F0E3);border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line-soft);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.num,.tbl th:not(:first-child){text-align:right}
+.tbl td.num{font-family:var(--font-mono);font-size:12px}
+.tbl td.neg{color:var(--orange)}
+.cara{margin:12px 0 0;font-size:12.5px;line-height:1.65;color:var(--text-2,var(--moss))}
+.result-rows .result-row:nth-child(8){border-top:1px solid rgba(217,255,61,.28)}
+@media (max-width:1000px){.calc-layout > div{display:contents}.ringkas{order:3}}
 @media (max-width:1000px){.calc-layout{grid-template-columns:1fr}.result{position:relative;top:0}.form-grid.four{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.form-grid,.form-grid.four{grid-template-columns:1fr}}
 </style>
@@ -321,12 +337,88 @@ GUNUNG<em>KEBUN</em>
 </nav>
 </header>
 <section class="page-hero">
-<div class="eyebrow">Kalkulator Hasil Panen</div>
+<div class="eyebrow">Kalkulator Hasil Panen Sawit</div>
 <h1>HITUNG PERKIRAAN <span class="highlight">HASIL PANEN</span> ANDA</h1>
-<p>Pilih wilayah kebun, usia tanaman dan berat panen untuk melihat perkiraan uang yang Anda terima dari penjualan TBS</p>
+<p>Khusus kelapa sawit. Hitung perkiraan TBS dari luas dan umur kebun, rotasi panen, harga TBS resmi provinsi, dan biaya kebun, atau hitung uang dari berat timbangan.</p>
 </section>
 <main class="page-main">
-<div class="calc-layout">
+<div class="mode-tabs" role="tablist">
+<button class="btn btn-ghost active" data-mode="kebun" type="button" role="tab" aria-selected="true">PERKIRAAN DARI KEBUN</button>
+<button class="btn btn-ghost" data-mode="timbang" type="button" role="tab" aria-selected="false">DARI BERAT TIMBANGAN</button>
+</div>
+
+<div class="calc-layout" id="modeKebun">
+<div>
+<form class="panel" id="kebunForm" novalidate>
+<h3 class="panel-title">Data kebun sawit</h3>
+<div class="form-grid four">
+<div class="field"><label for="kLuas">Luas kebun (ha)</label><input id="kLuas" inputmode="decimal" min="0" step="0.1" type="number" value="2"></div>
+<div class="field"><label for="kUmur">Umur tanaman</label><div class="select-wrap"><select id="kUmur"></select></div></div>
+<div class="field"><label for="kKondisi">Kondisi kebun</label><div class="select-wrap"><select id="kKondisi">
+<option value="1">Terawat baik</option>
+<option value="0.8" selected>Sedang</option>
+<option value="0.6">Kurang terawat</option>
+</select></div></div>
+<div class="field"><label for="kProd">Produktivitas (ton/ha/tahun)</label><input id="kProd" inputmode="decimal" min="0" step="0.1" type="number"></div>
+</div>
+<div class="sec-label">Panen dan harga TBS</div>
+<div class="form-grid four">
+<div class="field"><label for="kRotasi">Rotasi panen (hari)</label><div class="select-wrap"><select id="kRotasi">
+<option value="7">7 hari</option>
+<option value="10" selected>10 hari</option>
+<option value="14">14 hari</option>
+<option value="15">15 hari</option>
+</select></div></div>
+<div class="field"><label for="kProv">Harga resmi provinsi</label><div class="select-wrap"><select id="kProv"></select></div></div>
+<div class="field"><label for="kHarga">Harga TBS (Rp/kg)</label><input id="kHarga" inputmode="decimal" min="0" type="number"></div>
+<div class="field"><label for="kPotong">Potongan sortasi (%)</label><input id="kPotong" inputmode="decimal" min="0" max="100" step="0.5" type="number" value="3"></div>
+</div>
+<div class="sec-label">Biaya kebun</div>
+<div class="form-grid four">
+<div class="field"><label for="kUpah">Upah panen (Rp/kg)</label><input id="kUpah" inputmode="decimal" min="0" type="number" value="250"></div>
+<div class="field"><label for="kAngkut">Angkut (Rp/kg)</label><input id="kAngkut" inputmode="decimal" min="0" type="number" value="150"></div>
+<div class="field"><label for="kPupuk">Pupuk (Rp/ha/tahun)</label><input id="kPupuk" inputmode="decimal" min="0" type="number" value="4500000"></div>
+<div class="field"><label for="kRawat">Perawatan lain (Rp/ha/tahun)</label><input id="kRawat" inputmode="decimal" min="0" type="number" value="1500000"></div>
+</div>
+<div class="form-actions"><button class="btn" type="submit">HITUNG</button><span class="form-note" id="kInfo"></span></div>
+</form>
+
+<section class="panel ringkas">
+<h3 class="panel-title">Ringkasan per periode</h3>
+<div class="table-wrap">
+<table class="tbl">
+<thead><tr><th>Periode</th><th>TBS dijual</th><th>Hasil kotor</th><th>Biaya</th><th>Hasil bersih</th></tr></thead>
+<tbody id="kTabel">
+<tr><td>Per panen</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
+<tr><td>Per bulan</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
+<tr><td>Per tahun</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td></tr>
+</tbody>
+</table>
+</div>
+<p class="cara">Produktivitas terisi otomatis dari umur tanaman (perkiraan kebun bibit unggul di lahan baik, lalu dikali kondisi kebun). Ganti angkanya bila Anda punya catatan panen sendiri. Harga resmi provinsi berlaku untuk umur 10 sampai 20 tahun, untuk umur lain dikali faktor umur yang mengikuti pola tabel Dinas Perkebunan. Petani yang menjual lewat pengepul biasanya menerima harga lebih rendah, jadi isi harga yang Anda terima.</p>
+</section>
+</div>
+
+<aside class="dark-card result" aria-live="polite">
+<div class="dark-label">Perkiraan hasil bersih per bulan</div>
+<div class="result-big"><small>RP</small><span id="kBersih">0</span></div>
+<div class="result-rows">
+<div class="result-row"><span>TBS dijual per panen</span><span id="kPerPanen">-</span></div>
+<div class="result-row"><span>Panen per bulan</span><span id="kKali">-</span></div>
+<div class="result-row"><span>TBS dijual per bulan</span><span id="kBulanKg">-</span></div>
+<div class="result-row"><span>Harga dipakai</span><span id="kHargaPakai">-</span></div>
+<div class="result-row"><span>Hasil kotor per bulan</span><span id="kKotor">-</span></div>
+<div class="result-row minus"><span>Upah panen dan angkut</span><span id="kBiayaKg">-</span></div>
+<div class="result-row minus"><span>Pupuk dan perawatan</span><span id="kBiayaHa">-</span></div>
+<div class="result-row"><span>Hasil bersih per tahun</span><span id="kTahun">-</span></div>
+<div class="result-row"><span>Bersih per ha per bulan</span><span id="kPerHa">-</span></div>
+<div class="result-row"><span>Harga impas</span><span id="kImpas">-</span></div>
+</div>
+<p class="result-note" id="kNote">Isi luas dan umur kebun lalu klik HITUNG</p>
+</aside>
+</div>
+
+<div class="calc-layout" id="modeTimbang" hidden>
 <form class="panel" id="calcForm" novalidate>
 <h3 class="panel-title">Data panen</h3>
 <div class="form-grid">
@@ -421,7 +513,7 @@ fetch(URL_API_HARGA).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()
 }).catch(err=>{
   console.error("Gagal memuat data harga:",err);
   province.innerHTML='<option value="">Data gagal dimuat - muat ulang halaman</option>';
-  showToast("Gagal memuat data harga, coba muat ulang halaman",false);
+  if(!document.getElementById("modeTimbang").hidden)showToast("Gagal memuat data harga, coba muat ulang halaman",false);
 });
 
 province.addEventListener('change',()=>{
@@ -467,5 +559,96 @@ function hitung(tampilkanPesan){
 }
 $('calcForm').addEventListener('submit',e=>{e.preventDefault();hitung(true);});
 [age,berat,potongan,ongkos,district].forEach(el=>el.addEventListener('input',()=>{if(sudahHitung)hitung(false);}));
+</script>
+<script src="harga-resmi-data.js"></script>
+<script>
+/* ===== Kalkulator kebun sawit (2026-12-16) =====
+   YIELD: perkiraan ton TBS/ha/tahun kebun bibit unggul di lahan baik.
+   FAKTOR_HARGA: harga umur X dibanding umur 10-20 th, mengikuti pola tabel Disbun. */
+(function(){
+  const $=id=>document.getElementById(id);
+  const UMUR=[];
+  const YIELD={3:5,4:10,5:14,6:17,7:20,8:22,9:24,10:25,11:26,12:26,13:26,14:26,15:25,16:25,17:24,18:24,19:23,20:22,21:21,22:20,23:19,24:18,25:17,26:15};
+  const FAKTOR_HARGA={3:.80,4:.86,5:.89,6:.91,7:.93,8:.95,9:.97,21:.97,22:.97,23:.96,24:.95,25:.93,26:.90};
+  for(let u=3;u<=26;u++)UMUR.push(u);
+  const umur=$('kUmur'),prov=$('kProv'),harga=$('kHarga'),prod=$('kProd'),kondisi=$('kKondisi');
+  UMUR.forEach(u=>{const o=document.createElement('option');o.value=u;o.textContent=u===26?"Di atas 25 tahun":u+" tahun";umur.appendChild(o);});
+  umur.value="12";
+  const DATA=(typeof HARGA_RESMI!=="undefined"&&HARGA_RESMI)||[];
+  const rows=DATA.filter(r=>r&&r.harga).slice().sort((a,b)=>a.provinsi.localeCompare(b.provinsi,"id"));
+  prov.innerHTML='<option value="">Isi harga sendiri</option>';
+  rows.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent=r.provinsi+(r.wilayah?" ("+r.wilayah+")":"");prov.appendChild(o);});
+  const iRiau=rows.findIndex(r=>r.provinsi==="Riau");
+  if(rows.length)prov.value=String(iRiau>=0?iRiau:0);
+
+  function n(el){const v=parseFloat(String(el.value).replace(",","."));return isFinite(v)&&v>0?v:0;}
+  function rp(v){return "Rp "+Math.round(v).toLocaleString("id-ID");}
+  function kg(v){return v>=10000?(v/1000).toLocaleString("id-ID",{maximumFractionDigits:2})+" ton":Math.round(v).toLocaleString("id-ID")+" kg";}
+  function faktor(){const u=+umur.value;return FAKTOR_HARGA[u]||1;}
+  function isiProd(){const y=YIELD[+umur.value]||0;prod.value=(Math.round(y*(+kondisi.value)*10)/10).toString();}
+  function isiHarga(){
+    const r=rows[+prov.value];
+    if(prov.value===""||!r){$('kInfo').textContent="";return;}
+    harga.value=Math.round(r.harga*faktor());
+    $('kInfo').textContent=r.provinsi+" "+r.periode+" · "+rp(r.harga)+"/kg (umur 10–20 th)";
+  }
+  isiProd();isiHarga();
+
+  let sudah=false;
+  function hitung(pesan){
+    const luas=n($('kLuas')),p=n(prod),h=n(harga),rot=+$('kRotasi').value||10;
+    if(!luas){if(pesan){showToast("Isi luas kebun dalam hektare",false);$('kLuas').focus();}return;}
+    if(!p){if(pesan){showToast("Isi produktivitas kebun",false);prod.focus();}return;}
+    if(!h){if(pesan){showToast("Isi harga TBS per kg",false);harga.focus();}return;}
+    const pot=Math.min(n($('kPotong')),100)/100;
+    const tahunKg=luas*p*1000;                 // TBS dipanen per tahun
+    const panenTahun=365/rot, panenBulan=panenTahun/12;
+    const jualTahun=tahunKg*(1-pot);           // setelah potongan sortasi
+    const kotorTahun=jualTahun*h;
+    const biayaKgTahun=tahunKg*(n($('kUpah'))+n($('kAngkut')));
+    const biayaHaTahun=luas*(n($('kPupuk'))+n($('kRawat')));
+    const biayaTahun=biayaKgTahun+biayaHaTahun;
+    const bersihTahun=kotorTahun-biayaTahun;
+    const per=[[panenTahun,"Per panen"],[12,"Per bulan"],[1,"Per tahun"]];
+    $('kBersih').textContent=(bersihTahun<0?"−":"")+Math.abs(Math.round(bersihTahun/12)).toLocaleString("id-ID");
+    $('kPerPanen').textContent=kg(jualTahun/panenTahun);
+    $('kKali').textContent=panenBulan.toLocaleString("id-ID",{maximumFractionDigits:1})+"×";
+    $('kBulanKg').textContent=kg(jualTahun/12);
+    $('kHargaPakai').textContent=rp(h)+"/kg";
+    $('kKotor').textContent=rp(kotorTahun/12);
+    $('kBiayaKg').textContent="− "+rp(biayaKgTahun/12);
+    $('kBiayaHa').textContent="− "+rp(biayaHaTahun/12);
+    $('kTahun').textContent=(bersihTahun<0?"− ":"")+rp(Math.abs(bersihTahun));
+    $('kPerHa').textContent=(bersihTahun<0?"− ":"")+rp(Math.abs(bersihTahun/12/luas));
+    $('kImpas').textContent=jualTahun?rp(biayaTahun/jualTahun)+"/kg":"-";
+    $('kTabel').innerHTML=per.map(([d,l])=>{
+      const b=bersihTahun/d;
+      return "<tr><td>"+l+"</td><td class=\"num\">"+kg(jualTahun/d)+"</td><td class=\"num\">"+rp(kotorTahun/d)+"</td><td class=\"num\">"+rp(biayaTahun/d)+"</td><td class=\"num"+(b<0?" neg":"")+"\">"+(b<0?"− ":"")+rp(Math.abs(b))+"</td></tr>";
+    }).join("");
+    const note=$('kNote');note.innerHTML="";
+    const add=t=>{const s=document.createElement('span');s.textContent=t;note.appendChild(s);};
+    add(bersihTahun<0?"Biaya lebih besar dari hasil penjualan. Cek harga, produktivitas, dan biaya pupuk.":"Hasil bersih belum dipotong cicilan, pajak, dan biaya tak terduga.");
+    note.appendChild(document.createTextNode(" "));
+    add("Angka ini perkiraan, hasil nyata naik turun mengikuti musim buah.");
+    sudah=true;
+  }
+  umur.addEventListener('change',()=>{isiProd();if(prov.value!=="")isiHarga();if(sudah)hitung(false);});
+  kondisi.addEventListener('change',()=>{isiProd();if(sudah)hitung(false);});
+  prov.addEventListener('change',()=>{isiHarga();if(sudah)hitung(false);});
+  harga.addEventListener('input',()=>{prov.value="";$('kInfo').textContent="";if(sudah)hitung(false);});
+  ['kLuas','kProd','kRotasi','kPotong','kUpah','kAngkut','kPupuk','kRawat'].forEach(id=>$(id).addEventListener('input',()=>{if(sudah)hitung(false);}));
+  $('kRotasi').addEventListener('change',()=>{if(sudah)hitung(false);});
+  $('kebunForm').addEventListener('submit',e=>{e.preventDefault();hitung(true);});
+  hitung(false);
+
+  /* pilihan mode */
+  document.querySelectorAll('.mode-tabs button').forEach(b=>b.addEventListener('click',()=>{
+    const m=b.dataset.mode;
+    document.querySelectorAll('.mode-tabs button').forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-selected',on);});
+    $('modeKebun').hidden=m!=="kebun";$('modeTimbang').hidden=m!=="timbang";
+    try{history.replaceState(null,"",m==="timbang"?"#timbang":location.pathname+location.search);}catch(e){}
+  }));
+  if(location.hash==="#timbang")document.querySelector('.mode-tabs [data-mode="timbang"]').click();
+})();
 </script>
 </body></html>
