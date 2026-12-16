@@ -322,7 +322,7 @@ html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
 <style id="profil">
 /* 2026-12-16: halaman profil creator */
 .pf-hero{max-width:1200px;width:100%;margin:0 auto;padding:52px 28px 30px;position:relative;z-index:1}
-.pf-hero h1{margin:16px 0 20px;font-family:var(--font-display);font-size:clamp(36px,5.4vw,62px);line-height:1.04!important;letter-spacing:-.03em!important;font-weight:600;color:var(--forest);cursor:default;user-select:none;-webkit-user-select:none}
+.pf-hero h1{touch-action:pan-y;-webkit-tap-highlight-color:transparent;margin:16px 0 20px;font-family:var(--font-display);font-size:clamp(36px,5.4vw,62px);line-height:1.04!important;letter-spacing:-.03em!important;font-weight:600;color:var(--forest);cursor:default;user-select:none;-webkit-user-select:none}
 .pf-hero h1 .w{display:inline-block;white-space:nowrap}
 .pf-hero h1 .c{display:inline-block;transition:transform .55s cubic-bezier(.2,.9,.3,1.25),opacity .4s;will-change:transform}
 .pf-hero h1.anim .w{opacity:0;filter:blur(10px);transform:translateY(.55em)}
@@ -364,7 +364,7 @@ html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
 @media (max-width:800px){.pf-hero{padding:36px 18px 18px}.pf-slider{padding:22px 16px 18px!important}.pf-slider{--sw:min(170px,36vw)}}
 @media (max-width:560px){.pf-bio{font-size:16px;line-height:1.85}.pf-photo{width:46%;margin:4px 18px 8px 0}.pf-photo::before{left:8px;right:-8px;top:8px}.pf-photo figcaption{font-size:8.5px;letter-spacing:.03em}.pf-bio::first-letter{font-size:58px}.pf-controls{justify-content:center}.pf-slider{--sw:max(140px,37vw)}.pf-stage{height:calc(var(--sw) * 1.25 + 104px)}}
 .pf-stage:not(.ready) .pf-slide{transition:none}
-@media (prefers-reduced-motion:reduce){.pf-hero h1.anim .w{opacity:1;filter:none;transform:none}.pf-slide,.pf-hero h1 .c{transition:none}}
+
 </style>
 </head><body>
 <header id="siteHeader">
@@ -410,11 +410,11 @@ GUNUNG<em>KEBUN</em>
 </div>
 </div>
 <div class="pf-stage" id="pfStage" tabindex="0">
-<div class="pf-slide"><img src="profil-slide-1.jpg" alt="Aditya berfoto di depan truk saat tandan sawit dimuat" width="880" height="1100" loading="lazy"><div class="pf-cap"><div><b>Naik ke bak truk</b><span>Tandan segar dimuat sebelum diantar ke pabrik</span></div><i>01 / 05</i></div></div>
-<div class="pf-slide"><img src="profil-slide-2.jpg" alt="Aditya berfoto di depan truk berisi TBS" width="880" height="1100" loading="lazy"><div class="pf-cap"><div><b>Truk sudah penuh</b><span>Sebentar berfoto sebelum buah berangkat</span></div><i>02 / 05</i></div></div>
-<div class="pf-slide"><img src="profil-slide-3.jpg" alt="Aditya bersama kawan di samping mobil bak berisi TBS" width="880" height="1100" loading="lazy"><div class="pf-cap"><div><b>Kerja Tim</b><span>Pekerjaan berat terasa ringan kalau dikerjakan bersama</span></div><i>03 / 05</i></div></div>
-<div class="pf-slide"><img src="profil-slide-4.jpg" alt="Tumpukan tandan buah segar di kebun sawit" width="880" height="1100" loading="lazy"><div class="pf-cap"><div><b>Tandan buah segar</b><span>Hasil panen menunggu diangkut dari pinggir jalan kebun</span></div><i>04 / 05</i></div></div>
-<div class="pf-slide"><img src="profil-slide-5.jpg" alt="Aditya memuat TBS pada malam hari" width="774" height="967" loading="lazy"><div class="pf-cap"><div><b>Muat sampai malam</b><span>Kerja kebun tidak selalu selesai saat matahari terbenam</span></div><i>05 / 05</i></div></div>
+<div class="pf-slide"><img src="profil-slide-1.jpg" alt="Aditya berfoto di depan truk saat tandan sawit dimuat" width="880" height="1100"><div class="pf-cap"><div><b>Naik ke bak truk</b><span>Tandan segar dimuat sebelum diantar ke pabrik</span></div><i>01 / 05</i></div></div>
+<div class="pf-slide"><img src="profil-slide-2.jpg" alt="Aditya berfoto di depan truk berisi TBS" width="880" height="1100"><div class="pf-cap"><div><b>Truk sudah penuh</b><span>Sebentar berfoto sebelum buah berangkat</span></div><i>02 / 05</i></div></div>
+<div class="pf-slide"><img src="profil-slide-3.jpg" alt="Aditya bersama kawan di samping mobil bak berisi TBS" width="880" height="1100"><div class="pf-cap"><div><b>Kerja Tim</b><span>Pekerjaan berat terasa ringan kalau dikerjakan bersama</span></div><i>03 / 05</i></div></div>
+<div class="pf-slide"><img src="profil-slide-4.jpg" alt="Tumpukan tandan buah segar di kebun sawit" width="880" height="1100"><div class="pf-cap"><div><b>Tandan buah segar</b><span>Hasil panen menunggu diangkut dari pinggir jalan kebun</span></div><i>04 / 05</i></div></div>
+<div class="pf-slide"><img src="profil-slide-5.jpg" alt="Aditya memuat TBS pada malam hari" width="774" height="967"><div class="pf-cap"><div><b>Muat sampai malam</b><span>Kerja kebun tidak selalu selesai saat matahari terbenam</span></div><i>05 / 05</i></div></div>
 </div>
 <div class="pf-controls">
 <div class="pf-left">
@@ -453,7 +453,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 /* Judul: kata naik dan menajam saat muncul, huruf berhamburan saat disentuh kursor */
 (function(){
   var h=document.getElementById('pfTitle'); if(!h) return;
-  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var calm=false; /* animasi selalu aktif, juga di HP yang menyalakan 'kurangi gerakan' */
   var chars=[], seeds=[];
   function lang(){ return (window.GK_LANG&&GK_LANG.get())||document.documentElement.lang||'id'; }
   function esc(s){ return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -476,10 +476,10 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
     seeds=chars.map(function(_,i){ var x=Math.sin(i*12.9898+7.233)*43758.5453; x=x-Math.floor(x); var y=Math.sin(i*78.233+1.7)*24634.6345; y=y-Math.floor(y); return [x-.5,y-.5]; });
     if(!calm){ h.classList.add('anim'); h.classList.remove('go'); void h.offsetWidth; requestAnimationFrame(function(){ h.classList.add('go'); }); setTimeout(function(){ h.classList.remove('anim','go'); }, 2200); }
   }
-  function scatter(x,y){
+  function scatter(x,y,xonly){
     var R=120;
     chars.forEach(function(c,i){
-      var r=c.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, dx=cx-x, dy=cy-y, d=Math.sqrt(dx*dx+dy*dy);
+      var r=c.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, dx=cx-x, dy=xonly?0:cy-y, d=Math.sqrt(dx*dx+dy*dy);
       if(d>=R){ c.style.transform=''; c.style.opacity=''; return; }
       var f=Math.pow(1-d/R,1.4), s=seeds[i], n=d||1;
       var tx=(dx/n*16+s[0]*30)*f, ty=(dy/n*14+s[1]*34)*f, rot=s[0]*40*f;
@@ -489,9 +489,23 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   }
   function reset(){ chars.forEach(function(c){ c.style.transform=''; c.style.opacity=''; }); }
   var tt=null;
-  h.addEventListener('pointermove',function(e){ if(calm||e.pointerType==='touch') return; scatter(e.clientX,e.clientY); });
+  h.addEventListener('pointermove',function(e){ scatter(e.clientX,e.clientY); if(e.pointerType!=='mouse'){ clearTimeout(tt); tt=setTimeout(reset,650); } });
   h.addEventListener('pointerleave',reset);
-  h.addEventListener('pointerdown',function(e){ if(calm||e.pointerType==='mouse') return; scatter(e.clientX,e.clientY); clearTimeout(tt); tt=setTimeout(reset,650); });
+  h.addEventListener('pointerdown',function(e){ if(e.pointerType==='mouse') return; scatter(e.clientX,e.clientY); clearTimeout(tt); tt=setTimeout(reset,650); });
+  h.addEventListener('touchstart',function(e){ if(window.PointerEvent) return; var t=e.touches[0]; scatter(t.clientX,t.clientY); clearTimeout(tt); tt=setTimeout(reset,650); },{passive:true});
+  /* di HP dan tablet (tanpa kursor) huruf berhamburan sendiri sekali setelah judul muncul, dan saat judul disentuh */
+  var touchy=!(window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches), sweeping=false;
+  function sweep(){
+    if(sweeping) return; sweeping=true;
+    var r=h.getBoundingClientRect(), t0=null, dur=1500;
+    function step(ts){ if(t0===null) t0=ts; var p=Math.min(1,(ts-t0)/dur); scatter(r.left-60+(r.width+120)*p,0,true); if(p<1) requestAnimationFrame(step); else { setTimeout(reset,120); sweeping=false; } }
+    requestAnimationFrame(step);
+  }
+  window.GK_PF_SWEEP=sweep;
+  if(touchy){
+    setTimeout(sweep,1900);
+    if('IntersectionObserver' in window){ var seen=true; new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting&&!seen){ seen=true; setTimeout(sweep,300); } if(!x.isIntersecting) seen=false; }); },{threshold:.6}).observe(h); }
+  }
   document.addEventListener('gk:lang',build);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
 })();
@@ -500,7 +514,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 (function(){
   var stage=document.getElementById('pfStage'); if(!stage) return;
   var slides=[].slice.call(stage.querySelectorAll('.pf-slide')), n=slides.length, cur=0, timer=null;
-  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, playing=!calm;
+  var playing=true;
   var dotsWrap=document.getElementById('pfDots'), play=document.getElementById('pfPlay');
   var dots=slides.map(function(_,i){ var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Foto '+(i+1)); b.addEventListener('click',function(){ go(i,true); }); dotsWrap.appendChild(b); return b; });
   function layout(){
@@ -526,6 +540,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   stage.addEventListener('pointerdown',function(e){ x0=e.clientX; moved=false; });
   stage.addEventListener('pointerup',function(e){ if(x0===null) return; var dx=e.clientX-x0; x0=null; if(Math.abs(dx)>40){ moved=true; go(cur+(dx<0?1:-1),true); setTimeout(function(){ moved=false; },50); } });
   stage.addEventListener('pointercancel',function(){ x0=null; });
+  if(!window.PointerEvent){ var tx=null; stage.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true}); stage.addEventListener('touchend',function(e){ if(tx===null) return; var dx=e.changedTouches[0].clientX-tx; tx=null; if(Math.abs(dx)>40) go(cur+(dx<0?1:-1),true); },{passive:true}); }
   document.addEventListener('visibilitychange',function(){ if(document.hidden){ clearInterval(timer); timer=null; } else restart(); });
   window.addEventListener('resize',layout);
   layout(); setPlay(playing);
