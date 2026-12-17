@@ -14,7 +14,7 @@ window.GK_EN={
 "Harga TBS Resmi per Provinsi":"Official FFB Prices by Province",
 "Berita Sawit Terbaru":"Latest Palm Oil News",
 "Kemitraan Pabrik Kelapa Sawit":"Palm Oil Mill Partnerships",
-"Pusat Bantuan & Konsultasi":"Help & Consultation Center",
+"Kontak & Konsultasi":"Contact & Consultation",
 "Harga TBS":"FFB Prices",
 "Panduan Petani":"Farmer Guide",
 "Harga TBS Resmi":"Official FFB Prices",
@@ -25,6 +25,7 @@ window.GK_EN={
 "Harga Resmi":"Official Prices",
 "Berita":"News",
 "Bantuan":"Help",
+"Kontak":"Contact",
 "Kemitraan":"Partnerships",
 "Pusat Bantuan":"Help Center",
 "GunungKebun beranda":"GunungKebun home",
@@ -63,7 +64,7 @@ window.GK_EN={
 "Pergerakan harga TBS dan CPO setiap minggu":"Weekly FFB and CPO price movements",
 "GunungKebun - Kemitraan Pabrik Kelapa Sawit":"GunungKebun - Palm Oil Mill Partnerships",
 "Daftar pabrik kelapa sawit dan ajakan kerja sama kemitraan":"Palm oil mill directory and partnership invitation",
-"GunungKebun - Pusat Bantuan dan Konsultasi":"GunungKebun - Help and Consultation Center",
+"GunungKebun - Kontak dan Konsultasi":"GunungKebun - Contact and Consultation",
 "Tanya seputar harga TBS dan kebun sawit lewat WhatsApp":"Ask about FFB prices and your plantation via WhatsApp",
 "GunungKebun - Harga CPO Global":"GunungKebun - Global CPO Prices",
 "Harga CPO KPBN, Bursa Malaysia, dan Rotterdam serta pengaruhnya pada harga TBS petani":"KPBN, Bursa Malaysia and Rotterdam CPO prices and how they affect farmers' FFB prices",
@@ -100,6 +101,7 @@ window.GK_EN={
 "Pilih wilayah lalu klik CEK":"Select an area, then click CHECK",
 "Peringkat 5 Besar TBS Tertinggi":"Top 5 Highest FFB Prices",
 "Harga TBS Setiap kecamatan berbeda-beda":"FFB prices differ in every sub-district",
+"Harga TBS setiap kecamatan berbeda-beda":"FFB prices differ in every sub-district",
 "KECAMATAN TERDATA":"SUB-DISTRICTS RECORDED",
 "Harga TBS Daerah":"Regional FFB Prices",
 "Penetapan resmi Disbun · umur 10–20 th":"Official Plantation Office pricing · age 10–20 yrs",
@@ -403,8 +405,10 @@ window.GK_EN={
 
 /* Elemen campuran (teks + tebal/tautan): kunci = teks polos elemen, nilai = HTML Inggris */
 window.GK_EN_HTML={
+"PANTAU HARGA JUAL TBS SWADAYA DI SETIAP WILAYAH":'TRACK <span class="highlight">INDEPENDENT FFB</span><br/> SELLING PRICES IN EVERY REGION',
 "PANTAU HARGA JUALTBS SWADAYA DI SETIAP WILAYAH":'TRACK <span class="highlight">INDEPENDENT FFB</span><br/> SELLING PRICES IN EVERY REGION',
 "Lihat Update harga Tandan Buah Segar kelapa sawit (TBS) kapan saja Anda butuhkan di berbagai Wilayah di Indonesia Data jelas, mudah dibaca, untuk keputusan panen yang lebih tepat":'See the latest oil palm Fresh Fruit Bunch (FFB) prices whenever you need them, across regions of Indonesia<br/> Clear, easy-to-read data for better harvest decisions',
+"Lihat update harga Tandan Buah Segar kelapa sawit (TBS) kapan saja Anda butuhkan di berbagai wilayah di Indonesia. Data jelas, mudah dibaca, untuk keputusan panen yang lebih tepat.":'See the latest oil palm Fresh Fruit Bunch (FFB) prices whenever you need them, across regions of Indonesia.<br/> Clear, easy-to-read data for better harvest decisions.',
 "HARGA TBSHARI INI DI":'TODAY\'S FFB<br/><span class="">PRICES IN</span>',
 "PANTAUPASAR SAWIT":'WATCH THE<br/><span>PALM MARKET</span>',
 "Hadir membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami. Informasi disajikan berdasarkan wilayah kecamatan, sehingga petani dapat mengetahui gambaran harga TBS yang berlaku di wilayahnya.":'<strong>Here</strong> to help Indonesia\'s independent oil palm farmers get open, easy-to-understand FFB price information. Prices are shown by sub-district, so farmers can see the FFB price that applies in their area.',
@@ -414,7 +418,7 @@ window.GK_EN_HTML={
 "PERGERAKAN HARGA TBS & CPO SETIAP MINGGU":'WEEKLY <span class="highlight">FFB &amp; CPO</span> PRICE MOVEMENTS',
 "Harga TBS penetapan Disbun Riau berlaku untuk petani mitra, harga di wilayah Anda bisa berbeda, cek di halaman Harga TBS":'The Riau Plantation Office FFB price applies to partner farmers; the price in your area may differ, check the <a href="index.html#harga" style="color:var(--green-deep);font-weight:700">FFB Prices</a> page',
 "KEMITRAAN PABRIK KELAPA SAWIT":'<span class="highlight">PALM OIL MILL</span> PARTNERSHIPS',
-"PUSAT BANTUAN & KONSULTASI":'HELP <span class="highlight">&amp; CONSULTATION</span> CENTER',
+"KONTAK & KONSULTASI":'CONTACT <span class="highlight">&amp; CONSULTATION</span>',
 "HARGA CPO DUNIA YANG MENENTUKAN HARGA TBS ANDA":'THE <span class="highlight">WORLD CPO PRICE</span> THAT DRIVES YOUR FFB PRICE',
 "Grafik live Bursa Malaysia (FCPO)Live":'Bursa Malaysia live chart (FCPO)<span class="live-badge"><i></i>Live</span>',
 "Jam bursa (WIB): 09.30–11.30 dan 13.30–17.00, sesi malam 20.00–22.30":'Trading hours (WIB): <b>09.30–11.30</b> and <b>13.30–17.00</b>, night session <b>20.00–22.30</b>',
@@ -440,7 +444,7 @@ window.GK_EN_HTML={
 "KABAR TERBARU SAWIT & CPO UNTUK PETANI":'LATEST <span class="highlight">PALM OIL &amp; CPO</span> NEWS FOR FARMERS',
 "Ringkasan, bukan salinanRingkasan di setiap kartu kami tulis sendiri dari artikel aslinya. Untuk isi lengkap, angka rinci, dan konteksnya, buka artikel di situs media dengan tombol BACA DI SUMBER.":'<b>Summaries, not copies</b>We write the summary on each card ourselves from the original article. For the full story, detailed figures and context, open the article on the media site with the READ AT SOURCE button.',
 "Harga bisa berubah tiap periodeBerita harga TBS berlaku untuk periode yang disebut di judulnya. Harga resmi terbaru setiap provinsi ada di halaman Harga TBS Resmi, dan harga di kecamatan Anda di Harga TBS.":'<b>Prices change every period</b>FFB price news applies to the period named in its headline. The latest official price for each province is on the <a href="harga-resmi.html" style="color:var(--green-deep);font-weight:700">Official FFB Prices</a> page, and the price in your sub-district on <a href="index.html#harga" style="color:var(--green-deep);font-weight:700">FFB Prices</a>.',
-"Punya kabar sawit?Petani, KUD, atau pabrik yang punya informasi harga dan kegiatan di daerahnya bisa mengirimkannya lewat Pusat Bantuan. Kami cek dulu sebelum dimuat.":'<b>Have palm oil news?</b>Farmers, village cooperatives or mills with price or activity news from their area can send it through the <a href="bantuan.html" style="color:var(--green-deep);font-weight:700">Help Center</a>. We check it before publishing.',
+"Punya kabar sawit?Petani, KUD, atau pabrik yang punya informasi harga dan kegiatan di daerahnya bisa mengirimkannya lewat Kontak. Kami cek dulu sebelum dimuat.":'<b>Have palm oil news?</b>Farmers, village cooperatives or mills with price or activity news from their area can send it through the <a href="bantuan.html" style="color:var(--green-deep);font-weight:700">Contact page</a>. We check it before publishing.',
 "Terendah - · tertinggi -":'Lowest <b id="heatMin">-</b> · highest <b id="heatMax">-</b>'
 };
 
@@ -570,6 +574,7 @@ Object.assign(window.GK_EN,{
 /* ---------- profil.html (2026-12-16) ---------- */
 "Profil":"Profile",
 "Kerja Tim":"Teamwork",
+"© Dokumentasi pribadi":"© Personal archive",
 "Saya belajar bahwa harga TBS bukan sekadar angka, karena dari situlah dapur banyak keluarga petani bergantung. Rasa penasaran itu saya bawa ke perkuliahan, tempat saya meneliti cara memprediksi harga TBS dengan membandingkan Algoritma dan Gejolak Pasar.":"I learned that the FFB price is more than a number, because many farming families' kitchens depend on it. I carried that curiosity into my university studies, where I research how to predict FFB prices by comparing Algorithms and Market Volatility.",
 "Lihat Semua Provinsi":"See All Provinces",
 "Buka Harga CPO Global":"Open Global CPO Prices",
