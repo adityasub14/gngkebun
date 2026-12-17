@@ -395,6 +395,7 @@ window.GK_EN={
 "Cari berita, provinsi, atau topik":"Search news, provinces or topics",
 "Cari berita":"Search news",
 "BACA DI SUMBER":"READ AT SOURCE",
+"Foto ·":"Photo ·",
 "Terbaru lainnya":"More latest news",
 "Tidak ada berita yang cocok. Coba kata lain atau pilih SEMUA.":"No matching news. Try another word or choose ALL.",
 

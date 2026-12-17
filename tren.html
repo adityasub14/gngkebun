@@ -341,6 +341,20 @@ html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
 })();
 
 </script>
+<style id="foto-berita">
+/* Foto artikel berita: diambil langsung dari situs sumber (kolom foto di berita-data.js).
+   Bila foto kosong atau gagal dimuat, tampil bidang polos bergaya GunungKebun. */
+.foto-b{position:relative;display:block;overflow:hidden;aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,var(--solid,#2B5A3D) 10%,var(--forest-2,#1A3A29));border:1px solid var(--line-soft,rgba(0,0,0,.06))}
+.foto-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.foto-b i{position:absolute;left:12px;right:12px;bottom:10px;font:600 10px/1.3 var(--font-mono,monospace);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--lime,#D9FF3D);opacity:.8}
+.foto-kredit{display:block;margin-top:6px;font:500 9.5px var(--font-mono,monospace);letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#6B7A6F)}
+.foto-kredit b{display:inline!important;margin:0!important;font:inherit!important;font-weight:700!important;color:inherit!important}
+.foto-b.kosong+.foto-kredit{display:none}
+</style>
+<style id="foto-berita-tren">
+.news-item .foto-b{margin-bottom:10px;aspect-ratio:21/9}
+.news-item .foto-kredit{margin:-4px 0 10px}
+</style>
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -589,10 +603,12 @@ function renderNews(){
   try{
     const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const aman=u=>/^https?:\/\//i.test(u)?u:"#";
+    const fotoB=(x,esc)=>{const ok=/^https?:\/\//i.test(String(x.foto||""));return '<span class="foto-b'+(ok?'':' kosong')+'"><i>'+esc(x.kategori||"Berita")+'</i>'+(ok?'<img src="'+esc(x.foto)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'kosong\');this.remove()">':'')+'</span>';};
+    const fotoK=(x,esc)=>'<span class="foto-kredit">Foto · <b>'+esc(x.sumber||"")+'</b></span>';
     const tg=iso=>{const d=new Date(iso+"T00:00:00");return isNaN(d)?iso:d.getDate()+" "+BLN[d.getMonth()]+" "+d.getFullYear();};
     const b=(typeof BERITA!=="undefined"?BERITA:[]).filter(x=>x&&x.judul&&x.url).slice().sort((a,c)=>a.tanggal<c.tanggal?1:a.tanggal>c.tanggal?-1:0);
     const pilih=b.filter(x=>x.sorotan).concat(b.filter(x=>!x.sorotan)).slice(0,6);
-    el.innerHTML=pilih.map(x=>'<a class="news-item" href="'+esc(aman(x.url))+'" target="_blank" rel="noopener"><span class="meta"><em>'+esc(x.kategori)+'</em> · '+esc(tg(x.tanggal))+' · '+esc(x.sumber)+'</span><b>'+esc(x.judul)+'</b>'+(x.ringkasan?'<p>'+esc(x.ringkasan)+'</p>':'')+'</a>').join('')||'<div class="empty">Belum ada berita</div>';
+    el.innerHTML=pilih.map(x=>'<a class="news-item" href="'+esc(aman(x.url))+'" target="_blank" rel="noopener">'+fotoB(x,esc)+fotoK(x,esc)+'<span class="meta"><em>'+esc(x.kategori)+'</em> · '+esc(tg(x.tanggal))+' · '+esc(x.sumber)+'</span><b>'+esc(x.judul)+'</b>'+(x.ringkasan?'<p>'+esc(x.ringkasan)+'</p>':'')+'</a>').join('')||'<div class="empty">Belum ada berita</div>';
   }catch(e){console.error("Berita:",e);el.innerHTML='<div class="empty">Belum ada berita</div>';}
 }
 renderNews();

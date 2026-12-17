@@ -6,7 +6,7 @@
 <link href="logoNEWgngkebun.png" rel="icon" type="image/png">
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=JetBrains+Mono:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=JetBrains+Mono:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-99MW2W8BW9"></script>
 <script> window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config', 'G-99MW2W8BW9');</script>
@@ -22,8 +22,8 @@ function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config', 
 --sh-sm:0 2px 8px rgba(20,32,26,.06),0 12px 30px -14px rgba(20,32,26,.18);
 --sh-md:0 18px 44px -20px rgba(14,33,23,.25);
 --sh-lg:0 36px 90px -30px rgba(14,33,23,.38);
---font-display:"Playfair Display",Georgia,"Times New Roman",serif; --font-sans:"Playfair Display",Georgia,"Times New Roman",serif;
---font-mono:"JetBrains Mono",monospace; --font-grot:"Playfair Display",Georgia,"Times New Roman",serif;
+--font-display:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif; --font-sans:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+--font-mono:"JetBrains Mono",monospace; --font-grot:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip;background:var(--bg)}
@@ -271,13 +271,14 @@ td .sub{display:block;font:500 10px var(--font-mono);color:var(--muted);margin-t
 .info-card span[style*="width: 22px"]{width:auto!important;color:var(--forest)!important;min-width:16px}
 .live-badge .dot,.live-badge::before{display:none}
 </style>
-<style id="font-playfair">
-/* Font situs: Playfair Display (2026-12-15). Penyesuaian agar teks kecil tetap terbaca. */
+<style id="font-situs">
+/* Font situs: Manrope (2026-12-17). Penyesuaian agar teks kecil tetap terbaca. */
 body{font-size:16.5px;line-height:1.62;font-variant-numeric:lining-nums;letter-spacing:.005em}
 h1,h2,h3,h4{letter-spacing:-.01em!important;line-height:1.12!important}
 p,li,td,label,input,select,textarea,button{line-height:1.6}
 input,select,textarea,button{font-family:var(--font-sans)}
 .logo{letter-spacing:-.01em!important}
+.trend-value,.stat-value,.result-big,.stamp-price,.pc-num,.pulau-avg,.calc-out .big,.contact-num,.feature-main h2{letter-spacing:-.01em!important}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
@@ -425,6 +426,26 @@ html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
 })();
 
 </script>
+<style id="foto-berita">
+/* Foto artikel berita: diambil langsung dari situs sumber (kolom foto di berita-data.js).
+   Bila foto kosong atau gagal dimuat, tampil bidang polos bergaya GunungKebun. */
+.foto-b{position:relative;display:block;overflow:hidden;aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,var(--solid,#2B5A3D) 10%,var(--forest-2,#1A3A29));border:1px solid var(--line-soft,rgba(0,0,0,.06))}
+.foto-b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.foto-b i{position:absolute;left:12px;right:12px;bottom:10px;font:600 10px/1.3 var(--font-mono,monospace);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--lime,#D9FF3D);opacity:.8}
+.foto-kredit{display:block;margin-top:6px;font:500 9.5px var(--font-mono,monospace);letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#6B7A6F)}
+.foto-kredit b{display:inline!important;margin:0!important;font:inherit!important;font-weight:700!important;color:inherit!important}
+.foto-b.kosong+.foto-kredit{display:none}
+</style>
+<style id="foto-berita-halaman">
+.news-card>.foto-b{margin:-2px -4px 0;aspect-ratio:16/8.5}
+.news-card>.foto-kredit{margin:6px 0 10px}
+.news-card>.foto-b+.foto-kredit+.news-top,.news-card>.foto-b.kosong+.foto-kredit+.news-top{margin-top:12px}
+.feature-main>.foto-b{aspect-ratio:16/8;margin-bottom:6px;border-radius:12px}
+.feature-main>.foto-kredit{margin-bottom:14px}
+.side-item.ada-foto{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:start}
+.side-item .foto-b{margin-top:0;aspect-ratio:4/3;border-radius:7px;border-color:rgba(217,255,61,.16)}
+.side-item .foto-b i{display:none}
+</style>
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -442,7 +463,7 @@ GUNUNG<em>KEBUN</em>
 <a href="harga-resmi.html">Harga TBS Resmi per Provinsi</a>
 <a href="berita.html" class="active">Berita Sawit Terbaru</a>
 <a href="kemitraan.html">Kemitraan Pabrik Kelapa Sawit</a>
-<a href="bantuan.html">Pusat Bantuan &amp; Konsultasi</a>
+<a href="bantuan.html">Kontak &amp; Konsultasi</a>
 <a href="profil.html">Profil Creator</a>
 </div>
 </div>
@@ -477,7 +498,7 @@ GUNUNG<em>KEBUN</em>
 <div class="info-grid">
 <div class="info"><b>Ringkasan, bukan salinan</b>Ringkasan di setiap kartu kami tulis sendiri dari artikel aslinya. Untuk isi lengkap, angka rinci, dan konteksnya, buka artikel di situs media dengan tombol BACA DI SUMBER.</div>
 <div class="info"><b>Harga bisa berubah tiap periode</b>Berita harga TBS berlaku untuk periode yang disebut di judulnya. Harga resmi terbaru setiap provinsi ada di halaman <a href="harga-resmi.html" style="color:var(--green-deep);font-weight:700">Harga TBS Resmi</a>, dan harga di kecamatan Anda di <a href="index.html#harga" style="color:var(--green-deep);font-weight:700">Harga TBS</a>.</div>
-<div class="info"><b>Punya kabar sawit?</b>Petani, KUD, atau pabrik yang punya informasi harga dan kegiatan di daerahnya bisa mengirimkannya lewat <a href="bantuan.html" style="color:var(--green-deep);font-weight:700">Pusat Bantuan</a>. Kami cek dulu sebelum dimuat.</div>
+<div class="info"><b>Punya kabar sawit?</b>Petani, KUD, atau pabrik yang punya informasi harga dan kegiatan di daerahnya bisa mengirimkannya lewat <a href="bantuan.html" style="color:var(--green-deep);font-weight:700">Kontak</a>. Kami cek dulu sebelum dimuat.</div>
 </div>
 </section>
 </main>
@@ -490,7 +511,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 </a>
 <p class="footer-text"><strong>Hadir</strong> membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami</p>
 </div>
-<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Bantuan</a><a href="profil.html">Profil Creator</a></div>
+<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Kontak</a><a href="profil.html">Profil Creator</a></div>
 </div>
 <div class="copyright" style="max-width:none;justify-content:center;text-align:center"><span style="color:#7A857B;opacity:1">© 2026 GUNUNGKEBUN.COM — All Rights Reserved&nbsp;&nbsp; team@gunungkebun.com</span></div>
 </footer>
@@ -506,7 +527,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 <script src="berita-data.js"></script>
 <script>
 /* Opsional: isi URL Apps Script bila tab "berita" sudah dibuat di Google Sheet.
-   Kolom: judul, ringkasan, tanggal (YYYY-MM-DD), kategori, wilayah, sumber, url, bahasa, sorotan.
+   Kolom: judul, ringkasan, tanggal (YYYY-MM-DD), kategori, wilayah, sumber, url, bahasa, sorotan, foto.
    Selama kosong, halaman memakai daftar di berita-data.js. */
 const URL_API_BERITA="";
 const KATEGORI=[
@@ -522,12 +543,15 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const aman=u=>/^https?:\/\//i.test(String(u||""))?u:"#";
 function tgl(s){const d=new Date(String(s).slice(0,10)+"T00:00:00");return isNaN(d)?"":d.getDate()+" "+BULAN[d.getMonth()]+" "+d.getFullYear();}
 function kat(n){return KATEGORI.find(k=>k.nama===n)||{nama:n||"Lainnya",kelas:"",halaman:"",label:""};}
+/* Foto artikel: kolom foto (alamat gambar dari situs sumber) */
+const fotoB=(x,esc)=>{const ok=/^https?:\/\//i.test(String(x.foto||""));return '<span class="foto-b'+(ok?'':' kosong')+'"><i>'+esc(x.kategori||"Berita")+'</i>'+(ok?'<img src="'+esc(x.foto)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'kosong\');this.remove()">':'')+'</span>';};
+const fotoK=(x,esc)=>'<span class="foto-kredit">Foto · <b>'+esc(x.sumber||"")+'</b></span>';
 let semua=[],pilihKat="",kata="",tampil=9;
 
 function kartu(b){
   const k=kat(b.kategori);
   const meta=[b.sumber?"<b>"+esc(b.sumber)+"</b>":"",b.wilayah?esc(b.wilayah):""].filter(Boolean).join(" · ");
-  return '<article class="news-card"><div class="news-top"><span class="tag-kat '+k.kelas+'">'+esc(k.nama)+'</span><span class="news-date">'+tgl(b.tanggal)+'</span></div>'+
+  return '<article class="news-card">'+fotoB(b,esc)+fotoK(b,esc)+'<div class="news-top"><span class="tag-kat '+k.kelas+'">'+esc(k.nama)+'</span><span class="news-date">'+tgl(b.tanggal)+'</span></div>'+
    '<h4><a href="'+esc(aman(b.url))+'" target="_blank" rel="noopener">'+esc(b.judul)+'</a>'+(b.bahasa==="en"?'<span class="lang">EN</span>':'')+'</h4>'+
    '<p>'+esc(b.ringkasan)+'</p><div class="news-meta">'+meta+'</div>'+
    '<div class="news-actions"><a class="btn" href="'+esc(aman(b.url))+'" target="_blank" rel="noopener">BACA DI SUMBER</a>'+
@@ -537,12 +561,12 @@ function sorotan(){
   const utama=semua.find(b=>b.sorotan===true||String(b.sorotan).toLowerCase()==="true")||semua[0];
   if(!utama){$('sorotan').innerHTML='<div class="empty">Belum ada berita</div>';return;}
   const k=kat(utama.kategori),lain=semua.filter(b=>b!==utama).slice(0,4);
-  $('sorotan').innerHTML='<div class="feature"><div class="feature-main"><div class="eyebrow">Berita utama · '+tgl(utama.tanggal)+'</div>'+
+  $('sorotan').innerHTML='<div class="feature"><div class="feature-main">'+fotoB(utama,esc)+fotoK(utama,esc)+'<div class="eyebrow">Berita utama · '+tgl(utama.tanggal)+'</div>'+
    '<h2><a href="'+esc(aman(utama.url))+'" target="_blank" rel="noopener">'+esc(utama.judul)+'</a></h2>'+
    '<p>'+esc(utama.ringkasan)+'</p><div class="news-meta" style="margin-top:14px"><span class="tag-kat '+k.kelas+'">'+esc(k.nama)+'</span>&nbsp; <b>'+esc(utama.sumber)+'</b>'+(utama.wilayah?" · "+esc(utama.wilayah):"")+'</div>'+
    '<div class="form-actions"><a class="btn btn-lime" href="'+esc(aman(utama.url))+'" target="_blank" rel="noopener">BACA DI SUMBER</a>'+(k.halaman?'<a class="btn btn-ghost" href="'+k.halaman+'">'+k.label+'</a>':'')+'</div></div>'+
    '<div class="dark-card feature-side"><div class="dark-label">Terbaru lainnya</div>'+
-   lain.map(b=>'<a class="side-item" href="'+esc(aman(b.url))+'" target="_blank" rel="noopener"><b>'+esc(b.judul)+'</b><span>'+tgl(b.tanggal).toUpperCase()+' · '+esc(b.sumber).toUpperCase()+'</span></a>').join('')+
+   lain.map(b=>'<a class="side-item ada-foto" href="'+esc(aman(b.url))+'" target="_blank" rel="noopener">'+fotoB(b,esc)+'<div><b>'+esc(b.judul)+'</b><span>'+tgl(b.tanggal).toUpperCase()+' · '+esc(b.sumber).toUpperCase()+'</span></div></a>').join('')+
    '</div></div>';
 }
 function filterBtn(){
