@@ -6,7 +6,7 @@
 <link href="logoNEWgngkebun.png" rel="icon" type="image/png">
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=JetBrains+Mono:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=JetBrains+Mono:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-99MW2W8BW9"></script>
 <script> window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config', 'G-99MW2W8BW9');</script>
@@ -22,8 +22,8 @@ function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config', 
 --sh-sm:0 2px 8px rgba(20,32,26,.06),0 12px 30px -14px rgba(20,32,26,.18);
 --sh-md:0 18px 44px -20px rgba(14,33,23,.25);
 --sh-lg:0 36px 90px -30px rgba(14,33,23,.38);
---font-display:"Playfair Display",Georgia,"Times New Roman",serif; --font-sans:"Playfair Display",Georgia,"Times New Roman",serif;
---font-mono:"JetBrains Mono",monospace; --font-grot:"Playfair Display",Georgia,"Times New Roman",serif;
+--font-display:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif; --font-sans:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+--font-mono:"JetBrains Mono",monospace; --font-grot:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip;background:var(--bg)}
@@ -186,11 +186,11 @@ td a{color:var(--green-deep);font:600 11px var(--font-mono)}
 .finding .metric small{font:500 10px var(--font-mono);color:var(--muted);margin-left:4px}
 .steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0;padding:0;list-style:none}
 .steps li{counter-increment:s;background:var(--field,#FAF7EC);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:13px;line-height:1.6;color:var(--moss)}
-.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:700 22px var(--font-grot);color:var(--green-deep);margin-bottom:6px}
+
 .steps li b{display:block;color:var(--forest);font-size:13.5px;margin-bottom:2px}
 .thesis-cite{margin-top:16px;padding:14px 16px;border-left:3px solid var(--lime-deep);background:var(--field,#FAF7EC);border-radius:0 12px 12px 0;font-size:12.5px;line-height:1.6;color:var(--moss)}
 .thesis-cite b{color:var(--forest)}
-.ref-list{margin:10px 0 0;padding-left:18px;font-size:12px;line-height:1.65;color:var(--muted)}
+.ref-list{margin:10px 0 0;padding-left:0;list-style:none;font-size:12px;line-height:1.65;color:var(--muted)}
 .ref-list a{color:var(--green-deep);font-weight:600}
 @media (max-width:980px){.chart-grid,.finding-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}}
 @media (max-width:560px){.steps,.form-grid{grid-template-columns:1fr}.result-big{font-size:28px}}
@@ -245,18 +245,20 @@ td a{color:var(--green-deep);font:600 11px var(--font-mono)}
 .info-card span[style*="width: 22px"]{width:auto!important;color:var(--forest)!important;min-width:16px}
 .live-badge .dot,.live-badge::before{display:none}
 </style>
-<style id="font-playfair">
-/* Font situs: Playfair Display (2026-12-15). Penyesuaian agar teks kecil tetap terbaca. */
+<style id="font-situs">
+/* Font situs: Manrope (2026-12-17). Penyesuaian agar teks kecil tetap terbaca. */
 body{font-size:16.5px;line-height:1.62;font-variant-numeric:lining-nums;letter-spacing:.005em}
 h1,h2,h3,h4{letter-spacing:-.01em!important;line-height:1.12!important}
 p,li,td,label,input,select,textarea,button{line-height:1.6}
 input,select,textarea,button{font-family:var(--font-sans)}
 .logo{letter-spacing:-.01em!important}
+.trend-value,.stat-value,.result-big,.stamp-price,.pc-num,.pulau-avg,.calc-out .big,.contact-num,.feature-main h2{letter-spacing:-.01em!important}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
 <script defer src="lang-en.js"></script>
 <script defer src="lang.js"></script>
+<script defer src="lagu.js"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
 /* =========================================================
@@ -416,7 +418,7 @@ GUNUNG<em>KEBUN</em>
 <a href="harga-resmi.html">Harga TBS Resmi per Provinsi</a>
 <a href="berita.html">Berita Sawit Terbaru</a>
 <a href="kemitraan.html">Kemitraan Pabrik Kelapa Sawit</a>
-<a href="bantuan.html">Pusat Bantuan &amp; Konsultasi</a>
+<a href="bantuan.html">Kontak &amp; Konsultasi</a>
 <a href="profil.html">Profil Creator</a>
 </div>
 </div>
@@ -536,7 +538,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 </a>
 <p class="footer-text"><strong>Hadir</strong> membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami</p>
 </div>
-<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Bantuan</a><a href="profil.html">Profil Creator</a></div>
+<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Kontak</a><a href="profil.html">Profil Creator</a></div>
 </div>
 <div class="copyright" style="max-width:none;justify-content:center;text-align:center"><span style="color:#7A857B;opacity:1">© 2026 GUNUNGKEBUN.COM — All Rights Reserved&nbsp;&nbsp; team@gunungkebun.com</span></div>
 </footer>
