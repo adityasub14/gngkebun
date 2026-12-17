@@ -6,7 +6,7 @@
 <link href="logoNEWgngkebun.png" rel="icon" type="image/png">
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=JetBrains+Mono:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=JetBrains+Mono:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-99MW2W8BW9"></script>
 <script> window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config', 'G-99MW2W8BW9');</script>
@@ -22,8 +22,8 @@ function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config', 
 --sh-sm:0 2px 8px rgba(20,32,26,.06),0 12px 30px -14px rgba(20,32,26,.18);
 --sh-md:0 18px 44px -20px rgba(14,33,23,.25);
 --sh-lg:0 36px 90px -30px rgba(14,33,23,.38);
---font-display:"Playfair Display",Georgia,"Times New Roman",serif; --font-sans:"Playfair Display",Georgia,"Times New Roman",serif;
---font-mono:"JetBrains Mono",monospace; --font-grot:"Playfair Display",Georgia,"Times New Roman",serif;
+--font-display:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif; --font-sans:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+--font-mono:"JetBrains Mono",monospace; --font-grot:"Manrope",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip;background:var(--bg)}
@@ -145,6 +145,27 @@ tbody tr:hover td{background:var(--green-bg)}
 td a{color:var(--green-deep);font:600 11px var(--font-mono)}
 .src-note{margin-top:14px;font:500 11px var(--font-mono);color:var(--muted);line-height:1.6}
 .panel + .panel{margin-top:16px}
+.sum-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sum{border:1px solid var(--line-soft);border-radius:14px;padding:14px 16px;background:var(--card-w,#fff)}
+.sum-label{font:600 9.5px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sum-value{margin:8px 0 4px;font:700 20px/1.1 var(--font-grot);letter-spacing:-.03em;color:var(--forest)}
+.sum-sub{font:500 10.5px var(--font-mono);color:var(--muted);letter-spacing:.02em;line-height:1.5}
+.bacaan{margin:16px 0 0;font-size:14px;line-height:1.75;color:var(--moss);max-width:860px}
+.bacaan b{color:var(--forest)}
+.faktor{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+.faktor div{border-top:2px solid var(--line);padding-top:12px}
+.faktor h4{margin:0 0 6px;font:700 14px var(--font-grot);color:var(--forest)}
+.faktor p{margin:0;font-size:13px;line-height:1.65;color:var(--moss)}
+.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.news-item{display:block;padding:14px 0;border-bottom:1px solid var(--line-soft);color:inherit}
+.news-item:hover b{color:var(--green-deep)}
+.news-item .meta{display:block;font:500 9.5px var(--font-mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.news-item .meta em{font-style:normal;color:var(--green-deep);font-weight:700}
+.news-item b{display:block;margin-top:6px;font-size:14px;line-height:1.45;font-weight:700;transition:color .2s}
+.news-item p{margin:6px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+@media (max-width:900px){.sum-row{grid-template-columns:1fr 1fr}.faktor{grid-template-columns:1fr}}
+@media (max-width:640px){.news-grid{grid-template-columns:1fr}}
 @media (max-width:900px){.stat-row{grid-template-columns:1fr 1fr}.stat-row .stat:last-child{grid-column:1/-1}}
 @media (max-width:560px){.stat-row{grid-template-columns:1fr}.chart{height:200px}}
 </style>
@@ -165,13 +186,14 @@ td a{color:var(--green-deep);font:600 11px var(--font-mono)}
 .info-card span[style*="width: 22px"]{width:auto!important;color:var(--forest)!important;min-width:16px}
 .live-badge .dot,.live-badge::before{display:none}
 </style>
-<style id="font-playfair">
-/* Font situs: Playfair Display (2026-12-15). Penyesuaian agar teks kecil tetap terbaca. */
+<style id="font-situs">
+/* Font situs: Manrope (2026-12-17). Penyesuaian agar teks kecil tetap terbaca. */
 body{font-size:16.5px;line-height:1.62;font-variant-numeric:lining-nums;letter-spacing:.005em}
 h1,h2,h3,h4{letter-spacing:-.01em!important;line-height:1.12!important}
 p,li,td,label,input,select,textarea,button{line-height:1.6}
 input,select,textarea,button{font-family:var(--font-sans)}
 .logo{letter-spacing:-.01em!important}
+.trend-value,.stat-value,.result-big,.stamp-price,.pc-num,.pulau-avg,.calc-out .big,.contact-num,.feature-main h2{letter-spacing:-.01em!important}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
@@ -336,7 +358,7 @@ GUNUNG<em>KEBUN</em>
 <a href="harga-resmi.html">Harga TBS Resmi per Provinsi</a>
 <a href="berita.html">Berita Sawit Terbaru</a>
 <a href="kemitraan.html">Kemitraan Pabrik Kelapa Sawit</a>
-<a href="bantuan.html">Pusat Bantuan &amp; Konsultasi</a>
+<a href="bantuan.html">Kontak &amp; Konsultasi</a>
 <a href="profil.html">Profil Creator</a>
 </div>
 </div>
@@ -345,7 +367,7 @@ GUNUNG<em>KEBUN</em>
 <section class="page-hero">
 <div class="eyebrow">Tren Pasar Sawit</div>
 <h1>PERGERAKAN HARGA <span class="highlight">TBS &amp; CPO</span> SETIAP MINGGU</h1>
-<p>Diperbarui otomatis setiap minggu dari hasil penetapan harga TBS Dinas Perkebunan Provinsi Riau, acuan harga yang dipakai banyak petani di Sumatera</p>
+<p>Diperbarui setiap minggu dari hasil penetapan harga TBS mitra plasma oleh Tim Penetapan Harga TBS Provinsi Riau, acuan harga yang dipakai banyak petani di Sumatera</p>
 </section>
 <main class="page-main">
 <div class="stat-row">
@@ -362,9 +384,34 @@ GUNUNG<em>KEBUN</em>
 <div class="chart-block"><h4 class="chart-title">Harga CPO acuan penetapan</h4><div class="chart-unit">RUPIAH PER KG</div><div class="chart" id="chartCpo"><div class="empty">Memuat data</div></div></div>
 </section>
 <section class="panel">
+<h3 class="panel-title">Ringkasan periode</h3>
+<div class="panel-sub" id="sumSub">Harga TBS umur 10–20 tahun dalam rentang yang dipilih</div>
+<div class="sum-row">
+<div class="sum"><div class="sum-label">Tertinggi</div><div class="sum-value" id="sumMax">-</div><div class="sum-sub" id="sumMaxSub"></div></div>
+<div class="sum"><div class="sum-label">Terendah</div><div class="sum-value" id="sumMin">-</div><div class="sum-sub" id="sumMinSub"></div></div>
+<div class="sum"><div class="sum-label">Rata-rata</div><div class="sum-value" id="sumAvg">-</div><div class="sum-sub" id="sumAvgSub"></div></div>
+<div class="sum"><div class="sum-label">Perubahan rentang</div><div class="sum-value" id="sumChg">-</div><div class="sum-sub" id="sumChgSub"></div></div>
+</div>
+<p class="bacaan" id="bacaan"></p>
+</section>
+<section class="panel">
 <h3 class="panel-title">Riwayat mingguan</h3>
 <div class="table-wrap"><table><thead><tr><th>Periode</th><th>TBS / kg</th><th>Perubahan</th><th>CPO / kg</th><th>Sumber</th></tr></thead><tbody id="tBody"><tr><td colspan="5" class="empty">Memuat data</td></tr></tbody></table></div>
 <div class="src-note">Harga TBS penetapan Disbun Riau berlaku untuk petani mitra, harga di wilayah Anda bisa berbeda, cek di halaman <a href="index.html#harga" style="color:var(--green-deep);font-weight:700">Harga TBS</a></div>
+</section>
+<section class="panel">
+<h3 class="panel-title">Apa yang menggerakkan harga TBS</h3>
+<div class="faktor">
+<div><h4>Harga CPO</h4><p>Penentu terbesar. Tim penetapan memakai rata-rata harga jual CPO perusahaan di Riau pada minggu sebelumnya, sehingga perubahan harga CPO biasanya terasa di harga TBS satu minggu kemudian.</p></div>
+<div><h4>Harga inti sawit (kernel)</h4><p>Ikut dihitung bersama CPO. Saat harga kernel jatuh, harga TBS bisa turun walaupun harga CPO naik tipis, seperti yang terjadi akhir November 2026.</p></div>
+<div><h4>Indeks K dan rendemen</h4><p>Indeks K adalah bagian harga yang diterima petani, sekitar 93 persen di Riau. Rendemen menurut umur tanaman membuat harga umur 9 tahun dan 10–20 tahun sedikit berbeda.</p></div>
+</div>
+</section>
+<section class="panel" id="berita">
+<h3 class="panel-title">Berita pasar sawit</h3>
+<div class="panel-sub">Pilihan redaksi yang sama dengan halaman utama</div>
+<div class="news-grid" id="newsList"><div class="empty">Memuat berita</div></div>
+<div class="news-foot"><span class="form-note">Ringkasan ditulis tim GunungKebun, baca lengkapnya di media sumber</span><a class="btn btn-ghost" href="berita.html">Lihat semua berita</a></div>
 </section>
 </main>
 <footer>
@@ -376,7 +423,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 </a>
 <p class="footer-text"><strong>Hadir</strong> membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami</p>
 </div>
-<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Bantuan</a><a href="profil.html">Profil Creator</a></div>
+<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Kontak</a><a href="profil.html">Profil Creator</a></div>
 </div>
 <div class="copyright" style="max-width:none;justify-content:center;text-align:center"><span style="color:#7A857B;opacity:1">© 2026 GUNUNGKEBUN.COM — All Rights Reserved&nbsp;&nbsp; team@gunungkebun.com</span></div>
 </footer>
@@ -402,6 +449,8 @@ function showToast(msg,ok=true){
 }
 function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
 </script>
+<script src="tren-data.js"></script>
+<script src="berita-data.js"></script>
 <script>
 const URL_API_TREN="https://script.google.com/macros/s/AKfycby7Neph2HMxlhaapyN42YR1pvqowOJ2zbQYBgPSgyM0ClF48KDniDRdolvHHeLP2U80/exec";
 const $=id=>document.getElementById(id);
@@ -473,6 +522,7 @@ function drawLine(el,data,unit){
 
 function render(){
   const view=rangeN?rows.slice(-rangeN):rows;
+  renderSum(view);
   drawLine($('chartTbs'),view.filter(r=>r[seriKey]!=null).map(r=>({x:r.tanggal,y:r[seriKey],label:r.periode})),"kg");
   drawLine($('chartCpo'),view.filter(r=>r.cpo!=null).map(r=>({x:r.tanggal,y:r.cpo,label:r.periode})),"kg");
 }
@@ -493,6 +543,60 @@ function renderTable(){
   }).join('');
 }
 
+function EN(){return !!(window.GK_LANG&&window.GK_LANG.get()==="en");}
+function L(id,en){return EN()?en:id;}
+function per(r){return r.periode||tgl(r.tanggal);}
+let lastView=[];
+function renderSum(view){
+  lastView=view;
+  const t=view.filter(r=>r[seriKey]!=null);
+  if(!t.length)return;
+  let mx=t[0],mn=t[0],sum=0;
+  t.forEach(r=>{if(r[seriKey]>mx[seriKey])mx=r;if(r[seriKey]<mn[seriKey])mn=r;sum+=r[seriKey];});
+  const a=t[0],z=t[t.length-1],avg=sum/t.length;
+  const umur=seriKey==="tbs_9"?L("umur 9 tahun","trees aged 9 years"):L("umur 10–20 tahun","trees aged 10–20 years");
+  $('sumSub').textContent=L("Harga TBS "+umur+", "+per(a)+" sampai "+per(z),"FFB price, "+umur+", "+per(a)+" to "+per(z));
+  $('sumMax').textContent=fmt(mx[seriKey]);$('sumMaxSub').textContent=per(mx);
+  $('sumMin').textContent=fmt(mn[seriKey]);$('sumMinSub').textContent=per(mn);
+  $('sumAvg').textContent=fmt(avg);$('sumAvgSub').textContent=t.length+" "+L("minggu","weeks");
+  const d=z[seriKey]-a[seriKey],pc=a[seriKey]?d/a[seriKey]*100:0,pct=Math.abs(pc).toLocaleString("id-ID",{maximumFractionDigits:1})+"%";
+  $('sumChg').textContent=(d>=0?"+":"−")+fmt(Math.abs(d));
+  $('sumChgSub').textContent=d>=0?L("naik "+pct,"up "+pct):L("turun "+pct,"down "+pct);
+  /* bacaan singkat dari data terbaru */
+  const all=rows.filter(r=>r[seriKey]!=null);
+  const Z=all[all.length-1],P=all[all.length-2];
+  let s="";
+  if(Z&&P){
+    const dd=Z[seriKey]-P[seriKey],flat=Math.abs(dd)<0.5,naik=dd>0;
+    let n=0;for(let i=all.length-1;i>0;i--){const x=all[i][seriKey]-all[i-1][seriKey];if(Math.abs(x)>=0.5&&(x>0)===naik)n++;else break;}
+    s+=L("Periode <b>"+per(Z)+"</b> harga TBS "+(flat?"tetap":(naik?"naik ":"turun ")+fmt(Math.abs(dd))+" per kg")+(!flat&&n>1?", "+n+" minggu berturut-turut "+(naik?"naik":"turun"):"")+". ",
+         "For <b>"+per(Z)+"</b> the FFB price "+(flat?"held steady":(naik?"rose ":"fell ")+fmt(Math.abs(dd))+" per kg")+(!flat&&n>1?", "+(naik?"up":"down")+" "+n+" weeks in a row":"")+". ");
+    if(Z.cpo!=null&&P.cpo!=null){const dc=Z.cpo-P.cpo,fc=Math.abs(dc)<0.5;
+      s+=L("Harga CPO acuan "+(fc?"tetap di ":(dc>0?"naik ":"turun ")+fmt(Math.abs(dc))+" menjadi ")+fmt(Z.cpo)+" per kg. ",
+           "The CPO reference price "+(fc?"stayed at ":(dc>0?"rose ":"fell ")+fmt(Math.abs(dc))+" to ")+fmt(Z.cpo)+" per kg. ");}
+    if(Z.cpo){const r=(Z[seriKey]/Z.cpo*100).toLocaleString("id-ID",{maximumFractionDigits:1})+"%";s+=L("Harga TBS saat ini setara "+r+" dari harga CPO. ","The FFB price now equals "+r+" of the CPO price. ");}
+    s+=Z[seriKey]<mx[seriKey]
+      ?L("Dibanding puncak rentang ini ("+per(mx)+"), harga masih lebih rendah "+fmt(mx[seriKey]-Z[seriKey])+" per kg.","Compared with the peak in this range ("+per(mx)+"), the price is still "+fmt(mx[seriKey]-Z[seriKey])+" per kg lower.")
+      :L("Harga ini adalah yang tertinggi dalam rentang yang dipilih.","This is the highest price in the selected range.");
+  }
+  $('bacaan').innerHTML=s;
+}
+document.addEventListener('gk:lang',()=>{if(lastView.length)renderSum(lastView);});
+document.addEventListener('DOMContentLoaded',()=>{if(lastView.length)renderSum(lastView);});
+
+function renderNews(){
+  const el=$('newsList');
+  try{
+    const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const aman=u=>/^https?:\/\//i.test(u)?u:"#";
+    const tg=iso=>{const d=new Date(iso+"T00:00:00");return isNaN(d)?iso:d.getDate()+" "+BLN[d.getMonth()]+" "+d.getFullYear();};
+    const b=(typeof BERITA!=="undefined"?BERITA:[]).filter(x=>x&&x.judul&&x.url).slice().sort((a,c)=>a.tanggal<c.tanggal?1:a.tanggal>c.tanggal?-1:0);
+    const pilih=b.filter(x=>x.sorotan).concat(b.filter(x=>!x.sorotan)).slice(0,6);
+    el.innerHTML=pilih.map(x=>'<a class="news-item" href="'+esc(aman(x.url))+'" target="_blank" rel="noopener"><span class="meta"><em>'+esc(x.kategori)+'</em> · '+esc(tg(x.tanggal))+' · '+esc(x.sumber)+'</span><b>'+esc(x.judul)+'</b>'+(x.ringkasan?'<p>'+esc(x.ringkasan)+'</p>':'')+'</a>').join('')||'<div class="empty">Belum ada berita</div>';
+  }catch(e){console.error("Berita:",e);el.innerHTML='<div class="empty">Belum ada berita</div>';}
+}
+renderNews();
+
 $('range').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   rangeN=+b.dataset.n;
@@ -501,17 +605,30 @@ $('range').addEventListener('click',e=>{
 });
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(rows.length)render();},150);});
 
-if(!URL_API_TREN){kosong("Data tren belum tersambung");}
-else{
+function bersih(list){
+  return (list||[]).map(r=>({tanggal:String(r.tanggal||""),periode:r.periode||"",tbs_10_20:num(r.tbs_10_20),tbs_9:num(r.tbs_9),cpo:num(r.cpo),sumber:r.sumber||""}))
+    .filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.tanggal));
+}
+function pasang(list){
+  const map={};
+  list.forEach(r=>{map[r.tanggal]=r;});
+  rows=Object.values(map).sort((a,b)=>a.tanggal<b.tanggal?-1:1);
+  if(!rows.length){kosong("Data tren belum tersedia");return;}
+  const n1020=rows.filter(r=>r.tbs_10_20!=null).length,n9=rows.filter(r=>r.tbs_9!=null).length;
+  seriKey=n9>n1020?"tbs_9":"tbs_10_20";
+  $('tbsTitle').textContent=seriKey==="tbs_9"?"Harga TBS Riau umur 9 tahun":"Harga TBS Riau umur 10–20 tahun";
+  renderStat();render();renderTable();
+}
+/* 1. tampilkan dulu riwayat bawaan (tren-data.js) */
+const BAWAAN=bersih(typeof TREN_RIAU!=="undefined"?TREN_RIAU:[]);
+if(BAWAAN.length)pasang(BAWAAN);
+/* 2. lalu gabungkan dengan data sheet bila tersedia; sheet menang bila tanggalnya sama */
+if(URL_API_TREN){
   fetch(URL_API_TREN+"?sheet=tren").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(j=>{
     if(!j||!Array.isArray(j.rows))throw new Error((j&&j.error)||"format");
-    rows=j.rows.map(r=>({tanggal:String(r.tanggal||""),periode:r.periode||"",tbs_10_20:num(r.tbs_10_20),tbs_9:num(r.tbs_9),cpo:num(r.cpo),sumber:r.sumber||""}))
-      .filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.tanggal)).sort((a,b)=>a.tanggal<b.tanggal?-1:1);
-    if(!rows.length){kosong("Data tren belum tersedia");return;}
-    const n1020=rows.filter(r=>r.tbs_10_20!=null).length,n9=rows.filter(r=>r.tbs_9!=null).length;
-    if(n9>n1020){seriKey="tbs_9";$('tbsTitle').textContent="Harga TBS Riau umur 9 tahun";}
-    renderStat();render();renderTable();
-  }).catch(err=>{console.error("Gagal memuat data tren:",err);kosong("Data tren gagal dimuat, coba muat ulang halaman");});
-}
+    const dariSheet=bersih(j.rows);
+    if(dariSheet.length)pasang(BAWAAN.concat(dariSheet));
+  }).catch(err=>{console.warn("Data sheet tren belum bisa dimuat, memakai riwayat bawaan:",err);if(!BAWAAN.length)kosong("Data tren gagal dimuat, coba muat ulang halaman");});
+}else if(!BAWAAN.length){kosong("Data tren belum tersambung");}
 </script>
 </body></html>
