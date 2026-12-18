@@ -502,7 +502,7 @@ GUNUNG<em>KEBUN</em>
 <p class="panel-lead">Ringkasan dari studi literatur atas 19 penelitian nasional dan internasional tahun 2023 sampai 2026 tentang prediksi harga minyak sawit dan komoditas pertanian, serta pengaruh harga CPO pada harga TBS.</p>
 <div class="finding-grid">
 <div class="finding"><div class="tag">Harga CPO → TBS</div><h4>Harga CPO menggerakkan harga TBS</h4><p>Harga CPO dan harga inti berpengaruh positif dan signifikan pada harga TBS. Pada 2023 harga TBS domestik turun 14,34% ketika harga CPO dunia turun 30,53%.</p><div class="metric">R² 0,94<small>HARGA TBS DAN CPO DOMESTIK</small></div></div>
-<div class="finding"><div class="tag">Pasar Jambi</div><h4>Terhubung dalam jangka panjang</h4><p>Harga TBS petani swadaya Jambi bergerak bersama harga CPO internasional dalam jangka panjang, tetapi tidak dalam jangka pendek karena posisi tawar petani masih lemah.</p><div class="metric">84%<small>NILAI TBS DARI CPO</small></div></div>
+<div class="finding"><div class="tag">Pasar Jambi</div><h4>Terhubung dalam jangka panjang</h4><p>Harga TBS petani swadaya Jambi bergerak bersama harga CPO internasional dalam jangka panjang, tetapi tidak dalam jangka pendek karena posisi tawar petani masih lemah.</p><div class="metric">2010–2021<small>DATA BULANAN</small></div></div>
 <div class="finding"><div class="tag">SVR vs Random Forest</div><h4>SVR unggul pada harga sawit</h4><p>Pada harga CPO spot harian SVR lebih akurat dari Random Forest. Random Forest lebih sering unggul pada harga pangan, tetapi tidak bisa mengikuti harga yang melampaui rentang data latih.</p><div class="metric">1,69% vs 2,52%<small>MAPE SVR VS RF</small></div></div>
 <div class="finding"><div class="tag">Model sederhana</div><h4>Regresi linier tetap perlu jadi pembanding</h4><p>Pada harga jual CPO regresi linier lebih akurat dari Random Forest, dan pada harga CPO Thailand model dasar yang paling sederhana justru mengalahkan Random Forest dan LSTM. Model rumit tidak selalu lebih baik.</p><div class="metric">MAE 114 vs 204<small>REGRESI LINIER VS RF</small></div></div>
 <div class="finding"><div class="tag">Pengaturan parameter</div><h4>SVR sangat bergantung pada parameter</h4><p>Pada harga CPO berjangka Malaysia, kesalahan SVR turun tajam setelah parameternya diatur dengan simulated annealing.</p><div class="metric">28,82% → 2,10%<small>MAPE SEBELUM DAN SESUDAH</small></div></div>
@@ -513,9 +513,9 @@ GUNUNG<em>KEBUN</em>
 <section class="panel">
 <div class="eyebrow">Arah pengembangan</div>
 <h3 class="panel-title" style="margin-top:8px">Menuju prediksi harga TBS mingguan</h3>
-<p class="panel-lead">Belum ada penelitian yang meramal harga TBS resmi hasil penetapan provinsi. Berdasarkan celah tersebut, fitur prediksi GunungKebun disiapkan dengan rancangan berikut.</p>
+<p class="panel-lead">Dari 19 penelitian yang dikaji, belum ada yang meramal harga TBS resmi hasil penetapan provinsi. Berdasarkan celah tersebut, fitur prediksi GunungKebun disiapkan dengan rancangan berikut.</p>
 <ol class="steps">
-<li><b>Data</b>Harga TBS resmi mingguan umur 10–20 tahun, dengan masukan harga CPO minggu ini dan minggu lalu serta harga TBS dua minggu terakhir</li>
+<li><b>Data</b>Harga TBS resmi mingguan umur 10–20 tahun, dengan masukan harga CPO minggu ini dan minggu lalu serta harga TBS minggu ini, 1, dan 2 minggu lalu</li>
 <li><b>Sasaran</b>Meramal perubahan harga TBS 1, 2, dan 4 minggu ke depan, bukan harganya langsung, agar Random Forest tidak terhambat batas rentang data latih</li>
 <li><b>Model</b>Random Forest dan SVR kernel radial basis dengan grid search, dibandingkan dengan regresi linier</li>
 <li><b>Pengujian</b>Walk forward validation, ukuran MAE, RMSE, dan MAPE, serta uji modified Diebold Mariano</li>
@@ -524,7 +524,7 @@ GUNUNG<em>KEBUN</em>
 <ol class="ref-list">
 <li>Pemerintah Provinsi Jambi, <a href="https://peraturan.bpk.go.id/Download/216472/PERGUB%2036%20TAHUN%202021.pdf" rel="noopener" target="_blank">Pergub Jambi No. 36 Tahun 2021</a> tentang pedoman penetapan harga pembelian TBS</li>
 <li>Palm Oil Magazine, <a href="https://www.palmoilmagazine.com/ffb-price/2025/01/31/jambi-ffb-prices-drop-by-idr-58-14-kg-for-january-31-february-6-2025" rel="noopener" target="_blank">Harga TBS Jambi 31 Januari–6 Februari 2025</a></li>
-<li>Saputra dan Salam (2026), Wijaya dan Fauziah (2023), Siripirom dan Tancharoen (2023), Goh dkk. (2024), Shabri (2025), Varwasih dkk. (2023), Gultom dkk. (2023), Pusdatin Kementan (2024)</li>
+<li>Saputra dan Salam (2026), Wijaya dan Fauziah (2023), Siripirom dan Tancharoen (2023), Goh dkk. (2024), Shabri (2025), Putri dkk. (2026), Tardini dan Suharjito (2024), Budianto dan Mubarok (2026), Varwasih dkk. (2023), Gultom dkk. (2023), Pusdatin Kementan (2024)</li>
 </ol>
 </section>
 </main>

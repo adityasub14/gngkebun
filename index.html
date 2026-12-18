@@ -225,7 +225,7 @@ h2 span{font-style:italic;background:linear-gradient(transparent 62%, var(--lime
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .step{padding:18px 16px;background:var(--field,#FAF7EC);border:1px solid var(--line-soft);border-radius:14px;transition:.3s;position:relative;overflow:hidden}
 .step:hover{background:var(--card-w,#fff);transform:translateY(-4px);box-shadow:var(--sh-sm);border-color:var(--line)}
-.step::after{content:"→";position:absolute;top:16px;right:16px;font-size:14px;opacity:0;transform:translateX(-6px);transition:.3s;color:var(--green)}
+.step::after{content:none;position:absolute;top:16px;right:16px;font-size:14px;opacity:0;transform:translateX(-6px);transition:.3s;color:var(--green)}
 .step:hover::after{opacity:1;transform:translateX(0)}
 .step-index{font:600 9px var(--font-mono);color:var(--green-deep);letter-spacing:.08em;background:var(--green-bg);border:1px solid rgba(20,153,69,.18);display:inline-block;padding:4px 9px;border-radius:999px}
 .step strong{display:block;margin:14px 0 6px;font-size:13px;font-weight:700;letter-spacing:-.01em}
@@ -699,7 +699,7 @@ html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
 <div class="pc-tiles">
 <div class="pc-tile"><div class="pc-lbl">Bursa Malaysia</div><b id="cpoFcpo">-</b><span id="cpoFcpoTgl"></span></div>
 <div class="pc-tile"><div class="pc-lbl">Rotterdam</div><b id="cpoRtd">-</b><span id="cpoRtdTgl"></span></div>
-<div class="pc-tile" style="grid-column:1/-1"><div class="pc-lbl">Rata-rata TBS resmi nasional</div><b id="tbsAvg">-</b><span id="tbsAvgSub"></span></div>
+<div class="pc-tile" style="grid-column:1/-1"><div class="pc-lbl">Rata-rata TBS resmi provinsi</div><b id="tbsAvg">-</b><span id="tbsAvgSub"></span></div>
 </div>
 <a class="pc-foot" href="cpo.html">Buka Harga CPO Global</a>
 </article>
@@ -815,7 +815,7 @@ const PAPUA_PROVINCES=["Papua Barat"];
 
 const PROV_CODE={"Aceh":"BTJ","Sumatera Utara":"KNO","Sumatera Barat":"PDG","Riau":"PKU","Jambi":"DJB","Sumatera Selatan":"PLM","Bengkulu":"BKS","Lampung":"TKG","Kepulauan Bangka Belitung":"PGK","Kalimantan Barat":"PNK","Kalimantan Tengah":"PKY","Kalimantan Timur":"BPN","Kalimantan Selatan":"BDJ","Kalimantan Utara":"TRK","Sulawesi Barat":"MJU","Sulawesi Tengah":"PLW","Sulawesi Selatan":"UPG","Sulawesi Tenggara":"KDI","Gorontalo":"GTO","Papua Barat":"MKW",};
 
-const AGES=[["3","3 Tahun",0.86,true],["4","4 Tahun",0.90,true],["★","10–20 Tahun",1.00,false],["21+","21 Tahun ke atas",0.97,true]];
+const AGES=[["3","3 Tahun",0.81,true],["4","4 Tahun",0.89,true],["★","10–20 Tahun",1.00,false],["21+","21 Tahun ke atas",0.97,true]];
 
 let hargaTBS={};
 let statusDataHarga="memuat";
@@ -943,7 +943,7 @@ boardCode.textContent="· "+(PROV_CODE[prov]||"");
 boardUpdated.textContent="DATA: "+formatTanggal(d.tanggal)+" · "+(d.status||"").toUpperCase();
 priceBody.innerHTML=AGES.map((a,i)=>{
 const isEstimate=a[3];
-const badge=isEstimate?'<span class="neutral">Estimasi</span>':'<span class="rise">Terverifikasi</span>';
+const badge=isEstimate?'<span class="neutral">Estimasi</span>':'<span class="rise">Harga acuan</span>';
 const cls=i===2?' class="best-row"':'';
 return '<tr'+cls+'><td><span class="age-badge">'+a[0]+'</span>'+a[1]+'</td><td data-price="'+Math.round(d.prices[i])+'">'+fmt(d.prices[i])+'</td><td>'+badge+'</td></tr>';
 }).join('');

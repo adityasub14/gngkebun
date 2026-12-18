@@ -571,7 +571,7 @@ $('calcForm').addEventListener('submit',e=>{e.preventDefault();hitung(true);});
   const $=id=>document.getElementById(id);
   const UMUR=[];
   const YIELD={3:5,4:10,5:14,6:17,7:20,8:22,9:24,10:25,11:26,12:26,13:26,14:26,15:25,16:25,17:24,18:24,19:23,20:22,21:21,22:20,23:19,24:18,25:17,26:15};
-  const FAKTOR_HARGA={3:.80,4:.86,5:.89,6:.91,7:.93,8:.95,9:.97,21:.97,22:.97,23:.96,24:.95,25:.93,26:.90};
+  const FAKTOR_HARGA={3:.81,4:.89,5:.93,6:.96,7:.97,8:.99,9:1.00,21:.99,22:.98,23:.97,24:.94,25:.92,26:.91}; /* rata-rata rasio tabel resmi Riau dan Sumut 9-15 Des 2026 */
   for(let u=3;u<=26;u++)UMUR.push(u);
   const umur=$('kUmur'),prov=$('kProv'),harga=$('kHarga'),prod=$('kProd'),kondisi=$('kKondisi');
   UMUR.forEach(u=>{const o=document.createElement('option');o.value=u;o.textContent=u===26?"Di atas 25 tahun":u+" tahun";umur.appendChild(o);});
