@@ -377,8 +377,8 @@ GUNUNG<em>KEBUN</em>
 </div>
 <div class="sec-label">Biaya kebun</div>
 <div class="form-grid four">
-<div class="field"><label for="kUpah">Upah panen (Rp/kg)</label><input id="kUpah" inputmode="decimal" min="0" type="number" value="250"></div>
-<div class="field"><label for="kAngkut">Angkut (Rp/kg)</label><input id="kAngkut" inputmode="decimal" min="0" type="number" value="150"></div>
+<div class="field"><label for="kUpah">Upah panen (Rp per kg TBS)</label><input id="kUpah" inputmode="decimal" min="0" type="number" value="250"></div>
+<div class="field"><label for="kAngkut">Angkut (Rp per kg TBS)</label><input id="kAngkut" inputmode="decimal" min="0" type="number" value="150"></div>
 <div class="field"><label for="kPupuk">Pupuk (Rp/ha/tahun)</label><input id="kPupuk" inputmode="decimal" min="0" type="number" value="4500000"></div>
 <div class="field"><label for="kRawat">Perawatan lain (Rp/ha/tahun)</label><input id="kRawat" inputmode="decimal" min="0" type="number" value="1500000"></div>
 </div>
@@ -429,14 +429,21 @@ GUNUNG<em>KEBUN</em>
 <div class="field"><label for="tHarga">Harga TBS (Rp/kg)</label><input id="tHarga" inputmode="decimal" min="0" type="number"></div>
 </div>
 <div class="sec-label">Berat dan potongan</div>
-<div class="form-grid four">
+<div class="form-grid">
 <div class="field"><label for="tBerat">Berat timbangan</label><input id="tBerat" inputmode="decimal" min="0" step="any" type="number" placeholder="contoh 1500"></div>
 <div class="field"><label for="tSatuan">Satuan berat</label><div class="select-wrap"><select id="tSatuan">
 <option value="1" selected>kg</option>
 <option value="1000">ton</option>
 </select></div></div>
 <div class="field"><label for="tPotong">Potongan sortasi (%)</label><input id="tPotong" inputmode="decimal" min="0" max="100" step="0.5" type="number" value="0"></div>
-<div class="field"><label for="tOngkos">Upah panen dan angkut (Rp/kg)</label><input id="tOngkos" inputmode="decimal" min="0" type="number" value="0"></div>
+</div>
+<div class="sec-label">Upah panen dan angkut</div>
+<div class="form-grid">
+<div class="field"><label for="tOngkos">Jumlah upah dan angkut (Rp)</label><input id="tOngkos" inputmode="decimal" min="0" type="number" value="0" placeholder="contoh 500000"></div>
+<div class="field"><label for="tCaraOngkos">Cara hitung upah</label><div class="select-wrap"><select id="tCaraOngkos">
+<option value="total" selected>Total untuk panen ini</option>
+<option value="kg">Per kg berat timbangan</option>
+</select></div></div>
 </div>
 <div class="form-actions"><button class="btn" type="submit">HITUNG</button><span class="form-note" id="tInfo"></span></div>
 </form>
@@ -534,6 +541,7 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
     if(!luas){if(pesan){showToast("Isi luas kebun dalam hektare",false);$('kLuas').focus();}return;}
     if(!p){if(pesan){showToast("Isi produktivitas kebun",false);prod.focus();}return;}
     if(!h){if(pesan){showToast("Isi harga TBS per kg",false);harga.focus();}return;}
+    if(pesan&&(n($('kUpah'))>5000||n($('kAngkut'))>5000))showToast("Upah panen dan angkut diisi per kg TBS, biasanya ratusan rupiah",false);
     const pot=Math.min(n($('kPotong')),100)/100;
     const tahunKg=luas*p*1000;                 // TBS dipanen per tahun
     const panenTahun=365/rot, panenBulan=panenTahun/12;
@@ -595,7 +603,9 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
     const potKg=beratKg*pot/100;
     const bayarKg=beratKg-potKg;
     const kotor=bayarKg*h;
-    const ongkos=beratKg*n($('tOngkos'));
+    const upah=n($('tOngkos')),perKg=$('tCaraOngkos').value==="kg";
+    if(perKg&&upah>5000&&pesan)showToast("Upah per kg biasanya ratusan rupiah. Kalau angka ini total, pilih Total untuk panen ini",false);
+    const ongkos=perKg?beratKg*upah:upah;
     const bersih=kotor-ongkos;
     $('rBersih').textContent=(bersih<0?"−":"")+Math.abs(Math.round(bersih)).toLocaleString("id-ID");
     $('rBerat').textContent=kg(beratKg)+(satuan===1000?" ("+n(tBerat).toLocaleString("id-ID")+" ton)":"");
@@ -603,7 +613,7 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
     $('rBayar').textContent=kg(bayarKg);
     $('rHarga').textContent=rp(h)+"/kg";
     $('rKotor').textContent=rp(kotor);
-    $('rOngkos').textContent=ongkos?"− "+rp(ongkos):"Rp 0";
+    $('rOngkos').textContent=ongkos?"− "+rp(ongkos)+(perKg?" ("+kg(beratKg)+" × "+rp(upah)+")":" (total)"):"Rp 0";
     const r=rows[+tProv.value];
     const note=$('rNote');note.innerHTML="";
     const add=t=>{const s=document.createElement('span');s.textContent=t;note.appendChild(s);};
@@ -617,6 +627,7 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
   tHarga.addEventListener('input',()=>{tProv.value="";$('tInfo').textContent="";if(sudahT)hitungT(false);});
   ['tBerat','tPotong','tOngkos'].forEach(id=>$(id).addEventListener('input',()=>{if(sudahT)hitungT(false);}));
   tSatuan.addEventListener('change',()=>{if(sudahT)hitungT(false);});
+  $('tCaraOngkos').addEventListener('change',()=>{if(sudahT)hitungT(false);});
   $('calcForm').addEventListener('submit',e=>{e.preventDefault();hitungT(true);});
 
   /* pilihan mode */
