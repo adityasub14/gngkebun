@@ -117,17 +117,18 @@
   function addSwitch(){
     if(document.querySelector('.lang-switch')) return;
     var css=document.createElement('style');
-    css.textContent='.lang-switch{display:inline-flex;align-items:center;gap:2px;margin-right:12px;font-family:var(--font-mono,monospace);font-size:12px;letter-spacing:.06em;line-height:1;color:var(--forest,#0E2117)}'+
-      '.lang-switch button{all:unset;cursor:pointer;padding:6px 4px;font:inherit;font-weight:600;color:inherit;opacity:.5;transition:opacity .2s}'+
-      '.lang-switch button:hover{opacity:.85}'+
-      '.lang-switch button.on{opacity:1;font-weight:800;text-decoration:underline;text-decoration-color:var(--lime-deep,#A9D900);text-decoration-thickness:2px;text-underline-offset:5px}'+
-      '.lang-switch button:focus-visible{outline:2px solid var(--lime-deep,#A9D900);outline-offset:2px;border-radius:4px}'+
-      '.lang-switch span{opacity:.35;padding:0 1px}'+
-      '@media(max-width:560px){.lang-switch{margin-right:8px;font-size:11.5px}}';
+    css.textContent='.lang-switch{display:inline-flex;align-items:center;gap:0;margin-right:10px;font-family:var(--font-mono,monospace);font-size:10.5px;letter-spacing:.04em;line-height:1;color:var(--forest,#0E2117)}'+
+      '.lang-switch button{all:unset;cursor:pointer;padding:8px 3px;font:inherit;font-weight:600;color:inherit;opacity:.45!important;transition:opacity .2s}'+
+      '.lang-switch button:hover{opacity:.8!important}'+
+      '.lang-switch button.on{opacity:1!important;font-weight:800;color:var(--green-deep,var(--forest,#0E2117))}'+
+      'html[data-theme="dark"] .lang-switch button.on{color:var(--lime,#C6F432)}'+
+      '.lang-switch button:focus-visible{outline:2px solid var(--lime-deep,#A9D900);outline-offset:1px;border-radius:3px}'+
+      '.lang-switch span{opacity:.3;padding:0}'+
+      '@media(max-width:560px){.lang-switch{margin-right:4px;font-size:10px}.lang-switch button{padding:8px 2px}}';
     document.head.appendChild(css);
     var w=document.createElement('div');
     w.className='lang-switch'; w.setAttribute('role','group'); w.setAttribute('aria-label','Bahasa / Language'); w.setAttribute('data-no-tr','');
-    w.innerHTML='<button type="button" data-lang="id" title="Bahasa Indonesia">ID</button><span aria-hidden="true">|</span><button type="button" data-lang="en" title="English">EN</button>';
+    w.innerHTML='<button type="button" data-lang="id" title="Bahasa Indonesia">ID</button><span aria-hidden="true">/</span><button type="button" data-lang="en" title="English">EN</button>';
     w.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) setLang(b.getAttribute('data-lang')); });
     var btn=document.getElementById('menuBtn')||document.getElementById('navMenuBtn');
     if(btn && btn.parentNode){ btn.parentNode.insertBefore(w,btn); }
