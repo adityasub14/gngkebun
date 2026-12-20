@@ -341,7 +341,7 @@ GUNUNG<em>KEBUN</em>
 <section class="page-hero">
 <div class="eyebrow">Kalkulator Hasil Panen Sawit</div>
 <h1>HITUNG PERKIRAAN <span class="highlight">HASIL PANEN</span> ANDA</h1>
-<p>Khusus kelapa sawit. Hitung perkiraan TBS dari luas dan umur kebun, rotasi panen, harga TBS resmi provinsi, dan biaya kebun, atau hitung uang dari berat timbangan.</p>
+<p>Khusus kelapa sawit. Hitung perkiraan TBS dari luas dan umur kebun, rotasi panen, harga TBS resmi provinsi, dan biaya kebun, atau hitung uang dari berat timbangan dengan harga TBS resmi provinsi.</p>
 </section>
 <main class="page-main">
 <div class="mode-tabs" role="tablist">
@@ -424,29 +424,34 @@ GUNUNG<em>KEBUN</em>
 <form class="panel" id="calcForm" novalidate>
 <h3 class="panel-title">Data panen</h3>
 <div class="form-grid">
-<div class="field"><label for="province">Provinsi</label><div class="select-wrap"><select id="province" disabled><option value="">Memuat data</option></select></div></div>
-<div class="field"><label for="regency">Kabupaten/kota</label><div class="select-wrap"><select id="regency" disabled><option value="">Kabupaten/kota</option></select></div></div>
-<div class="field"><label for="district">Kecamatan</label><div class="select-wrap"><select id="district" disabled><option value="">Kecamatan</option></select></div></div>
+<div class="field"><label for="tProv">Harga resmi provinsi</label><div class="select-wrap"><select id="tProv"></select></div></div>
+<div class="field"><label for="tUmur">Umur tanaman</label><div class="select-wrap"><select id="tUmur"></select></div></div>
+<div class="field"><label for="tHarga">Harga TBS (Rp/kg)</label><input id="tHarga" inputmode="decimal" min="0" type="number"></div>
 </div>
-<div class="sec-label">Panen dan biaya</div>
+<div class="sec-label">Berat dan potongan</div>
 <div class="form-grid four">
-<div class="field"><label for="age">Usia tanaman</label><div class="select-wrap"><select id="age"></select></div></div>
-<div class="field"><label for="berat">Berat panen (kg)</label><input id="berat" inputmode="decimal" min="0" type="number"></div>
-<div class="field"><label for="potongan">Potongan timbang (%)</label><input id="potongan" inputmode="decimal" min="0" max="100" type="number" value="0"></div>
-<div class="field"><label for="ongkos">Ongkos (Rp/kg)</label><input id="ongkos" inputmode="decimal" min="0" type="number" value="0"></div>
+<div class="field"><label for="tBerat">Berat timbangan</label><input id="tBerat" inputmode="decimal" min="0" step="any" type="number" placeholder="contoh 1500"></div>
+<div class="field"><label for="tSatuan">Satuan berat</label><div class="select-wrap"><select id="tSatuan">
+<option value="1" selected>kg</option>
+<option value="1000">ton</option>
+</select></div></div>
+<div class="field"><label for="tPotong">Potongan sortasi (%)</label><input id="tPotong" inputmode="decimal" min="0" max="100" step="0.5" type="number" value="0"></div>
+<div class="field"><label for="tOngkos">Upah panen dan angkut (Rp/kg)</label><input id="tOngkos" inputmode="decimal" min="0" type="number" value="0"></div>
 </div>
-<div class="form-actions"><button class="btn" type="submit">HITUNG</button><span class="form-note" id="dataInfo"></span></div>
+<div class="form-actions"><button class="btn" type="submit">HITUNG</button><span class="form-note" id="tInfo"></span></div>
 </form>
 <aside class="dark-card result" aria-live="polite">
 <div class="dark-label">Perkiraan hasil bersih</div>
 <div class="result-big"><small>RP</small><span id="rBersih">0</span></div>
 <div class="result-rows">
-<div class="result-row"><span>Harga per kg</span><span id="rHarga">-</span></div>
-<div class="result-row"><span>Berat dihitung</span><span id="rBerat">-</span></div>
+<div class="result-row"><span>Berat timbangan</span><span id="rBerat">-</span></div>
+<div class="result-row minus"><span>Potongan sortasi</span><span id="rPotong">-</span></div>
+<div class="result-row"><span>Berat dibayar</span><span id="rBayar">-</span></div>
+<div class="result-row"><span>Harga dipakai</span><span id="rHarga">-</span></div>
 <div class="result-row"><span>Hasil kotor</span><span id="rKotor">-</span></div>
-<div class="result-row minus"><span>Ongkos angkut</span><span id="rOngkos">-</span></div>
+<div class="result-row minus"><span>Upah panen dan angkut</span><span id="rOngkos">-</span></div>
 </div>
-<p class="result-note" id="rNote">Pilih wilayah dan isi berat panen lalu klik HITUNG</p>
+<p class="result-note" id="rNote">Pilih provinsi dan isi berat timbangan lalu klik HITUNG</p>
 </aside>
 </div>
 </main>
@@ -485,83 +490,6 @@ function showToast(msg,ok=true){
 }
 function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
 </script>
-<script>
-const URL_API_HARGA="https://script.google.com/macros/s/AKfycby7Neph2HMxlhaapyN42YR1pvqowOJ2zbQYBgPSgyM0ClF48KDniDRdolvHHeLP2U80/exec";
-const ALLOWED_PROVINCES=["Aceh","Sumatera Utara","Sumatera Barat","Riau","Jambi","Sumatera Selatan","Kepulauan Bangka Belitung","Bengkulu","Lampung","Kalimantan Barat","Kalimantan Tengah","Kalimantan Timur","Kalimantan Selatan","Kalimantan Utara","Sulawesi Barat","Sulawesi Tengah","Sulawesi Selatan","Sulawesi Tenggara","Gorontalo","Papua Barat"];
-const AGES=[["3 Tahun",0.86],["4 Tahun",0.90],["10–20 Tahun",1.00],["21 Tahun ke atas",0.97]];
-const $=id=>document.getElementById(id);
-const province=$('province'),regency=$('regency'),district=$('district'),age=$('age');
-const berat=$('berat'),potongan=$('potongan'),ongkos=$('ongkos');
-let hargaTBS={},sudahHitung=false;
-
-AGES.forEach((a,i)=>{const o=document.createElement('option');o.value=i;o.textContent=a[0];age.appendChild(o);});
-age.value="2";
-
-function formatTanggal(iso){
-  if(!iso)return "-";
-  const m=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
-  const d=new Date(iso+"T00:00:00");
-  return isNaN(d)?iso:d.getDate()+" "+m[d.getMonth()]+" "+d.getFullYear();
-}
-function angka(el){const v=parseFloat(String(el.value).replace(",","."));return isFinite(v)&&v>0?v:0;}
-function kg(n){return Math.round(n).toLocaleString("id-ID")+" kg";}
-
-fetch(URL_API_HARGA).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(json=>{
-  if(!json||json.error||!ALLOWED_PROVINCES.some(p=>json[p]))throw new Error("format");
-  hargaTBS=json;
-  province.innerHTML='<option value="">Pilih provinsi</option>';
-  ALLOWED_PROVINCES.filter(p=>hargaTBS[p]).forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;province.appendChild(o);});
-  province.disabled=false;
-}).catch(err=>{
-  console.error("Gagal memuat data harga:",err);
-  province.innerHTML='<option value="">Data gagal dimuat - muat ulang halaman</option>';
-  if(!document.getElementById("modeTimbang").hidden)showToast("Gagal memuat data harga, coba muat ulang halaman",false);
-});
-
-province.addEventListener('change',()=>{
-  regency.innerHTML='<option value="">Pilih kabupaten/kota</option>';
-  district.innerHTML='<option value="">Pilih kecamatan</option>';
-  district.disabled=true;
-  const p=province.value;
-  if(!p||!hargaTBS[p]){regency.disabled=true;return;}
-  Object.keys(hargaTBS[p]).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;regency.appendChild(o);});
-  regency.disabled=false;
-});
-regency.addEventListener('change',()=>{
-  district.innerHTML='<option value="">Pilih kecamatan</option>';
-  const p=province.value,k=regency.value;
-  if(!p||!k||!hargaTBS[p][k]){district.disabled=true;return;}
-  Object.keys(hargaTBS[p][k]).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent="Kec. "+c;district.appendChild(o);});
-  district.disabled=false;
-});
-
-function hitung(tampilkanPesan){
-  const p=province.value,k=regency.value,c=district.value;
-  if(!p){if(tampilkanPesan){showToast("Pilih provinsi terlebih dahulu",false);province.focus();}return;}
-  if(!k){if(tampilkanPesan){showToast("Pilih kabupaten/kota terlebih dahulu",false);regency.focus();}return;}
-  if(!c){if(tampilkanPesan){showToast("Pilih kecamatan terlebih dahulu",false);district.focus();}return;}
-  const b=angka(berat);
-  if(!b){if(tampilkanPesan){showToast("Isi berat panen dalam kg",false);berat.focus();}return;}
-  const row=hargaTBS[p][k][c];
-  if(!row||!row.harga){showToast("Data harga wilayah ini belum tersedia",false);return;}
-  const a=AGES[+age.value]||AGES[2];
-  const harga=row.harga*a[1];
-  const pot=Math.min(angka(potongan),100);
-  const beratBersih=b*(1-pot/100);
-  const kotor=beratBersih*harga;
-  const biaya=b*angka(ongkos);
-  const bersih=Math.max(kotor-biaya,0);
-  $('rBersih').textContent=Math.round(bersih).toLocaleString("id-ID");
-  $('rHarga').textContent=fmt(harga)+"/kg";
-  $('rBerat').textContent=kg(beratBersih)+(pot?" (potong "+pot.toLocaleString("id-ID")+"%)":"");
-  $('rKotor').textContent=fmt(kotor);
-  $('rOngkos').textContent=biaya?"− "+fmt(biaya):"Rp 0";
-  $('rNote').textContent="Kec. "+c+", "+k+" • usia "+a[0].toLowerCase()+" • data harga "+formatTanggal(row.tanggal)+" • angka ini perkiraan, harga di pengepul bisa berbeda";
-  sudahHitung=true;
-}
-$('calcForm').addEventListener('submit',e=>{e.preventDefault();hitung(true);});
-[age,berat,potongan,ongkos,district].forEach(el=>el.addEventListener('input',()=>{if(sudahHitung)hitung(false);}));
-</script>
 <script src="harga-resmi-data.js"></script>
 <script>
 /* ===== Kalkulator kebun sawit (2026-12-16) =====
@@ -574,18 +502,22 @@ $('calcForm').addEventListener('submit',e=>{e.preventDefault();hitung(true);});
   const FAKTOR_HARGA={3:.81,4:.89,5:.93,6:.96,7:.97,8:.99,9:1.00,21:.99,22:.98,23:.97,24:.94,25:.92,26:.91}; /* rata-rata rasio tabel resmi Riau dan Sumut 9-15 Des 2026 */
   for(let u=3;u<=26;u++)UMUR.push(u);
   const umur=$('kUmur'),prov=$('kProv'),harga=$('kHarga'),prod=$('kProd'),kondisi=$('kKondisi');
-  UMUR.forEach(u=>{const o=document.createElement('option');o.value=u;o.textContent=u===26?"Di atas 25 tahun":u+" tahun";umur.appendChild(o);});
-  umur.value="12";
+  const tUmur=$('tUmur');
+  [umur,tUmur].forEach(sel=>UMUR.forEach(u=>{const o=document.createElement('option');o.value=u;o.textContent=u===26?"Di atas 25 tahun":u+" tahun";sel.appendChild(o);}));
+  umur.value="12";tUmur.value="12";
   const DATA=(typeof HARGA_RESMI!=="undefined"&&HARGA_RESMI)||[];
   const rows=DATA.filter(r=>r&&r.harga).slice().sort((a,b)=>a.provinsi.localeCompare(b.provinsi,"id"));
-  prov.innerHTML='<option value="">Isi harga sendiri</option>';
-  rows.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent=r.provinsi+(r.wilayah?" ("+r.wilayah+")":"");prov.appendChild(o);});
+  const tProv=$('tProv');
   const iRiau=rows.findIndex(r=>r.provinsi==="Riau");
-  if(rows.length)prov.value=String(iRiau>=0?iRiau:0);
+  [prov,tProv].forEach(sel=>{
+    sel.innerHTML='<option value="">Isi harga sendiri</option>';
+    rows.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent=r.provinsi+(r.wilayah?" ("+r.wilayah+")":"");sel.appendChild(o);});
+    if(rows.length)sel.value=String(iRiau>=0?iRiau:0);
+  });
 
   function n(el){const v=parseFloat(String(el.value).replace(",","."));return isFinite(v)&&v>0?v:0;}
   function rp(v){return "Rp "+Math.round(v).toLocaleString("id-ID");}
-  function kg(v){return v>=10000?(v/1000).toLocaleString("id-ID",{maximumFractionDigits:2})+" ton":Math.round(v).toLocaleString("id-ID")+" kg";}
+  function kg(v){return Math.round(v).toLocaleString("id-ID")+" kg";}
   function faktor(){const u=+umur.value;return FAKTOR_HARGA[u]||1;}
   function isiProd(){const y=YIELD[+umur.value]||0;prod.value=(Math.round(y*(+kondisi.value)*10)/10).toString();}
   function isiHarga(){
@@ -642,6 +574,50 @@ $('calcForm').addEventListener('submit',e=>{e.preventDefault();hitung(true);});
   $('kRotasi').addEventListener('change',()=>{if(sudah)hitung(false);});
   $('kebunForm').addEventListener('submit',e=>{e.preventDefault();hitung(true);});
   hitung(false);
+
+  /* ===== Dari berat timbangan (2026-12-20): harga resmi provinsi x faktor umur ===== */
+  const tHarga=$('tHarga'),tBerat=$('tBerat'),tSatuan=$('tSatuan');
+  function isiHargaT(){
+    const r=rows[+tProv.value];
+    if(tProv.value===""||!r){$('tInfo').textContent="";return;}
+    const f=FAKTOR_HARGA[+tUmur.value]||1;
+    tHarga.value=Math.round(r.harga*f);
+    $('tInfo').textContent=r.provinsi+" "+r.periode+" · "+rp(r.harga)+"/kg (umur 10–20 th)";
+  }
+  isiHargaT();
+  let sudahT=false;
+  function hitungT(pesan){
+    const h=n(tHarga),satuan=+tSatuan.value||1;
+    const beratKg=n(tBerat)*satuan;
+    if(!h){if(pesan){showToast("Isi harga TBS per kg",false);tHarga.focus();}return;}
+    if(!beratKg){if(pesan){showToast("Isi berat timbangan",false);tBerat.focus();}return;}
+    const pot=Math.min(n($('tPotong')),100);
+    const potKg=beratKg*pot/100;
+    const bayarKg=beratKg-potKg;
+    const kotor=bayarKg*h;
+    const ongkos=beratKg*n($('tOngkos'));
+    const bersih=kotor-ongkos;
+    $('rBersih').textContent=(bersih<0?"−":"")+Math.abs(Math.round(bersih)).toLocaleString("id-ID");
+    $('rBerat').textContent=kg(beratKg)+(satuan===1000?" ("+n(tBerat).toLocaleString("id-ID")+" ton)":"");
+    $('rPotong').textContent=potKg?"− "+kg(potKg)+" ("+pot.toLocaleString("id-ID")+"%)":"0 kg";
+    $('rBayar').textContent=kg(bayarKg);
+    $('rHarga').textContent=rp(h)+"/kg";
+    $('rKotor').textContent=rp(kotor);
+    $('rOngkos').textContent=ongkos?"− "+rp(ongkos):"Rp 0";
+    const r=rows[+tProv.value];
+    const note=$('rNote');note.innerHTML="";
+    const add=t=>{const s=document.createElement('span');s.textContent=t;note.appendChild(s);};
+    add(bayarKg.toLocaleString("id-ID",{maximumFractionDigits:0})+" kg × "+rp(h)+" = "+rp(kotor)+".");
+    note.appendChild(document.createTextNode(" "));
+    add(tProv.value!==""&&r?"Harga resmi "+r.provinsi+" periode "+r.periode+", disesuaikan dengan umur tanaman. Harga di pengepul bisa lebih rendah.":"Memakai harga yang Anda isi sendiri.");
+    sudahT=true;
+  }
+  tUmur.addEventListener('change',()=>{if(tProv.value!=="")isiHargaT();if(sudahT)hitungT(false);});
+  tProv.addEventListener('change',()=>{isiHargaT();if(sudahT)hitungT(false);});
+  tHarga.addEventListener('input',()=>{tProv.value="";$('tInfo').textContent="";if(sudahT)hitungT(false);});
+  ['tBerat','tPotong','tOngkos'].forEach(id=>$(id).addEventListener('input',()=>{if(sudahT)hitungT(false);}));
+  tSatuan.addEventListener('change',()=>{if(sudahT)hitungT(false);});
+  $('calcForm').addEventListener('submit',e=>{e.preventDefault();hitungT(true);});
 
   /* pilihan mode */
   document.querySelectorAll('.mode-tabs button').forEach(b=>b.addEventListener('click',()=>{
