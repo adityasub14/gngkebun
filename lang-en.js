@@ -677,3 +677,42 @@ Object.assign(window.GK_EN,{
 "Foto 4":"Photo 4",
 "Foto 5":"Photo 5"
 });
+
+/* ---------- kalkulator disederhanakan (2026-12-20) ---------- */
+Object.assign(window.GK_EN,{
+"Hitung hasil panen sawit dengan harga TBS resmi provinsi.":"Calculate your oil palm harvest income with the official provincial FFB price.",
+"Data kebun":"Plantation data",
+"Provinsi":"Province",
+"Harga TBS per kg":"FFB price per kg",
+"Atur lebih lanjut":"More settings",
+"Rotasi panen":"Harvest rotation",
+"7 hari":"7 days",
+"10 hari":"10 days",
+"14 hari":"14 days",
+"15 hari":"15 days",
+"Upah panen per kg":"Harvest wage per kg",
+"Angkut per kg":"Transport per kg",
+"Pupuk per ha per tahun":"Fertiliser per ha per year",
+"Perawatan per ha per tahun":"Upkeep per ha per year",
+"Lihat rincian per panen, bulan, dan tahun":"See details per harvest, month and year",
+"Hasil bersih per bulan":"Net income per month",
+"Harga":"Price",
+"Biaya kebun":"Plantation costs",
+"Perkiraan per bulan":"Estimate per month",
+"Satuan":"Unit",
+"Potongan dan upah":"Deductions and wages",
+"Upah dan angkut":"Wages and transport",
+"Upah dihitung":"Wages counted as",
+"Isi berat timbangan lalu klik HITUNG":"Enter the weighed weight, then click CALCULATE",
+"Isi luas kebun":"Enter the plantation size",
+"Biaya lebih besar dari hasil. Cek harga dan biaya.":"Costs exceed income. Check the price and costs.",
+"Perkiraan per bulan, hasil nyata naik turun mengikuti musim buah.":"Monthly estimate; actual harvests rise and fall with the fruiting season.",
+"Upah dan angkut diisi per kg TBS, biasanya ratusan rupiah":"Wages and transport are per kg of FFB, usually a few hundred rupiah",
+"Upah per kg biasanya ratusan rupiah. Kalau ini total, pilih Total untuk panen ini":"Per-kg wages are usually a few hundred rupiah. If this is a total, choose Total for this harvest",
+"Hasil bersih":"Net income",
+"Berat dibayar":"Weight paid for",
+"Hasil kotor":"Gross income",
+"Harga impas":"Break-even price",
+"Panen per bulan":"Harvests per month",
+"Bersih per ha per bulan":"Net per ha per month"
+});
