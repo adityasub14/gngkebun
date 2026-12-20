@@ -714,5 +714,9 @@ Object.assign(window.GK_EN,{
 "Hasil kotor":"Gross income",
 "Harga impas":"Break-even price",
 "Panen per bulan":"Harvests per month",
-"Bersih per ha per bulan":"Net per ha per month"
+"Bersih per ha per bulan":"Net per ha per month",
+"Total upah dan angkut":"Total wages and transport",
+"Upah lebih besar dari hasil kotor, cek lagi angkanya":"Wages exceed gross income, please check the amount",
+"Upah dan angkut lebih besar dari hasil kotor. Cek lagi angka upahnya.":"Wages and transport exceed gross income. Please check the wage amount.",
+"Upah dan angkut diisi per kg TBS, biasanya Rp 100 sampai Rp 500":"Wages and transport are per kg of FFB, usually Rp 100 to Rp 500"
 });

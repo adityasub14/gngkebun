@@ -460,11 +460,7 @@ GUNUNG<em>KEBUN</em>
 <summary>Potongan dan upah</summary>
 <div class="form-grid two">
 <div class="field"><label for="tPotong">Potongan sortasi (%)</label><input id="tPotong" class="angka desimal" inputmode="decimal" type="text" value="0" autocomplete="off"></div>
-<div class="field"><label for="tOngkos">Upah dan angkut</label><div class="rp-wrap"><span>Rp</span><input id="tOngkos" class="angka" inputmode="decimal" type="text" value="0" autocomplete="off"></div></div>
-<div class="field"><label for="tCaraOngkos">Upah dihitung</label><div class="select-wrap"><select id="tCaraOngkos">
-<option value="total" selected>Total untuk panen ini</option>
-<option value="kg">Per kg berat timbangan</option>
-</select></div></div>
+<div class="field"><label for="tOngkos">Total upah dan angkut</label><div class="rp-wrap"><span>Rp</span><input id="tOngkos" class="angka" inputmode="decimal" type="text" value="0" autocomplete="off"></div></div>
 </div>
 </details>
 <div class="form-actions"><button class="btn" type="submit">HITUNG</button></div>
@@ -553,7 +549,7 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
   document.querySelectorAll('input.angka').forEach(el=>el.addEventListener('input',()=>rapikan(el)));
   const desimal={minimumFractionDigits:2,maximumFractionDigits:2};
   function rp(v){return (v<0?"− ":"")+"Rp "+Math.abs(v).toLocaleString("id-ID",desimal);}
-  function kg(v){return Math.round(v).toLocaleString("id-ID")+" kg";}
+  function kg(v){return (Math.round(v*10)/10).toLocaleString("id-ID",{maximumFractionDigits:1})+" kg";}
 
   /* ---- pilihan umur dan provinsi (dipakai kedua mode) ---- */
   const DATA=(typeof HARGA_RESMI!=="undefined"&&HARGA_RESMI)||[];
@@ -598,7 +594,7 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
     if(!p){if(pesan){showToast("Isi produktivitas kebun",false);kProd.focus();}return;}
     if(!h){if(pesan){showToast("Isi harga TBS per kg",false);$('kHarga').focus();}return;}
     const upah=baca($('kUpah')),angkut=baca($('kAngkut'));
-    if(pesan&&(upah>5000||angkut>5000))showToast("Upah dan angkut diisi per kg TBS, biasanya ratusan rupiah",false);
+    if(upah>2000||angkut>2000){if(pesan){showToast("Upah dan angkut diisi per kg TBS, biasanya Rp 100 sampai Rp 500",false);$(upah>2000?'kUpah':'kAngkut').focus();}return;}
     const pot=Math.min(baca($('kPotong')),100)/100;
     const panenKg=luas*p*1000;                       // TBS dipanen per tahun
     const jualKg=panenKg*(1-pot);                    // setelah potongan sortasi
@@ -636,19 +632,19 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
     const pot=Math.min(baca($('tPotong')),100);
     const bayarKg=beratKg*(1-pot/100);
     const kotor=bayarKg*h;
-    const upah=baca($('tOngkos')),perKg=$('tCaraOngkos').value==="kg";
-    if(perKg&&upah>5000&&pesan)showToast("Upah per kg biasanya ratusan rupiah. Kalau ini total, pilih Total untuk panen ini",false);
-    const ongkos=perKg?beratKg*upah:upah;
-    $('rBersih').textContent=rp(kotor-ongkos);
+    const ongkos=baca($('tOngkos'));            // total rupiah, dipakai apa adanya
+    const lebih=ongkos>kotor;
+    if(lebih&&pesan)showToast("Upah lebih besar dari hasil kotor, cek lagi angkanya",false);
+    $('rBersih').textContent=rp(lebih?0:kotor-ongkos);
     $('rBayar').textContent=kg(bayarKg)+(pot?" (potong "+pot.toLocaleString("id-ID")+"%)":"");
     $('rHarga').textContent=rp(h)+"/kg";
     $('rKotor').textContent=rp(kotor);
     $('rOngkos').textContent=rp(-ongkos);
-    $('rNote').textContent=kg(bayarKg)+" × "+rp(h)+" = "+rp(kotor);
+    $('rNote').textContent=lebih?"Upah dan angkut lebih besar dari hasil kotor. Cek lagi angka upahnya.":kg(bayarKg)+" × "+rp(h)+" = "+rp(kotor);
     T.sudah=true;
   }
   ['tBerat','tPotong','tOngkos'].forEach(id=>$(id).addEventListener('input',()=>T.ulang()));
-  ['tSatuan','tCaraOngkos'].forEach(id=>$(id).addEventListener('change',()=>T.ulang()));
+  ['tSatuan'].forEach(id=>$(id).addEventListener('change',()=>T.ulang()));
   $('calcForm').addEventListener('submit',e=>{e.preventDefault();hitungT(true);});
 
   /* ---- pilihan mode ---- */
