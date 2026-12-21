@@ -3,7 +3,20 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>GunungKebun - Lihat Harga Jual TBS</title>
 <meta content="Pantau harga TBS kelapa sawit terbaru hingga level kecamatan di Sumatera." name="description">
-<link href="logoNEWgngkebun.png" rel="icon" type="image/png">
+<link href="favicon.png" rel="icon" type="image/png">
+<link href="https://www.gunungkebun.com/" rel="canonical">
+<meta content="website" property="og:type">
+<meta content="GunungKebun" property="og:site_name">
+<meta content="GunungKebun - Lihat Harga Jual TBS" property="og:title">
+<meta content="Pantau harga TBS kelapa sawit terbaru hingga level kecamatan di Sumatera." property="og:description">
+<meta content="https://www.gunungkebun.com/" property="og:url">
+<meta content="https://www.gunungkebun.com/og-image.jpg" property="og:image">
+<meta content="1200" property="og:image:width">
+<meta content="630" property="og:image:height">
+<meta content="id_ID" property="og:locale">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="#14532d" name="theme-color">
+<link href="apple-touch-icon.png" rel="apple-touch-icon">
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=JetBrains+Mono:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -28,7 +41,7 @@ function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config', 
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip;background:var(--bg)}
-html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(247,246,238,.52) 0%,rgba(239,233,216,.58) 55%,rgba(230,222,201,.7) 100%),radial-gradient(circle at 50% 25%,rgba(255,255,255,.18),transparent 75%),url("https://lh3.googleusercontent.com/aida-public/AB6AXuBV0iySi_P63lrvC5uOOSe_gDqr7o5i3YDXsFsjFdqEwi1OLmoC_35AaMUJvk6ZFtOWOX1AVmrThEPaHlbLELRSk8QuR25MdcHTbPIPbmoGrq3c639ro3zEm4jQFl-XVrwFt34wM-4YJNNTIPbIcezRjkvwC5e7i_WzDZDK_D0kbEFL_lNRk3fWXU7uAvU8BD88jsAkCWxQoWwDKuZK3MToTXvZOa_NUluKqVmyEpuxFYXe53ANg0fZ0iferHizvYQs3g=s0") center top/cover no-repeat}
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(247,246,238,.52) 0%,rgba(239,233,216,.58) 55%,rgba(230,222,201,.7) 100%),radial-gradient(circle at 50% 25%,rgba(255,255,255,.18),transparent 75%),url("bg-sawit.jpg") center top/cover no-repeat}
 body{margin:0;color:var(--ink);background:transparent;font-family:var(--font-sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(900px 520px at 12% -6%, rgba(217,255,61,.24), transparent 60%),radial-gradient(820px 620px at 96% 12%, rgba(20,153,69,.14), transparent 60%),radial-gradient(760px 620px at 50% 108%, rgba(255,92,40,.09), transparent 60%)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;background-image:linear-gradient(rgba(20,32,26,.05) 1px, transparent 1px),linear-gradient(90deg, rgba(20,32,26,.05) 1px, transparent 1px);background-size:46px 46px;mask-image:radial-gradient(920px 520px at 50% 0%, black 28%, transparent 76%)}
@@ -349,7 +362,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
    Pilihan disimpan di localStorage ("gk_theme"); tanpa pilihan,
    mengikuti pengaturan perangkat.
    ========================================================= */
-:root{--gk-foto:url("https://lh3.googleusercontent.com/aida-public/AB6AXuBV0iySi_P63lrvC5uOOSe_gDqr7o5i3YDXsFsjFdqEwi1OLmoC_35AaMUJvk6ZFtOWOX1AVmrThEPaHlbLELRSk8QuR25MdcHTbPIPbmoGrq3c639ro3zEm4jQFl-XVrwFt34wM-4YJNNTIPbIcezRjkvwC5e7i_WzDZDK_D0kbEFL_lNRk3fWXU7uAvU8BD88jsAkCWxQoWwDKuZK3MToTXvZOa_NUluKqVmyEpuxFYXe53ANg0fZ0iferHizvYQs3g=s0");--solid:#0E2117;--on-solid:#FFFEF8;--on-lime:#0E2117;color-scheme:light}
+:root{--gk-foto:url("bg-sawit.jpg");--solid:#0E2117;--on-solid:#FFFEF8;--on-lime:#0E2117;color-scheme:light}
 html[data-theme="dark"]{
 --bg:#0A1810; --bg-2:#13241A; --paper:#132319; --card:#16281D; --card-w:#16281D;
 --ink:#E5ECDD; --forest:#E8F1DC; --forest-2:#1F3D2B; --forest-3:#06120B;
@@ -505,7 +518,8 @@ html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
 
 <div class="grain"></div>
 <div aria-label="Informasi pembaruan harga" class="ticker">
-<div class="ticker-track" id="tickerTrack"><div class="ticker-group"><span class=""><span class="dot"></span><b>HARGA TERTINGGI TBS Swadaya</b></span><span class="sep">/</span><span class="">Data per kecamatan • Update di hari kerja</span><span class="sep">/</span><span class="">Aceh: <b>Rp 3.108/kg</b></span><span class="sep">/</span><span class="">Riau: <b>Rp 3.631/kg</b></span><span class="sep">/</span><span class="">Sumatera Utara: <b>Rp 3.653/kg</b></span><span class="sep">/</span><span class="">Sumatera Barat: <b>Rp 3.645/kg</b></span><span class="sep">/</span><span class="">Jambi: <b>Rp 3.556/kg</b></span><span class="sep">/</span><span class="">Bengkulu: <b>Rp 3.155/kg</b></span><span class="sep">/</span><span class="">Lampung: <b>Rp 3.181/kg</b></span><span class="sep">/</span><span class="">Kepulauan Bangka Belitung: <b>Rp 3.480/kg</b></span><span class="sep">/</span><span class="">Kalimantan Barat: <b>Rp 3.302/kg</b></span><span class="sep">/</span><span class="">Kalimantan Tengah: <b>Rp 3.480/kg</b></span><span class="sep">/</span><span class="">Kalimantan Timur: <b>Rp 3.100/kg</b></span><span class="sep">/</span><span class="">Kalimantan Selatan: <b>Rp 3.244/kg</b></span><span class="sep">/</span><span class="">Kalimantan Utara: <b>Rp 2.979/kg</b></span><span class="sep">/</span><span class="">Sulawesi Barat: <b>Rp 3.014/kg</b></span><span class="sep">/</span><span class="">Sulawesi Tengah: <b>Rp 3.109/kg</b></span><span class="sep">/</span><span class="">Sulawesi Selatan: <b>Rp 2.930/kg</b></span><span class="sep">/</span><span class="">Sulawesi Tenggara: <b>Rp 2.864/kg</b></span><span class="sep">/</span><span class="">Gorontalo: <b>Rp 2.946/kg</b></span><span class="sep">/</span><span class="">Papua Barat: <b>Rp 2.980/kg</b></span><span class="sep">/</span></div><div class="ticker-group" aria-hidden="true"><span class=""><span class="dot"></span><b>HARGA TERTINGGI TBS Swadaya</b></span><span class="sep">/</span><span class="">Data per kecamatan • Update di hari kerja</span><span class="sep">/</span><span class="">Aceh: <b>Rp 3.108/kg</b></span><span class="sep">/</span><span class="">Riau: <b>Rp 3.631/kg</b></span><span class="sep">/</span><span class="">Sumatera Utara: <b>Rp 3.653/kg</b></span><span class="sep">/</span><span class="">Sumatera Barat: <b>Rp 3.645/kg</b></span><span class="sep">/</span><span class="">Jambi: <b>Rp 3.556/kg</b></span><span class="sep">/</span><span class="">Bengkulu: <b>Rp 3.155/kg</b></span><span class="sep">/</span><span class="">Lampung: <b>Rp 3.181/kg</b></span><span class="sep">/</span><span class="">Kepulauan Bangka Belitung: <b>Rp 3.480/kg</b></span><span class="sep">/</span><span class="">Kalimantan Barat: <b>Rp 3.302/kg</b></span><span class="sep">/</span><span class="">Kalimantan Tengah: <b>Rp 3.480/kg</b></span><span class="sep">/</span><span class="">Kalimantan Timur: <b>Rp 3.100/kg</b></span><span class="sep">/</span><span class="">Kalimantan Selatan: <b>Rp 3.244/kg</b></span><span class="sep">/</span><span class="">Kalimantan Utara: <b>Rp 2.979/kg</b></span><span class="sep">/</span><span class="">Sulawesi Barat: <b>Rp 3.014/kg</b></span><span class="sep">/</span><span class="">Sulawesi Tengah: <b>Rp 3.109/kg</b></span><span class="sep">/</span><span class="">Sulawesi Selatan: <b>Rp 2.930/kg</b></span><span class="sep">/</span><span class="">Sulawesi Tenggara: <b>Rp 2.864/kg</b></span><span class="sep">/</span><span class="">Gorontalo: <b>Rp 2.946/kg</b></span><span class="sep">/</span><span class="">Papua Barat: <b>Rp 2.980/kg</b></span><span class="sep">/</span></div></div>
+<div class="ticker-track" id="tickerTrack"><div class="ticker-group"><span><span class="dot"></span><b>HARGA TBS RESMI PER PROVINSI</b></span><span class="sep">/</span><span>Penetapan Dinas Perkebunan • Umur 10–20 tahun</span><span class="sep">/</span></div><div class="ticker-group" aria-hidden="true"><span><span class="dot"></span><b>HARGA TBS RESMI PER PROVINSI</b></span><span class="sep">/</span><span>Penetapan Dinas Perkebunan • Umur 10–20 tahun</span><span class="sep">/</span></div></div>
+
 </div>
 <header class="" id="siteHeader">
 <div class="scroll-progress" id="scrollProgress" style="width: 0%;"></div>
@@ -529,7 +543,7 @@ html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
   Data jelas, mudah dibaca, untuk keputusan panen yang lebih tepat.</p>
 </div>
 <div class="hero-stamp-wrap reveal visible">
-<div class="hero-img-card"><style>.hero-img-card::after { display: none !important; content: none !important; }</style><img alt="Kebun sawit" src="tandan2.jpeg"><span class="">TBS • Mestong<br>Muaro Jambi</span></div><div class="hero-img-card img-2" style="top: 64px; right: -14px; transform: rotate(-3deg); z-index: 3;"><img alt="Tandan Buah Segar" src="tandan.jpg"><span class="">TBS • Sungkai<br>Lampung Utara</span></div>
+<div class="hero-img-card"><style>.hero-img-card::after { display: none !important; content: none !important; }</style><img alt="Kebun sawit" src="tandan2.jpeg" loading="lazy" decoding="async"><span class="">TBS • Mestong<br>Muaro Jambi</span></div><div class="hero-img-card img-2" style="top: 64px; right: -14px; transform: rotate(-3deg); z-index: 3;"><img alt="Tandan Buah Segar" src="tandan.jpg" loading="lazy" decoding="async"><span class="">TBS • Sungkai<br>Lampung Utara</span></div>
 <div class="stamp-shift">
 <div class="stamp-float">HARGA RATA-RATA</div>
 <aside aria-label="Ringkasan harga rata-rata" class="hero-stamp" id="heroStamp" style="transform: rotate(1.2deg);">
@@ -727,7 +741,7 @@ html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
 <div class="footer-inner">
 <div>
 <a class="logo" href="#">
-<img alt="Logo GunungKebun" class="logo-mark-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUK36415VxvKq0IBz1w0XvjWIlshWucUwWXVGZ6orgRdNMUuknl37B7X-yqxLnCZMI6aBeD-v3Cas-HkQXXMftUCRqcXDoB4v_GKSPDM5NaQMHyjK_iquZauKex82UHE1qnWof18OAuFLLSOiv_08fQQ18Xnur9cz9LsLXmA-pLfLZG6HUQVuKzCn6esuoUG7v0_xYixlTa_mQxPLuzVO1QSEaODnSOJ6msUalKd68G8qVMjC_Aae3V9vyEUcSjkRhqw">
+<img alt="Logo GunungKebun" class="logo-mark-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" src="logoNEWgngkebun.png">
 <span class="logo-mark" style="display:none;">◈</span>
   GUNUNG<em style="color:#a5c331">KEBUN</em>
 </a>
@@ -775,9 +789,6 @@ const trendValue=document.getElementById('trendValue');
 const trendNote=document.getElementById('trendNote');
 const siteHeader=document.getElementById('siteHeader');
 
-const TICKER_PROVINCES=["Aceh","Riau","Sumatera Utara","Sumatera Barat","Jambi","Bengkulu","Lampung","Kepulauan Bangka Belitung","Kalimantan Barat","Kalimantan Tengah","Kalimantan Timur","Kalimantan Selatan","Kalimantan Utara",
-                          "Sulawesi Barat","Sulawesi Tengah","Sulawesi Selatan","Sulawesi Tenggara","Gorontalo","Papua Barat"
-];
 
 function hitungTertinggiProvinsi(prov){
   if(!hargaTBS[prov])return null;
@@ -788,17 +799,22 @@ function hitungTertinggiProvinsi(prov){
   return max > 0 ? max : null;
 }
 
-function renderTicker(){
+function renderTicker(daftar){
+  /* Ticker: harga TBS resmi (plasma/mitra, umur 10-20 tahun) per provinsi dari harga-resmi-data.js */
   const track=document.getElementById('tickerTrack');
-  if(!track)return;
-  const items=TICKER_PROVINCES.map(p=>{
-    const max=hitungTertinggiProvinsi(p);
-    if(max==null)return null;
-    return "<span>"+p+": <b>"+fmt(max)+"/kg</b></span><span class=\"sep\">/</span>";
-  }).filter(Boolean);
-  if(!items.length)return;
-  const head="<span><span class=\"dot\"></span><b>HARGA TERTINGGI TBS Swadaya</b></span><span class=\"sep\">/</span>"+
-             "<span>Data per kecamatan • Update di hari kerja</span><span class=\"sep\">/</span>";
+  const sumber=daftar||(typeof HARGA_RESMI!=="undefined"?HARGA_RESMI:null);
+  if(!track||!sumber)return;
+  const per={};
+  sumber.forEach(r=>{
+    if(!r||!r.harga||String(r.jenis).toLowerCase()==="swadaya")return;
+    if(!per[r.provinsi]||r.harga>per[r.provinsi].harga)per[r.provinsi]=r;
+  });
+  const list=Object.values(per).sort((a,b)=>b.harga-a.harga);
+  if(!list.length)return;
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const items=list.map(r=>"<span>"+esc(r.provinsi)+": <b>"+fmt(r.harga)+"/kg</b></span><span class=\"sep\">/</span>");
+  const head="<span><span class=\"dot\"></span><b>HARGA TBS RESMI PER PROVINSI</b></span><span class=\"sep\">/</span>"+
+             "<span>Penetapan Dinas Perkebunan • Umur 10–20 tahun</span><span class=\"sep\">/</span>";
   const group=head+items.join("");
   track.innerHTML=
     "<div class=\"ticker-group\">"+group+"</div>"+
@@ -1143,7 +1159,7 @@ function startStampCarousel(){
   muatDataHarga().then(()=>{
     updateStampAverage();
     startStampCarousel();
-    renderTicker();
+    if(typeof gkRenderPasar!=="function")renderTicker();
     boardUpdated.textContent=(statusDataHarga==="gagal")?"DATA GAGAL DIMUAT":"DATA TERBARU";
   });
 })();
@@ -1166,6 +1182,7 @@ wrap.addEventListener('mouseleave',()=>{stamp.style.transform='rotate(1.2deg)';}
 
 
 
+<script src="data-sheet.js"></script>
 <script>
 (function(){
   const URL_API_TREN = "https://script.google.com/macros/s/AKfycby7Neph2HMxlhaapyN42YR1pvqowOJ2zbQYBgPSgyM0ClF48KDniDRdolvHHeLP2U80/exec";
@@ -1239,7 +1256,7 @@ wrap.addEventListener('mouseleave',()=>{stamp.style.transform='rotate(1.2deg)';}
   }
   function keepAlive(){ setInterval(animateDraw, 5000); }
   function loadReal(){
-    return fetch(URL_API_TREN+"?sheet=tren").then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{
+    return (typeof gkTabLama==="function"?gkTabLama(URL_API_TREN,["tren","Tren"]):fetch(URL_API_TREN+"?sheet=tren").then(r=>{ if(!r.ok) throw 0; return r.json(); })).then(j=>{
       if(!j || j.error || !Array.isArray(j.rows)) throw 0;
       let pts=parseTren(j.rows);
       const dated=pts.filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(p.t));
@@ -1263,7 +1280,8 @@ wrap.addEventListener('mouseleave',()=>{stamp.style.transform='rotate(1.2deg)';}
 <script src="berita-data.js"></script>
 <script>
 /* Ringkasan pasar beranda: kartu Harga TBS Daerah, Acuan CPO, Pilihan Redaksi, Jelajahi Topik */
-(function(){
+let GK_R=(typeof HARGA_RESMI_RIWAYAT!=="undefined"?HARGA_RESMI_RIWAYAT:(typeof HARGA_RESMI!=="undefined"?HARGA_RESMI:[])),GK_C=(typeof CPO_HARIAN!=="undefined"?CPO_HARIAN:[]),GK_B=(typeof BERITA!=="undefined"?BERITA:[]);
+function gkRenderPasar(){
   const g=id=>document.getElementById(id);
   const BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
   const tgl=iso=>{const d=new Date(String(iso||"")+"T00:00:00");return isNaN(d)?"":d.getDate()+" "+BLN[d.getMonth()]+" "+d.getFullYear();};
@@ -1271,9 +1289,10 @@ wrap.addEventListener('mouseleave',()=>{stamp.style.transform='rotate(1.2deg)';}
   const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const KODE={"Aceh":"ACH","Sumatera Utara":"SMU","Sumatera Barat":"SMB","Riau":"RIU","Kepulauan Riau":"KPR","Jambi":"JMB","Sumatera Selatan":"SMS","Bengkulu":"BKL","Lampung":"LPG","Bangka Belitung":"BBL","Banten":"BTN","Jawa Barat":"JBR","Kalimantan Barat":"KBR","Kalimantan Tengah":"KTG","Kalimantan Selatan":"KSL","Kalimantan Timur":"KTM","Kalimantan Utara":"KTR","Sulawesi Barat":"SLB","Sulawesi Tengah":"SLT","Sulawesi Selatan":"SLS","Sulawesi Tenggara":"SLG","Gorontalo":"GTO","Papua":"PAP","Papua Barat":"PPB"};
 
+  try{renderTicker(typeof gkTerbaru==="function"?gkTerbaru(GK_R):null);}catch(e){console.error("Ticker:",e);}
   /* 1. Harga TBS Daerah: harga resmi/plasma saja, satu baris per provinsi */
   try{
-    const data=(typeof HARGA_RESMI!=="undefined"?HARGA_RESMI:[]).filter(r=>r&&r.harga&&String(r.jenis).toLowerCase()!=="swadaya");
+    const data=(typeof gkTerbaru==="function"?gkTerbaru(GK_R):GK_R).filter(r=>r&&r.harga&&String(r.jenis).toLowerCase()!=="swadaya");
     const per={};data.forEach(r=>{if(!per[r.provinsi]||r.harga>per[r.provinsi].harga)per[r.provinsi]=r;});
     const list=Object.values(per).sort((a,b)=>b.harga-a.harga);
     g('tbsDaerahList').innerHTML=list.slice(0,5).map(r=>{
@@ -1294,7 +1313,7 @@ wrap.addEventListener('mouseleave',()=>{stamp.style.transform='rotate(1.2deg)';}
 
   /* 2. Acuan pasar CPO */
   try{
-    const cpo=(typeof CPO_HARIAN!=="undefined"?CPO_HARIAN:[]).slice().sort((a,b)=>a.tanggal<b.tanggal?-1:1);
+    const cpo=GK_C.slice().sort((a,b)=>a.tanggal<b.tanggal?-1:1);
     const k=cpo.filter(r=>r.kpbn);
     if(k.length){
       const last=k[k.length-1],prev=k[k.length-2];
@@ -1315,7 +1334,7 @@ wrap.addEventListener('mouseleave',()=>{stamp.style.transform='rotate(1.2deg)';}
 
   /* 3. Pilihan redaksi + 4. Jelajahi topik (dari berita-data.js) */
   try{
-    const b=(typeof BERITA!=="undefined"?BERITA:[]).filter(x=>x&&x.judul&&x.url).slice().sort((a,c)=>a.tanggal<c.tanggal?1:a.tanggal>c.tanggal?-1:0);
+    const b=GK_B.filter(x=>x&&x.judul&&x.url).slice().sort((a,c)=>a.tanggal<c.tanggal?1:a.tanggal>c.tanggal?-1:0);
     const aman=u=>/^https?:\/\//i.test(u)?u:"#";
     const fotoB=(x,esc)=>{const ok=/^https?:\/\//i.test(String(x.foto||""));return '<span class="foto-b'+(ok?'':' kosong')+'"><i>'+esc(x.kategori||"Berita")+'</i>'+(ok?'<img src="'+esc(x.foto)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'kosong\');this.remove()">':'')+'</span>';};
     const fotoK=(x,esc)=>'<span class="foto-kredit">Foto · <b>'+esc(x.sumber||"")+'</b></span>';
@@ -1329,6 +1348,12 @@ wrap.addEventListener('mouseleave',()=>{stamp.style.transform='rotate(1.2deg)';}
       {nama:"Industri & Riset",ico:"R&D",ket:"Produksi, teknologi, riset"}];
     g('topikGrid').innerHTML=TOPIK.map(t=>{const n=b.filter(x=>x.kategori===t.nama).length;return '<a class="topik-item" href="berita.html#kat='+encodeURIComponent(t.nama)+'"><i>'+esc(t.ico)+'</i><div><b>'+esc(t.nama)+'</b><span>'+esc(t.ket)+' · '+n+' berita</span></div></a>';}).join('');
   }catch(e){console.error("Kartu berita:",e);}
-})();
+}
+gkRenderPasar();
+if(typeof gkDariSheet==="function"){
+  gkDariSheet("resmi",GK_R).then(d=>{GK_R=d;gkRenderPasar();}).catch(()=>{});
+  gkDariSheet("cpo_global",GK_C).then(d=>{GK_C=d;gkRenderPasar();}).catch(()=>{});
+  gkDariSheet("berita",GK_B).then(d=>{GK_B=d;gkRenderPasar();}).catch(()=>{});
+}
 </script>
 </body></html>

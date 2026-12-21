@@ -293,7 +293,7 @@ window.GK_EN={
 "Sumbangan inti":"Kernel contribution",
 "Jika CPO naik Rp100/kg":"If CPO rises Rp100/kg",
 "Rumus tabel rendemen 2021 tanpa koreksi":"2021 yield-table formula without correction",
-"Angka awal diisi dengan harga CPO, harga inti, dan indeks K penetapan Jambi 4–10 Des 2026, yang harga resminya Rp3.465,63/kg. Sepanjang 2026 harga resmi Jambi sekitar 2,55% di atas hasil rumus dengan tabel rendemen 2021, jadi hasil di atas sudah ditambah koreksi itu. Ini perkiraan harga di pabrik untuk petani mitra. Harga di pengepul biasanya lebih rendah karena ada margin dan ongkos angkut.":"The starting values use the CPO price, kernel price and K index from Jambi's 4–10 Dec 2026 pricing, whose official price was Rp3,465.63/kg. Throughout 2026 Jambi's official price ran about 2.55% above the formula with the 2021 yield table, so the result above includes that correction. This is an estimated mill-gate price for partner farmers. Collector prices are usually lower because of margins and transport costs.",
+"Angka awal diisi dengan harga CPO, harga inti, dan indeks K penetapan Jambi 18–24 Des 2026, yang harga resminya Rp3.587,41/kg. Sepanjang 2026 harga resmi Jambi sekitar 2,55% di atas hasil rumus dengan tabel rendemen 2021, jadi hasil di atas sudah ditambah koreksi itu. Ini perkiraan harga di pabrik untuk petani mitra. Harga di pengepul biasanya lebih rendah karena ada margin dan ongkos angkut.":"The starting values use the CPO price, kernel price and K index from Jambi's 18–24 Dec 2026 pricing, whose official price was Rp3,587.41/kg. Throughout 2026 Jambi's official price ran about 2.55% above the formula with the 2021 yield table, so the result above includes that correction. This is an estimated mill-gate price for partner farmers. Collector prices are usually lower because of margins and transport costs.",
 "Dari riset":"From research",
 "Apa kata penelitian tentang meramal harga sawit":"What research says about forecasting palm oil prices",
 "Ringkasan dari studi literatur atas 19 penelitian nasional dan internasional tahun 2023 sampai 2026 tentang prediksi harga minyak sawit dan komoditas pertanian, serta pengaruh harga CPO pada harga TBS.":"A summary of a literature study of 19 national and international studies from 2023 to 2026 on forecasting palm oil and agricultural commodity prices, and on how CPO prices affect FFB prices.",
@@ -720,3 +720,39 @@ Object.assign(window.GK_EN,{
 "Upah dan angkut lebih besar dari hasil kotor. Cek lagi angka upahnya.":"Wages and transport exceed gross income. Please check the wage amount.",
 "Upah dan angkut diisi per kg TBS, biasanya Rp 100 sampai Rp 500":"Wages and transport are per kg of FFB, usually Rp 100 to Rp 500"
 });
+
+/* ---------- pembaruan 21 Des 2026: ticker, riwayat harga, halaman 404, data sheet ---------- */
+Object.assign(window.GK_EN,{
+"HARGA TBS RESMI PER PROVINSI":"OFFICIAL FFB PRICES BY PROVINCE",
+"Penetapan Dinas Perkebunan • Umur 10–20 tahun":"Set by provincial plantation offices • Trees aged 10–20 years",
+"Riwayat harga per provinsi":"Price history by province",
+"RUPIAH PER KG · UMUR 10–20 TAHUN · SETIAP PERIODE PENETAPAN":"RUPIAH PER KG · TREES AGED 10–20 YEARS · EVERY PRICING PERIOD",
+"Provinsi":"Province",
+"Pilih provinsi untuk riwayat harga":"Choose a province for its price history",
+"Titik pada grafik adalah harga tiap periode penetapan yang tercatat di GunungKebun. Riwayat Riau diambil dari data mingguan halaman Tren Pasar. Provinsi lain makin panjang riwayatnya setiap kali periode baru ditambahkan.":"Each point on the chart is the price for one pricing period recorded on GunungKebun. Riau's history comes from the weekly data on the Market Trends page. Other provinces build a longer history each time a new period is added.",
+"Periode terakhir":"Latest period",
+"Harga terakhir":"Latest price",
+"Tertinggi":"Highest",
+"Terendah":"Lowest",
+"Belum ada data":"No data yet",
+"Halaman yang Anda cari tidak ada di GunungKebun.":"The page you are looking for does not exist on GunungKebun.",
+"HALAMAN":"PAGE",
+"TIDAK DITEMUKAN":"NOT FOUND",
+"Alamat yang Anda buka tidak ada atau sudah dipindah. Silakan pilih halaman di bawah ini.":"The address you opened does not exist or has moved. Please choose a page below.",
+"Halaman yang sering dibuka":"Popular pages",
+"Semua informasi harga sawit GunungKebun ada di sini":"All of GunungKebun's palm price information is here",
+"BERANDA":"HOME",
+"HARGA TBS RESMI":"OFFICIAL FFB PRICES",
+"HARGA CPO":"CPO PRICES",
+"KALKULATOR":"CALCULATOR",
+"BERITA":"NEWS",
+"KONTAK":"CONTACT",
+"Studi Literatur Random Forest dan Support Vector Regression untuk Prediksi Harga TBS Kelapa Sawit":"Literature Study of Random Forest and Support Vector Regression for Oil Palm FFB Price Prediction"
+});
+if(window.GK_EN_RULES&&window.GK_EN_RULES.push){
+  window.GK_EN_RULES.push(
+    [/\((\d+) periode\)$/,'($1 periods)'],
+    [/^Sejak (.+)$/,'Since $1'],
+    [/^Baru ada satu periode tercatat untuk provinsi ini: (.+), (Rp [\d.,]+)\/kg\. Grafik muncul setelah periode berikutnya ditambahkan\.$/,'Only one period is recorded for this province so far: $1, $2/kg. The chart appears once the next period is added.']
+  );
+}
