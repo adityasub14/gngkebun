@@ -1,8 +1,3 @@
-/* =========================================================
-   GunungKebun - tombol mode gelap / terang
-   Kalimat pendek di <head> sudah memasang data-theme sebelum
-   halaman tampil (anti kedip). Berkas ini menambah tombolnya.
-   ========================================================= */
 (function(){
   'use strict';
   var KEY='gk_theme', root=document.documentElement;

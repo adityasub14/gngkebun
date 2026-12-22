@@ -1,9 +1,3 @@
-/* =========================================================
-   HARGA CPO HARIAN (dipakai cpo.html dan widget "Acuan Pasar CPO"
-   di index.html). Tambah baris baru di paling bawah.
-   tanggal YYYY-MM-DD, kpbn Rp/kg, kpbn_status deal|WD|tawaran,
-   kpbn_lokasi, fcpo RM/ton, rotterdam US$/ton, sumber, sumber_fcpo
-   ========================================================= */
 const PO="https://palmoilmagazine.com/cpo-price/";
 const CPO_HARIAN=[
  {tanggal:"2026-11-19",kpbn:14100,kpbn_status:"tawaran",kpbn_lokasi:"Belawan",fcpo:null,rotterdam:1520,sumber:PO+"2026/11/20/kpbn-inacom-cpo-price-falls-idr-90-to-idr-14100-kg-on-thursday-nov-19-rotterdam-market-also-weakens/",sumber_fcpo:""},

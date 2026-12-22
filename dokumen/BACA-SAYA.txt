@@ -1,7 +1,0 @@
-Folder ini tempat menyimpan dokumen harga TBS resmi yang bisa diunduh pengunjung.
-
-1. Buat subfolder per provinsi, misalnya: dokumen/jambi/, dokumen/riau/, dokumen/sumatera-barat/
-2. Simpan file di sana (PDF, JPG, PNG, XLSX, DOCX). Pakai nama tanpa spasi,
-   contoh: penetapan-tbs-jambi-4-10-des-2026.pdf
-3. Daftarkan file itu di dokumen-harga.js (lihat petunjuk di bagian atas file tersebut).
-4. Unggah folder dokumen/ dan dokumen-harga.js ke hosting bersama halaman lainnya.

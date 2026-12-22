@@ -209,7 +209,6 @@ td a{color:var(--green-deep);font:600 11px var(--font-mono)}
 @media (max-width:560px){.steps,.form-grid{grid-template-columns:1fr}.result-big{font-size:28px}}
 </style>
 <style id="ringkas-lega">
-/* 2026-12-15: kartu lebih ringkas, teks penjelasan lebih lega */
 .stat-row{gap:14px;margin-bottom:22px}
 .stat{padding:14px 16px;border-radius:14px}
 .stat-value{font-size:22px;margin:8px 0 6px}
@@ -242,7 +241,6 @@ td a{color:var(--green-deep);font:600 11px var(--font-mono)}
 @media (max-width:560px){.result-big{font-size:26px}.stat-value{font-size:20px}}
 </style>
 <style id="tanpa-badge">
-/* 2026-12-15: pemilik tidak mau tampilan badge, semua label jadi teks biasa */
 .ticker .up,.hero-badges span,.stamp-float,.stamp-top span:last-child,.stamp-change,.stamp-price small:first-child,.wilayah-pills span,.section-header p strong,.board-location-text small em,.updated,.rise,.neutral,.step-index,.pc-badge,.pc-code,.chip,.topik-item i,
 .chg,.stat.dark .chg,.live-badge,.status,.tag-jenis,.tag-rekap,.tag-kat,.missing span,.pks-cap,.lang,.result-big small,.info-card span[style*="width: 22px"]{background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;outline:0!important}
 .stamp-float{color:var(--forest)!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
@@ -259,7 +257,6 @@ td a{color:var(--green-deep);font:600 11px var(--font-mono)}
 .live-badge .dot,.live-badge::before{display:none}
 </style>
 <style id="font-situs">
-/* Font situs: Manrope (2026-12-17). Penyesuaian agar teks kecil tetap terbaca. */
 body{font-size:16.5px;line-height:1.62;font-variant-numeric:lining-nums;letter-spacing:.005em}
 h1,h2,h3,h4{letter-spacing:-.01em!important;line-height:1.12!important}
 p,li,td,label,input,select,textarea,button{line-height:1.6}
@@ -273,12 +270,6 @@ input,select,textarea,button{font-family:var(--font-sans)}
 <script defer src="lang.js"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
-/* =========================================================
-   GunungKebun - mode gelap / terang
-   Dipakai semua halaman. Tombol dibuat oleh theme.js.
-   Pilihan disimpan di localStorage ("gk_theme"); tanpa pilihan,
-   mengikuti pengaturan perangkat.
-   ========================================================= */
 :root{--gk-foto:url("bg-sawit.jpg");--solid:#0E2117;--on-solid:#FFFEF8;--on-lime:#0E2117;color-scheme:light}
 html[data-theme="dark"]{
 --bg:#0A1810; --bg-2:#13241A; --paper:#132319; --card:#16281D; --card-w:#16281D;
@@ -305,7 +296,6 @@ html[data-theme="dark"] .btn-ghost{border-color:var(--line)}
 html[data-theme="dark"] .menu-btn:hover,html[data-theme="dark"] #navMenuBtn:hover{background:var(--soft)!important}
 html,body,.panel,.stat,.menu-list,.menu-btn,select,input{transition:background-color .25s,color .25s,border-color .25s}
 
-/* tombol tema: ikon polos, tanpa latar / bingkai */
 .theme-switch{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:10px;cursor:pointer;color:var(--forest);opacity:.75;transition:opacity .2s;flex-shrink:0}
 .theme-switch:hover{opacity:1}
 .theme-switch:focus-visible{outline:2px solid var(--lime-deep);outline-offset:2px;border-radius:6px}
@@ -317,7 +307,6 @@ html[data-theme="dark"] .theme-switch .ico-moon{display:none}
 html[data-theme="dark"]{--hdr:rgba(9,22,15,.86);--hdr-2:rgba(9,22,15,.95);--glass:rgba(19,35,25,.72);--text-2:#C3CEBB;--text-3:#A3B19C}
 html[data-theme="dark"] header{border-bottom-color:rgba(255,255,255,.08)}
 
-/* ---- kerapian layar HP: header muat dalam satu baris ---- */
 @media(max-width:430px){
   .nav{gap:8px!important;padding-left:14px!important;padding-right:14px!important}
   .logo{gap:7px!important;font-size:15.5px!important;min-width:0;flex-shrink:1!important}
@@ -331,7 +320,6 @@ html[data-theme="dark"] h2 span{background:linear-gradient(transparent 62%, rgba
 html[data-theme="dark"] .board-top{background:linear-gradient(180deg,#1A3122,#14271B)}
 @media(max-width:1240px){.hero-orb.o1{right:0!important;width:300px!important;height:300px!important}.hero-orb.o2{left:0!important}}
 
-/* ---- tabel di HP: kolom pertama tetap terlihat saat digeser, angka tidak patah ---- */
 @media(max-width:600px){
   .table-wrap{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .table-wrap th,.table-wrap td{padding:10px 9px}
@@ -341,8 +329,6 @@ html[data-theme="dark"] .board-top{background:linear-gradient(180deg,#1A3122,#14
 }
 .table-wrap td.num{white-space:nowrap}
 
-/* ---- keterbacaan teks (2026-12-15 malam) ---- */
-/* lapisan krem di atas foto sawit dibuat lebih rapat agar teks di atas foto jelas */
 html:not([data-theme="dark"])::before{background:linear-gradient(rgba(247,246,238,.66) 0%,rgba(239,233,216,.72) 55%,rgba(230,222,201,.8) 100%),radial-gradient(circle at 50% 25%,rgba(255,255,255,.22),transparent 75%),var(--gk-foto) center top/cover no-repeat!important}
 @media(max-width:1024px){html:not([data-theme="dark"])::before{background:linear-gradient(rgba(247,246,238,.6) 0%,rgba(239,233,216,.66) 55%,rgba(230,222,201,.76) 100%),radial-gradient(circle at 50% 25%,rgba(255,255,255,.16),transparent 75%),var(--gk-foto) center top/cover no-repeat!important}}
 html[data-theme="dark"]::before{background:linear-gradient(rgba(6,16,10,.84) 0%,rgba(8,20,13,.88) 55%,rgba(5,13,8,.92) 100%),var(--gk-foto) center top/cover no-repeat!important}
@@ -360,10 +346,8 @@ html[data-theme="dark"] .tag-rekap,html[data-theme="dark"] .tag-kat.k-cpo{color:
 html[data-theme="dark"] .tag-kat.k-kebijakan{color:#8CC2F2!important;background:transparent!important}
 html[data-theme="dark"] .tag-kat.k-riset{color:#C5A8F0!important;background:transparent!important}
 html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
-/* label kecil yang sebelumnya dibuat samar (opacity .6–.75) dibuat lebih tegas */
 .stat-sub,.stat-label,.card-label,.dark-label,.dark-card p,.info-card p,.stamp-top,.stamp-spark div,.stamp-price small,.stat-value small,.trend-value small,.board-footer span,.result-big small,.copyright span:last-child{opacity:.95!important}
 @media(max-width:600px){.stamp-spark div,.board-footer span,.hero-img-card span{font-size:9.5px!important}.hero-img-card::after{font-size:8.5px!important}}
-/* tombol melayang "Setor Harga": lime solid + teks gelap agar menonjol di atas kartu hijau */
 .report-fab{background:var(--lime)!important;color:#0E2117!important;border:1px solid var(--lime-deep)!important;box-shadow:0 10px 26px -8px rgba(0,0,0,.45)!important}
 .report-fab:hover{background:#C6F000!important}
 .report-fab .fab-ico{background:#0E2117!important;color:var(--lime)!important}
@@ -372,11 +356,6 @@ html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
 
 </style>
 <script id="gk-tema-js">
-/* =========================================================
-   GunungKebun - tombol mode gelap / terang
-   Kalimat pendek di <head> sudah memasang data-theme sebelum
-   halaman tampil (anti kedip). Berkas ini menambah tombolnya.
-   ========================================================= */
 (function(){
   'use strict';
   var KEY='gk_theme', root=document.documentElement;
@@ -567,20 +546,13 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 <script src="cpo-data.js"></script>
 <script src="data-sheet.js"></script>
 <script>
-/* Data bawaan dari file *-data.js. Bila tab "cpo_global" di Google Sheet berisi baris baru,
-   data-sheet.js menggabungkannya otomatis.
-   Kolom tab cpo_global: tanggal (YYYY-MM-DD), kpbn, kpbn_status, kpbn_lokasi, fcpo, rotterdam, sumber, sumber_fcpo. */
 const DATA_BAWAAN=typeof CPO_HARIAN!=="undefined"?CPO_HARIAN:[];
-/* Pergub Jambi 36/2021 Lampiran II, tanaman tenera */
 const RENDEMEN=[
  ["3 tahun",17.58,3.48],["4 tahun",18.26,4.37],["5 tahun",19.14,4.52],["6 tahun",19.97,4.67],["7 tahun",20.48,4.78],
  ["8 tahun",20.87,4.94],["9 tahun",21.31,5.00],["10–20 tahun",21.85,5.31],["21 tahun",21.52,5.30],["22 tahun",21.19,5.28],
  ["23 tahun",21.09,5.23],["24 tahun",20.64,5.23],["25 tahun",19.99,5.22]
 ];
-/* Masukan awal = penetapan Jambi 18–24 Des 2026 (harga resmi umur 10–20 th Rp3.587,41) */
 const CPO_AWAL=14252.75,HARGA_INTI_AWAL=12408.93,K_AWAL=92.79;
-/* Penetapan Jambi 2026 rata-rata 2,55% di atas rumus tabel rendemen 2021
-   (Agu 2026: 3.866,47 vs 3.770,07; Des 2026: 3.465,63 vs 3.380,06) */
 const KOREKSI_2026=1.0255;
 
 const $=id=>document.getElementById(id);
@@ -676,7 +648,6 @@ function renderTable(){
   }).join('');
 }
 
-/* Simulasi harga TBS, rumus Pergub Jambi 36/2021 */
 function bacaAngka(v){return parseFloat(String(v).replace(/\./g,"").replace(",","."));}
 function hitung(){
   const cpo=bacaAngka($('inCpo').value),pk=bacaAngka($('inPk').value),k=bacaAngka($('inK').value)/100;

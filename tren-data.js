@@ -1,18 +1,3 @@
-/* =========================================================
-   RIWAYAT HARGA TBS MITRA PLASMA RIAU untuk halaman tren.html
-   Dipakai bila data dari Google Sheet (tab Tren) belum masuk.
-   Bila sheet sudah berisi, data sheet yang dipakai dan baris
-   di bawah ini hanya mengisi minggu yang belum ada di sheet.
-
-   Cara menambah minggu baru: salin satu baris, taruh di paling
-   bawah, lalu ganti isinya.
-   tanggal   : hari pertama periode (Rabu), format YYYY-MM-DD
-   periode   : teks periode yang tampil di tabel
-   tbs_10_20 : harga TBS umur 10-20 tahun, Rp/kg
-   tbs_9     : harga TBS umur 9 tahun, Rp/kg
-   cpo       : harga CPO acuan penetapan, Rp/kg
-   sumber    : tautan berita / berita acara penetapan
-   ========================================================= */
 const TREN_RIAU = [
  {tanggal:"2026-06-17",periode:"17–23 Jun 2026",tbs_10_20:3765.20,tbs_9:3785.88,cpo:15243.59,sumber:"https://www.en.infosawit.com/news/17913/riau-plasma-palm-fruit-prices-edge-higher-for-june-17---23-period"},
  {tanggal:"2026-06-24",periode:"24–30 Jun 2026",tbs_10_20:3755.44,tbs_9:3776.16,cpo:15304.99,sumber:"https://www.en.infosawit.com/news/17943/riau-plasma-palm-oil-ffb-prices-edge-lower-for-june-24---30-period"},

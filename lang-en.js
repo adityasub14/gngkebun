@@ -1,12 +1,4 @@
-/* =========================================================
-   GunungKebun - kamus bahasa Inggris (dipakai lang.js)
-   Kunci = teks bahasa Indonesia persis seperti di halaman
-   (spasi berlebih diabaikan). Nilai = terjemahan Inggris.
-   Teks yang belum ada di sini tetap tampil berbahasa Indonesia.
-   Berita: tambahkan judul_en dan ringkasan_en di berita-data.js.
-   ========================================================= */
 window.GK_EN={
-/* ---------- umum: menu, footer, header ---------- */
 "Harga TBS Hari Ini":"Today's FFB Prices",
 "Kalkulator Hasil Panen":"Harvest Calculator",
 "Tren Pasar Sawit":"Palm Market Trends",
@@ -55,7 +47,6 @@ window.GK_EN={
 "Kebun sawit":"Oil palm plantation",
 "Tandan Buah Segar":"Fresh Fruit Bunches",
 
-/* ---------- judul tab & deskripsi ---------- */
 "GunungKebun - Lihat Harga Jual TBS":"GunungKebun - Check FFB Selling Prices",
 "Pantau harga TBS kelapa sawit terbaru hingga level kecamatan di Sumatera.":"Track the latest oil palm FFB prices down to sub-district level in Sumatra.",
 "GunungKebun - Kalkulator Hasil Panen":"GunungKebun - Harvest Calculator",
@@ -73,7 +64,6 @@ window.GK_EN={
 "GunungKebun - Berita Sawit Terbaru":"GunungKebun - Latest Palm Oil News",
 "Ringkasan berita sawit terbaru: harga TBS, pasar CPO, kebijakan, dan kemitraan petani, lengkap dengan tautan ke sumber aslinya":"Latest palm oil news in brief: FFB prices, the CPO market, policy and farmer partnerships, with links to the original sources",
 
-/* ---------- beranda (index) ---------- */
 "HARGA TERTINGGI TBS Swadaya":"HIGHEST INDEPENDENT FFB PRICES",
 "Data per kecamatan • Update di hari kerja":"Data per sub-district • Updated on working days",
 "HARGA RATA-RATA":"AVERAGE PRICE",
@@ -160,7 +150,6 @@ window.GK_EN={
 "Setor Harga":"Submit Price",
 "TBS Terkini":"Latest FFB",
 
-/* ---------- kalkulator ---------- */
 "Pilih wilayah kebun, usia tanaman dan berat panen untuk melihat perkiraan uang yang Anda terima dari penjualan TBS":"Select your plantation area, tree age and harvest weight to see how much you can expect to receive from selling your FFB",
 "Data panen":"Harvest data",
 "Panen dan biaya":"Harvest and costs",
@@ -180,7 +169,6 @@ window.GK_EN={
 "Gagal memuat data harga, coba muat ulang halaman":"Could not load prices, try reloading the page",
 "• angka ini perkiraan, harga di pengepul bisa berbeda":"• this is an estimate, collector prices may differ",
 
-/* ---------- tren ---------- */
 "Diperbarui otomatis setiap minggu dari hasil penetapan harga TBS Dinas Perkebunan Provinsi Riau, acuan harga yang dipakai banyak petani di Sumatera":"Updated automatically every week from the FFB prices set by the Riau Provincial Plantation Office, the benchmark many farmers in Sumatra use",
 "Harga TBS terbaru":"Latest FFB price",
 "Harga CPO terbaru":"Latest CPO price",
@@ -222,7 +210,6 @@ window.GK_EN={
 "Memuat berita":"Loading news",
 "Belum ada berita":"No news yet",
 
-/* ---------- kemitraan ---------- */
 "Lihat daftar pabrik kelapa sawit (PKS) di berbagai wilayah, atau ajak GunungKebun bekerja sama membuka informasi harga TBS untuk petani swadaya di sekitar pabrik Anda":"Browse palm oil mills (PKS) across regions, or partner with GunungKebun to open up FFB price information for independent farmers around your mill",
 "Daftar PKS":"Mill directory",
 "Semua provinsi":"All provinces",
@@ -240,7 +227,6 @@ window.GK_EN={
 "Isi nama Anda":"Enter your name",
 "Isi nama perusahaan atau PKS":"Enter the company or mill name",
 
-/* ---------- bantuan ---------- */
 "Punya pertanyaan soal harga TBS, setor harga, atau kebun sawit Anda, tim GunungKebun siap membantu lewat WhatsApp":"Questions about FFB prices, submitting prices or your oil palm plantation? The GunungKebun team is ready to help on WhatsApp",
 "Kirim pertanyaan":"Send a question",
 "Pilih topik, tulis pertanyaan, lalu pesan dibuka di WhatsApp":"Pick a topic, write your question, and the message opens in WhatsApp",
@@ -254,7 +240,6 @@ window.GK_EN={
 "BUKA WHATSAPP":"OPEN WHATSAPP",
 "Tulis pertanyaan Anda":"Write your question",
 
-/* ---------- cpo ---------- */
 "Pantau harga minyak sawit mentah di tiga pasar acuan, KPBN Inacom, Bursa Malaysia, dan Rotterdam, lalu lihat bagaimana perubahannya sampai ke harga TBS di kebun":"Track crude palm oil prices in three benchmark markets, KPBN Inacom, Bursa Malaysia and Rotterdam, and see how their changes reach the FFB price at the farm",
 "KPBN Inacom · tender CPO":"KPBN Inacom · CPO tender",
 "Bursa Malaysia · FCPO":"Bursa Malaysia · FCPO",
@@ -329,7 +314,6 @@ window.GK_EN={
 "Live":"Live",
 "Grafik":"Chart",
 
-/* ---------- harga resmi ---------- */
 "Harga hasil penetapan tim Dinas Perkebunan tiap provinsi untuk petani mitra dan plasma, tanaman umur 10 sampai 20 tahun, lengkap dengan harga CPO dan indeks K yang dipakai":"Prices set by each province's Plantation Office pricing team for partner and plasma farmers, trees aged 10 to 20 years, with the CPO price and K index used",
 "Harga plasma tertinggi":"Highest plasma price",
 "Harga plasma terendah":"Lowest plasma price",
@@ -386,7 +370,6 @@ window.GK_EN={
 "Penetapan resmi":"Official pricing",
 "Berita media":"Media report",
 
-/* ---------- berita ---------- */
 "Ringkasan berita harga TBS, pasar CPO, kebijakan, dan kemitraan petani dari media sawit tepercaya. Setiap kartu menautkan ke artikel aslinya":"News summaries on FFB prices, the CPO market, policy and farmer partnerships from trusted palm oil media. Every card links to the original article",
 "Jumlah berita":"Number of articles",
 "Terakhir diperbarui":"Last updated",
@@ -403,7 +386,6 @@ window.GK_EN={
 "Terbaru lainnya":"More latest news",
 "Tidak ada berita yang cocok. Coba kata lain atau pilih SEMUA.":"No matching news. Try another word or choose ALL.",
 
-/* ---------- tambahan teks dinamis ---------- */
 "HARGA RESMI DISBUN · ACUAN CPO · BERITA":"OFFICIAL PRICES · CPO BENCHMARKS · NEWS",
 "TBS":"FFB",
 "Terendah":"Lowest",
@@ -428,7 +410,6 @@ window.GK_EN={
 "Global":"Global"
 };
 
-/* Elemen campuran (teks + tebal/tautan): kunci = teks polos elemen, nilai = HTML Inggris */
 window.GK_EN_HTML={
 "PANTAU HARGA JUAL TBS SWADAYA DI SETIAP WILAYAH":'TRACK <span class="highlight">INDEPENDENT FFB</span><br/> SELLING PRICES IN EVERY REGION',
 "PANTAU HARGA JUALTBS SWADAYA DI SETIAP WILAYAH":'TRACK <span class="highlight">INDEPENDENT FFB</span><br/> SELLING PRICES IN EVERY REGION',
@@ -473,7 +454,6 @@ window.GK_EN_HTML={
 "Terendah - · tertinggi -":'Lowest <b id="heatMin">-</b> · highest <b id="heatMax">-</b>'
 };
 
-/* Pola untuk teks dinamis (angka, tanggal). Dijalankan berurutan. */
 (function(){
   var M={Jan:'Jan',Feb:'Feb',Mar:'Mar',Apr:'Apr',Mei:'May',Jun:'Jun',Jul:'Jul',Agu:'Aug',Agt:'Aug',Ags:'Aug',Sep:'Sep',Okt:'Oct',Nov:'Nov',Des:'Dec',
          JAN:'JAN',FEB:'FEB',MAR:'MAR',APR:'APR',MEI:'MAY',JUN:'JUN',JUL:'JUL',AGU:'AUG',AGT:'AUG',SEP:'SEP',OKT:'OCT',NOV:'NOV',DES:'DEC'};
@@ -542,7 +522,6 @@ window.GK_EN_HTML={
   ];
 })();
 
-/* ---------- kalkulator sawit: perkiraan dari kebun (2026-12-16) ---------- */
 Object.assign(window.GK_EN,{
 "GunungKebun - Kalkulator Hasil Panen Sawit":"GunungKebun - Oil Palm Harvest Calculator",
 "Kalkulator Hasil Panen Sawit":"Oil Palm Harvest Calculator",
@@ -616,7 +595,6 @@ Object.assign(window.GK_EN,{
 "Isi luas kebun dalam hektare":"Enter the plantation size in hectares",
 "Isi produktivitas kebun":"Enter the plantation yield",
 "Isi harga TBS per kg":"Enter the FFB price per kg",
-/* ---------- profil.html (2026-12-16) ---------- */
 "Profil":"Profile",
 "Kerja Tim":"Teamwork",
 "© Dokumentasi pribadi":"© Personal archive",
@@ -678,7 +656,6 @@ Object.assign(window.GK_EN,{
 "Foto 5":"Photo 5"
 });
 
-/* ---------- kalkulator disederhanakan (2026-12-20) ---------- */
 Object.assign(window.GK_EN,{
 "Hitung hasil panen sawit dengan harga TBS resmi provinsi.":"Calculate your oil palm harvest income with the official provincial FFB price.",
 "Data kebun":"Plantation data",
@@ -721,7 +698,6 @@ Object.assign(window.GK_EN,{
 "Upah dan angkut diisi per kg TBS, biasanya Rp 100 sampai Rp 500":"Wages and transport are per kg of FFB, usually Rp 100 to Rp 500"
 });
 
-/* ---------- pembaruan 21 Des 2026: ticker, riwayat harga, halaman 404, data sheet ---------- */
 Object.assign(window.GK_EN,{
 "HARGA TBS RESMI PER PROVINSI":"OFFICIAL FFB PRICES BY PROVINCE",
 "Penetapan Dinas Perkebunan • Umur 10–20 tahun":"Set by provincial plantation offices • Trees aged 10–20 years",

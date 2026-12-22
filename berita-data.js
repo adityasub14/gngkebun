@@ -1,23 +1,3 @@
-/* =========================================================
-   DAFTAR BERITA SAWIT untuk halaman berita.html
-   Cara menambah berita: salin satu blok { ... }, tempel di
-   paling atas daftar, lalu ganti isinya. Urutan tidak wajib,
-   halaman otomatis mengurutkan dari tanggal terbaru.
-
-   judul     : judul artikel asli (boleh dipersingkat)
-   ringkasan : 1-3 kalimat tulisan sendiri, jangan salin artikel
-   tanggal   : tanggal terbit, format YYYY-MM-DD
-   kategori  : "Harga TBS" | "Pasar CPO" | "Kebijakan" | "Petani & Kemitraan" | "Industri & Riset"
-   wilayah   : provinsi / negara (boleh kosong)
-   sumber    : nama media
-   url       : tautan artikel asli
-   bahasa    : "id" atau "en"
-   sorotan   : true untuk dijadikan berita utama (opsional)
-   foto      : alamat foto utama artikel dari situs sumbernya (opsional).
-               Cara cari: buka artikel, klik kanan foto utama, pilih
-               "Salin alamat gambar". Bila kosong atau gagal dimuat,
-               halaman menampilkan bidang polos bergaya GunungKebun.
-   ========================================================= */
 const BERITA = [
  {judul:"APKASINDO rilis harga TBS 22 provinsi periode 14–20 Desember 2026, Sumut tertinggi",ringkasan:"Untuk petani mitra plasma, Sumatera Utara di urutan pertama dengan Rp3.643/kg, disusul Sumatera Barat Rp3.641/kg dan Riau Rp3.604/kg. Rata-rata plasma 22 provinsi Rp3.312/kg, mitra swadaya Rp3.046/kg, dan petani swadaya Rp2.899/kg, dengan rata-rata harga CPO Rp14.161/kg.",tanggal:"2026-12-21",kategori:"Harga TBS",wilayah:"Indonesia",sumber:"Sawit Setara",url:"https://sawitsetara.co/artikel/Harga%20TBS/harga-tbs-sawit-di-22-provinsi-apkasindo-periode-14-20-desember-2026-sumut-tertinggi",bahasa:"id",sorotan:true},
  {judul:"Harga TBS plasma Sumut periode 16–22 Desember 2026 naik jadi Rp3.643,48/kg",ringkasan:"Penetapan Sumatera Utara menaikkan harga TBS umur 10–20 tahun sebesar Rp87,91 menjadi Rp3.643,48 per kg, dan semua kelompok umur ikut naik. Harga CPO acuan Rp14.754,03 per kg, inti sawit Rp13.259,90 per kg, dengan indeks K 91,42%.",tanggal:"2026-12-21",kategori:"Harga TBS",wilayah:"Sumatera Utara",sumber:"InfoSAWIT",url:"https://www.infosawit.com/2026/12/21/harga-tbs-sawit-sumut-periode-16-22-desember-2026-naik-umur-21-tahun-capai-rp3-64791-per-kg/",bahasa:"id"},
@@ -54,12 +34,6 @@ const BERITA = [
  {judul:"Indonesia bangun sistem ketertelusuran sawit jelang aturan deforestasi Uni Eropa",ringkasan:"Pemerintah membangun sistem digital SI ISPO untuk menelusuri sawit bersertifikat dari kebun, petani, pabrik, hingga eksportir. Persiapan ini untuk menghadapi EU Deforestation Regulation (EUDR) yang berlaku 31 Desember, setelah sebelumnya ditunda 12 bulan.",tanggal:"2026-11-12",kategori:"Kebijakan",wilayah:"Uni Eropa",sumber:"The Edge Malaysia",url:"https://theedgemalaysia.com/node/825491",foto:"https://assets.theedgemarkets.com/indonesia%20oil%20palm_land_20260922191339_Bloomberg.jpg",bahasa:"en"}
 ];
 
-/* =========================================================
-   TERJEMAHAN INGGRIS untuk tombol EN (dibaca lang.js).
-   Kunci = judul asli persis seperti di atas.
-   Isi: [judul bahasa Inggris, ringkasan bahasa Inggris].
-   Berita baru tanpa terjemahan tetap tampil berbahasa Indonesia.
-   ========================================================= */
 const BERITA_EN={
 "APKASINDO rilis harga TBS 22 provinsi periode 14–20 Desember 2026, Sumut tertinggi":["APKASINDO releases FFB prices for 22 provinces for 14–20 December 2026, North Sumatra highest", "For plasma partner farmers, North Sumatra ranked first at Rp3,643/kg, followed by West Sumatra at Rp3,641/kg and Riau at Rp3,604/kg. The 22-province plasma average was Rp3,312/kg, independent partners Rp3,046/kg and independent smallholders Rp2,899/kg, with an average CPO price of Rp14,161/kg."],
 "Harga TBS plasma Sumut periode 16–22 Desember 2026 naik jadi Rp3.643,48/kg":["North Sumatra plasma FFB price for 16–22 December 2026 rises to Rp3,643.48/kg", "North Sumatra raised the price for trees aged 10–20 years by Rp87.91 to Rp3,643.48 per kg, and every age group rose. The reference CPO price was Rp14,754.03 per kg and palm kernel Rp13,259.90 per kg, with a K index of 91.42%."],

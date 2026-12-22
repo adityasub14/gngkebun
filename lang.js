@@ -1,10 +1,3 @@
-/* =========================================================
-   GunungKebun - pilihan bahasa ID | EN
-   Dipakai semua halaman. Kamus bahasa Inggris ada di lang-en.js.
-   Pilihan bahasa disimpan di localStorage ("gk_lang") sehingga
-   ikut ke halaman lain. Teks yang tidak ada di kamus tetap
-   tampil dalam bahasa Indonesia.
-   ========================================================= */
 (function(){
   'use strict';
   var KEY='gk_lang', root=document.documentElement;
@@ -17,7 +10,6 @@
 
   function norm(s){ return String(s).replace(/\s+/g,' ').trim(); }
 
-  /* tambahkan terjemahan berita dari berita-data.js (judul_en, ringkasan_en) */
   function addNews(){
     try{
       if(typeof BERITA!=='undefined' && BERITA && BERITA.forEach){

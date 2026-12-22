@@ -1,16 +1,3 @@
-/* =========================================================
-   HARGA TBS RESMI PER PROVINSI (dipakai harga-resmi.html dan
-   kartu "Harga TBS Daerah" di index.html)
-   Satu baris = satu penetapan Dinas Perkebunan, TBS umur 10-20 th
-   (kelompok umur produktif). Hanya harga resmi/plasma/mitra.
-
-   provinsi, pulau (Sumatera|Kalimantan|Sulawesi|Papua|Jawa),
-   wilayah (opsional), jenis ("plasma"|"mitra"), periode (teks),
-   tanggal_akhir (YYYY-MM-DD), harga, harga_lalu, cpo, indeks_k,
-   sumber (tautan berita/dokumen resmi)
-   rekap:true  = angka bulat dari rekap APKASINDO 22 provinsi
-                 (ganti dengan angka Disbun lengkap bila sudah ada)
-   ========================================================= */
 const HARGA_RESMI_RIWAYAT=[
  {provinsi:"Sumatera Barat",pulau:"Sumatera",wilayah:"",jenis:"plasma",periode:"8–14 Des 2026",tanggal_akhir:"2026-12-14",harga:3574.09,harga_lalu:3541.19,cpo:14145.00,indeks_k:92.56,sumber:"https://infosawit.com/2026/12/11/harga-tbs-sawit-sumbar-periode-ii-desember-2026-naik-umur-10-20-tahun-tembus-rp3-57409-per-kg/"},
  {provinsi:"Sumatera Utara",pulau:"Sumatera",wilayah:"",jenis:"plasma",periode:"9–15 Des 2026",tanggal_akhir:"2026-12-15",harga:3555.57,harga_lalu:null,cpo:14369.37,indeks_k:91.42,sumber:"https://jambiekspres.disway.id/kelapa-sawit/read/727960/harga-tbs-sawit-sumut-per-915-desember-2026-naik-jadi-rp356012kg-berikut-daftar-lengkapnya"},
@@ -36,7 +23,6 @@ const HARGA_RESMI_RIWAYAT=[
  {provinsi:"Papua Barat",pulau:"Papua",wilayah:"",jenis:"plasma",periode:"7–13 Des 2026",tanggal_akhir:"2026-12-13",harga:3107,harga_lalu:null,cpo:null,indeks_k:null,rekap:true,sumber:"https://jambiekspres.disway.id/kelapa-sawit/read/728110/ranking-harga-tbs-sawit-22-provinsi-713-desember-2026-papua-juara-jambi-nomor-5-ini-daftarnya"},
  {provinsi:"Gorontalo",pulau:"Sulawesi",wilayah:"",jenis:"plasma",periode:"7–13 Des 2026",tanggal_akhir:"2026-12-13",harga:3042,harga_lalu:null,cpo:null,indeks_k:null,rekap:true,sumber:"https://jambiekspres.disway.id/kelapa-sawit/read/728110/ranking-harga-tbs-sawit-22-provinsi-713-desember-2026-papua-juara-jambi-nomor-5-ini-daftarnya"},
 
-/* ---- pembaruan 21 Des 2026 ---- */
  {provinsi:"Sumatera Utara",pulau:"Sumatera",wilayah:"",jenis:"plasma",periode:"16–22 Des 2026",tanggal_akhir:"2026-12-22",harga:3643.48,harga_lalu:3555.57,cpo:14754.03,indeks_k:91.42,sumber:"https://www.infosawit.com/2026/12/21/harga-tbs-sawit-sumut-periode-16-22-desember-2026-naik-umur-21-tahun-capai-rp3-64791-per-kg/"},
  {provinsi:"Sumatera Barat",pulau:"Sumatera",wilayah:"",jenis:"plasma",periode:"15–21 Des 2026",tanggal_akhir:"2026-12-21",harga:3641.68,harga_lalu:3574.09,cpo:14340.23,indeks_k:92.56,sumber:"https://www.infosawit.com/2026/12/17/harga-tbs-sawit-sumbar-periode-iii-desember-2026-naik-umur-10-20-tahun-tembus-rp3-64168-per-kg/"},
  {provinsi:"Jambi",pulau:"Sumatera",wilayah:"",jenis:"plasma",periode:"11–17 Des 2026",tanggal_akhir:"2026-12-17",harga:3530.34,harga_lalu:3465.63,cpo:null,indeks_k:null,sumber:"https://jambi.tribunnews.com/bisnis/1213638/daftar-harga-tbs-sawit-jambi-periode-18-24-desember-2026"},
@@ -60,9 +46,6 @@ const HARGA_RESMI_RIWAYAT=[
  {provinsi:"Gorontalo",pulau:"Sulawesi",wilayah:"",jenis:"plasma",periode:"14–20 Des 2026",tanggal_akhir:"2026-12-20",harga:3042,harga_lalu:3042,cpo:null,indeks_k:null,rekap:true,sumber:"https://sawitsetara.co/artikel/Harga%20TBS/harga-tbs-sawit-di-22-provinsi-apkasindo-periode-14-20-desember-2026-sumut-tertinggi"},
 ];
 
-/* HARGA_RESMI = penetapan terbaru tiap provinsi (dan wilayah). Baris lama
-   di atas tetap disimpan sebagai riwayat untuk grafik di harga-resmi.html.
-   Cara menambah periode baru: tambah baris baru di bawah, baris lama jangan dihapus. */
 const HARGA_RESMI=(function(){
   const m={};
   HARGA_RESMI_RIWAYAT.forEach(function(r){

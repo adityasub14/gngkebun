@@ -156,7 +156,6 @@ select,input{height:46px}
 @media (max-width:640px){.form-grid,.form-grid.four{grid-template-columns:1fr}}
 </style>
 <style id="tanpa-badge">
-/* 2026-12-15: pemilik tidak mau tampilan badge, semua label jadi teks biasa */
 .ticker .up,.hero-badges span,.stamp-float,.stamp-top span:last-child,.stamp-change,.stamp-price small:first-child,.wilayah-pills span,.section-header p strong,.board-location-text small em,.updated,.rise,.neutral,.step-index,.pc-badge,.pc-code,.chip,.topik-item i,
 .chg,.stat.dark .chg,.live-badge,.status,.tag-jenis,.tag-rekap,.tag-kat,.missing span,.pks-cap,.lang,.result-big small,.info-card span[style*="width: 22px"]{background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;outline:0!important}
 .stamp-float{color:var(--forest)!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
@@ -173,7 +172,6 @@ select,input{height:46px}
 .live-badge .dot,.live-badge::before{display:none}
 </style>
 <style id="font-situs">
-/* Font situs: Manrope (2026-12-17). Penyesuaian agar teks kecil tetap terbaca. */
 body{font-size:16.5px;line-height:1.62;font-variant-numeric:lining-nums;letter-spacing:.005em}
 h1,h2,h3,h4{letter-spacing:-.01em!important;line-height:1.12!important}
 p,li,td,label,input,select,textarea,button{line-height:1.6}
@@ -187,12 +185,6 @@ input,select,textarea,button{font-family:var(--font-sans)}
 <script defer src="lang.js"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
-/* =========================================================
-   GunungKebun - mode gelap / terang
-   Dipakai semua halaman. Tombol dibuat oleh theme.js.
-   Pilihan disimpan di localStorage ("gk_theme"); tanpa pilihan,
-   mengikuti pengaturan perangkat.
-   ========================================================= */
 :root{--gk-foto:url("bg-sawit.jpg");--solid:#0E2117;--on-solid:#FFFEF8;--on-lime:#0E2117;color-scheme:light}
 html[data-theme="dark"]{
 --bg:#0A1810; --bg-2:#13241A; --paper:#132319; --card:#16281D; --card-w:#16281D;
@@ -219,7 +211,6 @@ html[data-theme="dark"] .btn-ghost{border-color:var(--line)}
 html[data-theme="dark"] .menu-btn:hover,html[data-theme="dark"] #navMenuBtn:hover{background:var(--soft)!important}
 html,body,.panel,.stat,.menu-list,.menu-btn,select,input{transition:background-color .25s,color .25s,border-color .25s}
 
-/* tombol tema: ikon polos, tanpa latar / bingkai */
 .theme-switch{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:10px;cursor:pointer;color:var(--forest);opacity:.75;transition:opacity .2s;flex-shrink:0}
 .theme-switch:hover{opacity:1}
 .theme-switch:focus-visible{outline:2px solid var(--lime-deep);outline-offset:2px;border-radius:6px}
@@ -231,7 +222,6 @@ html[data-theme="dark"] .theme-switch .ico-moon{display:none}
 html[data-theme="dark"]{--hdr:rgba(9,22,15,.86);--hdr-2:rgba(9,22,15,.95);--glass:rgba(19,35,25,.72);--text-2:#C3CEBB;--text-3:#A3B19C}
 html[data-theme="dark"] header{border-bottom-color:rgba(255,255,255,.08)}
 
-/* ---- kerapian layar HP: header muat dalam satu baris ---- */
 @media(max-width:430px){
   .nav{gap:8px!important;padding-left:14px!important;padding-right:14px!important}
   .logo{gap:7px!important;font-size:15.5px!important;min-width:0;flex-shrink:1!important}
@@ -245,7 +235,6 @@ html[data-theme="dark"] h2 span{background:linear-gradient(transparent 62%, rgba
 html[data-theme="dark"] .board-top{background:linear-gradient(180deg,#1A3122,#14271B)}
 @media(max-width:1240px){.hero-orb.o1{right:0!important;width:300px!important;height:300px!important}.hero-orb.o2{left:0!important}}
 
-/* ---- tabel di HP: kolom pertama tetap terlihat saat digeser, angka tidak patah ---- */
 @media(max-width:600px){
   .table-wrap{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .table-wrap th,.table-wrap td{padding:10px 9px}
@@ -255,8 +244,6 @@ html[data-theme="dark"] .board-top{background:linear-gradient(180deg,#1A3122,#14
 }
 .table-wrap td.num{white-space:nowrap}
 
-/* ---- keterbacaan teks (2026-12-15 malam) ---- */
-/* lapisan krem di atas foto sawit dibuat lebih rapat agar teks di atas foto jelas */
 html:not([data-theme="dark"])::before{background:linear-gradient(rgba(247,246,238,.66) 0%,rgba(239,233,216,.72) 55%,rgba(230,222,201,.8) 100%),radial-gradient(circle at 50% 25%,rgba(255,255,255,.22),transparent 75%),var(--gk-foto) center top/cover no-repeat!important}
 @media(max-width:1024px){html:not([data-theme="dark"])::before{background:linear-gradient(rgba(247,246,238,.6) 0%,rgba(239,233,216,.66) 55%,rgba(230,222,201,.76) 100%),radial-gradient(circle at 50% 25%,rgba(255,255,255,.16),transparent 75%),var(--gk-foto) center top/cover no-repeat!important}}
 html[data-theme="dark"]::before{background:linear-gradient(rgba(6,16,10,.84) 0%,rgba(8,20,13,.88) 55%,rgba(5,13,8,.92) 100%),var(--gk-foto) center top/cover no-repeat!important}
@@ -274,10 +261,8 @@ html[data-theme="dark"] .tag-rekap,html[data-theme="dark"] .tag-kat.k-cpo{color:
 html[data-theme="dark"] .tag-kat.k-kebijakan{color:#8CC2F2!important;background:transparent!important}
 html[data-theme="dark"] .tag-kat.k-riset{color:#C5A8F0!important;background:transparent!important}
 html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
-/* label kecil yang sebelumnya dibuat samar (opacity .6–.75) dibuat lebih tegas */
 .stat-sub,.stat-label,.card-label,.dark-label,.dark-card p,.info-card p,.stamp-top,.stamp-spark div,.stamp-price small,.stat-value small,.trend-value small,.board-footer span,.result-big small,.copyright span:last-child{opacity:.95!important}
 @media(max-width:600px){.stamp-spark div,.board-footer span,.hero-img-card span{font-size:9.5px!important}.hero-img-card::after{font-size:8.5px!important}}
-/* tombol melayang "Setor Harga": lime solid + teks gelap agar menonjol di atas kartu hijau */
 .report-fab{background:var(--lime)!important;color:#0E2117!important;border:1px solid var(--lime-deep)!important;box-shadow:0 10px 26px -8px rgba(0,0,0,.45)!important}
 .report-fab:hover{background:#C6F000!important}
 .report-fab .fab-ico{background:#0E2117!important;color:var(--lime)!important}
@@ -286,11 +271,6 @@ html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
 
 </style>
 <script id="gk-tema-js">
-/* =========================================================
-   GunungKebun - tombol mode gelap / terang
-   Kalimat pendek di <head> sudah memasang data-theme sebelum
-   halaman tampil (anti kedip). Berkas ini menambah tombolnya.
-   ========================================================= */
 (function(){
   'use strict';
   var KEY='gk_theme', root=document.documentElement;
@@ -528,15 +508,11 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
 </script>
 <script src="harga-resmi-data.js"></script>
 <script>
-/* ===== Kalkulator hasil panen sawit (disederhanakan 2026-12-20) =====
-   YIELD: perkiraan ton TBS/ha/tahun kebun bibit unggul di lahan baik.
-   FAKTOR_HARGA: harga umur X dibanding umur 10-20 th. */
 (function(){
   const $=id=>document.getElementById(id);
   const YIELD={3:5,4:10,5:14,6:17,7:20,8:22,9:24,10:25,11:26,12:26,13:26,14:26,15:25,16:25,17:24,18:24,19:23,20:22,21:21,22:20,23:19,24:18,25:17,26:15};
   const FAKTOR_HARGA={3:.81,4:.89,5:.93,6:.96,7:.97,8:.99,9:1.00,21:.99,22:.98,23:.97,24:.94,25:.92,26:.91};
 
-  /* ---- format angka Indonesia: titik ribuan, koma desimal ---- */
   function baca(el){
     const t=String(el.value).replace(/[^\d,]/g,"").replace(",",".");
     const v=parseFloat(t);return isFinite(v)&&v>0?v:0;
@@ -548,7 +524,6 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
   function rapikan(el){
     const pos=el.selectionStart,lama=el.value;
     let mentah=lama;
-    /* titik yang baru diketik di akhir, atau titik di kolom desimal, dibaca sebagai koma */
     if(!mentah.includes(",")&&(/\.$/.test(mentah)||(el.classList.contains("desimal")&&/^\d+\.\d+$/.test(mentah))))mentah=mentah.replace(/\.(?=\d*$)/,",");
     let t=mentah.replace(/[^\d,]/g,"");
     const i=t.indexOf(",");
@@ -564,7 +539,6 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
   function rp(v){return (v<0?"− ":"")+"Rp "+Math.abs(v).toLocaleString("id-ID",desimal);}
   function kg(v){return (Math.round(v*10)/10).toLocaleString("id-ID",{maximumFractionDigits:1})+" kg";}
 
-  /* ---- pilihan umur dan provinsi (dipakai kedua mode) ---- */
   const DATA=(typeof HARGA_RESMI!=="undefined"&&HARGA_RESMI)||[];
   const rows=DATA.filter(r=>r&&r.harga).slice().sort((a,b)=>a.provinsi.localeCompare(b.provinsi,"id"));
   const iRiau=rows.findIndex(r=>r.provinsi==="Riau");
@@ -593,7 +567,6 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
     harga.addEventListener('input',()=>{prov.value="";hitung.ulang();});
   }
 
-  /* ===== Mode kebun ===== */
   const K={sudah:false,ulang(){if(K.sudah)hitungK(false);}};
   const kProd=$('kProd'),kKondisi=$('kKondisi');
   function isiProd(){kProd.value=tulisInput((YIELD[+$('kUmur').value]||0)*(+kKondisi.value));}
@@ -609,8 +582,8 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
     const upah=baca($('kUpah')),angkut=baca($('kAngkut'));
     if(upah>2000||angkut>2000){if(pesan){showToast("Upah dan angkut diisi per kg TBS, biasanya Rp 100 sampai Rp 500",false);$(upah>2000?'kUpah':'kAngkut').focus();}return;}
     const pot=Math.min(baca($('kPotong')),100)/100;
-    const panenKg=luas*p*1000;                       // TBS dipanen per tahun
-    const jualKg=panenKg*(1-pot);                    // setelah potongan sortasi
+    const panenKg=luas*p*1000;
+    const jualKg=panenKg*(1-pot);
     const kotor=jualKg*h;
     const biaya=panenKg*(upah+angkut)+luas*(baca($('kPupuk'))+baca($('kRawat')));
     const bersih=kotor-biaya;
@@ -635,7 +608,6 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
   $('kebunForm').addEventListener('submit',e=>{e.preventDefault();hitungK(true);});
   hitungK(false);
 
-  /* ===== Mode timbangan ===== */
   const T={sudah:false,ulang(){if(T.sudah)hitungT(false);}};
   sambung('t',T);
   function hitungT(pesan){
@@ -645,7 +617,7 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
     const pot=Math.min(baca($('tPotong')),100);
     const bayarKg=beratKg*(1-pot/100);
     const kotor=bayarKg*h;
-    const ongkos=baca($('tOngkos'));            // total rupiah, dipakai apa adanya
+    const ongkos=baca($('tOngkos'));
     const lebih=ongkos>kotor;
     if(lebih&&pesan)showToast("Upah lebih besar dari hasil kotor, cek lagi angkanya",false);
     $('rBersih').textContent=rp(lebih?0:kotor-ongkos);
@@ -660,7 +632,6 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
   ['tSatuan'].forEach(id=>$(id).addEventListener('change',()=>T.ulang()));
   $('calcForm').addEventListener('submit',e=>{e.preventDefault();hitungT(true);});
 
-  /* ---- pilihan mode ---- */
   document.querySelectorAll('.mode-tabs button').forEach(b=>b.addEventListener('click',()=>{
     const m=b.dataset.mode;
     document.querySelectorAll('.mode-tabs button').forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-selected',on);});

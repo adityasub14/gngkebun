@@ -1,18 +1,3 @@
-/* =========================================================
-   GunungKebun - ambil data tambahan dari Google Sheet
-   Dipakai index.html, cpo.html, harga-resmi.html, berita.html.
-
-   Cara kerja: halaman langsung tampil dengan data bawaan
-   (cpo-data.js, harga-resmi-data.js, berita-data.js). Setelah itu
-   halaman mencoba membaca tab Google Sheet lewat Apps Script:
-     cpo_global  (kolom sama dengan cpo-data.js)
-     resmi       (kolom sama dengan harga-resmi-data.js)
-     berita      (kolom sama dengan berita-data.js)
-   Baris dari Sheet digabung dengan data bawaan. Bila tanggal dan
-   provinsi sama, baris Sheet yang dipakai. Jadi di Sheet cukup
-   menambah baris baru, tidak perlu menyalin data lama.
-   Bila tab belum dibuat atau gagal dimuat, data bawaan tetap tampil.
-   ========================================================= */
 (function(){
   'use strict';
   var URL_SHEET="https://script.google.com/macros/s/AKfycby7Neph2HMxlhaapyN42YR1pvqowOJ2zbQYBgPSgyM0ClF48KDniDRdolvHHeLP2U80/exec";
@@ -35,7 +20,6 @@
     m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);if(m)return m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2);
     var d=new Date(s);return isNaN(d)?s:d.toISOString().slice(0,10);
   }
-  /* Apps Script bisa mengirim rows sebagai daftar objek atau daftar baris (baris pertama = judul kolom) */
   function keObjek(rows){
     if(!Array.isArray(rows)||!rows.length)return [];
     var list=rows;
@@ -66,7 +50,6 @@
     });
     cache[tab]=p;return p;
   }
-  /* gabungkan data bawaan dan data Sheet. kunci(b) menentukan baris yang dianggap sama */
   function gabung(bawaan,tambahan,kunci){
     var peta={},urut=[];
     (bawaan||[]).concat(tambahan||[]).forEach(function(b){
@@ -79,14 +62,12 @@
     resmi:function(b){return [b.provinsi,b.wilayah||"",String(b.jenis||"").toLowerCase(),b.tanggal_akhir].join("|");},
     berita:function(b){return String(b.url||b.judul);}
   };
-  /* gkDariSheet("resmi", dataBawaan).then(function(semua){...}) : hanya dipanggil bila Sheet berisi baris baru */
   window.gkDariSheet=function(tab,bawaan){
     return ambil(tab).then(function(rows){
       if(!rows.length)throw new Error("tab "+tab+" kosong");
       return gabung(bawaan,rows,KUNCI[tab]||function(b){return JSON.stringify(b);});
     });
   };
-  /* untuk tab lama (tren, pks): coba beberapa nama tab, hasil selalu {rows:[objek]} */
   window.gkTabLama=function(url,nama){
     var i=0;
     function coba(){
@@ -97,7 +78,6 @@
     }
     return coba();
   };
-  /* penetapan terbaru tiap provinsi/wilayah/jenis dari daftar riwayat */
   window.gkTerbaru=function(list){
     var m={};
     (list||[]).forEach(function(r){

@@ -1,13 +1,3 @@
-/* =========================================================
-   GunungKebun - daftar program kemitraan sawit per provinsi
-   Dipakai kemitraan.html (bagian "Program kemitraan per provinsi").
-   Setiap baris WAJIB punya sumber berita/rilis yang bisa dicek.
-   Jangan menulis nomor telepon yang tidak dipublikasikan resmi.
-   jenis: "perusahaan" (perusahaan / PKS) atau "koperasi" (koperasi,
-   KUD, kelompok tani, pengepul berbadan usaha).
-   tanggal = tanggal terbit sumber (YYYY-MM-DD).
-   Terjemahan Inggris: skema_en dan ringkasan_en.
-   ========================================================= */
 const KEMITRAAN=[
 {nama:"PTPN IV Regional III (PalmCo)",jenis:"perusahaan",provinsi:"Riau",wilayah:"Kabupaten Rokan Hulu",
  skema:"Plasma satu manajemen dan PSR",skema_en:"Single-management plasma and replanting (PSR)",
@@ -118,7 +108,6 @@ const KEMITRAAN=[
  tanggal:"2026-04-29",sumber:"Astra Agro Lestari",url:"https://www.astra-agro.co.id/2026/04/29/astra-agro-and-cpopc-collaborate-to-drive-sustainable-practices-for-independent-palm-oil-farmers"}
 ];
 
-/* terjemahan Inggris untuk lang.js (kamus GK_EN sudah dimuat lang-en.js) */
 (function(){
   var EN=window.GK_EN; if(!EN) return;
   KEMITRAAN.forEach(function(k){
