@@ -2,6 +2,7 @@ window.DATA_OTOMATIS={
  cpo:[],
  resmi:[
   {"provinsi":"Kalimantan Tengah","pulau":"Kalimantan","wilayah":"","jenis":"plasma","periode":"1–15 Des 2026","tanggal_akhir":"2026-12-15","harga":3393.73,"harga_lalu":3384.16,"cpo":14117.64,"indeks_k":90.59,"sumber":"https://sawitsetara.co/artikel/Harga%20TBS/harga-tbs-sawit-kalteng-periode-i-desember-2026-ditetapkan-tertinggi-rp3-393-per-kg"},
+  {"provinsi":"Papua","pulau":"Papua","wilayah":"","jenis":"plasma","periode":"1–15 Des 2026","tanggal_akhir":"2026-12-15","harga":3600.43,"harga_lalu":3663,"cpo":14778.72,"indeks_k":92.33,"sumber":"https://sawitsetara.co/artikel/Harga%20TBS/harga-tbs-sawit-papua-periode-1-15-desember-2026-kelompok-umur-10-20-tahun-tertinggi-rp3-600-43-per-kg"},
   {"provinsi":"Riau","pulau":"Sumatera","wilayah":"","jenis":"plasma","periode":"23–29 Des 2026","tanggal_akhir":"2026-12-29","harga":3763.5,"harga_lalu":3585.72,"cpo":15232.94,"indeks_k":92.52,"sumber":"https://www.infosawit.com/2026/12/22/harga-tbs-sawit-plasma-riau-periode-23-29-desember-2026-naik-rp17908-per-kg-umur-9-tahun-jadi-rp3-78377-per-kg/"},
   {"provinsi":"Sumatera Selatan","pulau":"Sumatera","wilayah":"","jenis":"plasma","periode":"Periode II Des 2026","tanggal_akhir":"2026-12-31","harga":3491.57,"harga_lalu":3415.58,"cpo":14038.72,"indeks_k":91.47,"sumber":"https://www.infosawit.com/2026/12/21/harga-tbs-sawit-sumsel-periode-ii-desember-2026-sebesar-rp3-49157-kg-ini-daftar-lengkapnya/"}
  ],
