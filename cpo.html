@@ -430,11 +430,13 @@ GUNUNG<em>KEBUN</em>
 
 <section class="panel" id="live">
 <div class="chart-head">
-<div><div class="eyebrow">Seperti IHSG, bergerak setiap saat</div><h3 class="panel-title" style="margin:6px 0 0">Grafik live Bursa Malaysia (FCPO)<span class="live-badge"><i></i>Live</span></h3><div class="panel-sub" style="margin:6px 0 0">KONTRAK BERJANGKA CPO · RINGGIT PER TON · TERTUNDA ±10–15 MENIT</div></div>
-<div class="range"><a class="btn btn-lime" href="https://id.tradingview.com/chart/?symbol=MYX%3AFCPO1%21" rel="noopener" target="_blank">BUKA DI TRADINGVIEW</a><a class="btn btn-ghost" href="https://id.investing.com/commodities/palm-oil" rel="noopener" target="_blank">INVESTING.COM</a></div>
+<div><div class="eyebrow">Acuan harga sawit dunia</div><h3 class="panel-title" style="margin:6px 0 0">Grafik FCPO Bursa Malaysia</h3><div class="panel-sub" style="margin:6px 0 0">HARGA RATA-RATA BULANAN · US$ PER TON</div></div>
+<div class="range" id="rangeBulan"><button class="btn btn-ghost" data-n="12" type="button">1 TAHUN</button><button class="btn btn-ghost" data-n="36" type="button">3 TAHUN</button><button class="btn btn-ghost active" data-n="0" type="button">SEMUA</button></div>
 </div>
-<p class="panel-lead" style="margin-top:12px">Harga FCPO bergerak menit demi menit selama jam bursa, seperti IHSG. Bursa Malaysia tidak mengizinkan grafiknya dipasang langsung di situs lain secara gratis, jadi grafik live dibuka di halaman TradingView atau Investing.com. Grafik di bawah memakai harga penutupan harian.</p>
-<div class="tv-meta"><span>Jam bursa (WIB): <b>09.30–11.30</b> dan <b>13.30–17.00</b>, sesi malam <b>20.00–22.30</b></span><span>Di luar jam itu harga diam di penutupan terakhir</span></div>
+<div class="chart" id="chartBulan" style="margin-top:14px"><div class="empty">Memuat data</div></div>
+<div class="tv-meta" id="bulanInfo"><span><span>Bulan terakhir</span> <b id="bAkhir">-</b></span><span><span>Tertinggi</span> <b id="bMaks">-</b></span><span><span>Terendah</span> <b id="bMin">-</b></span></div>
+<div class="src-note">Data bulanan dari <a href="https://fred.stlouisfed.org/series/PPOILUSDM" rel="noopener" target="_blank" style="color:var(--green-deep);font-weight:700">International Monetary Fund, Primary Commodity Prices</a> lewat FRED. Harga terkini bisa dilihat di <a href="https://id.tradingview.com/chart/?symbol=MYX%3AFCPO1%21" rel="noopener" target="_blank" style="color:var(--green-deep);font-weight:700">TradingView</a> atau <a href="https://id.investing.com/commodities/palm-oil" rel="noopener" target="_blank" style="color:var(--green-deep);font-weight:700">Investing.com</a>. Bursa Malaysia mewajibkan izin untuk menampilkannya di situs lain.</div>
+<div class="tv-meta"><span>Jam bursa (WIB): <b>09.30–11.30</b> dan <b>13.30–17.00</b>, sesi malam <b>20.00–22.30</b></span></div>
 </section>
 
 <section class="panel">
@@ -544,6 +546,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 })();
 </script>
 <script src="cpo-data.js"></script>
+<script src="fcpo-data.js"></script>
 <script src="data-otomatis.js"></script>
 <script src="data-sheet.js"></script>
 <script>
@@ -582,7 +585,8 @@ function niceTicks(min,max,n){
   for(let v=lo;v<=hi+step/2;v+=step)t.push(v);
   return t;
 }
-function drawLine(el,data,pre,unit){
+function blnTahun(iso){const d=new Date(iso+"T00:00:00");return BLN[d.getMonth()]+" "+d.getFullYear();}
+function drawLine(el,data,pre,unit,fmtX){
   el.innerHTML="";
   if(data.length<2){el.innerHTML='<div class="empty">Data belum cukup untuk grafik</div>';return;}
   const W=el.clientWidth||360,H=el.clientHeight||200,L=50,R=12,T=12,B=26;
@@ -595,7 +599,7 @@ function drawLine(el,data,pre,unit){
   s+='<g class="axis">'+ticks.map(t=>'<text x="'+(L-8)+'" y="'+(Y(t)+3.5)+'" text-anchor="end">'+angka(Math.round(t))+'</text>').join('');
   const nl=Math.min(data.length,W<480?3:5);
   const idx=[...new Set(Array.from({length:nl},(_,k)=>Math.round(k*(data.length-1)/(nl-1||1))))];
-  s+=idx.map(i=>'<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="'+(i===0?"start":i===data.length-1?"end":"middle")+'">'+tgl(data[i].x)+'</text>').join('')+'</g>';
+  s+=idx.map(i=>'<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="'+(i===0?"start":i===data.length-1?"end":"middle")+'">'+(fmtX||tgl)(data[i].x)+'</text>').join('')+'</g>';
   const pts=data.map((d,i)=>X(i).toFixed(1)+","+Y(d.y).toFixed(1));
   s+='<path d="M'+pts.join(" L")+' L'+X(data.length-1)+','+(H-B)+' L'+L+','+(H-B)+' Z" fill="rgba(20,153,69,.08)"/>';
   s+='<path d="M'+pts.join(" L")+'" fill="none" stroke="#0C7A36" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
@@ -612,7 +616,7 @@ function drawLine(el,data,pre,unit){
     const px=X(i),py=Y(data[i].y);
     hx.setAttribute('x1',px);hx.setAttribute('x2',px);hx.style.display='';
     hd.setAttribute('cx',px);hd.setAttribute('cy',py);hd.style.display='';
-    tip.innerHTML=tglPanjang(data[i].x)+'<b>'+pre+angka(data[i].y,data[i].y%1?2:0)+'/'+unit+'</b>';
+    tip.innerHTML=(fmtX||tglPanjang)(data[i].x)+'<b>'+pre+angka(data[i].y,data[i].y%1?2:0)+'/'+unit+'</b>';
     tip.style.left=Math.max(70,Math.min(r.width-70,px*r.width/W))+'px';tip.style.top=(py*r.height/H)+'px';tip.style.opacity=1;
   }
   function out(){hx.style.display='none';hd.style.display='none';tip.style.opacity=0;}
@@ -628,6 +632,24 @@ function render(){
   Object.keys(SERI).forEach(k=>{const c=SERI[k];drawLine($(c.el),view.filter(r=>r[k]!=null).map(r=>({x:r.tanggal,y:r[k]})),c.pre,c.unit);});
   if(view.length)$('periodNote').textContent=tglPanjang(view[0].tanggal).toUpperCase()+" – "+tglPanjang(view[view.length-1].tanggal).toUpperCase();
 }
+const BULANAN=typeof FCPO_BULANAN!=="undefined"?FCPO_BULANAN:[];
+let bulanN=0;
+function renderBulan(){
+  const v=(bulanN?BULANAN.slice(-bulanN):BULANAN).map(r=>({x:r.tanggal,y:r.harga}));
+  drawLine($('chartBulan'),v,"US$ ","ton",blnTahun);
+  if(!v.length)return;
+  const teks=d=>"US$ "+angka(d.y)+" · "+blnTahun(d.x);
+  $('bAkhir').textContent=teks(v[v.length-1]);
+  $('bMaks').textContent=teks(v.reduce((a,b)=>b.y>a.y?b:a));
+  $('bMin').textContent=teks(v.reduce((a,b)=>b.y<a.y?b:a));
+}
+$('rangeBulan').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  bulanN=+b.dataset.n;
+  document.querySelectorAll('#rangeBulan .btn').forEach(x=>x.classList.toggle('active',x===b));
+  renderBulan();
+});
+renderBulan();
 function statOne(key,idVal,idSub,pre,unit){
   const s=seri(key);if(!s.length){$(idVal).textContent="-";$(idSub).textContent="Belum ada data";return;}
   const a=s[s.length-1],b=s[s.length-2];
@@ -681,7 +703,7 @@ $('range').addEventListener('click',e=>{
   document.querySelectorAll('#range .btn').forEach(x=>x.classList.toggle('active',x===b));
   render();renderTable();
 });
-let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(rows.length)render();},150);});
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(rows.length)render();renderBulan();},150);});
 
 mulai(DATA_BAWAAN);
 if(typeof gkDariSheet==="function"){gkDariSheet("cpo_global",DATA_BAWAAN).then(mulai).catch(err=>console.info("Tab cpo_global belum dipakai, memakai data bawaan:",err.message));}
