@@ -609,8 +609,7 @@ Object.assign(window.GK_EN,{
 "Creator Labs":"Creator Labs",
 "GunungKebun - Creator Labs":"GunungKebun - Creator Labs",
 "Aditya Subarna berjaket merah di kebun sawit":"Aditya Subarna in a red jacket at an oil palm plantation",
-"Catatan dari lapangan":"Field notes",
-"Sawit dari dekat":"Palm oil up close",
+"Foto kegiatan di kebun":"Photos from the plantation",
 "Naik ke bak truk":"Up on the truck bed",
 "Tandan segar dimuat sebelum diantar ke pabrik":"Fresh bunches loaded before going to the mill",
 "Truk sudah penuh":"The truck is full",
@@ -805,4 +804,11 @@ window.GK_EN_RULES.push(
   [/^Mitra ·/,'Partner ·'],
   [/^Swadaya ·/,'Independent ·'],
   [/^Unduh ringkasan harga (.+) \(CSV\)$/,'Download price summary for $1 (CSV)']
+);
+Object.assign(window.GK_EN_HTML,{
+"Disusun dari perusahaan sawit dalam daftar resmi peserta PROPER 2025–2026, Kementerian Lingkungan Hidup. Sebagian tercatat dengan nama perusahaannya saja, dan daftar ini belum mencakup semua PKS. Pastikan dulu ke pabriknya sebelum mengantar TBS.":'Compiled from the palm oil companies on the official PROPER 2025–2026 participant list, <a href="https://proper.kemenlh.go.id/propercms/uploads/magazine/docs/sk/magazineSK_2709_TAHUN_2026_-_PESERTA_PROPER_2026.pdf" rel="noopener" target="_blank">Ministry of Environment</a>. Some are listed by company name only, and the list does not cover every mill. Check with the mill before delivering FFB.'
+});
+window.GK_EN_RULES.push(
+  [/^(\d+) PKS dan perusahaan sawit di (.+)$/,'$1 mills and palm oil companies in $2'],
+  [/^(\d+) PKS dan perusahaan sawit$/,'$1 mills and palm oil companies']
 );

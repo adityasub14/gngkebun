@@ -560,6 +560,12 @@ main.page-main .chart-head+.chart-block{margin-top:20px}
 main.page-main .tbl th,main.page-main .tbl td{padding:12px 6px}
 main.page-main .tbl td.num{font-size:14px}
 main.page-main .tbl td:last-child,main.page-main .tbl th:last-child{padding-right:0}
+html{background:#EFE9D8}
+html[data-theme="dark"]{background:#08140D}
+html::before{bottom:auto;height:100vh;height:100lvh}
+.pf-hero .pf-photo{width:180px}
+@media (max-width:1000px){.pf-hero .pf-photo{width:160px}}
+@media (max-width:560px){.pf-hero .pf-photo{width:112px}}
 </style>
 </head><body>
 <header id="siteHeader">
@@ -592,7 +598,7 @@ GUNUNG<em>KEBUN</em>
 </section>
 <main class="page-main">
 <div class="kem-layout">
-<section class="panel">
+<section class="panel" id="daftarPks">
 <h3 class="panel-title">Daftar PKS</h3>
 <div class="filters">
 <div class="field"><label for="fProv">Provinsi</label><div class="select-wrap"><select id="fProv"><option value="">Semua provinsi</option></select></div></div>
@@ -600,6 +606,8 @@ GUNUNG<em>KEBUN</em>
 </div>
 <div class="count" id="count"></div>
 <div class="pks-list" id="pksList"><div class="empty">Memuat data</div></div>
+<button class="btn btn-ghost" hidden id="pksMore" style="margin-top:16px" type="button">Tampilkan lebih banyak</button>
+<div class="src-note" id="pksNote" style="margin-top:18px">Disusun dari perusahaan sawit dalam daftar resmi peserta PROPER 2025–2026, <a href="https://proper.kemenlh.go.id/propercms/uploads/magazine/docs/sk/magazineSK_2709_TAHUN_2026_-_PESERTA_PROPER_2026.pdf" rel="noopener" target="_blank">Kementerian Lingkungan Hidup</a>. Sebagian tercatat dengan nama perusahaannya saja, dan daftar ini belum mencakup semua PKS. Pastikan dulu ke pabriknya sebelum mengantar TBS.</div>
 </section>
 <aside class="side">
 <form class="panel" id="kerjasamaForm" novalidate>
@@ -667,42 +675,35 @@ function showToast(msg,ok=true){
 }
 function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
 </script>
-<script src="data-sheet.js"></script>
+<script src="pks-data.js"></script>
 <script>
-const URL_API_TREN="https://script.google.com/macros/s/AKfycby7Neph2HMxlhaapyN42YR1pvqowOJ2zbQYBgPSgyM0ClF48KDniDRdolvHHeLP2U80/exec";
 const WA_NUMBER="6282125017327";
 const $=id=>document.getElementById(id);
-let pks=[];
+let pks=[],tampilPks=8;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function norm(s){return String(s||"").toLowerCase();}
 
 function renderList(){
   const p=$('fProv').value,q=norm($('fCari').value).trim();
-  const list=pks.filter(r=>(!p||r.provinsi===p)&&(!q||norm(r.nama_pks+" "+r.kabupaten+" "+r.alamat).includes(q)));
-  $('count').textContent=list.length+" PKS"+(p?" di "+p:"");
+  const list=pks.filter(r=>(!p||r.provinsi===p)&&(!q||norm(r.nama_pks+" "+r.kabupaten).includes(q)));
+  $('count').textContent=list.length+" PKS dan perusahaan sawit"+(p?" di "+p:"");
+  $('pksMore').hidden=list.length<=tampilPks;
   if(!list.length){$('pksList').innerHTML='<div class="empty">Tidak ada PKS yang cocok</div>';return;}
-  $('pksList').innerHTML=list.map(r=>{
-    const tel=String(r.kontak||"").replace(/[^\d+]/g,"");
-    return '<article class="pks"><div class="pks-top"><div><div class="pks-name">'+esc(r.nama_pks)+'</div><div class="pks-loc">'+esc([r.kabupaten,r.provinsi].filter(Boolean).join(" • "))+'</div></div>'+
-      (r.kapasitas?'<span class="pks-cap">'+esc(r.kapasitas)+'</span>':'')+'</div>'+
-      (r.alamat?'<div class="pks-addr">'+esc(r.alamat)+'</div>':'')+
-      (tel?'<a class="pks-contact" href="tel:'+esc(tel)+'">'+esc(r.kontak)+'</a>':'')+'</article>';
-  }).join('');
+  $('pksList').innerHTML=list.slice(0,tampilPks).map(r=>'<article class="pks"><div class="pks-name">'+esc(r.nama_pks)+'</div><div class="pks-loc">'+esc(r.kabupaten+" • "+r.provinsi)+'</div></article>').join('');
 }
-$('fProv').addEventListener('change',renderList);
-$('fCari').addEventListener('input',renderList);
+function saring(){tampilPks=8;renderList();}
+$('pksMore').addEventListener('click',()=>{tampilPks+=20;renderList();});
+$('fProv').addEventListener('change',saring);
+$('fCari').addEventListener('input',saring);
 
-if(!URL_API_TREN){$('pksList').innerHTML='<div class="empty">Data PKS belum tersambung</div>';}
-else{
-  (typeof gkTabLama==="function"?gkTabLama(URL_API_TREN,["pks","PKS"]):fetch(URL_API_TREN+"?sheet=pks").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})).then(j=>{
-    if(!j||!Array.isArray(j.rows))throw new Error((j&&j.error)||"format");
-    pks=j.rows.map(r=>({provinsi:String(r.provinsi||"").trim(),kabupaten:String(r.kabupaten||"").trim(),nama_pks:String(r.nama_pks||"").trim(),alamat:String(r.alamat||"").trim(),kapasitas:String(r.kapasitas||"").trim(),kontak:String(r.kontak||"").trim()})).filter(r=>r.nama_pks);
-    pks.sort((a,b)=>(a.provinsi+a.kabupaten+a.nama_pks).localeCompare(b.provinsi+b.kabupaten+b.nama_pks,"id"));
-    if(!pks.length){$('pksList').innerHTML='<div class="empty">Data PKS belum tersedia</div>';return;}
-    [...new Set(pks.map(r=>r.provinsi).filter(Boolean))].forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;$('fProv').appendChild(o);});
-    renderList();
-  }).catch(err=>{console.error("Gagal memuat data PKS:",err);$('pksList').innerHTML='<div class="empty">Data PKS gagal dimuat, coba muat ulang halaman</div>';});
-}
+(function(){
+  if(typeof PKS_DATA==="undefined"){$('daftarPks').hidden=true;return;}
+  Object.keys(PKS_DATA).forEach(p=>{
+    Object.keys(PKS_DATA[p]).forEach(k=>PKS_DATA[p][k].forEach(n=>pks.push({provinsi:p,kabupaten:k,nama_pks:n})));
+    const o=document.createElement('option');o.value=p;o.textContent=p;$('fProv').appendChild(o);
+  });
+  renderList();
+})();
 
 (function(){
   const BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
