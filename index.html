@@ -445,7 +445,11 @@ footer::after{right:0;left:auto;background:url("tandan-kanan.jpg") center/cover 
 .kode-kartu b{display:block;font:700 20px/1.2 var(--font-display);letter-spacing:.02em}
 .kode-kartu span{display:block;margin-top:2px;font-size:14px;line-height:1.4}
 .kode-kartu span+span{font-weight:700}
-@media (max-width:560px){.kode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kode-grid.ringkas{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kode-grid.ringkas .kode-kartu:nth-child(n+5){display:none}
+.kode-lagi{display:block;margin:12px 0 0 auto;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:600 14px/1.4 var(--font-sans);cursor:pointer}
+.kode-lagi:hover{background:var(--soft,#F3F0E3)}
+@media (max-width:560px){.kode-grid,.kode-grid.ringkas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head><body><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
 
@@ -530,7 +534,8 @@ footer::after{right:0;left:auto;background:url("tandan-kanan.jpg") center/cover 
 <div class="kode-kota">
 <h3>Kode kota tiap provinsi</h3>
 <p>Harga TBS resmi terbaru, rupiah per kg</p>
-<div class="kode-grid" id="kodeGrid"></div>
+<div class="kode-grid ringkas" id="kodeGrid"></div>
+<button class="kode-lagi" id="kodeLagi" type="button" aria-controls="kodeGrid" aria-expanded="false">Lihat lainnya</button>
 </div>
 </section>
 <div class="pasar" id="pasar">
@@ -606,6 +611,8 @@ const siteHeader=document.getElementById('siteHeader');
 
 
 const KODE_KOTA={"Aceh":"BTJ","Sumatera Utara":"KNO","Sumatera Barat":"PDG","Riau":"PKU","Jambi":"DJB","Sumatera Selatan":"PLM","Bengkulu":"BKS","Lampung":"TKG","Bangka Belitung":"PGK","Kepulauan Bangka Belitung":"PGK","Banten":"CGK","Kalimantan Barat":"PNK","Kalimantan Tengah":"PKY","Kalimantan Timur":"BPN","Kalimantan Selatan":"BDJ","Kalimantan Utara":"TRK","Sulawesi Barat":"MJU","Sulawesi Tengah":"PLW","Sulawesi Selatan":"UPG","Sulawesi Tenggara":"KDI","Gorontalo":"GTO","Papua Barat":"MKW","Papua":"DJJ"};
+const KODE_UTAMA=["DJB","PKU","KNO","PKY"];
+document.getElementById('kodeLagi').addEventListener('click',function(){const ringkas=document.getElementById('kodeGrid').classList.toggle('ringkas');this.textContent=ringkas?'Lihat lainnya':'Tampilkan sedikit';this.setAttribute('aria-expanded',String(!ringkas));if(ringkas)document.querySelector('.kode-kota').scrollIntoView({block:'nearest'});});
 function renderTicker(daftar){
   const track=document.getElementById('tickerTrack');
   const sumber=daftar||(typeof HARGA_RESMI!=="undefined"?HARGA_RESMI:null);
@@ -920,7 +927,8 @@ function gkRenderPasar(){
     const data=(typeof gkTerbaru==="function"?gkTerbaru(GK_R):GK_R).filter(r=>r&&r.harga&&String(r.jenis).toLowerCase()!=="swadaya");
     const per={};data.forEach(r=>{if(!per[r.provinsi]||r.harga>per[r.provinsi].harga)per[r.provinsi]=r;});
     const list=Object.values(per).sort((a,b)=>b.harga-a.harga);
-    g('kodeGrid').innerHTML=list.filter(r=>KODE_KOTA[r.provinsi]).sort((a,b)=>a.provinsi.localeCompare(b.provinsi)).map(r=>'<a class="kode-kartu" href="harga-resmi.html#cari='+encodeURIComponent(r.provinsi)+'"><b>'+KODE_KOTA[r.provinsi]+'</b><span>'+esc(r.provinsi)+'</span><span>Rp '+fmt(r.harga)+'</span></a>').join('');
+    const urut=r=>{const i=KODE_UTAMA.indexOf(KODE_KOTA[r.provinsi]);return i<0?99:i;};
+    g('kodeGrid').innerHTML=list.filter(r=>KODE_KOTA[r.provinsi]).sort((a,b)=>urut(a)-urut(b)||a.provinsi.localeCompare(b.provinsi)).map(r=>'<a class="kode-kartu" href="harga-resmi.html#cari='+encodeURIComponent(r.provinsi)+'"><b>'+KODE_KOTA[r.provinsi]+'</b><span>'+esc(r.provinsi)+'</span><span>Rp '+fmt(r.harga)+'</span></a>').join('');
     g('tbsDaerahList').innerHTML=list.slice(0,5).map(r=>'<a class="baris" href="harga-resmi.html#cari='+encodeURIComponent(r.provinsi)+'"><span class="nama">'+esc(r.provinsi)+'<small>'+esc(r.periode)+'</small></span><span class="nilai"><b>Rp '+fmt(r.harga)+'</b>'+(r.harga_lalu?arah(r.harga-r.harga_lalu,fmt(Math.abs(r.harga-r.harga_lalu))):'')+'</span></a>').join('')||'<p>Data belum tersedia</p>';
     const kini=new Date().toISOString().slice(0,10);const akhir=list.map(r=>r.tanggal_akhir).filter(d=>d<=kini).sort().pop()||kini;
     if(list.length){

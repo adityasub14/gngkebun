@@ -635,6 +635,40 @@ html:root:root:root::before{background:linear-gradient(rgba(6,24,14,.7),rgba(6,2
 html:root:root:root[data-theme="dark"]::before{background:linear-gradient(rgba(6,16,10,.76),rgba(6,16,10,.84)),url("bg-sawit.jpg") 60% 42%/cover no-repeat!important}
 .pf-hero{background:none!important}
 </style>
+<style id="slide-kebun">
+main.page-main .pf-slider{--sw:clamp(210px,26vw,310px);position:relative;overflow:hidden;isolation:isolate;padding:52px 0 40px!important;border:0!important;border-radius:16px;background:#06140C!important;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.pf-suasana{position:absolute;inset:-60px;z-index:-1;pointer-events:none;background-position:center;background-size:cover;filter:blur(44px) saturate(1.15);opacity:0;transition:opacity 1.2s ease}
+.pf-suasana.on{opacity:.5}
+.pf-slider::after{content:""!important;display:block!important;position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(5,18,11,.42),rgba(5,18,11,.88) 78%)}
+.pf-stage{height:calc(var(--sw)*1.25 + 128px);margin-top:0;padding-top:10px;overflow:hidden;perspective:1300px;outline-offset:-4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.pf-slide{top:14px;transform-origin:50% 50%;transition:transform .9s cubic-bezier(.22,.8,.2,1),opacity .9s ease}
+.pf-slide img{border-radius:14px;box-shadow:0 34px 60px -26px rgba(0,0,0,.85);transition:filter .9s ease}
+.pf-slide:not(.on) img{filter:brightness(.5) saturate(.75)}
+.pf-cap,.pf-slide:not(.on) .pf-cap{position:absolute;top:100%;left:50%;display:block;width:min(440px,84vw);margin:24px 0 0;padding:0;text-align:center;opacity:0;transform:translate(-50%,14px);filter:blur(6px);transition:opacity .25s ease,transform .25s ease,filter .25s ease;pointer-events:none}
+.pf-slide.on .pf-cap{opacity:1;transform:translate(-50%,0);filter:none;transition:opacity .6s ease .3s,transform .7s cubic-bezier(.2,.8,.2,1) .3s,filter .6s ease .3s}
+.pf-cap b{font:700 24px/1.25 var(--font-display);letter-spacing:-.015em;color:#fff}
+.pf-cap span{margin-top:6px;font-size:16px;line-height:1.5;color:#DDEBDD}
+.pf-controls{max-width:600px;margin:14px auto 0;padding:0 20px;justify-content:space-between;gap:16px;flex-wrap:nowrap}
+.pf-left{gap:18px}
+.pf-ctl{height:40px;padding:0 16px;border-color:rgba(255,255,255,.3)}
+.pf-dots{gap:8px}
+.pf-dots button{position:relative;overflow:hidden;width:6px;height:6px;background:rgba(255,255,255,.35)}
+.pf-dots button.on{width:32px;background:rgba(255,255,255,.3)}
+.pf-dots button.on::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;transform-origin:0 50%}
+.pf-dots.jalan button.on::after{animation:pfIsi 3s linear both}
+@keyframes pfIsi{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:700px){
+main.page-main .pf-slider{--sw:min(58vw,260px);padding:32px 0 28px!important}
+.pf-stage{-webkit-mask-image:none;mask-image:none;height:calc(var(--sw)*1.25 + 122px)}
+.pf-cap b{font-size:20px}
+.pf-cap span{font-size:15px}
+.pf-controls{flex-wrap:wrap;justify-content:center;gap:16px 8px;padding:0 14px}
+.pf-left{display:contents}
+.pf-dots{order:-1;width:100%;justify-content:center}
+.pf-ctl{padding:0 14px}
+}
+@media (max-width:360px){.pf-ctl{padding:0 9px;font-size:14px}.pf-nav{gap:6px}.pf-controls{gap:16px 6px;padding:0 8px}}
+</style>
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -662,31 +696,31 @@ GUNUNG<em>KEBUN</em>
 
 <section class="pf-hero">
 <div class="eyebrow">Creator Labs</div>
-<h1 id="pfTitle" data-no-tr data-id="Turun ke kebun, [pulang membawa data]" data-en="Into the plantation, [back with the data]">Turun ke kebun, <span class="highlight">pulang membawa data</span></h1>
+<h1 id="pfTitle" data-no-tr data-id="Memahami harga sawit, [dari kebun hingga pasar]" data-en="Understanding palm oil prices, [from plantation to market]">Memahami harga sawit, <span class="highlight">dari kebun hingga pasar</span></h1>
 <div class="pf-story">
 <figure class="pf-photo">
 <img src="profil-utama.jpg" alt="Aditya Subarna berjaket merah di kebun sawit" width="1052" height="1400" fetchpriority="high">
 <figcaption class="pf-credit"><span class="pf-credit-name">Aditya Subarna</span><span class="pf-credit-src">© Dokumentasi pribadi</span></figcaption>
 </figure>
-<p class="pf-bio">Saya belajar bahwa harga TBS bukan sekadar angka, karena dari situlah dapur banyak keluarga petani bergantung. Rasa penasaran itu saya bawa ke perkuliahan, tempat saya meneliti cara memprediksi harga TBS dengan membandingkan Algoritma dan Gejolak Pasar.</p>
+<p class="pf-bio">Bagi saya, harga TBS bukan sekadar angka, karena penghidupan banyak keluarga petani bergantung padanya. Pemahaman itu saya dalami di perkuliahan melalui penelitian tentang cara memprediksi harga TBS, dengan membandingkan algoritma dan gejolak pasar.</p>
 </div>
 </section>
 
 <main class="page-main">
 <section class="dark-card pf-slider" id="lapangan" aria-roledescription="carousel" aria-label="Foto kegiatan di kebun">
 <div class="pf-stage" id="pfStage" tabindex="0">
-<div class="pf-slide"><img src="profil-slide-1.jpg" alt="Aditya berfoto di depan truk saat tandan sawit dimuat" width="880" height="1100"><div class="pf-cap"><div><b>Naik ke bak truk</b><span>Tandan segar dimuat sebelum diantar ke pabrik</span></div><i>01 / 12</i></div></div>
-<div class="pf-slide"><img src="profil-slide-2.jpg" alt="Aditya berfoto di depan truk berisi TBS" width="880" height="1100"><div class="pf-cap"><div><b>Truk sudah penuh</b><span>Sebentar berfoto sebelum buah berangkat</span></div><i>02 / 12</i></div></div>
-<div class="pf-slide"><img src="profil-slide-3.jpg" alt="Aditya bersama kawan di samping mobil bak berisi TBS" width="880" height="1100"><div class="pf-cap"><div><b>Kerja Tim</b><span>Pekerjaan berat terasa ringan kalau dikerjakan bersama</span></div><i>03 / 12</i></div></div>
-<div class="pf-slide"><img src="profil-slide-4.jpg" alt="Tumpukan tandan buah segar di kebun sawit" width="880" height="1100"><div class="pf-cap"><div><b>Tandan buah segar</b><span>Hasil panen menunggu diangkut dari pinggir jalan kebun</span></div><i>04 / 12</i></div></div>
-<div class="pf-slide"><img src="profil-slide-5.jpg" alt="Aditya memuat TBS pada malam hari" width="774" height="967"><div class="pf-cap"><div><b>Muat sampai malam</b><span>Kerja kebun tidak selalu selesai saat matahari terbenam</span></div><i>05 / 12</i></div></div>
-<div class="pf-slide"><img src="profil-slide-6.jpg" alt="Tandan sawit dimuat di bawah lampu pada malam hari" width="774" height="968"><div class="pf-cap"><div><b>Buah malam hari</b><span>Tandan terus dimuat di bawah cahaya lampu</span></div><i>06 / 12</i></div></div>
-<div class="pf-slide"><img src="profil-slide-7.jpg" alt="Aditya berswafoto di kebun dengan ekskavator di belakang" width="880" height="1100"><div class="pf-cap"><div><b>Lahan sedang ditata</b><span>Ekskavator merapikan lahan di sela pohon sawit</span></div><i>07 / 12</i></div></div>
-<div class="pf-slide"><img src="profil-slide-8.jpg" alt="Tandan sawit dinaikkan ke bak truk" width="880" height="1100"><div class="pf-cap"><div><b>Buah naik ke bak</b><span>Satu per satu tandan dinaikkan ke truk</span></div><i>08 / 12</i></div></div>
-<div class="pf-slide"><img src="profil-slide-9.jpg" alt="Aditya beristirahat di bawah atap pondok kebun" width="880" height="1100"><div class="pf-cap"><div><b>Rehat di pondok</b><span>Berteduh sebentar sebelum lanjut bekerja</span></div><i>09 / 12</i></div></div>
-<div class="pf-slide"><img src="profil-slide-10.jpg" alt="Para pekerja kebun beristirahat dan makan di pondok" width="880" height="1100"><div class="pf-cap"><div><b>Makan bersama</b><span>Bekal sederhana bersama para pekerja kebun</span></div><i>10 / 12</i></div></div>
-<div class="pf-slide"><img src="profil-slide-11.jpg" alt="Aditya berjaket merah di perbukitan kebun sawit muda" width="880" height="1100"><div class="pf-cap"><div><b>Bukit sawit muda</b><span>Kebun di perbukitan dengan tanaman yang masih muda</span></div><i>11 / 12</i></div></div>
-<div class="pf-slide"><img src="profil-slide-12.jpg" alt="Mobil bak berisi TBS di jalan kebun" width="880" height="1100"><div class="pf-cap"><div><b>Siap berangkat</b><span>Mobil bak sudah terisi buah dan siap jalan</span></div><i>12 / 12</i></div></div>
+<div class="pf-slide"><img src="profil-slide-1.jpg" alt="Aditya berfoto di depan truk saat tandan sawit dimuat" width="880" height="1100"><div class="pf-cap"><div><b>Pemuatan panen</b><span>Tandan segar dimuat sebelum diantar ke pabrik</span></div></div></div>
+<div class="pf-slide"><img src="profil-slide-2.jpg" alt="Aditya berfoto di depan truk berisi TBS" width="880" height="1100"><div class="pf-cap"><div><b>Muatan siap dikirim</b><span>Truk terisi penuh dan siap berangkat</span></div></div></div>
+<div class="pf-slide"><img src="profil-slide-3.jpg" alt="Aditya bersama kawan di samping mobil bak berisi TBS" width="880" height="1100"><div class="pf-cap"><div><b>Kerja sama di kebun</b><span>Pekerjaan berat lebih ringan jika dilakukan bersama</span></div></div></div>
+<div class="pf-slide"><img src="profil-slide-4.jpg" alt="Tumpukan tandan buah segar di kebun sawit" width="880" height="1100"><div class="pf-cap"><div><b>Hasil panen terkumpul</b><span>Tandan buah segar menunggu diangkut dari kebun</span></div></div></div>
+<div class="pf-slide"><img src="profil-slide-5.jpg" alt="Aditya memuat TBS pada malam hari" width="774" height="967"><div class="pf-cap"><div><b>Pemuatan malam</b><span>Pekerjaan berlanjut setelah matahari terbenam</span></div></div></div>
+<div class="pf-slide"><img src="profil-slide-6.jpg" alt="Tandan sawit dimuat di bawah lampu pada malam hari" width="774" height="968"><div class="pf-cap"><div><b>Tandan di bawah lampu</b><span>Buah tetap dimuat meski hari sudah gelap</span></div></div></div>
+<div class="pf-slide"><img src="profil-slide-7.jpg" alt="Aditya berswafoto di kebun dengan ekskavator di belakang" width="880" height="1100"><div class="pf-cap"><div><b>Penataan lahan</b><span>Ekskavator bekerja di sela pohon sawit</span></div></div></div>
+<div class="pf-slide"><img src="profil-slide-8.jpg" alt="Tandan sawit dinaikkan ke bak truk" width="880" height="1100"><div class="pf-cap"><div><b>Penyusunan muatan</b><span>Tandan dinaikkan satu per satu ke bak truk</span></div></div></div>
+<div class="pf-slide"><img src="profil-slide-9.jpg" alt="Aditya beristirahat di bawah atap pondok kebun" width="880" height="1100"><div class="pf-cap"><div><b>Istirahat di pondok</b><span>Berteduh sejenak sebelum kembali bekerja</span></div></div></div>
+<div class="pf-slide"><img src="profil-slide-10.jpg" alt="Para pekerja kebun beristirahat dan makan di pondok" width="880" height="1100"><div class="pf-cap"><div><b>Makan bersama pekerja</b><span>Hidangan sederhana di pondok kebun</span></div></div></div>
+<div class="pf-slide"><img src="profil-slide-11.jpg" alt="Aditya berjaket merah di perbukitan kebun sawit muda" width="880" height="1100"><div class="pf-cap"><div><b>Kebun di perbukitan</b><span>Tanaman sawit muda di lereng bukit</span></div></div></div>
+<div class="pf-slide"><img src="profil-slide-12.jpg" alt="Mobil bak berisi TBS di jalan kebun" width="880" height="1100"><div class="pf-cap"><div><b>Berangkat dari kebun</b><span>Mobil bak bermuatan TBS siap berjalan</span></div></div></div>
 </div>
 <div class="pf-controls">
 <div class="pf-left">
@@ -786,19 +820,26 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   var playing=true;
   var dotsWrap=document.getElementById('pfDots'), play=document.getElementById('pfPlay');
   var dots=slides.map(function(_,i){ var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Foto '+(i+1)); b.addEventListener('click',function(){ go(i,true); }); dotsWrap.appendChild(b); return b; });
+  var kotak=document.getElementById('lapangan'), suasana=[0,1].map(function(){ var d=document.createElement('div'); d.className='pf-suasana'; d.setAttribute('aria-hidden','true'); kotak.insertBefore(d,kotak.firstChild); return d; }), aktif=0, tampil=-1;
+  function latar(){
+    if(tampil===cur) return; tampil=cur; aktif=1-aktif;
+    suasana[aktif].style.backgroundImage='url("'+slides[cur].querySelector('img').getAttribute('src')+'")';
+    suasana[aktif].classList.add('on'); suasana[1-aktif].classList.remove('on');
+  }
   function layout(){
-    var sw=slides[0].offsetWidth, s=.78, gap=window.innerWidth<560?10:18, step=sw*(1+s)/2+gap, lift=sw*1.25*(1-s)/2;
+    var sw=slides[0].offsetWidth, geser=[0,.84,1.5,1.95], skala=[1,.86,.72,.6], putar=[0,20,28,32];
     slides.forEach(function(el,i){
       var off=((i-cur)%n+n)%n; if(off>n/2) off-=n;
-      var a=Math.abs(off);
-      el.style.transform='translateX('+(off*step).toFixed(1)+'px) translateY('+(a?lift:0).toFixed(1)+'px) scale('+(a?s:1)+')';
-      el.style.opacity=a>=2?0:1; el.style.zIndex=10-a; el.style.pointerEvents=a>=2?'none':'';
+      var a=Math.min(Math.abs(off),3), arah=off<0?-1:1;
+      el.style.transform='translateX('+(arah*geser[a]*sw).toFixed(1)+'px) rotateY('+(-arah*putar[a])+'deg) scale('+skala[a]+')';
+      el.style.opacity=a>=3?0:1; el.style.zIndex=10-a; el.style.pointerEvents=a>=3?'none':'';
       el.classList.toggle('on',a===0); el.setAttribute('aria-hidden',a===0?'false':'true');
     });
     dots.forEach(function(d,i){ d.classList.toggle('on',i===cur); d.setAttribute('aria-current',i===cur?'true':'false'); });
+    latar();
   }
   function go(i,user){ cur=((i%n)+n)%n; layout(); if(user) restart(); }
-  function restart(){ clearInterval(timer); timer=null; if(playing) timer=setInterval(function(){ go(cur+1); },3000); }
+  function restart(){ clearInterval(timer); timer=null; dotsWrap.classList.remove('jalan'); void dotsWrap.offsetWidth; dotsWrap.classList.toggle('jalan',playing); if(playing) timer=setInterval(function(){ go(cur+1); },3000); }
   function setPlay(p){ playing=p; play.textContent=p?'Jeda':'Putar'; play.setAttribute('aria-label',p?'Jeda slide otomatis':'Putar slide otomatis'); restart(); }
   play.addEventListener('click',function(){ setPlay(!playing); });
   document.getElementById('pfPrev').addEventListener('click',function(){ go(cur-1,true); });
