@@ -812,3 +812,7 @@ window.GK_EN_RULES.push(
   [/^(\d+) PKS dan perusahaan sawit di (.+)$/,'$1 mills and palm oil companies in $2'],
   [/^(\d+) PKS dan perusahaan sawit$/,'$1 mills and palm oil companies']
 );
+Object.assign(window.GK_EN,{
+"Kode kota tiap provinsi":"City code for each province",
+"Harga TBS resmi terbaru, rupiah per kg":"Latest official FFB price, rupiah per kg"
+});

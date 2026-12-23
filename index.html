@@ -427,6 +427,26 @@ html{background:#EFE9D8}
 html[data-theme="dark"]{background:#08140D}
 html::before{bottom:auto;height:100vh;height:100lvh}
 </style>
+<style id="foto-footer">
+footer::before,footer::after{content:""!important;display:block!important;position:absolute;top:auto;bottom:0;width:400px;height:100%;min-height:220px;transform:none;pointer-events:none;z-index:0;opacity:.9}
+footer::before{left:0;right:auto;background:url("tandan-kiri.jpg") center/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 0 100%,#000 0,rgba(0,0,0,.82) 32%,rgba(0,0,0,.4) 60%,rgba(0,0,0,.12) 82%,transparent 100%);mask-image:radial-gradient(ellipse 100% 100% at 0 100%,#000 0,rgba(0,0,0,.82) 32%,rgba(0,0,0,.4) 60%,rgba(0,0,0,.12) 82%,transparent 100%)}
+footer::after{right:0;left:auto;background:url("tandan-kanan.jpg") center/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 100%,#000 0,rgba(0,0,0,.82) 32%,rgba(0,0,0,.4) 60%,rgba(0,0,0,.12) 82%,transparent 100%);mask-image:radial-gradient(ellipse 100% 100% at 100% 100%,#000 0,rgba(0,0,0,.82) 32%,rgba(0,0,0,.4) 60%,rgba(0,0,0,.12) 82%,transparent 100%)}
+@media (min-width:1101px){footer .footer-inner{max-width:min(1200px,calc(100% - 560px))}footer .footer-inner>div:first-child{flex:1 1 50%}footer .footer-inner .footer-links{flex:0 1 46%}}
+@media (max-width:1100px){footer{padding-bottom:190px}footer::before,footer::after{width:46%;height:230px;min-height:0}}
+@media (max-width:560px){footer{padding-bottom:130px}footer::before,footer::after{width:48%;height:165px}}
+</style>
+<style id="kode-kota">
+.kode-kota{margin-top:32px}
+.kode-kota h3{margin:0 0 4px}
+.kode-kota>p{margin:0 0 16px;color:var(--text-2,#3A443B);font-size:15px}
+.kode-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kode-kartu{display:block;min-width:0;padding:12px 14px;border-radius:8px;background:var(--soft,#F3F0E3);color:var(--ink);text-decoration:none}
+.kode-kartu:hover b{text-decoration:underline;text-underline-offset:4px}
+.kode-kartu b{display:block;font:700 20px/1.2 var(--font-display);letter-spacing:.02em}
+.kode-kartu span{display:block;margin-top:2px;font-size:14px;line-height:1.4}
+.kode-kartu span+span{font-weight:700}
+@media (max-width:560px){.kode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head><body><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
 
 <div class="grain"></div>
@@ -507,6 +527,11 @@ html::before{bottom:auto;height:100vh;height:100lvh}
 <a class="taut" href="harga-resmi.html" id="semuaProv">Lihat Semua Provinsi</a>
 </div>
 </div>
+<div class="kode-kota">
+<h3>Kode kota tiap provinsi</h3>
+<p>Harga TBS resmi terbaru, rupiah per kg</p>
+<div class="kode-grid" id="kodeGrid"></div>
+</div>
 </section>
 <div class="pasar" id="pasar">
 <section class="panel" id="kartuCpo">
@@ -580,6 +605,7 @@ const trendValue=document.getElementById('trendValue');
 const siteHeader=document.getElementById('siteHeader');
 
 
+const KODE_KOTA={"Aceh":"BTJ","Sumatera Utara":"KNO","Sumatera Barat":"PDG","Riau":"PKU","Jambi":"DJB","Sumatera Selatan":"PLM","Bengkulu":"BKS","Lampung":"TKG","Bangka Belitung":"PGK","Kepulauan Bangka Belitung":"PGK","Banten":"CGK","Kalimantan Barat":"PNK","Kalimantan Tengah":"PKY","Kalimantan Timur":"BPN","Kalimantan Selatan":"BDJ","Kalimantan Utara":"TRK","Sulawesi Barat":"MJU","Sulawesi Tengah":"PLW","Sulawesi Selatan":"UPG","Sulawesi Tenggara":"KDI","Gorontalo":"GTO","Papua Barat":"MKW","Papua":"DJJ"};
 function renderTicker(daftar){
   const track=document.getElementById('tickerTrack');
   const sumber=daftar||(typeof HARGA_RESMI!=="undefined"?HARGA_RESMI:null);
@@ -709,7 +735,7 @@ district.disabled=false;
 function renderBoard(prov,kab,kec,scroll=true){
 const d=getDetail(prov,kab,kec);
 if(!d){showToast('Data untuk wilayah ini belum tersedia di sheet.',false);return;}
-boardDistrict.textContent="Kec. "+kec;
+boardDistrict.textContent="Kec. "+kec+(KODE_KOTA[prov]?" · "+KODE_KOTA[prov]:"");
 boardWilayah.textContent=(/^(kab|kota)/i.test(kab)?kab:"Kab. "+kab)+", "+prov;
 boardUpdated.textContent=formatTanggal(d.tanggal);
 boardStatus.textContent=d.status||"";
@@ -894,6 +920,7 @@ function gkRenderPasar(){
     const data=(typeof gkTerbaru==="function"?gkTerbaru(GK_R):GK_R).filter(r=>r&&r.harga&&String(r.jenis).toLowerCase()!=="swadaya");
     const per={};data.forEach(r=>{if(!per[r.provinsi]||r.harga>per[r.provinsi].harga)per[r.provinsi]=r;});
     const list=Object.values(per).sort((a,b)=>b.harga-a.harga);
+    g('kodeGrid').innerHTML=list.filter(r=>KODE_KOTA[r.provinsi]).sort((a,b)=>a.provinsi.localeCompare(b.provinsi)).map(r=>'<a class="kode-kartu" href="harga-resmi.html#cari='+encodeURIComponent(r.provinsi)+'"><b>'+KODE_KOTA[r.provinsi]+'</b><span>'+esc(r.provinsi)+'</span><span>Rp '+fmt(r.harga)+'</span></a>').join('');
     g('tbsDaerahList').innerHTML=list.slice(0,5).map(r=>'<a class="baris" href="harga-resmi.html#cari='+encodeURIComponent(r.provinsi)+'"><span class="nama">'+esc(r.provinsi)+'<small>'+esc(r.periode)+'</small></span><span class="nilai"><b>Rp '+fmt(r.harga)+'</b>'+(r.harga_lalu?arah(r.harga-r.harga_lalu,fmt(Math.abs(r.harga-r.harga_lalu))):'')+'</span></a>').join('')||'<p>Data belum tersedia</p>';
     const kini=new Date().toISOString().slice(0,10);const akhir=list.map(r=>r.tanggal_akhir).filter(d=>d<=kini).sort().pop()||kini;
     if(list.length){
