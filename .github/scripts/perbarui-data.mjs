@@ -239,7 +239,8 @@ const sebelum = (rows, r) => rows.filter(x => x.provinsi === r.provinsi && !(x.w
 
 export function susun({ infosawit, setara, palmoil, bawaan, lama }) {
   const catat = [];
-  const resmi = [...lama.resmi], cpo = [...lama.cpo], tren = [...lama.tren], berita = [...lama.berita];
+  const salin = rows => rows.map(r => ({ ...r }));
+  const resmi = salin(lama.resmi), cpo = salin(lama.cpo), tren = salin(lama.tren), berita = salin(lama.berita);
   const semuaResmi = () => [...bawaan.resmi, ...resmi];
   const beritaHarga = [];
 
@@ -247,6 +248,8 @@ export function susun({ infosawit, setara, palmoil, bawaan, lama }) {
     .sort((x, y) => x.h.baris.tanggal_akhir < y.h.baris.tanggal_akhir ? -1 : 1);
   for (const { b, h } of temuan) {
     const r = h.baris;
+    const usang = resmi.findIndex(x => x.provinsi === r.provinsi && x.sumber === r.sumber && kunciResmi(x) !== kunciResmi(r));
+    if (usang >= 0) { catat.push(`Periode dikoreksi sumber: ${r.provinsi} ${resmi[usang].periode} menjadi ${r.periode}`); resmi.splice(usang, 1); }
     const kembar = semuaResmi().find(x => kunciResmi(x) === kunciResmi(r));
     if (!kembar || kembar.rekap) {
       const acuan = sebelum(semuaResmi(), r);
@@ -257,8 +260,10 @@ export function susun({ infosawit, setara, palmoil, bawaan, lama }) {
       if (i >= 0) resmi[i] = r; else resmi.push(r);
       catat.push(`Harga resmi: ${r.provinsi} ${r.periode} Rp${rupiah(r.harga)}`);
     }
+    const minggu = tren.find(x => x.tanggal === h.awal && x.sumber === r.sumber);
+    if (minggu && minggu.akhir !== r.tanggal_akhir) { minggu.periode = r.periode; minggu.akhir = r.tanggal_akhir; catat.push(`Tren Riau: ${r.periode}`); }
     if (r.provinsi === "Riau" && h.umur9 && r.cpo && ![...bawaan.tren, ...tren].some(x => x.tanggal === h.awal)) {
-      tren.push({ tanggal: h.awal, periode: r.periode, tbs_10_20: r.harga, tbs_9: h.umur9, cpo: r.cpo, sumber: r.sumber });
+      tren.push({ tanggal: h.awal, akhir: r.tanggal_akhir, periode: r.periode, tbs_10_20: r.harga, tbs_9: h.umur9, cpo: r.cpo, sumber: r.sumber });
       catat.push(`Tren Riau: ${r.periode}`);
     }
     const terpakai = semuaResmi().find(x => kunciResmi(x) === kunciResmi(r));
@@ -297,11 +302,15 @@ export function susun({ infosawit, setara, palmoil, bawaan, lama }) {
 
   const sudah = new Set([...bawaan.berita, ...berita].map(x => alamat(x.url)));
   const baru = [];
-  const tambah = x => { if (x.tanggal >= MULAI_BERITA && !sudah.has(alamat(x.url))) { sudah.add(alamat(x.url)); baru.push(x); } };
+  const tambah = x => {
+    const ada = berita.find(y => alamat(y.url) === alamat(x.url));
+    if (ada && ada.judul !== x.judul) { Object.assign(ada, x); catat.push(`Berita dikoreksi sumber: ${x.judul}`); }
+    if (x.tanggal >= MULAI_BERITA && !sudah.has(alamat(x.url))) { sudah.add(alamat(x.url)); baru.push(x); }
+  };
 
   for (const { b, r } of beritaHarga) {
     const teksHarga = rupiah(r.harga);
-    if ([...bawaan.berita, ...berita, ...baru].some(x => x.kategori === "Harga TBS" && x.wilayah === r.provinsi && String(x.ringkasan).includes(teksHarga))) continue;
+    if ([...bawaan.berita, ...berita, ...baru].some(x => x.kategori === "Harga TBS" && x.wilayah === r.provinsi && String(x.ringkasan).includes(teksHarga) && alamat(x.url) !== alamat(b.url))) continue;
     const beda = r.harga_lalu ? r.harga - r.harga_lalu : 0;
     const arah = beda > 0 ? "naik" : "turun", arahEn = beda > 0 ? "up" : "down";
     const acuan = [r.cpo ? `harga CPO Rp${rupiah(r.cpo)} per kg` : "", r.indeks_k ? `indeks K ${rupiah(r.indeks_k)}%` : ""].filter(Boolean).join(" dan ");
