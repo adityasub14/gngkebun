@@ -121,7 +121,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 <script defer src="lang-en.js"></script>
 <script defer src="lang.js"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerHeight>=640){document.documentElement.classList.add('gerak');if(!location.hash&&!sessionStorage.getItem('gk_masuk')){document.documentElement.classList.add('masuk');sessionStorage.setItem('gk_masuk','1')}}}catch(e){}</script>
+<script>try{if(innerHeight>=640||(innerWidth<=640&&innerHeight>=500)){document.documentElement.classList.add('gerak');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!sessionStorage.getItem('gk_masuk')){document.documentElement.classList.add('masuk');sessionStorage.setItem('gk_masuk','1')}}}catch(e){}</script>
 <style id="gk-tema">
 :root{--gk-foto:url("bg-sawit.jpg");--solid:#0E2117;--on-solid:#FFFEF8;--on-lime:#0E2117;color-scheme:light}
 html[data-theme="dark"]{
@@ -289,15 +289,15 @@ html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
 header.di-hero{background:transparent;border-bottom-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
 header.di-hero .logo em,header.di-hero .lang-switch,header.di-hero .lang-switch button.on,header.di-hero .theme-switch{color:#fff!important}
 header.di-hero .scroll-progress{display:none}
-.gerak .hero{height:210vh;height:calc(100svh + 110vh)}
-.gerak .layar{position:sticky;top:0;height:100vh;height:100svh}
-.gerak .jangkar{top:auto;bottom:0;height:100vh;height:100svh}
+.gerak .hero{height:210vh;height:calc(100lvh + 110vh)}
+.gerak .layar{position:sticky;top:0;height:100vh;height:100lvh}
+.gerak .jangkar{top:auto;bottom:0;height:100vh;height:100lvh}
 .gerak .kamera{inset:auto;left:0;top:0;width:max(100vw,268.91vh);height:auto;object-fit:fill;transform-origin:0 0;will-change:transform}
-.gerak .babak{position:absolute;inset:auto 0 0;display:block}
+.gerak .babak{position:absolute;inset:auto 0 0;bottom:calc(100lvh - 100svh);display:block}
 .gerak .babak.dua{visibility:hidden;opacity:0}
 .report-fab{font-size:14px}
 .gerak .hero-in{padding-top:0;padding-bottom:88px;position:relative}
-.gerak .babak.dua::before{content:"";position:absolute;inset:-160px 0 0;background:linear-gradient(180deg,rgba(6,24,14,0),rgba(6,24,14,.66) 38%,rgba(6,24,14,.9))}
+.gerak .babak.dua::before{content:"";position:absolute;inset:-160px 0 0;bottom:calc(100svh - 100lvh);background:linear-gradient(180deg,rgba(6,24,14,0),rgba(6,24,14,.66) 38%,rgba(6,24,14,.9))}
 .gerak .laju{display:block;position:absolute;z-index:3;left:0;bottom:0;width:100%;height:3px;background:#fff;transform:scaleX(0);transform-origin:0 0}
 .masuk .gerbang{display:block;position:absolute;inset:0;z-index:4;animation:usai 0s 2.5s forwards}
 .gerbang i{position:absolute;top:0;bottom:0;width:50.1%;background:repeating-linear-gradient(90deg,#0B2C1A 0 78px,#071F12 78px 80px)}
@@ -384,6 +384,7 @@ html[data-theme="dark"] .arah.turun{color:#FF9C73}
 .kolom{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-height:639px) and (min-width:641px){.hero-in{padding:92px 28px 32px}.hero h1{font-size:34px}.hero-copy{margin:8px 0 16px;font-size:16px}.search-form{grid-template-columns:1fr 1fr 1fr auto;gap:12px}.search-form select,.search-btn{height:48px}.search-btn{padding:0 20px}}
+@media(max-width:640px) and (max-height:639px){.gerak .hero-in{padding-bottom:88px!important}.gerak .babak.dua h1{font-size:24px!important;margin-bottom:10px!important}.gerak .search-form{gap:6px!important}.gerak .search-form select,.gerak .search-btn{height:44px!important}.gerak .hero-harga{font-size:56px!important}}
 @media(max-width:640px) and (max-height:760px){.gerak .babak.dua .hero-copy{display:none}.gerak .babak.dua h1{font-size:28px;margin-bottom:14px}}
 @media(max-width:640px){
 .hero{margin-top:-77px}
@@ -878,7 +879,7 @@ const root=document.documentElement,hero=document.getElementById('hero'),head=do
 const kam=document.getElementById('kamera'),satu=document.getElementById('babakSatu'),dua=document.getElementById('babakDua'),laju=document.getElementById('laju'),fab=document.getElementById('reportFab');
 const batas=(v,a,b)=>Math.min(b,Math.max(a,v)),halus=(a,b,x)=>{const t=batas((x-a)/(b-a),0,1);return t*t*(3-2*t);};
 let kini=null,jalan=false;
-function tujuan(){const r=hero.getBoundingClientRect();return batas(-r.top/Math.max(1,r.height-innerHeight),0,1);}
+function tujuan(){const r=hero.getBoundingClientRect();return batas(-r.top/Math.max(1,r.height-kam.parentNode.clientHeight),0,1);}
 function gambar(p){
   const vw=root.clientWidth,vh=kam.parentNode.clientHeight,w=kam.offsetWidth,h=kam.offsetHeight,e=halus(0,1,p);
   const s2=1.28,x1=-(w-vw)*.12,y1=(vh-h)/2;
@@ -898,7 +899,7 @@ function langkah(){
 }
 function cek(){
   head.classList.toggle('di-hero',hero.getBoundingClientRect().bottom>head.offsetHeight);
-  fab.classList.toggle('compact',innerHeight<640||hero.getBoundingClientRect().bottom<innerHeight*.9);
+  fab.classList.toggle('compact',!root.classList.contains('gerak')||hero.getBoundingClientRect().bottom<innerHeight*.9);
   if(root.classList.contains('gerak')&&!jalan){jalan=true;requestAnimationFrame(langkah);}
 }
 addEventListener('scroll',cek,{passive:true});
