@@ -422,7 +422,7 @@ window.GK_EN_HTML={
 "PANTAUPASAR SAWIT":'WATCH THE<br/><span>PALM MARKET</span>',
 "Hadir membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami. Informasi disajikan berdasarkan wilayah kecamatan, sehingga petani dapat mengetahui gambaran harga TBS yang berlaku di wilayahnya.":'<strong>Here</strong> to help Indonesia\'s independent oil palm farmers get open, easy-to-understand FFB price information. Prices are shown by sub-district, so farmers can see the FFB price that applies in their area.',
 "Hadir membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami":'<strong>Here</strong> to help Indonesia\'s independent oil palm farmers get open, easy-to-understand FFB price information',
-"Setor Harga TBS Terkini":'Submit the <span class="fab-sub">Latest FFB Price</span>',
+"Setor Harga TBS Terkini":'Submit <span class="fab-sub">Latest FFB</span> Price',
 "HITUNG PERKIRAAN HASIL PANEN ANDA":'ESTIMATE YOUR <span class="highlight">HARVEST INCOME</span>',
 "PERGERAKAN HARGA TBS & CPO SETIAP MINGGU":'WEEKLY <span class="highlight">FFB &amp; CPO</span> PRICE MOVEMENTS',
 "Harga TBS penetapan Disbun Riau berlaku untuk petani mitra, harga di wilayah Anda bisa berbeda, cek di halaman Harga TBS":'The Riau Plantation Office FFB price applies to partner farmers; the price in your area may differ, check the <a href="index.html#harga" style="color:var(--green-deep);font-weight:700">FFB Prices</a> page',
@@ -606,8 +606,8 @@ Object.assign(window.GK_EN,{
 "Buka Harga CPO Global":"Open Global CPO Prices",
 "Semua Berita Sawit":"All Palm Oil News",
 "INVESTING.COM":"INVESTING.COM",
-"Profil Creator":"Creator Profile",
-"GunungKebun - Profil Creator":"GunungKebun - Creator Profile",
+"Creator Labs":"Creator Labs",
+"GunungKebun - Creator Labs":"GunungKebun - Creator Labs",
 "Aditya Subarna berjaket merah di kebun sawit":"Aditya Subarna in a red jacket at an oil palm plantation",
 "Catatan dari lapangan":"Field notes",
 "Sawit dari dekat":"Palm oil up close",
@@ -735,3 +735,74 @@ if(window.GK_EN_RULES&&window.GK_EN_RULES.push){
     [/^Baru ada satu periode tercatat untuk provinsi ini: (.+), (Rp [\d.,]+)\/kg\. Grafik muncul setelah periode berikutnya ditambahkan\.$/,'Only one period is recorded for this province so far: $1, $2/kg. The chart appears once the next period is added.']
   );
 }
+
+Object.assign(window.GK_EN,{
+"Pantau harga jual TBS swadaya di setiap wilayah":"Track independent FFB selling prices in every region",
+"Pilih wilayah kebun Anda untuk melihat acuan harga Tandan Buah Segar kelapa sawit.":"Select your plantation area to see the reference price for oil palm Fresh Fruit Bunches.",
+"Selamat datang":"Welcome",
+"penetapan resmi Dinas Perkebunan":"official Plantation Office pricing",
+"Cek harga wilayah Anda":"Check the price in your area",
+"Lihat semua provinsi":"See all provinces",
+"Setor harga TBS terkini":"Submit the latest FFB price",
+"Punya harga terbaru?":"Have a newer price?",
+"Provinsi":"Province",
+"Cek harga":"Check price",
+"Umur 10–20 tahun":"Age 10–20 years",
+"Harga umur lain adalah estimasi dari harga umur 10–20 tahun.":"Prices for other ages are estimates based on the 10–20 year price.",
+"Sumber":"Source",
+"Jarak dan medan ke ramp/PKS":"Distance and terrain to ramp/mill",
+"Setor harga di wilayah Anda":"Submit the price in your area",
+"Harga TBS hari ini":"Today's FFB price",
+"Penetapan resmi Dinas Perkebunan, umur 10–20 tahun":"Official Plantation Office pricing, trees aged 10–20 years",
+"Diperbarui":"Updated",
+"tetap":"unchanged"
+});
+window.GK_EN_RULES.push(
+  [/^Rata-rata (\d+) (?:provinsi|provinces)$/,'Average of $1 provinces'],
+  [/^Naik di (\d+) (?:provinsi|provinces)$/,'Up in $1 provinces'],
+  [/^turun di (\d+) (?:provinsi|provinces)$/,'down in $1 provinces'],
+  [/^naik Rp /,'up Rp '],
+  [/^turun Rp /,'down Rp '],
+  [/^dari (?=\d)/,'from '],
+  [/\bdipilih — silakan klik Cek harga\./,'selected — click Check price.']
+);
+Object.assign(window.GK_EN,{
+"1 tahun":"1 year","3 tahun":"3 years","7 hari bursa":"7 trading days","Semua":"All","8 minggu":"8 weeks","6 bulan":"6 months",
+"Harga rata-rata bulanan, US$ per ton":"Monthly average price, US$ per ton",
+"Rupiah per kg":"Rupiah per kg","Ringgit per ton":"Ringgit per ton","US$ per ton":"US$ per ton","Inti 16%":"Kernel 16%",
+"Harga TBS dan CPO domestik":"Domestic FFB and CPO prices","Data bulanan":"Monthly data","MAPE SVR vs RF":"MAPE SVR vs RF","Regresi linier vs RF":"Linear regression vs RF",
+"MAPE sebelum dan sesudah":"MAPE before and after","Data TBS per tahun":"FFB data points per year",
+"Rata-rata provinsi, angka dalam ribu rupiah per kg":"Provincial average, figures in thousand rupiah per kg",
+"Rupiah per kg, umur 10–20 tahun, penetapan terbaru":"Rupiah per kg, trees aged 10–20 years, latest pricing",
+"Rupiah per kg, umur 10–20 tahun, setiap periode penetapan":"Rupiah per kg, trees aged 10–20 years, every pricing period",
+"Provinsi yang belum tercatat":"Provinces not yet recorded","Perkiraan nilai panen kotor":"Estimated gross harvest value","/kg rata-rata":"/kg average",
+"Unduh ringkasan harga (CSV)":"Download price summary (CSV)","Unduh ringkasan semua provinsi (CSV)":"Download summary for all provinces (CSV)","Unduh":"Download",
+"Harga resmi":"Official prices","Kemitraan":"Partnerships","Baca di sumber":"Read at source","Media berbeda":"Different outlets","Urut dari yang terbaru":"Sorted newest first",
+"Tampilkan lebih banyak":"Show more","Tidak ada berita yang cocok. Coba kata lain atau pilih Semua.":"No matching news. Try another word or choose All.","artikel":"articles",
+"Perkiraan dari kebun":"Estimate from plantation","Dari berat timbangan":"From weighed harvest","Hitung":"Calculate",
+"Isi berat timbangan lalu klik Hitung":"Enter the weighed weight, then click Calculate","Isi luas dan umur kebun lalu klik Hitung":"Enter plantation size and tree age, then click Calculate",
+"Pilih provinsi dan isi berat timbangan lalu klik Hitung":"Choose a province and enter the weighed weight, then click Calculate",
+"Kirim lewat WhatsApp":"Send via WhatsApp","Chat WhatsApp":"Chat on WhatsApp","Buka WhatsApp":"Open WhatsApp",
+"Jeda":"Pause","Putar":"Play","Sebelumnya":"Previous","Berikutnya":"Next","Beranda":"Home","Berita":"News","Harga TBS resmi":"Official FFB prices","Kalkulator":"Calculator","Kontak":"Contact"
+});
+Object.assign(window.GK_EN_HTML,{
+"Harga CPO dunia yang menentukan harga TBS Anda":'The <span class="highlight">world CPO price</span> that drives your FFB price',
+"Harga TBS resmi & plasma setiap provinsi":'<span class="highlight">Official &amp; plasma</span> FFB prices in every province',
+"Kabar terbaru sawit & CPO untuk petani":'Latest <span class="highlight">palm oil &amp; CPO</span> news for farmers',
+"Pergerakan harga TBS & CPO setiap minggu":'Weekly <span class="highlight">FFB &amp; CPO</span> price movements',
+"Hitung perkiraan hasil panen Anda":'Estimate your <span class="highlight">harvest income</span>',
+"Kemitraan pabrik kelapa sawit":'<span class="highlight">Palm oil mill</span> partnerships',
+"Kontak & konsultasi":'Contact <span class="highlight">&amp; consultation</span>',
+"Halaman tidak ditemukan":'Page <span class="highlight">not found</span>'
+});
+Object.keys(window.GK_EN_HTML).forEach(function(k){if(/BACA DI SUMBER/.test(k))window.GK_EN_HTML[k.replace('BACA DI SUMBER','Baca di sumber')]=window.GK_EN_HTML[k].replace('READ AT SOURCE','Read at source');});
+window.GK_EN_RULES.push(
+  [/^(\d+) provinsi$/,'$1 provinces'],
+  [/^1 provinces$/,'1 province'],
+  [/^Semua \(/,'All ('],
+  [/^Periode (?=\d)/,'Period '],
+  [/^(Harga TBS|Pasar CPO|Kebijakan|Petani & Kemitraan|Industri & Riset) \((\d+)\)$/,function(m,a,b){return ({"Harga TBS":"FFB prices","Pasar CPO":"CPO market","Kebijakan":"Policy","Petani & Kemitraan":"Farmers & partnerships","Industri & Riset":"Industry & research"})[a]+' ('+b+')';}],
+  [/^Mitra ·/,'Partner ·'],
+  [/^Swadaya ·/,'Independent ·'],
+  [/^Unduh ringkasan harga (.+) \(CSV\)$/,'Download price summary for $1 (CSV)']
+);

@@ -24,6 +24,7 @@
 <script> window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config', 'G-99MW2W8BW9');</script>
 <style>
+
 :root{
 --bg:#618a48; --bg-2:#E9E2CF; --paper:#FFFEF8; --card:#FFFFFF;
 --ink:#15211B; --forest:#0E2117; --forest-2:#1A3A29; --forest-3:#081710;
@@ -61,17 +62,17 @@ button{cursor:pointer}
 .report-fab.compact{padding:0;width:46px;height:46px;justify-content:center;gap:0;bottom:16px;right:16px}
 .report-fab.compact .fab-label{max-width:0;opacity:0;margin:0;padding:0}
 .report-fab.compact .fab-ico{width:100%;height:100%;font-size:18px}
-@media (max-width:640px){.report-fab{padding:11px 16px 11px 11px;font-size:11.5px}.report-fab span.fab-sub{display:none}.report-fab.compact{width:42px;height:42px}}
-.board-footer{flex-wrap:wrap;gap:10px}
-.board-footer .board-report-link{display:inline-flex;align-items:center;gap:6px;background:var(--lime-soft);color:var(--forest)!important;border:1px solid var(--lime-deep);padding:7px 13px;border-radius:999px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;transition:.2s}
-.board-footer .board-report-link:hover{background:var(--lime);transform:translateY(-1px)}
+@media (max-width:640px){
+.report-fab{padding:11px 16px 11px 11px;font-size:11.5px}
+.report-fab span.fab-sub{display:none}
+.report-fab.compact{width:42px;height:42px}
+}
 .ticker{min-height:36px;background:var(--forest-3);color:#7cff11;display:flex;align-items:center;overflow:hidden;position:relative;z-index:30;border-bottom:1px solid rgb(241, 241, 237);font-family:var(--font-mono);font-size:13px;letter-spacing:.02em;white-space:nowrap}
 .ticker::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg, var(--forest-3) 0%, transparent 8%, transparent 92%, var(--forest-3) 100%)}
 .ticker-track{display:flex;width:max-content;animation:ticker 38s linear infinite}
 .ticker-group{display:flex;align-items:center;gap:28px;padding-right:28px}
 .ticker b{font-family:var(--font-sans);font-weight:800;font-size:10px;letter-spacing:.08em}
 .ticker .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block;margin-right:8px;box-shadow:0 0 10px rgba(217,255,61,.8)}
-.ticker .up{color:var(--lime);font-weight:700;font-style:normal;background:rgba(217,255,61,.12);padding:2px 7px;border-radius:999px;border:1px solid rgba(217,255,61,.25);font-size:10px}
 .ticker .sep{opacity:.2}
 @keyframes ticker{to{transform:translateX(-50%)}}
 header{background:var(--hdr,rgba(243,239,225,.84));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(20,32,26,.1);position:sticky;top:0;z-index:20;transition:.3s}
@@ -83,167 +84,6 @@ header.scrolled{box-shadow:0 12px 32px -16px rgba(14,33,23,.25);background:var(-
 .logo-mark::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg, rgba(217,255,61,.28), transparent 60%)}
 .logo-mark-img{width:45px;height:45px;border-radius:11px;object-fit:cover;display:block;background:var(--paper);border:1px solid var(--line);box-shadow:var(--sh-sm);flex-shrink:0}
 .logo em{font-style:normal;color:var(--green-deep);font-weight:700}
-.nav-links{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--sh-xs)}
-.nav-links a{padding:8px 16px;border-radius:999px;transition:.25s;color:var(--text-2,#3A443B)}
-.nav-links a:hover{background:var(--soft,#F3F0E3);color:var(--ink)}
-.nav-links a.active{background:var(--solid);color:var(--on-solid)}
-.nav-cta{background:var(--solid);color:var(--on-solid);border:1px solid var(--forest);padding:9px 14px;font-size:10px;font-weight:800;letter-spacing:.08em;border-radius:999px;display:flex;align-items:center;gap:7px;transition:.25s;white-space:nowrap}
-.nav-cta i{font-style:normal;background:var(--lime);color:var(--on-lime);width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;transition:.25s}
-.nav-cta:hover{background:var(--forest-2);transform:translateY(-1px);box-shadow:var(--sh-sm)}
-.nav-cta:hover i{transform:rotate(45deg)}
-.menu-toggle{display:none;width:40px;height:40px;border:1px solid var(--line);background:var(--paper);font-size:18px;font-weight:800;border-radius:12px;line-height:1}
-.mobile-links{display:none}
-.hero{max-width:1200px;margin:auto;padding:58px 28px 30px;display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center;position:relative;z-index:1}
-.hero-deco{position:absolute;inset:0;pointer-events:none;overflow:visible}
-.hero-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.7}
-.hero-orb.o1{width:420px;height:420px;background:radial-gradient(circle, rgba(217,255,61,.55), transparent 70%);top:-120px;right:-80px}
-.hero-orb.o2{width:360px;height:360px;background:radial-gradient(circle, rgba(20,153,69,.18), transparent 70%);bottom:-120px;left:-100px}
-.hero-leaf{position:absolute;right:36%;top:10px;opacity:.07;transform:rotate(12deg)}
-.hero-img-card{position:absolute;right:-8px;top:-60px;width:148px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:3px;box-shadow:var(--sh-md);transform:rotate(6deg);overflow:hidden;z-index:4;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.hero-img-card img{width:100%;height:86px;object-fit:cover;border-radius:10px;display:block;filter:saturate(1.15) contrast(1.05)}
-.hero-img-card span{display:block;font:600 8px var(--font-mono);letter-spacing:.08em;color:var(--forest);padding:7px 6px 4px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero-img-card::after{content:"SUMATERA";position:absolute;top:12px;left:12px;background:rgba(14,33,23,.82);backdrop-filter:blur(6px);color:var(--lime);font:700 7.5px var(--font-mono);letter-spacing:.1em;padding:4px 7px;border-radius:99px;border:1px solid rgba(217,255,61,.4)}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(20,153,69,0)}}
-h1{max-width:640px;margin:20px 0 16px;font-family:var(--font-display);font-size:clamp(44px,5.6vw,50px);line-height:.92;letter-spacing:-.04em;font-weight:600}
-h1 .highlight{position:relative;z-index:0;white-space:nowrap;font-style:italic;font-weight:600}
-h1 .highlight::after{content:"";position:absolute;height:13px;background:linear-gradient(90deg,var(--lime),#C6F000);left:-4px;right:-6px;bottom:6px;z-index:-1;transform:rotate(-1deg);border-radius:4px;box-shadow:0 2px 0 rgba(20,32,26,.1)}
-.hero-copy{max-width:472px;line-height:1.7;color:var(--moss);margin:0}
-.hero-meta{display:flex;align-items:center;gap:16px;margin-top:22px;font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
-.hero-meta span{display:flex;align-items:center;gap:7px}
-.hero-meta .line{width:32px;height:1px;background:var(--line)}
-.hero-avatars{display:flex;align-items:center}
-.hero-avatars span{width:26px;height:26px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px;display:grid;place-items:center;font-size:11px;font-weight:800}
-.hero-avatars span:first-child{margin-left:0}
-.hero-badges{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.hero-badges span{font:600 9px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--glass,rgba(255,255,255,.7));border:1px solid var(--line);padding:6px 10px;border-radius:99px;color:var(--forest);backdrop-filter:blur(6px)}
-.hero-stamp-wrap{justify-self:end;position:relative;width:322px;max-width:100%;margin-right:60px}
-.stamp-shift{position:relative;transform:translate(-135px, 15px)}
-.hero-stamp{width:100%;background:linear-gradient(165deg, #0F261B 0%, #163927 55%, #0D1F15 100%);border:1px solid rgba(217,255,61,.26);border-radius:var(--r-l);padding:19px 19px 17px;color:#F3F7E8;position:relative;overflow:hidden;box-shadow:var(--sh-lg), inset 0 1px 0 rgba(255,255,255,.14);transform:rotate(1.2deg);transition:.4s;z-index:2}
-.hero-stamp:hover{transform:rotate(0deg) translateY(-4px)}
-.hero-stamp::before{content:"";position:absolute;top:-60px;right:-60px;width:180px;height:180px;background:radial-gradient(circle, rgba(217,255,61,.26), transparent 70%);border-radius:50%}
-.hero-stamp::after{content:"TBS";position:absolute;bottom:-22px;right:6px;color:rgba(255,255,255,.05);font:700 86px/1 var(--font-grot);letter-spacing:-.08em}
-.stamp-slides{position:relative;min-height:76px}
-.stamp-slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s ease}
-.stamp-slide.active{opacity:1;pointer-events:auto;position:relative}
-.stamp-dots{display:flex;gap:6px;margin-top:2px;position:relative;z-index:1}
-.stamp-dots .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25);transition:.3s}
-.stamp-dots .dot.active{background:var(--lime);width:16px;border-radius:4px}
-.stamp-shine{position:absolute;top:0;bottom:0;width:80px;background:linear-gradient(105deg,transparent,rgba(255,255,255,.14),transparent);left:-100px;transform:skewX(-15deg);animation:shine 4.5s infinite}
-@keyframes shine{0%,60%{left:-100px}100%{left:120%}}
-.stamp-float{position:absolute;top:-12px;left:18px;z-index:3;background:var(--lime);color:var(--on-lime);font:800 8.5px var(--font-mono);letter-spacing:.1em;padding:6px 10px;border-radius:99px;border:1px solid rgba(0,0,0,.08);box-shadow:var(--sh-sm)}
-.stamp-top{display:flex;justify-content:space-between;align-items:center;font:500 11px var(--font-mono);letter-spacing:.12em;opacity:.85;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:12px}
-.stamp-top span:last-child{background:rgba(217,255,61,.14);border:1px solid rgba(217,255,61,.25);color:var(--lime);padding:3px 8px;border-radius:999px}
-.stamp-price{position:relative;z-index:1;margin-top:16px;font-family:var(--font-grot);font-size:31px;font-weight:700;letter-spacing:-.05em;display:flex;align-items:baseline;gap:8px}
-.stamp-price small{font:500 10px var(--font-mono);letter-spacing:.08em;opacity:.7}
-.stamp-price small:first-child{background:var(--lime);color:var(--on-lime);padding:3px 7px;border-radius:6px;opacity:1;font-weight:700}
-.stamp-change{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--lime);color:var(--on-lime);padding:6px 10px;border-radius:999px;font:600 10px var(--font-mono);letter-spacing:.02em}
-.stamp-spark{position:relative;z-index:1;margin-top:13px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px 8px;backdrop-filter:blur(6px)}
-.stamp-spark svg{width:100%;height:44px;display:block}
-.stamp-spark svg circle{animation:sparkPulse 2.2s ease-in-out infinite}
-@keyframes sparkPulse{0%,100%{opacity:1}50%{opacity:.4}}
-.stamp-spark div{display:flex;justify-content:space-between;font:500 8.5px var(--font-mono);opacity:.6;margin-top:4px;letter-spacing:.06em}
-.stamp-shadow{position:absolute;inset:12px -10px -10px 10px;background:linear-gradient(180deg,rgba(14,33,23,.18),transparent);border-radius:var(--r-l);z-index:1;filter:blur(2px)}
-.search-section{background:transparent;border:0;position:relative;z-index:2;padding:10px 28px 0}
-.search-inner{max-width:1200px;margin:auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px 22px 16px;box-shadow:var(--sh-md);position:relative;overflow:hidden}
-.search-inner::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg, var(--lime-deep), var(--green))}
-.search-inner::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(217,255,61,.6),transparent)}
-.search-grid{display:flex;align-items:flex-end;gap:22px}
-.search-title{flex:0 0 215px}
-.search-title small{display:flex;align-items:center;gap:6px;color:var(--green-deep);margin-bottom:8px;font:600 9.5px var(--font-mono);text-transform:uppercase;letter-spacing:.12em}
-.search-title small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
-.search-title h3{margin:0;font:600 19px/1.15 var(--font-display);letter-spacing:-.02em}
-.wilayah-pills{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
-.wilayah-pills span{font:700 8.5px var(--font-mono);letter-spacing:.06em;background:var(--soft,#F3F0E3);border:1px solid var(--line);padding:5px 8px;border-radius:99px;color:var(--forest)}
-.wilayah-pills span:first-child{background:var(--solid);color:var(--lime);border-color:var(--forest)}
-.search-form{display:grid;grid-template-columns:1fr 1fr 1fr 128px;gap:10px;flex:1;align-items:end}
-.field{display:grid;gap:6px}
-.field label{font:600 8.5px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-left:2px;display:flex;align-items:center;gap:6px}
-.field label b{width:16px;height:16px;border-radius:50%;background:var(--solid);color:var(--lime);display:grid;place-items:center;font-size:9px}
-.field:nth-child(2) label b{background:var(--green)}
-.field:nth-child(3) label b{background:var(--lime-deep)}
-.select-wrap{position:relative;flex:1}
-.select-wrap::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--forest);border-bottom:2px solid var(--forest);transform:translateY(-70%) rotate(45deg);pointer-events:none;opacity:.6}
-select{width:100%;height:42px;appearance:none;border:1px solid var(--line);background:var(--field,#FAF7EC);color:var(--ink);padding:0 34px 0 13px;font-size:13px;font-weight:600;border-radius:12px;outline:none;transition:.2s;cursor:pointer}
-select:focus{border-color:var(--green);background:var(--card-w,#fff);box-shadow:0 0 0 3px rgba(20,153,69,.12)}
-select:hover:not(:disabled){border-color:#C4BCA2}
-select:disabled{opacity:.55;cursor:not-allowed;background:var(--soft-2,#EEEAD8)}
-.search-btn{min-width:128px;height:42px;border:1px solid var(--forest);background:var(--solid);color:var(--on-solid);font-weight:800;font-size:10px;letter-spacing:.08em;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:7px;transition:.25s;position:relative;overflow:hidden}
-.search-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, transparent, rgba(217,255,61,.25), transparent);transform:translateX(-100%);transition:.5s}
-.search-btn:hover::after{transform:translateX(100%)}
-.search-btn:hover{background:var(--forest-2);transform:translateY(-1px);box-shadow:var(--sh-sm)}
-.search-btn:active{transform:translateY(0)}
-.search-btn span{color:var(--lime)}
-.search-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font:500 12px var(--font-mono);letter-spacing:.04em;color:var(--muted);flex-wrap:wrap}
-.search-foot strong{color:var(--green-deep)}
-.search-foot .hint-dot{width:6px;height:6px;border-radius:50%;background:var(--lime-deep);display:inline-block;margin-right:7px;box-shadow:0 0 0 4px rgba(185,230,0,.18)}
-.main{max-width:1200px;padding:44px 28px 64px;margin:auto;position:relative;z-index:1}
-.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px;gap:20px}
-h2{margin:0;font:600 clamp(30px,3.6vw,44px)/0.95 var(--font-display);letter-spacing:-.035em}
-h2 span{font-style:italic;background:linear-gradient(transparent 62%, var(--lime) 62%, var(--lime) 92%, transparent 92%);padding:0 4px}
-.section-header p{margin:0;font:500 10px var(--font-mono);color:var(--muted);text-align:right;line-height:1.6;letter-spacing:.06em;text-transform:uppercase}
-.section-header p strong{color:var(--forest);background:var(--paper);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
-.price-layout{display:grid;grid-template-columns:1.42fr .88fr;gap:16px;align-items:start}
-.price-board{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-md);overflow:hidden}
-.board-top{padding:13px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;background:linear-gradient(180deg,#FAF7EC,#F5F1E2);border-bottom:1px solid var(--line-soft)}
-.board-location{display:flex;align-items:center;gap:11px;min-width:0}
-.board-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(20,153,69,.15);animation:pulse 2s infinite;flex-shrink:0}
-.board-location-text{min-width:0}
-.board-location-text strong{display:block;font-weight:800;font-size:13px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.board-location-text small{display:block;font:600 13px var(--font-mono);color:var(--muted);letter-spacing:.04em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.board-location-text small em{font-style:normal;background:var(--solid);color:var(--lime);padding:1px 6px;border-radius:99px;font-size:11px;margin-left:4px}
-.updated{color:var(--muted);font:500 8.5px var(--font-mono);letter-spacing:.05em;background:var(--card-w,#fff);border:1px solid var(--line);padding:5px 10px;border-radius:999px;white-space:nowrap}
-.price-table{width:100%;border-collapse:collapse}
-.price-table th{padding:9px 18px;text-align:left;background:transparent;border-bottom:1px solid var(--line-soft);color:var(--muted);font:600 10px var(--font-mono);text-transform:uppercase;letter-spacing:.1em}
-.price-table th:nth-child(n+2),.price-table td:nth-child(n+2){text-align:right}
-.price-table td{padding:11px 18px;border-bottom:1px solid var(--line-soft);font-size:13px;font-weight:600;transition:.2s}
-.price-table tr:last-child td{border:0}
-.price-table tbody tr{transition:.2s;cursor:default}
-.price-table tbody tr:hover td{background:var(--green-bg)}
-.price-table td:first-child{display:flex;align-items:center;gap:9px;font-size:11px}
-.age-badge{width:26px;height:26px;border-radius:8px;background:var(--soft,#F3F0E3);border:1px solid var(--line);display:grid;place-items:center;font:700 9.5px var(--font-grot);flex-shrink:0}
-.price-table tr:nth-child(3) .age-badge{background:var(--solid);color:var(--lime);border-color:var(--forest)}
-.price-table td:nth-child(2){font-family:var(--font-grot);font-size:13px;font-weight:700;letter-spacing:-.02em}
-.best-row td{background:linear-gradient(90deg, rgba(217,255,61,.20), transparent 82%)!important;border-left:3px solid var(--lime-deep)}
-.rise{color:var(--green-deep);font:600 10px var(--font-mono);background:var(--green-bg);border:1px solid rgba(20,153,69,.2);padding:3px 8px;border-radius:999px;display:inline-block;white-space:nowrap}
-.neutral{color:var(--text-3,#7A7D78);font:500 10px var(--font-mono);background:var(--soft,#F3F0E3);border:1px solid var(--line);padding:3px 8px;border-radius:999px;display:inline-block;white-space:nowrap}
-.board-footer{border-top:1px solid var(--line-soft);padding:11px 18px;background:var(--solid);color:#E9F2DF;display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:700;letter-spacing:.03em}
-.board-footer span{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-weight:500;font-size:8.5px;letter-spacing:.08em;opacity:.85}
-.board-footer span::before{content:"✓";width:16px;height:16px;border-radius:50%;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;font-size:10px;font-weight:800;flex-shrink:0}
-.board-footer a{color:var(--lime);font-size:10.5px;display:flex;align-items:center;gap:6px;transition:.2s}
-.board-footer a:hover{gap:10px}
-.side-stack{display:grid;gap:16px}
-.info-card{border:1px solid var(--line);border-radius:18px;padding:18px;position:relative;overflow:hidden;box-shadow:var(--sh-sm);transition:.3s}
-.info-card:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
-.info-card.dark{background:linear-gradient(155deg, #102619 0%, #1B3F2B 100%);color:#F1F6E8;border-color:rgba(217,255,61,.22)}
-.info-card.dark::before{content:"";position:absolute;top:-40px;right:-40px;width:140px;height:140px;background:radial-gradient(circle, rgba(217,255,61,.22), transparent 70%);border-radius:50%}
-.info-card.green{background:linear-gradient(155deg, var(--lime) 0%, #686c57 100%);border-color:rgba(20,32,26,.12);color:var(--on-lime)}
-.info-card.green::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(14,33,23,.12) 1px, transparent 1px);background-size:14px 14px;opacity:.5;pointer-events:none}
-.card-label{font:600 12px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;opacity:.75;display:flex;align-items:center;gap:7px}
-.card-label::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.trend-value{margin:10px 0 4px;font:700 22px/1 var(--font-grot);letter-spacing:-.04em;position:relative;z-index:1}
-.trend-value small{font:500 10px var(--font-mono);letter-spacing:0;opacity:.7}
-.info-card p{font-size:11px;line-height:1.6;margin:6px 0 0;opacity:.72;max-width:200px;position:relative;z-index:1}
-.mini-bars{height:42px;display:flex;gap:5px;align-items:end;position:absolute;bottom:18px;right:18px;z-index:1}
-.mini-bars i{display:block;width:7px;background:rgba(217,255,61,.35);border-radius:4px;transition:.3s}
-.mini-bars i:nth-child(1){height:15px}.mini-bars i:nth-child(2){height:22px}.mini-bars i:nth-child(3){height:18px}.mini-bars i:nth-child(4){height:31px}.mini-bars i:nth-child(5){height:42px;background:var(--lime);box-shadow:0 0 12px rgba(217,255,61,.5)}
-.info-card:hover .mini-bars i{transform:scaleY(1.05)}
-.card-icon{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:14px;background:rgba(14,33,23,.08);border:1px solid rgba(14,33,23,.1)}
-.info-card.dark .card-icon{background:rgba(217,255,61,.12);border-color:rgba(217,255,61,.2)}
-.guide{margin-top:44px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--sh-sm);position:relative;overflow:hidden}
-.guide::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg, var(--green), var(--lime-deep), var(--orange))}
-.guide-head{display:flex;align-items:center;gap:17px;margin-bottom:20px}
-.number{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;background:var(--solid);color:var(--lime);border-radius:12px;font:700 15px var(--font-grot);transform:rotate(-6deg);box-shadow:var(--sh-xs)}
-.guide h3{margin:0;font:600 21px var(--font-display);letter-spacing:-.02em}
-.guide-head p{margin:4px 0 0;font:500 10px var(--font-mono);color:var(--muted);letter-spacing:.05em}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.step{padding:18px 16px;background:var(--field,#FAF7EC);border:1px solid var(--line-soft);border-radius:14px;transition:.3s;position:relative;overflow:hidden}
-.step:hover{background:var(--card-w,#fff);transform:translateY(-4px);box-shadow:var(--sh-sm);border-color:var(--line)}
-.step::after{content:none;position:absolute;top:16px;right:16px;font-size:14px;opacity:0;transform:translateX(-6px);transition:.3s;color:var(--green)}
-.step:hover::after{opacity:1;transform:translateX(0)}
-.step-index{font:600 9px var(--font-mono);color:var(--green-deep);letter-spacing:.08em;background:var(--green-bg);border:1px solid rgba(20,153,69,.18);display:inline-block;padding:4px 9px;border-radius:999px}
-.step strong{display:block;margin:14px 0 6px;font-size:13px;font-weight:700;letter-spacing:-.01em}
-.step p{margin:0;font-size:11.5px;line-height:1.6;color:var(--text-3,#5E665E)}
-.step-num{position:absolute;bottom:-8px;right:10px;font:700 52px/1 var(--font-display);color:rgba(20,32,26,.05);font-style:italic}
 footer{background:var(--forest-3);color:#D6DDD1;border-top:1px solid rgba(217,255,61,.15);position:relative;overflow:hidden}
 footer::before{content:"GUNUNGKEBUN";position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font:700 92px/1 var(--font-grot);letter-spacing:-.06em;color:rgba(255,255,255,.025);white-space:nowrap;pointer-events:none}
 .footer-inner{max-width:1200px;margin:auto;padding:38px 28px 22px;display:flex;justify-content:space-between;gap:32px;position:relative;z-index:1}
@@ -260,85 +100,13 @@ footer::before{content:"GUNUNGKEBUN";position:absolute;bottom:-18px;left:50%;tra
 .toast-dot{width:26px;height:26px;border-radius:50%;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;font-size:13px;font-weight:800;flex-shrink:0}
 .reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.3,1)}
 .reveal.visible{opacity:1;transform:none}
-.flash{animation:flash 1s}
-@keyframes flash{0%{background:rgba(217,255,61,.5)}100%{background:transparent}}
-@media (max-width:920px){
-.search-grid{flex-direction:column;align-items:stretch}
-.search-title{flex:none}
-.search-form{grid-template-columns:1fr 1fr 1fr}
-.search-btn{grid-column:1/-1;width:100%}
-}
-@media (max-width:1080px){
-.hero{grid-template-columns:1fr;gap:28px;padding:40px 20px 26px}
-h1{font-size:clamp(33px,9vw,50px)}
-.hero-stamp-wrap{justify-self:start;width:min(340px,100%);margin-top:142px;margin-right:0}
-.stamp-shift{transform:none}
-.hero-stamp{transform:rotate(0)}
-.hero-img-card{top:-140px;right:10px;width:126px}
-.hero-img-card img{height:56px}
-.price-layout{grid-template-columns:1fr}
-.side-stack{grid-template-columns:1fr 1fr}
-.steps{grid-template-columns:1fr}
-.section-header{flex-direction:column;align-items:flex-start}
-.section-header p{text-align:left}
-}
 @media (max-width:800px){
 .nav{height:62px;padding:0 18px}
-.nav-links,.nav-cta{display:none}
-.menu-toggle{display:grid;place-items:center}
-.mobile-links{display:none;position:absolute;top:62px;left:12px;right:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--sh-md);z-index:30}
-.mobile-links.open{display:grid;gap:4px}
-.mobile-links a{padding:12px 14px;border-radius:10px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
-.mobile-links a::after{content:none}
-.mobile-links a:hover{background:var(--soft,#F3F0E3)}
-.search-section{padding:8px 16px 0}
-.main{padding:34px 16px 46px}
-.price-board{overflow-x:auto}
-.price-table,.board-top,.board-footer{min-width:560px}
-.guide{padding:22px 16px;margin-top:30px}
 .footer-inner{padding:32px 18px;flex-direction:column}
 .copyright{padding:14px 18px}
 }
-@media (max-width:640px){
-.search-form{grid-template-columns:1fr}
-.side-stack{grid-template-columns:1fr}
-.hero-meta{flex-wrap:wrap}
-.search-foot{flex-direction:column;align-items:flex-start}
-}
 
-.side-stack{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-@media (max-width:640px){.side-stack{grid-template-columns:1fr}}
-.search-grid{display:flex;justify-content:center;align-items:center;gap:20px;width:100%}
-.search-form{display:grid;grid-template-columns:1fr 1fr 1fr 128px;gap:10px;width:100%;max-width:960px;margin:0 auto;align-items:end}
-.field,.select-wrap{min-width:0}
-select{min-width:0;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:920px){
-.search-form{grid-template-columns:1fr 1fr 1fr}
-.search-btn{grid-column:1/-1;width:100%}
-}
-@media (max-width:640px){
-.search-inner{padding:16px 14px}
-.search-form{grid-template-columns:1fr;gap:12px;max-width:none}
-.search-btn{grid-column:auto;min-width:0;width:100%;height:48px;font-size:12px}
-select{height:48px;font-size:16px}
-}
-@media (max-width:1080px){.hero-img-card.img-2{top:-144px !important;right:148px !important;transform:rotate(-4deg) !important;z-index:4 !important}}
-</style>
-<style id="tanpa-badge">
-.ticker .up,.hero-badges span,.stamp-float,.stamp-top span:last-child,.stamp-change,.stamp-price small:first-child,.wilayah-pills span,.section-header p strong,.board-location-text small em,.updated,.rise,.neutral,.step-index,.pc-badge,.pc-code,.chip,.topik-item i,
-.chg,.stat.dark .chg,.live-badge,.status,.tag-jenis,.tag-rekap,.tag-kat,.missing span,.pks-cap,.lang,.result-big small,.info-card span[style*="width: 22px"]{background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;outline:0!important}
-.stamp-float{color:var(--forest)!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
-.stamp-change,.stamp-price small:first-child,.result-big small{color:var(--lime)!important}
-.board-location-text small em,.section-header p strong{color:var(--green-deep)!important}
-.pc-code{display:block!important;height:auto!important;text-align:left;font:700 11px var(--font-mono)!important;color:var(--green-deep)!important}
-.chip{color:var(--forest)!important;font-weight:600!important}
-.chips{gap:4px 12px!important}
-.topik-item i{flex:0 0 auto!important;width:auto!important;height:auto!important;display:inline!important;color:var(--green-deep)!important;padding-top:1px!important}
-.missing{gap:4px 0!important}
-.missing span:not(:last-child)::after{content:" · ";white-space:pre}
-.tag-jenis,.tag-rekap{text-transform:lowercase!important;letter-spacing:.02em!important;margin-left:2px!important}
-.info-card span[style*="width: 22px"]{width:auto!important;color:var(--forest)!important;min-width:16px}
-.live-badge .dot,.live-badge::before{display:none}
+h1,h2{margin:0}
 </style>
 <style id="font-situs">
 body{font-size:16.5px;line-height:1.62;font-variant-numeric:lining-nums;letter-spacing:.005em}
@@ -353,6 +121,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 <script defer src="lang-en.js"></script>
 <script defer src="lang.js"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&innerHeight>=640){document.documentElement.classList.add('gerak');if(!location.hash&&!sessionStorage.getItem('gk_masuk')){document.documentElement.classList.add('masuk');sessionStorage.setItem('gk_masuk','1')}}}catch(e){}</script>
 <style id="gk-tema">
 :root{--gk-foto:url("bg-sawit.jpg");--solid:#0E2117;--on-solid:#FFFEF8;--on-lime:#0E2117;color-scheme:light}
 html[data-theme="dark"]{
@@ -484,21 +253,180 @@ html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
 .foto-kredit b{display:inline!important;margin:0!important;font:inherit!important;font-weight:700!important;color:inherit!important}
 .foto-b.kosong+.foto-kredit{display:none}
 </style>
-<style id="foto-berita-beranda">
-.pc-news{grid-template-columns:1fr 84px!important;align-items:start}
-.pc-news>.foto-b{grid-column:2;grid-row:1}
-.pc-news .foto-b{aspect-ratio:4/3;border-radius:8px;margin-top:0}
-.pc-news .foto-b i{display:none!important}
+<style id="beranda">
+.ticker{color:#F4C95D}
+.ticker b{color:#A9DFB4}
+.ticker .sep{color:#fff}
+.ticker{z-index:1}
+.ticker{font-family:var(--font-sans);font-size:15px;font-weight:600;min-height:44px;border-bottom:0;background:#0B2C1A}
+.ticker::after{background:linear-gradient(90deg,#0B2C1A 0%,transparent 8%,transparent 92%,#0B2C1A 100%)}
+.ticker b{font-size:15px;font-weight:700;letter-spacing:0}
+.ticker .dot{display:none}
+.scroll-progress{background:var(--green)}
+.hero{position:relative;z-index:1;margin-top:-77px;background:#0A2818;color:#fff}
+.jangkar{position:absolute;left:0;top:0}
+.layar{position:relative;overflow:hidden}
+.kamera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% 50%;max-width:none}
+.layar::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,24,14,.72) 0%,rgba(6,24,14,.1) 26%,rgba(6,24,14,.25) 48%,rgba(6,24,14,.92) 100%),linear-gradient(90deg,rgba(6,24,14,.5),rgba(6,24,14,0) 70%)}
+.babak{position:relative;z-index:2}
+.babak.satu,.gerbang,.laju{display:none}
+.hero-in{max-width:1200px;margin:auto;padding:140px 28px 48px}
+.hero h1{max-width:900px;margin:0;font:700 clamp(32px,4.6vw,60px)/1.1 var(--font-display);letter-spacing:-.025em!important;text-wrap:balance}
+.hero-copy{max-width:640px;margin:14px 0 26px;font-size:18px;line-height:1.6;color:#EDF3EA;text-shadow:none!important}
+.hero-label{margin:0;font-size:20px;font-weight:600}
+.hero-harga{margin:0;font:800 clamp(64px,13vw,184px)/1.05 var(--font-display);letter-spacing:-.045em;white-space:nowrap}
+.hero-harga small{font-size:clamp(20px,2.4vw,34px);font-weight:600;letter-spacing:0;margin-left:.3em}
+.hero-kaki{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:18px}
+.hero-kaki .hero-copy,.hero-aksi{margin:0}
+.hero-aksi{display:flex;gap:12px;flex-wrap:wrap}
+.tombol{padding:14px 24px;border-radius:8px;border:1px solid #fff;background:#fff;color:#0E2117;font-size:16px;font-weight:700;white-space:nowrap;transition:background .2s,color .2s}
+.tombol.garis{background:transparent;color:#fff}
+.tombol:hover{background:#DDEBDD}
+.tombol.garis:hover{background:#fff;color:#0E2117}
+.tombol:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.nav-atas{display:flex;gap:28px;margin-left:auto;margin-right:12px;font-size:15px;font-weight:600}
+.nav-atas a:hover{text-decoration:underline;text-underline-offset:6px}
+header.di-hero{background:transparent;border-bottom-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
+header.di-hero .logo em,header.di-hero .lang-switch,header.di-hero .lang-switch button.on,header.di-hero .theme-switch{color:#fff!important}
+header.di-hero .scroll-progress{display:none}
+.gerak .hero{height:210vh;height:calc(100svh + 110vh)}
+.gerak .layar{position:sticky;top:0;height:100vh;height:100svh}
+.gerak .jangkar{top:auto;bottom:0;height:100vh;height:100svh}
+.gerak .kamera{inset:auto;left:0;top:0;width:max(100vw,268.91vh);height:auto;object-fit:fill;transform-origin:0 0;will-change:transform}
+.gerak .babak{position:absolute;inset:auto 0 0;display:block}
+.gerak .babak.dua{visibility:hidden;opacity:0}
+.report-fab{font-size:14px}
+.gerak .hero-in{padding-top:0;padding-bottom:88px;position:relative}
+.gerak .babak.dua::before{content:"";position:absolute;inset:-160px 0 0;background:linear-gradient(180deg,rgba(6,24,14,0),rgba(6,24,14,.66) 38%,rgba(6,24,14,.9))}
+.gerak .laju{display:block;position:absolute;z-index:3;left:0;bottom:0;width:100%;height:3px;background:#fff;transform:scaleX(0);transform-origin:0 0}
+.masuk .gerbang{display:block;position:absolute;inset:0;z-index:4;animation:usai 0s 2.5s forwards}
+.gerbang i{position:absolute;top:0;bottom:0;width:50.1%;background:repeating-linear-gradient(90deg,#0B2C1A 0 78px,#071F12 78px 80px)}
+.gerbang i:nth-child(1){left:0;border-right:2px solid #3E6B4E;animation:kiri 1.5s .8s cubic-bezier(.7,0,.2,1) forwards}
+.gerbang i:nth-child(2){right:0;border-left:2px solid #3E6B4E;animation:kanan 1.5s .8s cubic-bezier(.7,0,.2,1) forwards}
+.gerbang p{position:absolute;inset:0;margin:0;display:grid;place-items:center;font:700 clamp(36px,6vw,84px)/1 var(--font-display);letter-spacing:-.03em;animation:pudar .5s .7s forwards}
+@keyframes kiri{to{transform:translateX(-101%)}}
+@keyframes kanan{to{transform:translateX(101%)}}
+@keyframes pudar{to{opacity:0}}
+@keyframes usai{to{visibility:hidden}}
+.search-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:16px;align-items:end}
+.field{display:grid;gap:8px;min-width:0}
+.field label{font-size:15px;font-weight:600;color:#fff}
+.select-wrap{position:relative;min-width:0}
+.select-wrap::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none;opacity:.6}
+.search-form select{width:100%;min-width:0;height:52px;appearance:none;border:1px solid transparent;border-radius:8px;background:var(--card-w,#fff);color:var(--ink);padding:0 38px 0 16px;font-size:16px;font-weight:500;text-overflow:ellipsis;cursor:pointer}
+.search-form select:disabled{opacity:1;color:var(--text-3,#5E665E);background:var(--soft-2,#EEEAD8);cursor:not-allowed}
+.search-btn{height:52px;padding:0 32px;border:0;border-radius:8px;background:#0F8A3C;color:#fff;font-size:16px;font-weight:700;transition:background .2s}
+.search-btn:hover{background:#0C7A36}
+.search-form select:focus-visible,.search-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.main{max-width:1200px;margin:auto;padding:28px 28px 72px;position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.panel{background:var(--paper);border-radius:12px;padding:32px 36px;box-shadow:var(--sh-xs);min-width:0;scroll-margin-top:96px}
+.panel[hidden]{display:none}
+.panel p{margin:0}
+.panel h2{font:700 24px/1.25 var(--font-display)}
+.panel h3{margin:0;font:700 17px/1.4 var(--font-display)}
+.panel-head{margin-bottom:24px}
+.panel-head p{margin-top:6px;font-size:15px;color:var(--text-2,#3A443B)}
+.duo{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.utama-label{font-size:17px;font-weight:600}
+.utama-harga{font:800 clamp(52px,7vw,88px)/1.1 var(--font-display);letter-spacing:-.035em;color:var(--green-deep);white-space:nowrap;margin:6px 0 14px!important}
+.utama-harga small,.cpo-harga small{font-size:20px;font-weight:600;letter-spacing:0;margin-left:6px;color:var(--text-2,#3A443B)}
+.utama-ket{font-size:16px;color:var(--text-2,#3A443B)}
+.baris{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:7px 0}
+.peringkat h3{margin-bottom:8px}
+.nama{font-size:16px;font-weight:600;line-height:1.4}
+.nama small,.kabar small,.kolom small,.banding small{display:block;font-size:14px;font-weight:500;color:var(--text-2,#3A443B)}
+.nilai{text-align:right;line-height:1.4;white-space:nowrap}
+.nilai b{display:block;font-size:17px;font-weight:700}
+.arah{font-size:14px;font-weight:600;color:var(--text-2,#3A443B)}
+.utama-ket .arah{font-size:16px}
+.arah.naik{color:var(--green-deep)}
+.arah.turun{color:#B23A0E}
+html[data-theme="dark"] .arah.turun{color:#FF9C73}
+.taut{display:inline-block;margin-top:18px;font-size:16px;font-weight:700;color:var(--green-deep);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.taut:hover,.baris:hover .nama,.kabar:hover b,.kolom a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.panel a:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:4px}
+.kecil{font-size:14px;color:var(--text-2,#3A443B)}
+.tabel-umur{width:100%;border-collapse:collapse;margin-bottom:10px}
+.tabel-umur th{padding:0 0 8px;text-align:left;font-size:15px;font-weight:600;color:var(--text-2,#3A443B)}
+.tabel-umur td{padding:8px 0;font-size:17px}
+.tabel-umur th:last-child,.tabel-umur td:last-child{text-align:right}
+.tabel-umur td:last-child{font-weight:700}
+.ket{display:grid;grid-template-columns:1.05fr .95fr;gap:20px 56px;margin:28px 0 0}
+.ket dt{font-size:15px;font-weight:700}
+.ket dd{margin:4px 0 0;font-size:15px;color:var(--text-2,#3A443B);overflow-wrap:anywhere}
+.pasar{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px}
+.cpo-harga{font:700 40px/1.15 var(--font-display);letter-spacing:-.02em;white-space:nowrap}
+.cpo-harga small{font-size:17px}
+.cpo-spark{display:block;width:100%;height:120px;margin:18px 0 8px}
+.banding{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.banding span{font-size:15px;color:var(--text-2,#3A443B)}
+.banding b{display:block;font-size:18px}
+.berita{display:grid;gap:20px}
+.kabar{display:grid;grid-template-columns:116px minmax(0,1fr);gap:18px;align-items:center}
+.kabar .foto-b{aspect-ratio:4/3;border:0;border-radius:8px}
+.kabar .foto-b i{display:none}
+.kabar b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:17px;line-height:1.45}
+.kabar small{margin-top:4px}
+.kolom{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.kolom.tiga{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.kolom p{margin-top:6px;font-size:15px;line-height:1.6;color:var(--text-2,#3A443B)}
+.kolom small{margin-top:6px}
+#navMenuBtn{border:1px solid var(--line)}
+.toast{font-size:15px;border:0}
+.toast-dot{display:none}
+.toast{padding:12px 20px}
+@media(max-width:1180px){.nav-atas{display:none}}
+@media(max-width:960px){
+.hero-kaki{display:grid;gap:22px;justify-content:start}
+.search-form{grid-template-columns:1fr 1fr}
+.duo,.ket{grid-template-columns:minmax(0,1fr);gap:28px}
+.pasar{grid-template-columns:minmax(0,1fr)}
+.kolom{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-height:639px) and (min-width:641px){.hero-in{padding:92px 28px 32px}.hero h1{font-size:34px}.hero-copy{margin:8px 0 16px;font-size:16px}.search-form{grid-template-columns:1fr 1fr 1fr auto;gap:12px}.search-form select,.search-btn{height:48px}.search-btn{padding:0 20px}}
+@media(max-width:640px) and (max-height:760px){.gerak .babak.dua .hero-copy{display:none}.gerak .babak.dua h1{font-size:28px;margin-bottom:14px}}
+@media(max-width:640px){
+.hero{margin-top:-77px}
+.hero-in{padding:110px 20px 32px}
+.gerak .hero-in{padding-bottom:84px}
+.hero-harga{font-size:clamp(52px,17.5vw,104px)}
+.hero-kaki{display:grid;gap:20px}
+.hero-kaki{justify-content:stretch}
+.hero-aksi{display:grid}
+.tombol{padding:13px 18px;text-align:center}
+.report-fab{font-size:13px}
+.gerak .layar::before{background:linear-gradient(180deg,rgba(6,24,14,.72) 0%,rgba(6,24,14,.12) 24%,rgba(6,24,14,.72) 55%,rgba(6,24,14,.94) 100%)}
+.search-form{gap:10px}
+.search-form .search-btn{margin-top:4px}
+.field{gap:4px}
+.search-form select,.search-btn{height:48px}
+.hero-copy{font-size:16px;margin:10px 0 16px}
+.search-form,.kolom,.kolom.tiga{grid-template-columns:minmax(0,1fr)}
+.kolom,.kolom.tiga{gap:22px}
+.main{padding:20px 14px 48px;gap:18px}
+.pasar{gap:18px}
+.panel{padding:24px 20px}
+.panel h2{font-size:22px}
+.utama-harga{font-size:clamp(44px,15vw,64px)}
+.kabar{grid-template-columns:92px minmax(0,1fr);gap:14px}
+.kabar b{font-size:16px;-webkit-line-clamp:3}
+.toast{white-space:normal;width:max-content}
+}
+footer::before{display:none!important}
+.footer-links{align-content:flex-start}
+footer{border-top:0!important}
+.footer-text{font-size:15px;color:#C3CEC2}
+.footer-text strong{color:#fff}
+.footer-links{gap:12px 24px;max-width:560px}
+.footer-links a{padding:4px 0!important;border:0!important;border-radius:0!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;color:#fff!important}
+.footer-links a:hover{background:none!important;color:#fff!important;text-decoration:underline!important;text-underline-offset:5px!important}
+.copyright{max-width:none!important;border-top:0!important;justify-content:center!important;gap:4px 14px!important;color:#C3CEC2!important;font:500 13px/1.6 var(--font-sans)!important;letter-spacing:0!important}
+.copyright span:last-child{color:inherit!important;opacity:1!important}
+.footer-links{gap:8px 22px}
 </style>
-</head><body><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg><style>.ticker{color:#ffffff !important}.ticker span{color:#ffffff}.ticker b{color:#7cff11 !important}.ticker .sep{color:rgba(255,255,255,0.4) !important}</style>
-
-
+</head><body><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
 
 <div class="grain"></div>
-<div aria-label="Informasi pembaruan harga" class="ticker">
-<div class="ticker-track" id="tickerTrack"><div class="ticker-group"><span><span class="dot"></span><b>HARGA TBS RESMI PER PROVINSI</b></span><span class="sep">/</span><span>Penetapan Dinas Perkebunan • Umur 10–20 tahun</span><span class="sep">/</span></div><div class="ticker-group" aria-hidden="true"><span><span class="dot"></span><b>HARGA TBS RESMI PER PROVINSI</b></span><span class="sep">/</span><span>Penetapan Dinas Perkebunan • Umur 10–20 tahun</span><span class="sep">/</span></div></div>
-
-</div>
 <header class="" id="siteHeader">
 <div class="scroll-progress" id="scrollProgress" style="width: 0%;"></div>
 <nav class="nav" style="height: 76px;">
@@ -507,212 +435,106 @@ html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
 <span class="logo-mark" style="display:none;">◈</span>
   GUNUNG<em>KEBUN</em>
 </a>
-<div style="position: relative; display: flex; align-items: center;"><button aria-label="Buka menu navigasi" id="navMenuBtn" onclick="const d=document.getElementById('navDropdownMenu'); const isOpen=d.style.display==='block'; d.style.display=isOpen?'none':'block'; this.setAttribute('aria-expanded', !isOpen);" onmouseout="this.style.borderColor='var(--line)'; this.style.background='var(--paper)';" onmouseover="this.style.borderColor='var(--forest)'; this.style.background='var(--card-w,#fff)';" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--paper); border-color: var(--line); color: var(--forest); cursor: pointer; transition: 0.2s; box-shadow: var(--sh-xs);"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24" width="22"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg></button><div id="navDropdownMenu" style="display: none; position: absolute; right: 0; top: 54px; width: 280px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--sh-lg); padding: 12px; z-index: 100;"><div style="display: flex; flex-direction: column; gap: 4px;"><a class="" href="kalkulator.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Kalkulator Hasil Panen</a><a class="" href="tren.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Tren Pasar Sawit</a><a class="" href="cpo.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Harga CPO Global</a><a class="" href="harga-resmi.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Harga TBS Resmi per Provinsi</a><a class="" href="berita.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Berita Sawit Terbaru</a><a class="" href="kemitraan.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Kemitraan Pabrik Kelapa Sawit</a><a class="" href="bantuan.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Kontak &amp; Konsultasi</a><a class="" href="profil.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Profil Creator</a></div></div></div>
+<div class="nav-atas"><a href="harga-resmi.html">Harga TBS Resmi</a><a href="cpo.html">Harga CPO Global</a><a href="tren.html">Tren Pasar</a><a href="berita.html">Berita Sawit</a><a href="kalkulator.html">Kalkulator</a></div><div style="position: relative; display: flex; align-items: center;"><button aria-label="Buka menu navigasi" id="navMenuBtn" onclick="const d=document.getElementById('navDropdownMenu'); const isOpen=d.style.display==='block'; d.style.display=isOpen?'none':'block'; this.setAttribute('aria-expanded', !isOpen);" onmouseout="this.style.borderColor='var(--line)'; this.style.background='var(--paper)';" onmouseover="this.style.borderColor='var(--forest)'; this.style.background='var(--card-w,#fff)';" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--paper); border-color: var(--line); color: var(--forest); cursor: pointer; transition: 0.2s; box-shadow: var(--sh-xs);"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24" width="22"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg></button><div id="navDropdownMenu" style="display: none; position: absolute; right: 0; top: 54px; width: 280px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--sh-lg); padding: 12px; z-index: 100;"><div style="display: flex; flex-direction: column; gap: 4px;"><a class="" href="kalkulator.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Kalkulator Hasil Panen</a><a class="" href="tren.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Tren Pasar Sawit</a><a class="" href="cpo.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Harga CPO Global</a><a class="" href="harga-resmi.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Harga TBS Resmi per Provinsi</a><a class="" href="berita.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Berita Sawit Terbaru</a><a class="" href="kemitraan.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Kemitraan Pabrik Kelapa Sawit</a><a class="" href="bantuan.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Kontak &amp; Konsultasi</a><a class="" href="profil.html" onclick="document.getElementById('navDropdownMenu').style.display='none';" onmouseout="this.style.background='transparent';" onmouseover="this.style.background='var(--soft,#F3F0E3)';" style="display: block; padding: 12px 16px; border-radius: 10px; color: var(--forest); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: background 0.2s;">Creator Labs</a></div></div></div>
 </nav>
 </header>
-<section class="hero" style="position: relative; background: transparent;">
-<div class="hero-deco">
-<div class="hero-orb o1"></div><div class="hero-orb o2"></div>
-<svg class="hero-leaf" fill="none" height="220" viewBox="0 0 200 200" width="220"><path d="M100 10 C 130 60, 150 110, 100 190 C 50 110, 70 60, 100 10Z" stroke="#0E2117" stroke-width="2"></path><path d="M100 30 L100 170 M100 60 L135 50 M100 60 L65 50 M100 95 L140 85 M100 95 L60 85 M100 130 L130 122 M100 130 L70 122" stroke="#0E2117" stroke-width="1.5"></path></svg>
-</div>
-<div class="reveal visible">
-<h1 class="">PANTAU HARGA JUAL <span class="highlight">TBS SWADAYA</span><br> DI SETIAP WILAYAH</h1>
-<p class="hero-copy" style="color: var(--moss);">Lihat update harga Tandan Buah Segar kelapa sawit (TBS) kapan saja Anda butuhkan di berbagai wilayah di Indonesia.<br>
-  Data jelas, mudah dibaca, untuk keputusan panen yang lebih tepat.</p>
-</div>
-<div class="hero-stamp-wrap reveal visible">
-<div class="hero-img-card"><style>.hero-img-card::after { display: none !important; content: none !important; }</style><img alt="Kebun sawit" src="tandan2.jpeg" loading="lazy" decoding="async"><span class="">TBS • Mestong<br>Muaro Jambi</span></div><div class="hero-img-card img-2" style="top: 64px; right: -14px; transform: rotate(-3deg); z-index: 3;"><img alt="Tandan Buah Segar" src="tandan.jpg" loading="lazy" decoding="async"><span class="">TBS • Sungkai<br>Lampung Utara</span></div>
-<div class="stamp-shift">
-<div class="stamp-float">HARGA RATA-RATA</div>
-<aside aria-label="Ringkasan harga rata-rata" class="hero-stamp" id="heroStamp" style="transform: rotate(1.2deg);">
-<div class="stamp-shine"></div>
-<div class="stamp-slides" id="stampSlides">
-<div class="stamp-slide" data-slide="0">
-<div class="stamp-top"><span class="">SUMATERA</span><span class="stamp-date-el">11.10.2026</span></div>
-<div class="stamp-price"><small>RP</small> <span class="" id="stampNumberSumatera">3.192</span> <small>/ KG</small></div>
-<div class="stamp-change"><span class="" id="stampKecSumatera">359</span> KECAMATAN</div>
-</div>
-<div class="stamp-slide" data-slide="1">
-<div class="stamp-top"><span class="">KALIMANTAN</span><span class="stamp-date-el">11.10.2026</span></div>
-<div class="stamp-price"><small>RP</small> <span class="" id="stampNumberKalimantan">3.101</span> <small>/ KG</small></div>
-<div class="stamp-change"><span class="" id="stampKecKalimantan">33</span> KECAMATAN</div>
-</div>
-<div class="stamp-slide active" data-slide="2">
-<div class="stamp-top"><span class="">SULAWESI</span><span class="stamp-date-el">11.10.2026</span></div>
-<div class="stamp-price"><small>RP</small><span class="" id="stampNumberSulawesi">2.884</span><small>/KG</small></div>
-<div class="stamp-change"><span class="" id="stampKecSulawesi">20</span>KECAMATAN</div>
-</div>
-<div class="stamp-slide" data-slide="3">
-<div class="stamp-top"><span class="">PAPUA</span><span class="stamp-date-el">11.10.2026</span></div>
-<div class="stamp-price"><small>RP</small><span class="" id="stampNumberPapua">2.830</span><small>/KG</small></div>
-<div class="stamp-change"><span class="" id="stampKecPapua">22</span>KECAMATAN</div>
-</div>
-</div>
-<div class="stamp-dots" id="stampDots"><span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span></div>
-<div class="stamp-spark">
-<svg preserveAspectRatio="none" viewBox="0 0 260 44"><defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#D9FF3D" stop-opacity=".5"></stop><stop offset="1" stop-color="#D9FF3D" stop-opacity="0"></stop></linearGradient></defs><path d="M0,34 L32,30 L65,32 L98,24 L130,26 L163,18 L196,20 L228,10 L260,12 L260,44 L0,44 Z" fill="url(#lg)" id="sparkFill"></path><path d="M0,34 L32,30 L65,32 L98,24 L130,26 L163,18 L196,20 L228,10 L260,12" fill="none" id="sparkLine" stroke="#D9FF3D" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="stroke-dasharray: 263.933; stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s 0.3s;"></path><circle cx="260" cy="12" fill="#D9FF3D" r="3.5"></circle></svg>
-<div><span class="" id="stampRegionLabel" style="color:#7ad747">SULAWESI</span></div>
-</div>
-</aside>
-<div class="stamp-shadow"></div>
-</div>
-</div>
-</section>
-<section class="search-section" id="harga" style="position: relative; background: transparent;">
-<div class="search-inner reveal visible">
-<div class="search-grid">
-<div class="search-title" style="display: none;">
-<br>
-</div>
-<form class="search-form" data-gtm-form-interact-id="0" id="priceForm" >
-<div class="field">
-<label for="province"></label>
-<div class="select-wrap">
-<select aria-label="Pilih provinsi" data-gtm-form-interact-field-id="0" id="province"><option value="">Pilih provinsi</option><option value="Aceh">Aceh</option><option value="Sumatera Utara">Sumatera Utara</option><option value="Sumatera Barat">Sumatera Barat</option><option value="Riau">Riau</option><option value="Jambi">Jambi</option><option value="Sumatera Selatan">Sumatera Selatan</option><option value="Kepulauan Bangka Belitung">Kepulauan Bangka Belitung</option><option value="Bengkulu">Bengkulu</option><option value="Lampung">Lampung</option><option value="Kalimantan Barat">Kalimantan Barat</option><option value="Kalimantan Tengah">Kalimantan Tengah</option><option value="Kalimantan Timur">Kalimantan Timur</option><option value="Kalimantan Selatan">Kalimantan Selatan</option><option value="Kalimantan Utara">Kalimantan Utara</option><option value="Sulawesi Barat">Sulawesi Barat</option><option value="Sulawesi Tengah">Sulawesi Tengah</option><option value="Sulawesi Selatan">Sulawesi Selatan</option><option value="Sulawesi Tenggara">Sulawesi Tenggara</option><option value="Gorontalo">Gorontalo</option><option value="Papua Barat">Papua Barat</option></select>
-</div>
-</div>
-<div class="field">
-<label for="regency"></label>
-<div class="select-wrap">
-<select aria-label="Pilih kabupaten atau kota" data-gtm-form-interact-field-id="1" disabled="" id="regency"><option class="" value="">Kabupaten/kota</option></select>
-</div>
-</div>
-<div class="field">
-<label for="district"></label>
-<div class="select-wrap">
-<select aria-label="Pilih kecamatan" data-gtm-form-interact-field-id="2" disabled="" id="district"><option class="" value="">Kecamatan</option></select>
-</div>
-</div>
-<button class="search-btn" type="submit">CEK</button>
+<section class="hero" id="hero">
+<span class="jangkar" id="harga"></span>
+<div class="layar">
+<img class="kamera" id="kamera" src="bg-sawit.jpg" alt="" width="1600" height="595" fetchpriority="high">
+<div class="gerbang" aria-hidden="true"><i></i><i></i><p>Selamat datang</p></div>
+<div class="babak satu" id="babakSatu"><div class="hero-in">
+<p class="hero-label">Harga TBS hari ini</p>
+<p class="hero-harga"><span id="heroHarga">-</span><small>/kg</small></p>
+<div class="hero-kaki"><p class="hero-copy"><span id="heroSub">Rata-rata provinsi</span>, <span>penetapan resmi Dinas Perkebunan</span></p>
+<p class="hero-aksi"><a class="tombol" href="#harga">Cek harga wilayah Anda</a><a class="tombol garis" href="harga-resmi.html">Lihat semua provinsi</a></p></div>
+</div></div>
+<div class="babak dua" id="babakDua"><div class="hero-in">
+<h1>Pantau harga jual TBS swadaya di setiap wilayah</h1>
+<p class="hero-copy">Pilih wilayah kebun Anda untuk melihat acuan harga Tandan Buah Segar kelapa sawit.</p>
+<form class="search-form" id="priceForm">
+<div class="field"><label for="province">Provinsi</label><div class="select-wrap"><select aria-label="Pilih provinsi" id="province"><option value="">Pilih provinsi</option><option value="Aceh">Aceh</option><option value="Sumatera Utara">Sumatera Utara</option><option value="Sumatera Barat">Sumatera Barat</option><option value="Riau">Riau</option><option value="Jambi">Jambi</option><option value="Sumatera Selatan">Sumatera Selatan</option><option value="Kepulauan Bangka Belitung">Kepulauan Bangka Belitung</option><option value="Bengkulu">Bengkulu</option><option value="Lampung">Lampung</option><option value="Kalimantan Barat">Kalimantan Barat</option><option value="Kalimantan Tengah">Kalimantan Tengah</option><option value="Kalimantan Timur">Kalimantan Timur</option><option value="Kalimantan Selatan">Kalimantan Selatan</option><option value="Kalimantan Utara">Kalimantan Utara</option><option value="Sulawesi Barat">Sulawesi Barat</option><option value="Sulawesi Tengah">Sulawesi Tengah</option><option value="Sulawesi Selatan">Sulawesi Selatan</option><option value="Sulawesi Tenggara">Sulawesi Tenggara</option><option value="Gorontalo">Gorontalo</option><option value="Papua Barat">Papua Barat</option></select></div></div>
+<div class="field"><label for="regency">Kabupaten/kota</label><div class="select-wrap"><select disabled="" id="regency"><option value="">Pilih kabupaten/kota</option></select></div></div>
+<div class="field"><label for="district">Kecamatan</label><div class="select-wrap"><select disabled="" id="district"><option value="">Pilih kecamatan</option></select></div></div>
+<button class="search-btn" type="submit">Cek harga</button>
 </form>
+
+</div></div>
+<div class="laju" id="laju"></div>
 </div>
+</section>
+<div aria-label="Informasi pembaruan harga" class="ticker">
+<div class="ticker-track" id="tickerTrack"><div class="ticker-group"><span><span class="dot"></span><b>HARGA TBS RESMI PER PROVINSI</b></span><span class="sep">/</span><span>Penetapan Dinas Perkebunan • Umur 10–20 tahun</span><span class="sep">/</span></div><div class="ticker-group" aria-hidden="true"><span><span class="dot"></span><b>HARGA TBS RESMI PER PROVINSI</b></span><span class="sep">/</span><span>Penetapan Dinas Perkebunan • Umur 10–20 tahun</span><span class="sep">/</span></div></div>
 
 </div>
-</section>
-<main class="main" style="position: relative; background: transparent;">
-<div class="section-header reveal visible">
-<h2 class="">HARGA TBS<br><span class="">HARI INI DI</span></h2>
-</div>
-<div class="price-layout" style="display: grid; grid-template-columns: 1fr; gap: 16px;">
-<section class="price-board reveal visible flash">
-<div class="board-top">
-<div class="board-location"><div class="board-location-text"><strong id="boardDistrict">KECAMATAN</strong><small><span class="" id="boardRegency">KABUPATEN/KOTA</span> • <span class="" id="boardProvince">PROVINSI</span><em id="boardCode"></em></small></div></div>
-</div>
-<table class="price-table">
-<thead><tr><th class="">Usia Tanaman</th><th class="">Harga / Kg</th><th class="">Status Data</th></tr></thead>
-<tbody id="priceBody"><tr><td class="" colspan="3" style="text-align:center;opacity:.65;padding:28px 12px">Pilih provinsi, kabupaten/kota, dan kecamatan, lalu klik CEK.</td></tr></tbody>
-</table>
-<div class="board-footer"><span class="">INFORMASI DARI INTERNET &amp; PETANI</span><a class="board-report-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdaSQlMi4PfVL7P0YOUx0GTjCRuZRtcQkw79fkKj1ogXmw0Lw/viewform?usp=header" rel="noopener" target="_blank">+ Setor harga di wilayah Anda</a></div>
-</section>
-<aside class="side-stack">
-<div class="info-card dark reveal visible" style="color: rgb(255, 255, 255);"><style class="">.info-card.dark .card-label::before { display: none !important; content: none !important; }</style>
-<div class="card-label" data-stitch-orig-opacity="1" style="color: rgb(255, 255, 255); font-weight: 700; justify-content: center; text-align: center; width: 100%; letter-spacing: 0.12em; text-transform: uppercase;">Keterangan</div>
-<div class="trend-value" id="trendValue" style="font-size: 18px; line-height: 1.25; color: rgb(255, 255, 255);"><br></div>
-<p class="" data-stitch-orig-opacity="0.95" id="trendNote" style="color: rgb(255, 255, 255);"></p>
-<div class="" style="position: absolute; bottom: 18px; right: 18px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(rgba(217, 255, 61, 0.4) 0px 0px 8px); z-index: 1;"><svg fill="none" height="36" stroke="var(--lime)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="36" class=""><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path><path d="M6 6h10"></path><path d="M6 10h10"></path><path d="M6 14h6"></path></svg></div>
-</div>
-<div class="info-card green reveal visible" style="background: linear-gradient(155deg, rgb(35, 93, 45) 0%, rgb(18, 51, 24) 100%); border-color: rgba(217, 255, 61, 0.25); color: rgb(241, 246, 232); box-shadow: var(--sh-sm);"><style class="">.info-card.green::after { display: none !important; } .info-card.green .card-label { color: #d9ff3d !important; opacity: 0.9 !important; } .info-card.green .trend-value { color: #ffffff !important; } .info-card.green p { color: #e2ecd9 !important; }</style>
-<div class="card-label" data-stitch-orig-opacity="1" style="color: rgb(255, 255, 255); text-align: center; justify-content: center; width: 100%;">Kondisi Jarak &amp; Medan Ke Ramp/PKS</div>
 
-<div class="trend-value" id="jarakValue" style="font-size: 18px; line-height: 1.25; color: rgb(255, 255, 255); text-align: center; margin: 14px 0 44px;">Pilih wilayah lalu klik CEK</div>
-<style id="green-card-custom-style" class="">.info-card.green .card-label::before { display: none !important; content: none !important; } .info-card.green .card-label { color: #ffffff !important; opacity: 1 !important; justify-content: center !important; text-align: center !important; display: flex !important; width: 100% !important; }</style><div style="position: absolute; bottom: 18px; right: 18px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(rgba(217, 255, 61, 0.4) 0px 0px 8px); z-index: 1;" class=""><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="var(--lime)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class=""><path d="M4 19L9 5"></path><path d="M20 19L15 5"></path><line x1="12" y1="6" x2="12" y2="8" stroke-dasharray="1 1"></line><line x1="12" y1="11" x2="12" y2="13" stroke-dasharray="1 1"></line><line x1="12" y1="16" x2="12" y2="18" stroke-dasharray="1 1"></line><path d="M2 20c4-1 6-1 10-1s6 0 10 1"></path></svg></div></div>
-<div class="info-card reveal visible" style="background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px; box-shadow: var(--sh-sm); position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; grid-column: 1 / -1; font-family: var(--font-grot);"><div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px dashed var(--line); padding-bottom: 10px;" class=""><div style="display: flex; align-items: center;"><div style="font-family: var(--font-grot); font-size: 16px; font-weight: 700; color: var(--forest); letter-spacing: -0.01em;" class="">Peringkat 5 Besar TBS Tertinggi</div></div><div style="display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.04em; flex-wrap: wrap;"><span class="">Harga TBS setiap kecamatan berbeda-beda</span><span class="">•</span><span class=""><strong style="color: var(--green-deep);"><span data-count="kecamatan" class="">359</span></strong> KECAMATAN TERDATA</span></div></div><div style="display: flex; flex-direction: column; gap: 10px;"><div style="display: flex; flex-direction: column; gap: 5px; background: rgba(217, 255, 61, 0.12); border: 1px solid rgba(217, 255, 61, 0.35); border-radius: 10px; padding: 9px 12px;"><div style="display: flex; justify-content: space-between; align-items: center;"><div style="display: flex; align-items: center; gap: 8px;"><span style="width: 22px; height: 22px; border-radius: 6px; background: #FFD700; color: var(--forest); font-family: var(--font-mono); font-weight: 800; font-size: 11px; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(255,215,0,0.4);" class="">1</span><strong style="font-size: 13px; color: var(--forest); font-family: var(--font-grot); font-weight: 600;">Sumatera Utara</strong></div><span style="font-family: var(--font-grot); font-weight: 700; font-size: 14px; color: var(--forest);" class="">Rp 3.653<small style="font-size: 10px; font-weight: 500; font-family: var(--font-mono); color: var(--muted);">/kg</small></span></div><div style="width: 100%; height: 5px; background: rgba(20, 32, 26, 0.08); border-radius: 999px; overflow: hidden;"><div style="width: 100%; height: 100%; background: linear-gradient(90deg, var(--lime), #149945); border-radius: 999px;"></div></div></div><div style="display: flex; flex-direction: column; gap: 5px; background:var(--field,#FAF7EC); border: 1px solid var(--line-soft); border-radius: 10px; padding: 9px 12px;"><div style="display: flex; justify-content: space-between; align-items: center;"><div style="display: flex; align-items: center; gap: 8px;"><span style="width: 22px; height: 22px; border-radius: 6px; background: #E2E8F0; color: var(--text-2,#334155); font-family: var(--font-mono); font-weight: 800; font-size: 11px; display: grid; place-items: center;" class="">2</span><strong style="font-size: 13px; color: var(--forest); font-family: var(--font-grot); font-weight: 600;">Sumatera Barat</strong></div><span style="font-family: var(--font-grot); font-weight: 700; font-size: 14px; color: var(--forest);" class="">Rp 3.645<small style="font-size: 10px; font-weight: 500; font-family: var(--font-mono); color: var(--muted);">/kg</small></span></div><div style="width: 100%; height: 5px; background: rgba(20, 32, 26, 0.08); border-radius: 999px; overflow: hidden;"><div style="width: 99.7%; height: 100%; background: #149945; border-radius: 999px;"></div></div></div><div style="display: flex; flex-direction: column; gap: 5px; background:var(--field,#FAF7EC); border: 1px solid var(--line-soft); border-radius: 10px; padding: 9px 12px;"><div style="display: flex; justify-content: space-between; align-items: center;"><div style="display: flex; align-items: center; gap: 8px;"><span style="width: 22px; height: 22px; border-radius: 6px; background: #EAD5C3; color: #7C2D12; font-family: var(--font-mono); font-weight: 800; font-size: 11px; display: grid; place-items: center;" class="">3</span><strong style="font-size: 13px; color: var(--forest); font-family: var(--font-grot); font-weight: 600;">Riau</strong></div><span style="font-family: var(--font-grot); font-weight: 700; font-size: 14px; color: var(--forest);" class="">Rp 3.631<small style="font-size: 10px; font-weight: 500; font-family: var(--font-mono); color: var(--muted);">/kg</small></span></div><div style="width: 100%; height: 5px; background: rgba(20, 32, 26, 0.08); border-radius: 999px; overflow: hidden;"><div style="width: 99.4%; height: 100%; background: #149945; border-radius: 999px;"></div></div></div><div style="display: flex; flex-direction: column; gap: 5px; background:var(--field,#FAF7EC); border: 1px solid var(--line-soft); border-radius: 10px; padding: 9px 12px;"><div style="display: flex; justify-content: space-between; align-items: center;"><div style="display: flex; align-items: center; gap: 8px;"><span style="width: 22px; height: 22px; border-radius: 6px; background:var(--soft,#F3F0E3); border: 1px solid var(--line); color: var(--muted); font-family: var(--font-mono); font-weight: 700; font-size: 11px; display: grid; place-items: center;" class="">4</span><strong style="font-size: 13px; color: var(--forest); font-family: var(--font-grot); font-weight: 600;">Jambi</strong></div><span style="font-family: var(--font-grot); font-weight: 700; font-size: 14px; color: var(--forest);" class="">Rp 3.556<small style="font-size: 10px; font-weight: 500; font-family: var(--font-mono); color: var(--muted);">/kg</small></span></div><div style="width: 100%; height: 5px; background: rgba(20, 32, 26, 0.08); border-radius: 999px; overflow: hidden;"><div style="width: 97.3%; height: 100%; background: var(--green-deep); border-radius: 999px;"></div></div></div><div style="display: flex; flex-direction: column; gap: 5px; background:var(--field,#FAF7EC); border: 1px solid var(--line-soft); border-radius: 10px; padding: 9px 12px;"><div style="display: flex; justify-content: space-between; align-items: center;"><div style="display: flex; align-items: center; gap: 8px;"><span style="width: 22px; height: 22px; border-radius: 6px; background:var(--soft,#F3F0E3); border: 1px solid var(--line); color: var(--muted); font-family: var(--font-mono); font-weight: 700; font-size: 11px; display: grid; place-items: center;" class="">5</span><strong style="font-size: 13px; color: var(--forest); font-family: var(--font-grot); font-weight: 600;">Kalimantan Tengah</strong></div><span style="font-family: var(--font-grot); font-weight: 700; font-size: 14px; color: var(--forest);" class="">Rp 3.480<small style="font-size: 10px; font-weight: 500; font-family: var(--font-mono); color: var(--muted);">/kg</small></span></div><div style="width: 100%; height: 5px; background: rgba(20, 32, 26, 0.08); border-radius: 999px; overflow: hidden;"><div style="width: 95.2%; height: 100%; background: var(--green-deep); border-radius: 999px;"></div></div></div></div><div style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10px; color: var(--muted); margin-top: 2px; padding-top: 8px; border-top: 1px dashed var(--line);"></div></div></aside>
+<main class="main">
+<section class="panel hasil" id="hasil" aria-live="polite" hidden>
+<div class="panel-head"><h2 id="boardDistrict"></h2><p id="boardWilayah"></p></div>
+<div class="duo">
+<div class="utama">
+<p class="utama-label">Umur 10–20 tahun</p>
+<p class="utama-harga"><span id="hasilHarga">-</span><small>/kg</small></p>
+<p class="utama-ket"><span>Data</span> <span id="boardUpdated"></span></p>
+<p class="utama-ket" id="boardStatus"></p>
 </div>
-<section class="pasar" id="pasar" aria-label="Ringkasan pasar sawit">
-<style>
-.pasar{margin-top:44px;position:relative;z-index:1}
-.pasar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
-.pc{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-sm);overflow:hidden;display:flex;flex-direction:column}
-.pc-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;background:linear-gradient(155deg,#102619 0%,#1B3F2B 100%);color:#F1F6E8;border-bottom:1px solid rgba(217,255,61,.22)}
-.pc-head h3{margin:0;font:600 19px/1.15 var(--font-display);letter-spacing:-.02em;color:#fff}
-.pc-head small{display:block;margin-top:5px;font:500 10px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(241,246,232,.72)}
-.pc-ico{flex:0 0 38px;height:38px;border-radius:11px;background:var(--lime);color:var(--on-lime);display:grid;place-items:center}
-.pc-body{padding:6px 0}
-.pc-row{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:11px 18px;border-bottom:1px solid var(--line-soft);transition:background .2s}
-.pc-row:last-child{border-bottom:0}
-.pc-row:hover{background:var(--green-bg)}
-.pc-code{height:34px;border-radius:9px;background:var(--lime-soft);border:1px solid rgba(169,217,0,.45);display:grid;place-items:center;font:700 10px var(--font-mono);color:var(--green-deep);letter-spacing:.04em}
-.pc-name{font-weight:700;font-size:13.5px;line-height:1.3}
-.pc-name small{display:block;font:500 9.5px var(--font-mono);color:var(--muted);letter-spacing:.03em;margin-top:3px;font-weight:500}
-.pc-price{text-align:right;font:700 15px var(--font-grot);letter-spacing:-.02em;white-space:nowrap}
-.pc-price small{font:500 9.5px var(--font-mono);color:var(--muted);margin-right:2px}
-.pc-chg{display:block;margin-top:3px;font:600 10px var(--font-mono)}
-.pc-chg.up{color:var(--green-deep)}.pc-chg.down{color:#C2410C}.pc-chg.flat{color:var(--muted)}
-.pc-foot{display:flex;justify-content:center;align-items:center;gap:8px;padding:13px 18px;border-top:1px solid var(--line-soft);background:var(--field,#FAF7EC);font:700 12px var(--font-sans);color:var(--green-deep);letter-spacing:.02em;transition:background .2s}
-.pc-foot:hover{background:var(--green-bg)}
-.pc-big{padding:16px 18px 6px}
-.pc-lbl{font:600 10px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.pc-num{margin-top:8px;font:700 28px/1 var(--font-grot);letter-spacing:-.04em}
-.pc-num small{font:500 10px var(--font-mono);color:var(--muted);margin-left:4px;letter-spacing:0}
-.pc-badge{display:inline-block;margin-top:8px;padding:2px 8px;border-radius:999px;font:600 10px var(--font-mono);border:1px solid var(--line);background:var(--soft,#F3F0E3);color:var(--muted)}
-.pc-badge.up{color:var(--green-deep);background:var(--green-bg);border-color:rgba(20,153,69,.2)}
-.pc-badge.down{color:#C2410C;background:var(--warn-bg,#FFF1EA);border-color:rgba(194,65,12,.2)}
-.pc-spark{display:block;width:100%;height:56px;margin-top:10px}
-.pc-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 18px 16px}
-.pc-tile{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card-w,#FFFFFF)}
-.pc-tile b{display:block;margin-top:6px;font:700 15px var(--font-grot);letter-spacing:-.02em}
-.pc-tile b small{font:500 9px var(--font-mono);color:var(--muted);margin-left:3px}
-.pc-tile span{display:block;margin-top:3px;font:500 9.5px var(--font-mono);color:var(--muted)}
-.pc-news{display:grid;grid-template-columns:1fr;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line-soft);transition:background .2s}
-.pc-news:last-child{border-bottom:0}
-.pc-news:hover{background:var(--green-bg)}
-.pc-news .no{font:700 15px var(--font-grot);color:var(--lime-deep)}
-.pc-news b{display:block;font-size:13px;line-height:1.45;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pc-news span{display:block;margin-top:5px;font:500 9.5px var(--font-mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-.pc-news span em{font-style:normal;color:var(--green-deep);font-weight:700}
-.topik{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-sm);padding:18px 20px}
-.topik-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.topik-head h3{margin:0;font:600 19px var(--font-display);letter-spacing:-.02em}
-.topik-head small{font:500 10px var(--font-mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.topik-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.topik-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card-w,#FFFFFF);transition:.2s}
-.topik-item:hover{border-color:var(--green);box-shadow:0 0 0 3px rgba(20,153,69,.12);transform:translateY(-1px)}
-.topik-item i{flex:0 0 32px;height:32px;border-radius:9px;background:var(--solid);color:var(--lime);display:grid;place-items:center;font-style:normal;font:700 12px var(--font-mono)}
-.topik-item b{display:block;font-size:13px;line-height:1.3}
-.topik-item span{display:block;margin-top:4px;font:500 10px/1.5 var(--font-mono);color:var(--muted)}
-@media (max-width:1020px){.pasar-grid{grid-template-columns:1fr 1fr}.pasar-grid .pc:last-child{grid-column:1/-1}.topik-grid{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:680px){.pasar{margin-top:30px}.pasar-grid{grid-template-columns:1fr;gap:16px}.topik-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:420px){.topik-grid{grid-template-columns:1fr}}
-</style>
-<div class="section-header">
-<h2>PANTAU<br><span>PASAR SAWIT</span></h2>
-<p>HARGA RESMI DISBUN · ACUAN CPO · BERITA<br><strong id="pasarTgl">DESEMBER 2026</strong></p>
+<div>
+<table class="tabel-umur"><thead><tr><th>Usia Tanaman</th><th>Harga / Kg</th></tr></thead><tbody id="priceBody"></tbody></table>
+<p class="kecil">Harga umur lain adalah estimasi dari harga umur 10–20 tahun.</p>
 </div>
-<div class="pasar-grid">
-<article class="pc" id="kartuTbsDaerah">
-<div class="pc-head"><div><h3>Harga TBS Daerah</h3><small id="tbsDaerahSub">Penetapan resmi Disbun · umur 10–20 th</small></div><span class="pc-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="6" y1="20" x2="6" y2="13"/><line x1="12" y1="20" x2="12" y2="8"/><line x1="18" y1="20" x2="18" y2="4"/></svg></span></div>
-<div class="pc-body" id="tbsDaerahList"><div class="pc-row"><span></span><span class="pc-name">Memuat harga</span><span></span></div></div>
-<a class="pc-foot" href="harga-resmi.html">Lihat Semua Provinsi</a>
-</article>
-<article class="pc" id="kartuCpo">
-<div class="pc-head"><div><h3>Acuan Pasar CPO</h3><small id="cpoSub">Tender KPBN Inacom · Rp/kg</small></div><span class="pc-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></span></div>
-<div class="pc-big"><div class="pc-lbl" id="cpoLbl">KPBN terakhir</div><div class="pc-num" id="cpoNum">-</div><span class="pc-badge" id="cpoChg">-</span>
-<svg class="pc-spark" id="cpoSpark" viewBox="0 0 300 56" preserveAspectRatio="none"></svg></div>
-<div class="pc-tiles">
-<div class="pc-tile"><div class="pc-lbl">Bursa Malaysia</div><b id="cpoFcpo">-</b><span id="cpoFcpoTgl"></span></div>
-<div class="pc-tile"><div class="pc-lbl">Rotterdam</div><b id="cpoRtd">-</b><span id="cpoRtdTgl"></span></div>
-<div class="pc-tile" style="grid-column:1/-1"><div class="pc-lbl">Rata-rata TBS resmi provinsi</div><b id="tbsAvg">-</b><span id="tbsAvgSub"></span></div>
 </div>
-<a class="pc-foot" href="cpo.html">Buka Harga CPO Global</a>
-</article>
-<article class="pc" id="kartuBerita">
-<div class="pc-head"><div><h3>Pilihan Redaksi</h3><small>Kabar sawit terbaru dari media tepercaya</small></div><span class="pc-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><line x1="8" y1="9" x2="13" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg></span></div>
-<div class="pc-body" id="beritaList"></div>
-<a class="pc-foot" href="berita.html">Semua Berita Sawit</a>
-</article>
+<dl class="ket">
+<div><dt>Sumber</dt><dd id="trendValue"></dd></div>
+<div><dt>Jarak dan medan ke ramp/PKS</dt><dd id="jarakValue"></dd></div>
+</dl>
+<a class="taut" href="https://docs.google.com/forms/d/e/1FAIpQLSdaSQlMi4PfVL7P0YOUx0GTjCRuZRtcQkw79fkKj1ogXmw0Lw/viewform?usp=header" rel="noopener" target="_blank">Setor harga di wilayah Anda</a>
+</section>
+<section class="panel" id="hariIni">
+<div class="duo">
+<div class="utama">
+<div class="panel-head"><h2>Harga TBS hari ini</h2><p>Penetapan resmi Dinas Perkebunan, umur 10–20 tahun</p></div>
+<p class="utama-label" id="tbsAvgSub">Rata-rata provinsi</p>
+<p class="utama-harga"><span id="tbsAvg">-</span><small>/kg</small></p>
+<p class="utama-ket" id="tbsArah"></p>
+<p class="utama-ket"><span>Diperbarui</span> <span id="pasarTgl"></span></p>
 </div>
-<div class="topik">
-<div class="topik-head"><h3>Jelajahi topik</h3><small>Pilih topik untuk membuka kumpulan beritanya</small></div>
-<div class="topik-grid" id="topikGrid"></div>
+<div class="peringkat">
+<h3>Peringkat 5 Besar TBS Tertinggi</h3>
+<div id="tbsDaerahList"></div>
+<a class="taut" href="harga-resmi.html" id="semuaProv">Lihat Semua Provinsi</a>
+</div>
 </div>
 </section>
-<section class="guide reveal visible" id="panduan"><style class="">.guide .step::after, .guide .step:hover::after { content: none !important; display: none !important; } .guide .step strong { margin-top: 0 !important; }</style>
-<div class="guide-head">
-<div><h3 class="" style="font-size: clamp(24px, 2.5vw, 28px);">Harga yang baik dimulai dari informasi yang baik</h3></div>
+<div class="pasar" id="pasar">
+<section class="panel" id="kartuCpo">
+<div class="panel-head"><h2>Acuan Pasar CPO</h2><p id="cpoLbl"></p></div>
+<p class="cpo-harga"><span id="cpoNum">-</span><small>/kg</small></p>
+<p class="arah" id="cpoChg"></p>
+<svg class="cpo-spark" id="cpoSpark" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+<p class="kecil" id="cpoSub"></p>
+<div class="banding">
+<p><span>Bursa Malaysia</span><b id="cpoFcpo">-</b><small id="cpoFcpoTgl"></small></p>
+<p><span>Rotterdam</span><b id="cpoRtd">-</b><small id="cpoRtdTgl"></small></p>
 </div>
-<div class="steps"><article class="step"><strong style="font-size: 16px;">Temukan harga lokal</strong><p class="" style="font-size: 14px; line-height: 1.6;">Pilih provinsi, kabupaten/kota, lalu kecamatan Anda untuk melihat acuan harga TBS terbaru di daerah kebun</p></article>
-<article class="step"><strong style="font-size: 16px;">Sesuaikan dengan kebun</strong><p class="" style="font-size: 14px; line-height: 1.6;">Harga TBS berbeda berdasarkan usia tanaman. Gunakan kelompok usia yang tepat</p></article>
-<article class="step"><strong style="font-size: 16px;">Bekal keputusan mantap</strong><p class="" style="font-size: 14px; line-height: 1.6;">Acuan informasi ini sebagai bekal saat bernegosiasi dengan pengepul</p></article></div>
+<a class="taut" href="cpo.html">Buka Harga CPO Global</a>
+</section>
+<section class="panel" id="kartuBerita">
+<div class="panel-head"><h2>Pilihan Redaksi</h2><p>Kabar sawit terbaru dari media tepercaya</p></div>
+<div class="berita" id="beritaList"></div>
+<a class="taut" href="berita.html">Semua Berita Sawit</a>
+</section>
+</div>
+<section class="panel" id="topik">
+<div class="panel-head"><h2>Jelajahi topik</h2></div>
+<div class="kolom" id="topikGrid"></div>
+</section>
+<section class="panel" id="panduan">
+<div class="panel-head"><h2>Harga yang baik dimulai dari informasi yang baik</h2></div>
+<div class="kolom tiga">
+<div><h3>Temukan harga lokal</h3><p>Pilih provinsi, kabupaten/kota, lalu kecamatan Anda untuk melihat acuan harga TBS terbaru di daerah kebun</p></div>
+<div><h3>Sesuaikan dengan kebun</h3><p>Harga TBS berbeda berdasarkan usia tanaman. Gunakan kelompok usia yang tepat</p></div>
+<div><h3>Bekal keputusan mantap</h3><p>Acuan informasi ini sebagai bekal saat bernegosiasi dengan pengepul</p></div>
+</div>
 </section>
 </main>
 <footer id="tentang">
@@ -726,7 +548,7 @@ html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
 <p class="footer-text"><strong>Hadir</strong> membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami.
 Informasi disajikan berdasarkan wilayah kecamatan, sehingga petani dapat mengetahui gambaran harga TBS yang berlaku di wilayahnya.</p>
 </div>
-<div class="footer-links"><a class="" href="#harga" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Harga TBS</a><a class="" href="#panduan" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Panduan Petani</a><a class="" href="cpo.html"  style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Harga CPO Global</a><a class="" href="harga-resmi.html"  style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Harga TBS Resmi</a><a class="" href="berita.html"  style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Berita Sawit</a><a class="" href="profil.html"  style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Profil Creator</a></div>
+<div class="footer-links"><a class="" href="#harga" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Harga TBS</a><a class="" href="#panduan" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Panduan Petani</a><a class="" href="cpo.html"  style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Harga CPO Global</a><a class="" href="harga-resmi.html"  style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Harga TBS Resmi</a><a class="" href="berita.html"  style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Berita Sawit</a><a class="" href="profil.html"  style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Creator Labs</a></div>
 </div>
 <div class="copyright" style="max-width:none;justify-content:center;text-align:center"><span style="color:#7A857B;opacity:1">© 2026 GUNUNGKEBUN.COM — All Rights Reserved&nbsp;&nbsp; team@gunungkebun.com</span></div>
 </footer>
@@ -736,19 +558,6 @@ Informasi disajikan berdasarkan wilayah kecamatan, sehingga petani dapat mengeta
 <span class="fab-label">Setor Harga <span class="fab-sub">TBS Terkini</span></span>
 </a>
 <script>
-(function(){
-  const fab=document.getElementById('reportFab');
-  const footerEl=document.getElementById('tentang');
-  if(!fab||!footerEl||!('IntersectionObserver' in window))return;
-  const io=new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{
-      fab.classList.toggle('compact', entry.isIntersecting);
-    });
-  },{root:null,threshold:0,rootMargin:"0px 0px -40px 0px"});
-  io.observe(footerEl);
-})();
-</script>
-<script>
 const form=document.getElementById('priceForm');
 const province=document.getElementById('province');
 const regency=document.getElementById('regency');
@@ -757,25 +566,16 @@ const toast=document.getElementById('toast');
 const toastText=document.getElementById('toastText');
 const menuToggle=document.getElementById('menuToggle')||document.createElement('div');
 const mobileLinks=document.getElementById('mobileLinks')||document.createElement('div');
+const hasil=document.getElementById('hasil');
 const boardDistrict=document.getElementById('boardDistrict');
-const boardRegency=document.getElementById('boardRegency');
-const boardProvince=document.getElementById('boardProvince');
-const boardCode=document.getElementById('boardCode');
-const boardUpdated=document.getElementById('boardUpdated')||document.createElement('div');
+const boardWilayah=document.getElementById('boardWilayah');
+const boardUpdated=document.getElementById('boardUpdated');
+const boardStatus=document.getElementById('boardStatus');
+const hasilHarga=document.getElementById('hasilHarga');
 const priceBody=document.getElementById('priceBody');
 const trendValue=document.getElementById('trendValue');
-const trendNote=document.getElementById('trendNote');
 const siteHeader=document.getElementById('siteHeader');
 
-
-function hitungTertinggiProvinsi(prov){
-  if(!hargaTBS[prov])return null;
-  let max=0;
-  Object.values(hargaTBS[prov]).forEach(kabObj=>Object.values(kabObj).forEach(row=>{
-    if(row.harga && row.harga > max){ max = row.harga; }
-  }));
-  return max > 0 ? max : null;
-}
 
 function renderTicker(daftar){
   const track=document.getElementById('tickerTrack');
@@ -806,9 +606,7 @@ const KALIMANTAN_PROVINCES=["Kalimantan Barat","Kalimantan Tengah","Kalimantan T
 const SULAWESI_PROVINCES=["Sulawesi Barat","Sulawesi Tengah","Sulawesi Selatan","Sulawesi Tenggara","Gorontalo"];
 const PAPUA_PROVINCES=["Papua Barat"];
 
-const PROV_CODE={"Aceh":"BTJ","Sumatera Utara":"KNO","Sumatera Barat":"PDG","Riau":"PKU","Jambi":"DJB","Sumatera Selatan":"PLM","Bengkulu":"BKS","Lampung":"TKG","Kepulauan Bangka Belitung":"PGK","Kalimantan Barat":"PNK","Kalimantan Tengah":"PKY","Kalimantan Timur":"BPN","Kalimantan Selatan":"BDJ","Kalimantan Utara":"TRK","Sulawesi Barat":"MJU","Sulawesi Tengah":"PLW","Sulawesi Selatan":"UPG","Sulawesi Tenggara":"KDI","Gorontalo":"GTO","Papua Barat":"MKW",};
-
-const AGES=[["3","3 Tahun",0.81,true],["4","4 Tahun",0.89,true],["★","10–20 Tahun",1.00,false],["21+","21 Tahun ke atas",0.97,true]];
+const AGES=[["3","3 Tahun",0.81,true],["4","4 Tahun",0.89,true],["10–20","10–20 Tahun",1.00,false],["21+","21 Tahun ke atas",0.97,true]];
 
 let hargaTBS={};
 let statusDataHarga="memuat";
@@ -827,7 +625,6 @@ function muatDataHarga(){
       statusDataHarga="siap";
       province.disabled=false;
       populateProvince();
-      updateWilayahCounts();
     })
     .catch(err=>{
       console.error("Gagal memuat data harga TBS:",err);
@@ -845,20 +642,6 @@ function populateProvince(){
     const o=document.createElement('option');o.value=p;o.textContent=p;province.appendChild(o);
   });
   if(existing&&hargaTBS[existing]){province.value=existing;}
-}
-
-function updateWilayahCounts(){
-  const provs=ALLOWED_PROVINCES.filter(p=>hargaTBS[p]);
-  let kabSet=new Set(), kecCount=0;
-  provs.forEach(p=>{
-    Object.keys(hargaTBS[p]).forEach(kab=>{
-      kabSet.add(p+"|"+kab);
-      kecCount+=Object.keys(hargaTBS[p][kab]).length;
-    });
-  });
-  document.querySelectorAll('[data-count="provinsi"]').forEach(el=>el.textContent=provs.length);
-  document.querySelectorAll('[data-count="kabkota"]').forEach(el=>el.textContent=kabSet.size);
-  document.querySelectorAll('[data-count="kecamatan"]').forEach(el=>el.textContent=kecCount);
 }
 
 function getDetail(prov,kab,kec){
@@ -900,12 +683,6 @@ function formatTanggal(iso){
   if(isNaN(d))return iso;
   return d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear();
 }
-function nowWIB(){
-const d=new Date();
-const months=["JAN","FEB","MAR","APR","MEI","JUN","JUL","AGU","SEP","OKT","NOV","DES"];
-const hh=String(d.getHours()).padStart(2,"0"),mm=String(d.getMinutes()).padStart(2,"0");
-return "DIPERBARUI: "+String(d.getDate()).padStart(2,"0")+" "+months[d.getMonth()]+" "+d.getFullYear()+", "+hh+":"+mm+" WIB";
-}
 function populateRegency(){
 regency.innerHTML='<option value="">Pilih kabupaten/kota</option>';
 district.innerHTML='<option value="">Pilih kecamatan</option>';
@@ -929,28 +706,16 @@ district.disabled=false;
 function renderBoard(prov,kab,kec,scroll=true){
 const d=getDetail(prov,kab,kec);
 if(!d){showToast('Data untuk wilayah ini belum tersedia di sheet.',false);return;}
-boardDistrict.textContent="KEC. "+kec.toUpperCase();
-boardRegency.textContent="KAB. "+kab.toUpperCase();
-boardProvince.textContent=prov.toUpperCase();
-boardCode.textContent="· "+(PROV_CODE[prov]||"");
-boardUpdated.textContent="DATA: "+formatTanggal(d.tanggal)+" · "+(d.status||"").toUpperCase();
-priceBody.innerHTML=AGES.map((a,i)=>{
-const isEstimate=a[3];
-const badge=isEstimate?'<span class="neutral">Estimasi</span>':'<span class="rise">Harga acuan</span>';
-const cls=i===2?' class="best-row"':'';
-return '<tr'+cls+'><td><span class="age-badge">'+a[0]+'</span>'+a[1]+'</td><td data-price="'+Math.round(d.prices[i])+'">'+fmt(d.prices[i])+'</td><td>'+badge+'</td></tr>';
-}).join('');
-priceBody.querySelectorAll('tr').forEach((r,idx)=>{
-r.style.opacity="0";r.style.transform="translateY(8px)";
-setTimeout(()=>{r.style.transition=".4s";r.style.opacity="1";r.style.transform="none";},idx*80);
-const td=r.querySelectorAll('td')[1];
-animateCount(td,d.prices[idx]*0.97,d.prices[idx],"Rp ");
-});
-trendValue.innerHTML=(d.sumber||'Tidak diketahui');
-trendNote.textContent='Kec. '+kec+', '+kab+' • Data '+formatTanggal(d.tanggal);
-const board=document.querySelector('.price-board');
-board.classList.remove('flash');void board.offsetWidth;board.classList.add('flash');
-if(scroll){board.scrollIntoView({behavior:'smooth',block:'center'});}
+boardDistrict.textContent="Kec. "+kec;
+boardWilayah.textContent=(/^(kab|kota)/i.test(kab)?kab:"Kab. "+kab)+", "+prov;
+boardUpdated.textContent=formatTanggal(d.tanggal);
+boardStatus.textContent=d.status||"";
+const utama=AGES.findIndex(a=>!a[3]);
+animateCount(hasilHarga,d.prices[utama]*0.97,d.prices[utama],"Rp ");
+priceBody.innerHTML=AGES.map((a,i)=>i===utama?'':'<tr><td>'+a[1]+'</td><td>'+fmt(d.prices[i])+'</td></tr>').join('');
+trendValue.textContent=d.sumber||'Tidak diketahui';
+hasil.hidden=false;
+if(scroll){hasil.scrollIntoView({behavior:'smooth',block:'start'});}
 }
 province.addEventListener('change',()=>{
 populateRegency();
@@ -962,7 +727,7 @@ if(regency.value){showToast(regency.value+' dipilih — lanjut pilih kecamatan.'
 });
 district.addEventListener('change',()=>{
 if(district.value){
-showToast('Kec. '+district.value+' dipilih — silakan klik CEK.',true);
+showToast('Kec. '+district.value+' dipilih — silakan klik Cek harga.',true);
 }
 });
 form.addEventListener('submit',function(e){
@@ -1066,192 +831,47 @@ if(h.scrollTop>10){siteHeader.classList.add('scrolled');}else{siteHeader.classLi
 },{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.12});
 document.querySelectorAll('.reveal:not(.visible)').forEach(el=>io.observe(el));
-(function(){
-const line=document.getElementById('sparkLine');
-try{
-const len=line.getTotalLength();
-line.style.strokeDasharray=len;line.style.strokeDashoffset=len;
-requestAnimationFrame(()=>{line.style.transition="stroke-dashoffset 1.6s ease .3s";line.style.strokeDashoffset="0";});
-}catch(err){}
-const sd=document.querySelectorAll('.stamp-date-el');
-const d=new Date();
-const stampDateStr=String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear();
-sd.forEach(el=>el.textContent=stampDateStr);
-})();
-priceBody.addEventListener('click',e=>{
-const tr=e.target.closest('tr');if(!tr)return;
-const tds=tr.querySelectorAll('td');
-if(tds.length < 2) return;
-const name=tds[0].lastChild ? tds[0].lastChild.textContent.trim() : tds[0].textContent.trim();
-const price=tds[1].textContent.trim();
-showToast(name+" — "+price,true);
+muatDataHarga().then(()=>{
+  if(typeof gkRenderPasar!=="function")renderTicker();
 });
-function computeRegionAvg(provList){
-  let sum=0,count=0;
-  provList.filter(p=>hargaTBS[p]).forEach(p=>{
-    Object.values(hargaTBS[p]).forEach(kabObj=>Object.values(kabObj).forEach(row=>{sum+=row.harga;count++;}));
-  });
-  return {avg:count?Math.round(sum/count):0, count};
-}
-function updateStampAverage(){
-  const sumatera=computeRegionAvg(ALLOWED_PROVINCES);
-  animateCount(document.getElementById('stampNumberSumatera'),sumatera.avg*0.9,sumatera.avg,"");
-  document.getElementById('stampKecSumatera').textContent=sumatera.count;
-
-  const kalimantan=computeRegionAvg(KALIMANTAN_PROVINCES);
-  animateCount(document.getElementById('stampNumberKalimantan'),kalimantan.avg*0.9,kalimantan.avg,"");
-  document.getElementById('stampKecKalimantan').textContent=kalimantan.count;
-
-  const sulawesi=computeRegionAvg(SULAWESI_PROVINCES);
-  animateCount(document.getElementById('stampNumberSulawesi'),sulawesi.avg*0.9,sulawesi.avg,"");
-  document.getElementById('stampKecSulawesi').textContent=sulawesi.count;
-
-  const papua=computeRegionAvg(PAPUA_PROVINCES);
-  animateCount(document.getElementById('stampNumberPapua'),papua.avg*0.9,papua.avg,"");
-  document.getElementById('stampKecPapua').textContent=papua.count;
-}
-let stampSlideIdx=0;
-const STAMP_REGION_LABELS=["SUMATERA","KALIMANTAN","SULAWESI","PAPUA",];
-function showStampSlide(i){
-  document.querySelectorAll('.stamp-slide').forEach((el,idx)=>{
-    el.classList.toggle('active', idx===i);
-  });
-  document.querySelectorAll('#stampDots .dot').forEach((el,idx)=>{
-    el.classList.toggle('active', idx===i);
-  });
-  const label=document.getElementById('stampRegionLabel');
-  if(label)label.textContent=STAMP_REGION_LABELS[i]||"";
-}
-function startStampCarousel(){
-  const slides=document.querySelectorAll('.stamp-slide');
-  if(slides.length<2)return;
-  showStampSlide(0);
-  setInterval(()=>{
-    stampSlideIdx=(stampSlideIdx+1)%slides.length;
-    showStampSlide(stampSlideIdx);
-  },4500);
-}
-(function initDefault(){
-  boardUpdated.textContent="MEMUAT DATA...";
-  muatDataHarga().then(()=>{
-    updateStampAverage();
-    startStampCarousel();
-    if(typeof gkRenderPasar!=="function")renderTicker();
-    boardUpdated.textContent=(statusDataHarga==="gagal")?"DATA GAGAL DIMUAT":"DATA TERBARU";
-  });
-})();
-(function tilt(){
-const stamp=document.getElementById('heroStamp');
-if(!stamp||window.matchMedia('(max-width:920px)').matches)return;
-const wrap=stamp.parentElement;
-wrap.addEventListener('mousemove',e=>{
-const r=wrap.getBoundingClientRect();
-const x=(e.clientX-r.left)/r.width-.5;
-const y=(e.clientY-r.top)/r.height-.5;
-stamp.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateY(-3px)';
-});
-wrap.addEventListener('mouseleave',()=>{stamp.style.transform='rotate(1.2deg)';});
-})();
 </script>
 
-
-
-
-
-
-<script src="data-sheet.js"></script>
 <script>
 (function(){
-  const URL_API_TREN = "https://script.google.com/macros/s/AKfycby7Neph2HMxlhaapyN42YR1pvqowOJ2zbQYBgPSgyM0ClF48KDniDRdolvHHeLP2U80/exec";
-  const svg = document.querySelector('.stamp-spark svg');
-  if(!svg) return;
-  const line = document.getElementById('sparkLine');
-  const fill = document.getElementById('sparkFill');
-  const dot = svg.querySelector('circle');
-  if(!line || !fill) return;
-  const W=260, H=44, padY=7;
-
-  function buildPath(vals){
-    const n=vals.length;
-    const min=Math.min.apply(null,vals), max=Math.max.apply(null,vals), span=(max-min)||1;
-    const X=i=> n===1 ? W : (W*i/(n-1));
-    const Y=v=> H-padY-((v-min)/span)*(H-padY*2);
-    const pts=vals.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1));
-    return {d:"M"+pts.join(" L"), fill:"M"+pts.join(" L")+" L"+W+","+H+" L0,"+H+" Z", lx:X(n-1), ly:Y(vals[n-1])};
-  }
-  function animateDraw(){
-    try{
-      const len=line.getTotalLength();
-      line.style.transition="none";
-      line.style.strokeDasharray=len; line.style.strokeDashoffset=len;
-      void line.getBoundingClientRect();
-      line.style.transition="stroke-dashoffset 1.6s ease";
-      line.style.strokeDashoffset="0";
-    }catch(e){}
-  }
-  function draw(vals){
-    const p=buildPath(vals);
-    line.setAttribute('d',p.d);
-    fill.setAttribute('d',p.fill);
-    if(dot){ dot.setAttribute('cx',p.lx); dot.setAttribute('cy',p.ly); }
-    animateDraw();
-  }
-  function pnum(s){
-    s=String(s==null?"":s).replace(/[^\d.,]/g,"");
-    if(!s) return null;
-    if(/,\d{1,2}$/.test(s)) s=s.replace(/\./g,"").replace(",",".");
-    else s=s.replace(/\./g,"").replace(/,/g,"");
-    const n=parseFloat(s); return isFinite(n)&&n>0 ? n : null;
-  }
-  function normH(h){ return String(h||"").toLowerCase().replace(/[^a-z0-9]/g,""); }
-  function parseTren(rows){
-    if(!Array.isArray(rows) || !rows.length) return [];
-    if(!Array.isArray(rows[0])){
-      return rows.map(r=>({t:String(r.tanggal||r.periode||""), v:pnum(r.tbs_10_20)||pnum(r.tbs_9)||pnum(r.tbs)||pnum(r.harga)})).filter(r=>r.v);
-    }
-    const head=rows[0].map(normH);
-    let iDate=head.findIndex(h=>h.indexOf("tanggal")===0||h.indexOf("tgl")===0||h.indexOf("date")===0||h.indexOf("periode")===0);
-    let iVal=head.findIndex(h=>h.indexOf("tbs")>=0 && /\d/.test(h));
-    if(iVal<0) iVal=head.findIndex(h=>h.indexOf("tbs")>=0);
-    if(iVal<0) iVal=head.findIndex(h=>h.indexOf("harga")>=0);
-    if(iVal<0) return [];
-    return rows.slice(1).map(r=>({t:iDate>=0?String(r[iDate]||""):"", v:pnum(r[iVal])})).filter(r=>r.v);
-  }
-  function setDelta(cur,prev){
-    const host=document.getElementById('stampRegionLabel');
-    if(!host || cur==null || prev==null) return;
-    const diff=cur-prev, pct=prev?diff/prev*100:0, up=diff>=0;
-    let chip=document.getElementById('sparkDelta');
-    if(!chip){
-      chip=document.createElement('span'); chip.id='sparkDelta';
-      chip.style.cssText="margin-left:8px;font-weight:700;padding:1px 7px;border-radius:999px;font-size:8px;letter-spacing:.04em";
-      if(host.parentElement) host.parentElement.appendChild(chip);
-    }
-    chip.textContent=(up?"▲ ":"▼ ")+Math.abs(pct).toLocaleString("id-ID",{maximumFractionDigits:1})+"% minggu ini";
-    chip.style.background=up?"rgba(217,255,61,.16)":"rgba(255,120,110,.18)";
-    chip.style.color=up?"#D9FF3D":"#ffb4ab";
-  }
-  function keepAlive(){ setInterval(animateDraw, 5000); }
-  function loadReal(){
-    return (typeof gkTabLama==="function"?gkTabLama(URL_API_TREN,["tren","Tren"]):fetch(URL_API_TREN+"?sheet=tren").then(r=>{ if(!r.ok) throw 0; return r.json(); })).then(j=>{
-      if(!j || j.error || !Array.isArray(j.rows)) throw 0;
-      let pts=parseTren(j.rows);
-      const dated=pts.filter(p=>/^\d{4}-\d{2}-\d{2}$/.test(p.t));
-      if(dated.length>=2){ dated.sort((a,b)=>a.t<b.t?-1:1); pts=dated; }
-      if(pts.length<2) throw 0;
-      const last=pts.slice(-9).map(p=>p.v);
-      draw(last);
-      setDelta(last[last.length-1], last[last.length-2]);
-      return true;
-    });
-  }
-  if(URL_API_TREN){
-    loadReal().then(keepAlive).catch(()=>{ animateDraw(); keepAlive(); });
-  } else {
-    animateDraw(); keepAlive();
-  }
+const root=document.documentElement,hero=document.getElementById('hero'),head=document.getElementById('siteHeader');
+const kam=document.getElementById('kamera'),satu=document.getElementById('babakSatu'),dua=document.getElementById('babakDua'),laju=document.getElementById('laju'),fab=document.getElementById('reportFab');
+const batas=(v,a,b)=>Math.min(b,Math.max(a,v)),halus=(a,b,x)=>{const t=batas((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+let kini=null,jalan=false;
+function tujuan(){const r=hero.getBoundingClientRect();return batas(-r.top/Math.max(1,r.height-innerHeight),0,1);}
+function gambar(p){
+  const vw=root.clientWidth,vh=kam.parentNode.clientHeight,w=kam.offsetWidth,h=kam.offsetHeight,e=halus(0,1,p);
+  const s2=1.28,x1=-(w-vw)*.12,y1=(vh-h)/2;
+  const x2=batas((vw<760?.5:.7)*vw-.77*w*s2,vw-w*s2,0),y2=batas((vw<760?.3:.42)*vh-.45*h*s2,vh-h*s2,0);
+  kam.style.transform='translate3d('+(x1+(x2-x1)*e)+'px,'+(y1+(y2-y1)*e)+'px,0) scale('+(1+(s2-1)*e)+')';
+  const a=1-halus(.12,.42,p),b=halus(.4,.74,p);
+  satu.style.opacity=a;satu.style.visibility=a>.01?'visible':'hidden';satu.style.transform='translateY('+(a-1)*40+'px)';
+  dua.style.opacity=b;dua.style.visibility=b>.01?'visible':'hidden';dua.style.transform='translateY('+(1-b)*40+'px)';
+  laju.style.transform='scaleX('+p+')';
+}
+function langkah(){
+  const t=tujuan();
+  kini=kini===null?t:kini+(t-kini)*.16;
+  if(Math.abs(t-kini)<.0008)kini=t;
+  gambar(kini);
+  if(kini!==t)requestAnimationFrame(langkah);else jalan=false;
+}
+function cek(){
+  head.classList.toggle('di-hero',hero.getBoundingClientRect().bottom>head.offsetHeight);
+  fab.classList.toggle('compact',innerHeight<640||hero.getBoundingClientRect().bottom<innerHeight*.9);
+  if(root.classList.contains('gerak')&&!jalan){jalan=true;requestAnimationFrame(langkah);}
+}
+addEventListener('scroll',cek,{passive:true});
+addEventListener('resize',cek);
+kam.addEventListener('load',cek);
+cek();
 })();
 </script>
+<script src="data-sheet.js"></script>
 <script src="harga-resmi-data.js"></script>
 <script src="cpo-data.js"></script>
 <script src="berita-data.js"></script>
@@ -1264,26 +884,24 @@ function gkRenderPasar(){
   const tgl=iso=>{const d=new Date(String(iso||"")+"T00:00:00");return isNaN(d)?"":d.getDate()+" "+BLN[d.getMonth()]+" "+d.getFullYear();};
   const fmt=(n,dp)=>Number(n).toLocaleString("id-ID",{minimumFractionDigits:dp||0,maximumFractionDigits:dp||0});
   const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const KODE={"Aceh":"ACH","Sumatera Utara":"SMU","Sumatera Barat":"SMB","Riau":"RIU","Kepulauan Riau":"KPR","Jambi":"JMB","Sumatera Selatan":"SMS","Bengkulu":"BKL","Lampung":"LPG","Bangka Belitung":"BBL","Banten":"BTN","Jawa Barat":"JBR","Kalimantan Barat":"KBR","Kalimantan Tengah":"KTG","Kalimantan Selatan":"KSL","Kalimantan Timur":"KTM","Kalimantan Utara":"KTR","Sulawesi Barat":"SLB","Sulawesi Tengah":"SLT","Sulawesi Selatan":"SLS","Sulawesi Tenggara":"SLG","Gorontalo":"GTO","Papua":"PAP","Papua Barat":"PPB"};
+  const arah=(d,teks)=>Math.abs(d)<.5?'<span class="arah">tetap</span>':'<span class="arah '+(d>0?'naik':'turun')+'">'+(d>0?'naik':'turun')+' Rp '+teks+'</span>';
 
   try{renderTicker(typeof gkTerbaru==="function"?gkTerbaru(GK_R):null);}catch(e){console.error("Ticker:",e);}
   try{
     const data=(typeof gkTerbaru==="function"?gkTerbaru(GK_R):GK_R).filter(r=>r&&r.harga&&String(r.jenis).toLowerCase()!=="swadaya");
     const per={};data.forEach(r=>{if(!per[r.provinsi]||r.harga>per[r.provinsi].harga)per[r.provinsi]=r;});
     const list=Object.values(per).sort((a,b)=>b.harga-a.harga);
-    g('tbsDaerahList').innerHTML=list.slice(0,5).map(r=>{
-      let c="flat",t="– data baru";
-      if(r.harga_lalu){const d=r.harga-r.harga_lalu;c=Math.abs(d)<.5?"flat":d>0?"up":"down";t=c==="flat"?"● tetap":(d>0?"▲ +":"▼ −")+fmt(Math.abs(d))+"/kg";}
-      return '<a class="pc-row" href="harga-resmi.html#cari='+encodeURIComponent(r.provinsi)+'"><span class="pc-code">'+(KODE[r.provinsi]||r.provinsi.slice(0,3).toUpperCase())+'</span><span class="pc-name">'+esc(r.provinsi)+'<small>'+esc(r.periode)+(r.rekap?' · rekap APKASINDO':'')+'</small></span><span class="pc-price"><small>Rp</small>'+fmt(r.harga)+'<span class="pc-chg '+c+'">'+t+'</span></span></a>';
-    }).join('')||'<div class="pc-row"><span></span><span class="pc-name">Data belum tersedia</span><span></span></div>';
+    g('tbsDaerahList').innerHTML=list.slice(0,5).map(r=>'<a class="baris" href="harga-resmi.html#cari='+encodeURIComponent(r.provinsi)+'"><span class="nama">'+esc(r.provinsi)+'<small>'+esc(r.periode)+'</small></span><span class="nilai"><b>Rp '+fmt(r.harga)+'</b>'+(r.harga_lalu?arah(r.harga-r.harga_lalu,fmt(Math.abs(r.harga-r.harga_lalu))):'')+'</span></a>').join('')||'<p>Data belum tersedia</p>';
     const kini=new Date().toISOString().slice(0,10);const akhir=list.map(r=>r.tanggal_akhir).filter(d=>d<=kini).sort().pop()||kini;
-    g('tbsDaerahSub').textContent="Resmi Disbun · "+list.length+" provinsi · update "+tgl(akhir);
-    g('kartuTbsDaerah').querySelector('.pc-foot').firstChild.textContent="Lihat Semua "+list.length+" Provinsi ";
     if(list.length){
-      const avg=list.reduce((a,b)=>a+b.harga,0)/list.length;
-      g('tbsAvg').innerHTML='Rp '+fmt(avg)+'<small>/KG</small>';
-      g('tbsAvgSub').textContent=list.length+" provinsi · selisih Rp "+fmt(list[0].harga-list[list.length-1].harga)+"/kg";
-      g('pasarTgl').textContent=tgl(akhir).toUpperCase();
+      g('semuaProv').textContent="Lihat Semua "+list.length+" Provinsi";
+      g('tbsAvg').textContent='Rp '+fmt(list.reduce((a,b)=>a+b.harga,0)/list.length);
+      g('heroHarga').textContent=g('tbsAvg').textContent;g('heroSub').textContent="Rata-rata "+list.length+" provinsi";
+      g('tbsAvgSub').textContent="Rata-rata "+list.length+" provinsi";
+      const beda=list.filter(r=>r.harga_lalu).map(r=>r.harga-r.harga_lalu);
+      const naik=beda.filter(d=>d>=.5).length,turun=beda.filter(d=>d<=-.5).length;
+      g('tbsArah').innerHTML='<span class="arah naik">Naik di '+naik+' provinsi</span>, <span class="arah turun">turun di '+turun+' provinsi</span>';
+      g('pasarTgl').textContent=tgl(akhir);
     }
   }catch(e){console.error("Kartu TBS daerah:",e);}
 
@@ -1292,35 +910,33 @@ function gkRenderPasar(){
     const k=cpo.filter(r=>r.kpbn);
     if(k.length){
       const last=k[k.length-1],prev=k[k.length-2];
-      g('cpoNum').innerHTML='Rp '+fmt(last.kpbn)+'<small>/KG</small>';
+      g('cpoNum').textContent='Rp '+fmt(last.kpbn);
       g('cpoLbl').textContent="KPBN "+(last.kpbn_lokasi||"")+" · "+tgl(last.tanggal)+(String(last.kpbn_status).toUpperCase()==="WD"?" · penawaran tertinggi":"");
-      if(prev){const d=last.kpbn-prev.kpbn,p=d/prev.kpbn*100,c=Math.abs(d)<.5?"":d>0?"up":"down";const b=g('cpoChg');b.className="pc-badge "+c;b.textContent=(d>0?"▲ +":d<0?"▼ −":"")+fmt(Math.abs(d))+" ("+fmt(Math.abs(p),2)+"%) vs "+tgl(prev.tanggal);}
-      const v=k.slice(-14).map(r=>r.kpbn),mn=Math.min(...v),mx=Math.max(...v),W=300,H=56,P=4;
+      if(prev){const d=last.kpbn-prev.kpbn;g('cpoChg').innerHTML=arah(d,fmt(Math.abs(d))+' ('+fmt(Math.abs(d/prev.kpbn*100),2)+'%)')+' <span>dari '+tgl(prev.tanggal)+'</span>';}
+      const v=k.slice(-14).map(r=>r.kpbn),mn=Math.min(...v),mx=Math.max(...v),W=300,H=64,P=5;
       const pts=v.map((y,i)=>[(v.length>1?i/(v.length-1):1)*W,H-P-(mx>mn?(y-mn)/(mx-mn):.5)*(H-2*P)]);
       const line=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
-      const e=pts[pts.length-1];
-      g('cpoSpark').innerHTML='<defs><linearGradient id="cpoG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#149945" stop-opacity=".28"/><stop offset="1" stop-color="#149945" stop-opacity="0"/></linearGradient></defs><path d="'+line+' L'+W+','+H+' L0,'+H+' Z" fill="url(#cpoG)"/><path d="'+line+'" fill="none" stroke="#0C7A36" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="'+e[0]+'" cy="'+e[1]+'" r="3.5" fill="#A9D900" stroke="#0C7A36" stroke-width="1.5"/>';
+      g('cpoSpark').innerHTML='<path d="'+line+' L'+W+','+H+' L0,'+H+' Z" fill="var(--green)" fill-opacity=".1"/><path d="'+line+'" fill="none" stroke="var(--green)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>';
       g('cpoSub').textContent="Tender KPBN Inacom · "+v.length+" hari bursa terakhir";
     }
     const f=cpo.filter(r=>r.fcpo).pop(),rt=cpo.filter(r=>r.rotterdam).pop();
-    if(f){g('cpoFcpo').innerHTML='RM '+fmt(f.fcpo)+'<small>/TON</small>';g('cpoFcpoTgl').textContent="FCPO · "+tgl(f.tanggal);}
-    if(rt){g('cpoRtd').innerHTML='US$ '+fmt(rt.rotterdam)+'<small>/TON</small>';g('cpoRtdTgl').textContent="CIF · "+tgl(rt.tanggal);}
+    if(f){g('cpoFcpo').textContent='RM '+fmt(f.fcpo)+'/ton';g('cpoFcpoTgl').textContent="FCPO · "+tgl(f.tanggal);}
+    if(rt){g('cpoRtd').textContent='US$ '+fmt(rt.rotterdam)+'/ton';g('cpoRtdTgl').textContent="CIF · "+tgl(rt.tanggal);}
   }catch(e){console.error("Kartu CPO:",e);}
 
   try{
     const b=GK_B.filter(x=>x&&x.judul&&x.url).slice().sort((a,c)=>a.tanggal<c.tanggal?1:a.tanggal>c.tanggal?-1:0);
     const aman=u=>/^https?:\/\//i.test(u)?u:"#";
     const fotoB=(x,esc)=>{const ok=/^https?:\/\//i.test(String(x.foto||""));return '<span class="foto-b'+(ok?'':' kosong')+'"><i>'+esc(x.kategori||"Berita")+'</i>'+(ok?'<img src="'+esc(x.foto)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'kosong\');this.remove()">':'')+'</span>';};
-    const fotoK=(x,esc)=>'<span class="foto-kredit">Foto · <b>'+esc(x.sumber||"")+'</b></span>';
-    const pilih=b.filter(x=>x.sorotan).concat(b.filter(x=>!x.sorotan)).slice(0,5);
-    g('beritaList').innerHTML=pilih.map((x,i)=>'<a class="pc-news" href="'+esc(aman(x.url))+'" target="_blank" rel="noopener"><div><b>'+esc(x.judul)+'</b><span><em>'+esc(x.kategori)+'</em> · '+esc(tgl(x.tanggal))+' · '+esc(x.sumber)+'</span></div>'+fotoB(x,esc)+'</a>').join('')||'<div class="pc-news"><div><b>Belum ada berita</b></div></div>';
+    const pilih=b.filter(x=>x.sorotan).concat(b.filter(x=>!x.sorotan)).slice(0,4);
+    g('beritaList').innerHTML=pilih.map(x=>'<a class="kabar" href="'+esc(aman(x.url))+'" target="_blank" rel="noopener">'+fotoB(x,esc)+'<span><b>'+esc(x.judul)+'</b><small>'+esc(tgl(x.tanggal))+' · '+esc(x.sumber)+'</small></span></a>').join('')||'<p>Belum ada berita</p>';
     const TOPIK=[
-      {nama:"Harga TBS",ico:"TBS",ket:"Penetapan Disbun & harga petani"},
-      {nama:"Pasar CPO",ico:"CPO",ket:"KPBN, Bursa Malaysia, Rotterdam"},
-      {nama:"Kebijakan",ico:"§",ket:"Ekspor, pungutan, biodiesel"},
-      {nama:"Petani & Kemitraan",ico:"PKS",ket:"Plasma, koperasi, peremajaan"},
-      {nama:"Industri & Riset",ico:"R&D",ket:"Produksi, teknologi, riset"}];
-    g('topikGrid').innerHTML=TOPIK.map(t=>{const n=b.filter(x=>x.kategori===t.nama).length;return '<a class="topik-item" href="berita.html#kat='+encodeURIComponent(t.nama)+'"><i>'+esc(t.ico)+'</i><div><b>'+esc(t.nama)+'</b><span>'+esc(t.ket)+' · '+n+' berita</span></div></a>';}).join('');
+      {nama:"Harga TBS",ket:"Penetapan Disbun & harga petani"},
+      {nama:"Pasar CPO",ket:"KPBN, Bursa Malaysia, Rotterdam"},
+      {nama:"Kebijakan",ket:"Ekspor, pungutan, biodiesel"},
+      {nama:"Petani & Kemitraan",ket:"Plasma, koperasi, peremajaan"},
+      {nama:"Industri & Riset",ket:"Produksi, teknologi, riset"}];
+    g('topikGrid').innerHTML=TOPIK.map(t=>{const n=b.filter(x=>x.kategori===t.nama).length;return '<a href="berita.html#kat='+encodeURIComponent(t.nama)+'"><h3>'+esc(t.nama)+'</h3><p>'+esc(t.ket)+'</p><small>'+n+' berita</small></a>';}).join('');
   }catch(e){console.error("Kartu berita:",e);}
 }
 gkRenderPasar();
