@@ -252,7 +252,7 @@ export function susun({ infosawit, setara, palmoil, bawaan, lama }) {
       const acuan = sebelum(semuaResmi(), r);
       if (acuan && Math.abs(r.harga / acuan.harga - 1) > 0.15) { catat.push(`Ditolak, selisih terlalu besar: ${r.provinsi} ${r.periode} ${r.harga}`); continue; }
       if (r.harga < 1500 || r.harga > 7000) { catat.push(`Ditolak, di luar batas: ${r.provinsi} ${r.harga}`); continue; }
-      if (acuan && selisihHari(r.tanggal_akhir, acuan.tanggal_akhir) <= 35) r.harga_lalu = acuan.harga;
+      if (acuan && acuan.tanggal_akhir < h.awal && selisihHari(r.tanggal_akhir, acuan.tanggal_akhir) <= 35) r.harga_lalu = acuan.harga;
       const i = resmi.findIndex(x => kunciResmi(x) === kunciResmi(r));
       if (i >= 0) resmi[i] = r; else resmi.push(r);
       catat.push(`Harga resmi: ${r.provinsi} ${r.periode} Rp${rupiah(r.harga)}`);
