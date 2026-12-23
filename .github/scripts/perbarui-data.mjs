@@ -196,7 +196,7 @@ async function unduh(url) {
     } catch (e) { galat = e; }
     await new Promise(s => setTimeout(s, 4000 * (i + 1)));
   }
-  throw new Error(`${url}: ${galat.message}`);
+  throw new Error(`${url}: ${galat.cause?.code || galat.message}`);
 }
 
 async function ambilSetara() {
@@ -428,7 +428,8 @@ async function utama() {
   for (const x of hasil.baru) { const f = await foto(x.url); if (f) x.foto = f; }
   hasil.catat.forEach(x => console.log(x));
   if (hasil.catat.length || !existsSync(BERKAS)) writeFileSync(BERKAS, tulis(hasil.data));
-  if (a.status === "rejected" || !a.value.length) process.exitCode = 1;
+  const terakhir = hasil.data.berita[0]?.tanggal || MULAI_BERITA;
+  if ((a.status === "rejected" || !a.value.length) && Date.now() - Date.parse(terakhir) > 3 * 864e5) process.exitCode = 1;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await utama();

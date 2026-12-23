@@ -1,6 +1,9 @@
 name: Perbarui data
 
 on:
+  schedule:
+    - cron: "17 23 23-29 12 *"
+    - cron: "17 6,12 23-30 12 *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -19,14 +22,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - id: masa
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Asia/Jakarta date +%Y%m%d)" -gt 20261230 ]; then
+            echo "aktif=tidak" >> "$GITHUB_OUTPUT"
+          else
+            echo "aktif=ya" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.masa.outputs.aktif == 'ya'
       - uses: actions/setup-node@v4
+        if: steps.masa.outputs.aktif == 'ya'
         with:
           node-version: 22
       - id: ambil
+        if: steps.masa.outputs.aktif == 'ya'
         continue-on-error: true
         run: node .github/scripts/perbarui-data.mjs
       - name: Simpan
+        if: steps.masa.outputs.aktif == 'ya'
         run: |
           git add data-otomatis.js
           if git diff --cached --quiet; then exit 0; fi
