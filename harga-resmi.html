@@ -782,7 +782,7 @@ function terbaru(list){
 function tambahHari(iso,n){const d=new Date(iso+"T00:00:00");d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
 function riwayatRiauMingguan(){
   if(typeof TREN_RIAU==="undefined"||!Array.isArray(TREN_RIAU))return [];
-  return TREN_RIAU.filter(r=>r&&r.tanggal&&r.tbs_10_20).map(r=>({provinsi:"Riau",pulau:"Sumatera",wilayah:"",jenis:"plasma",periode:r.periode||"",tanggal_akhir:tambahHari(String(r.tanggal).slice(0,10),6),harga:+r.tbs_10_20,cpo:r.cpo?+r.cpo:null,sumber:r.sumber||""}));
+  return TREN_RIAU.filter(r=>r&&r.tanggal&&r.tbs_10_20).map(r=>({provinsi:"Riau",pulau:"Sumatera",wilayah:"",jenis:"plasma",periode:r.periode||"",tanggal_akhir:r.akhir||tambahHari(String(r.tanggal).slice(0,10),6),harga:+r.tbs_10_20,cpo:r.cpo?+r.cpo:null,sumber:r.sumber||""}));
 }
 function seriProvinsi(kunci){
   const [prov,wil]=kunci.split("|");
