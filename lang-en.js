@@ -833,3 +833,23 @@ Object.assign(window.GK_EN,{
 "Hasil olahan":"Processed into","Minyak CPO dan inti sawit":"Crude palm oil and kernels",
 "Lihat harga TBS resmi":"See official FFB prices"
 });
+Object.assign(window.GK_EN,{
+"Peta harga TBS Indonesia":"Indonesia FFB price map",
+"Arahkan kursor atau sentuh peta untuk melihat provinsi, kabupaten, dan harganya":"Hover over or touch the map to see the province, regency and price",
+"Pilih provinsi pada peta":"Choose a province on the map",
+"Tandan sawit di kebun":"Palm bunches on the plantation",
+"Semua kabupaten dan kota":"All regencies and cities",
+"Belum ada harga resmi":"No official price yet",
+"Harga resmi petani mitra":"Official price for partner farmers",
+"Harga resmi petani plasma":"Official price for plasma farmers",
+"Tanaman umur 10–20 tahun":"Palms aged 10–20 years",
+"Naik":"Up","Turun":"Down","Tetap":"Unchanged",
+"Wilayah timur":"Eastern region","Wilayah barat":"Western region",
+"Kabupaten dengan pabrik sawit":"Regencies with palm oil mills",
+"Harga resmi ditetapkan per provinsi, jadi kabupaten dalam satu provinsi memakai harga yang sama. Khusus Aceh, harga dibagi menjadi wilayah timur dan barat.":"Official prices are set per province, so regencies in the same province share one price. In Aceh, prices are split into eastern and western regions.",
+"Batas wilayah: BPS (2020) via HDX, CC BY 3.0 IGO. Peta ini ilustrasi, bukan batas hukum.":"Boundaries: BPS (2020) via HDX, CC BY 3.0 IGO. This map is illustrative, not a legal boundary."
+});
+window.GK_EN_RULES.push(
+[/^(\d+) (?:provinsi|provinces) punya harga resmi$/,'$1 provinces have an official price'],
+[/^(?:dan|and) (\d+) lainnya$/,'and $1 more']
+);

@@ -758,6 +758,7 @@ footer::after{right:0;left:auto;background:url("tandan-kanan.jpg") center/cover 
 @media(max-width:1100px){.sawit3d{width:330px}}
 @media(max-width:760px){.sawit3d{position:relative;float:right;top:auto;bottom:auto;right:auto;width:138px;height:168px;margin:-12px -14px 0 2px;shape-outside:inset(0 0 16px 6px)}.page-hero:has(.sawit3d)::after{content:"";display:block;clear:both}}
 </style>
+<link rel="stylesheet" href="peta-tbs.css">
 <script type="module" src="tandan3d.js?v=2"></script>
 </head><body>
 <header id="siteHeader">
@@ -804,6 +805,8 @@ GUNUNG<em>KEBUN</em>
 <div class="stat st-avg"><div class="st-head"><span class="stat-label">Rata-rata nasional</span></div><div class="stat-value" id="sAvg">-</div><div class="stat-sub" id="sAvgSub"></div></div>
 <div class="stat st-gap"><div class="st-head"><span class="stat-label">Selisih antar provinsi</span></div><div class="stat-value" id="sGap">-</div><div class="stat-sub" id="sGapSub">Tertinggi dikurangi terendah</div></div>
 </div>
+
+<section class="panel peta-tbs" id="peta" data-peta-tbs></section>
 
 <section class="panel" id="sebaran">
 <div class="chart-head">
@@ -918,6 +921,9 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 <script src="tren-data.js"></script>
 <script src="data-otomatis.js"></script>
 <script src="data-sheet.js"></script>
+<script src="pks-data.js"></script>
+<script src="peta-data.js"></script>
+<script src="peta-tbs.js"></script>
 <script>
 const DATA_BAWAAN=(typeof HARGA_RESMI_RIWAYAT!=="undefined"?HARGA_RESMI_RIWAYAT:(typeof HARGA_RESMI!=="undefined"?HARGA_RESMI:[])).filter(r=>String(r.jenis).toLowerCase()!=="swadaya");
 const PROVINSI_SAWIT=["Aceh","Sumatera Utara","Sumatera Barat","Riau","Kepulauan Riau","Jambi","Sumatera Selatan","Bengkulu","Lampung","Bangka Belitung","Banten","Jawa Barat","Kalimantan Barat","Kalimantan Tengah","Kalimantan Selatan","Kalimantan Timur","Kalimantan Utara","Sulawesi Barat","Sulawesi Tengah","Sulawesi Selatan","Sulawesi Tenggara","Gorontalo","Papua","Papua Barat"];
@@ -981,6 +987,7 @@ function mulai(data){
   rows=terbaru(semua);
   document.querySelectorAll('#filters .btn').forEach(b=>{if(b.dataset.pulau)b.style.display=rows.some(r=>r.pulau===b.dataset.pulau)?'':'none';});
   renderStat();renderRank();renderTable();renderMissing();renderPulau();siapkanHitung();siapkanRiwayat();
+  if(window.GK_PETA)GK_PETA.isi(rows);
   if(sudahHash)return;sudahHash=true;
   const h=decodeURIComponent((location.hash.match(/cari=([^&]+)/)||[])[1]||"");
   if(h){$('cari').value=h;kata=h.toLowerCase();renderTable();setTimeout(()=>$('rincian').scrollIntoView({behavior:'smooth'}),300);}
