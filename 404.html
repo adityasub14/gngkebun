@@ -557,6 +557,20 @@ footer::after{right:0;left:auto;background:url("tandan-kanan.jpg") center/cover 
 @media (max-width:1100px){footer{padding-bottom:190px}footer::before,footer::after{width:46%;height:230px;min-height:0}}
 @media (max-width:560px){footer{padding-bottom:130px}footer::before,footer::after{width:48%;height:165px}}
 </style>
+<style id="menu-kategori">
+.menu-list{display:none;position:absolute;right:0;top:54px;width:590px;max-width:calc(100vw - 28px);max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-lg);padding:20px 16px;z-index:100}
+.menu-list.open{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
+.menu-grup{display:flex;flex-direction:column;gap:2px;min-width:0}
+.menu-grup p{margin:0 12px 4px;font-family:var(--font-sans);font-size:13px;line-height:1.4;font-weight:700;letter-spacing:0;text-transform:none;color:var(--green-deep)}
+.menu-list a{display:block;padding:9px 12px;border-radius:8px;color:var(--forest);font-size:15px;line-height:1.4;font-weight:600;text-decoration:none;transition:background .2s}
+.menu-list a:hover,.menu-list a:focus-visible{background:var(--soft,#F3F0E3)}
+.menu-list a.active{background:var(--solid);color:var(--on-solid)}
+@media(max-width:640px){
+  .menu-list{width:300px;padding:16px 10px}
+  .menu-list.open{grid-template-columns:1fr;gap:0}
+  .menu-grup+.menu-grup{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
+}
+</style>
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -568,15 +582,23 @@ GUNUNG<em>KEBUN</em>
 <div class="menu-wrap">
 <button aria-expanded="false" aria-label="Buka menu navigasi" class="menu-btn" id="menuBtn" type="button"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewBox="0 0 24 24" width="22"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg></button>
 <div class="menu-list" id="menuList">
+<div class="menu-grup"><p>Harga sawit</p>
 <a href="index.html">Harga TBS Hari Ini</a>
-<a href="kalkulator.html">Kalkulator Hasil Panen</a>
-<a href="tren.html">Tren Pasar Sawit</a>
-<a href="cpo.html">Harga CPO Global</a>
 <a href="harga-resmi.html">Harga TBS Resmi per Provinsi</a>
+<a href="cpo.html">Harga CPO Global</a>
+</div>
+<div class="menu-grup"><p>Pasar dan berita</p>
+<a href="tren.html">Tren Pasar Sawit</a>
 <a href="berita.html">Berita Sawit Terbaru</a>
+</div>
+<div class="menu-grup"><p>Untuk petani</p>
+<a href="kalkulator.html">Kalkulator Hasil Panen</a>
 <a href="kemitraan.html">Kemitraan Pabrik Kelapa Sawit</a>
+</div>
+<div class="menu-grup"><p>Tentang kami</p>
 <a href="bantuan.html">Kontak &amp; Konsultasi</a>
 <a href="profil.html">Creator Labs</a>
+</div>
 </div>
 </div>
 </nav>
@@ -619,6 +641,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   const b=document.getElementById('menuBtn'),m=document.getElementById('menuList'),h=document.getElementById('siteHeader');
   b.addEventListener('click',e=>{e.stopPropagation();const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
   document.addEventListener('click',e=>{if(!m.contains(e.target)){m.classList.remove('open');b.setAttribute('aria-expanded',false);}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){m.classList.remove('open');b.setAttribute('aria-expanded',false);b.focus();}});
   window.addEventListener('scroll',()=>h.classList.toggle('scrolled',window.scrollY>10),{passive:true});
 })();
 let toastTimer;

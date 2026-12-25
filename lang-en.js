@@ -822,3 +822,6 @@ Object.assign(window.GK_EN,{
 "Berangkat dari kebun":"Leaving the plantation",
 "Mobil bak bermuatan TBS siap berjalan":"A pickup loaded with FFB is ready to go"
 });
+Object.assign(window.GK_EN,{
+"Harga sawit":"Palm prices","Pasar dan berita":"Market and news","Untuk petani":"For farmers","Tentang kami":"About us"
+});
