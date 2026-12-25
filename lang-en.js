@@ -825,3 +825,16 @@ Object.assign(window.GK_EN,{
 Object.assign(window.GK_EN,{
 "Harga sawit":"Palm prices","Pasar dan berita":"Market and news","Untuk petani":"For farmers","Tentang kami":"About us"
 });
+Object.assign(window.GK_EN,{
+"Bunga dan tandan sawit":"Oil palm flower and bunch",
+"Bunga sawit":"Palm flower","Tandan matang":"Ripe bunch",
+"Rangkaian bunga muda, masa sebelum tandan terbentuk di pohon.":"A young flower cluster, the stage before a bunch forms on the palm.",
+"Tandan Buah Segar siap panen, yang harganya Anda pantau di sini.":"Fresh fruit bunches ready to harvest, the price you track here.",
+"Dari penyerbukan ke buah":"From pollination to fruit","Sekitar 6 bulan":"About 6 months",
+"Bunga jantan dan betina":"Male and female flowers","Tumbuh di pohon yang sama":"Grow on the same palm",
+"Penyerbuk utama":"Main pollinator","Kumbang Elaeidobius kamerunicus":"The weevil Elaeidobius kamerunicus",
+"Isi satu tandan":"Fruits in one bunch","Sekitar 600 sampai 2.000 buah":"About 600 to 2,000 fruits",
+"Tanda siap panen":"Sign of ripeness","Buah mulai lepas dan jatuh":"Fruits start to come loose and fall",
+"Hasil olahan":"Processed into","Minyak CPO dan inti sawit":"Crude palm oil and kernels",
+"Hitung hasil panen":"Estimate your harvest","Lihat harga TBS resmi":"See official FFB prices"
+});

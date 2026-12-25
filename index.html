@@ -466,6 +466,65 @@ footer::after{right:0;left:auto;background:url("tandan-kanan.jpg") center/cover 
   .menu-grup+.menu-grup{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
 }
 </style>
+<style id="pentas-3d">
+.kanvas3d{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:5;pointer-events:none;visibility:hidden}
+.pentas{position:relative;z-index:1;overflow:hidden;color:#fff;background:#0A2212;isolation:isolate}
+.pt-latar{position:absolute;inset:0;z-index:-2}
+.pt-latar[data-jenis="bunga"]{background:linear-gradient(180deg,#3F7F45 0%,#1C4A2A 46%,#07180D 100%)}
+.pt-latar[data-jenis="tandan"]{background:linear-gradient(180deg,#A8321A 0%,#651409 46%,#1E0504 100%)}
+.pentas[data-jenis="bunga"] .pt-latar[data-jenis="bunga"],.pentas[data-jenis="tandan"] .pt-latar[data-jenis="tandan"]{z-index:-1;animation:pt-sapu 1s cubic-bezier(.7,0,.2,1)}
+@keyframes pt-sapu{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.pt-isi{position:relative;max-width:1200px;min-height:max(660px,100vh);min-height:max(660px,100svh);margin:auto;padding:116px 28px 40px;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);grid-template-rows:1fr auto;gap:28px 40px}
+.pt-naskah{display:grid;min-width:0}
+.pt-teks{grid-area:1/1;display:flex;flex-direction:column;visibility:hidden;transition:visibility 0s .45s}
+.pt-teks h2{margin:0;overflow:hidden;font:800 clamp(52px,8.2vw,118px)/1.02 var(--font-display);letter-spacing:-.045em;padding-bottom:.1em}
+.pt-teks h2 span{display:block;background:none!important;transform:translateY(112%);transition:transform .45s cubic-bezier(.7,0,.8,.3)}
+.pt-teks>p,.pt-fakta,.pt-teks .tombol{opacity:0;transition:opacity .3s}
+.pt-teks>p{margin:14px 0 28px;max-width:470px;font-size:18px;line-height:1.6;color:#F1F4EA}
+.pt-fakta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;margin:auto 0 26px}
+.pt-fakta dt{font-size:14px;line-height:1.45;color:#DCE5D6}
+.pt-fakta dd{margin:4px 0 0;font-size:17px;line-height:1.45;font-weight:700}
+.pt-teks .tombol{align-self:flex-start}
+.pentas[data-jenis="bunga"] .pt-teks[data-jenis="bunga"],.pentas[data-jenis="tandan"] .pt-teks[data-jenis="tandan"]{visibility:visible;transition-delay:0s}
+.pentas[data-jenis="bunga"] .pt-teks[data-jenis="bunga"] h2 span,.pentas[data-jenis="tandan"] .pt-teks[data-jenis="tandan"] h2 span{transform:none;transition:transform .8s .42s cubic-bezier(.15,.8,.2,1)}
+.pentas[data-jenis="bunga"] .pt-teks[data-jenis="bunga"]>*,.pentas[data-jenis="tandan"] .pt-teks[data-jenis="tandan"]>*{opacity:1;transition:opacity .6s .6s}
+.pt-ruang{position:relative;min-width:0;min-height:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pt-ruang:active{cursor:grabbing}
+.pt-ruang img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;transition:opacity .5s}
+.pentas:not(.hidup)[data-jenis="bunga"] .pt-ruang img[data-jenis="bunga"],.pentas:not(.hidup)[data-jenis="tandan"] .pt-ruang img[data-jenis="tandan"]{opacity:1}
+.pt-pilih{grid-column:1/-1;display:flex;justify-content:center;gap:14px}
+.pt-pilih button{display:grid;gap:8px;justify-items:center;width:132px;padding:0;border:0;background:none;color:#fff;font:600 14px/1.4 var(--font-sans);cursor:pointer;opacity:.62;transition:opacity .25s}
+.pt-pilih button span{display:block;width:92px;height:92px;border-radius:8px;border:2px solid transparent;outline:1px solid transparent;overflow:hidden}
+.pt-pilih button[data-jenis="bunga"] span{background:linear-gradient(#5E9F5C,#1C4A2A)}
+.pt-pilih button[data-jenis="tandan"] span{background:linear-gradient(#D0573A,#651409)}
+.pt-pilih img{display:block;width:100%;height:100%;object-fit:contain;padding:6px}
+.pt-pilih button:hover,.pt-pilih button[aria-pressed="true"]{opacity:1}
+.pt-pilih button[aria-pressed="true"] span{border-color:#fff}
+.pt-pilih button:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:8px}
+@media(max-width:900px){
+.pt-isi{--pt-h2:96px;--pt-3d:min(44vh,430px);min-height:0;padding:100px 20px 40px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:0}
+.pt-naskah{display:contents}
+.pt-teks{grid-area:1/1;display:grid;grid-template-rows:var(--pt-h2) 60px var(--pt-3d) 116px auto auto}
+.pt-teks>p{margin:6px 0 0;font-size:16px;line-height:1.5}
+.pt-fakta{grid-row:5;margin:12px 0 22px;gap:14px 18px}
+.pt-teks .tombol{grid-row:6;justify-self:start}
+.pt-ruang{grid-area:1/1;align-self:start;height:var(--pt-3d);margin-top:calc(var(--pt-h2) + 60px)}
+.pt-pilih{grid-area:1/1;align-self:start;margin-top:calc(var(--pt-h2) + 60px + var(--pt-3d))}
+.pt-pilih button span{width:72px;height:72px}
+.pt-pilih button{gap:5px}
+}
+@media(max-width:560px){
+.pt-isi{--pt-h2:72px}
+.pt-teks h2{font-size:clamp(34px,11.2vw,60px)}
+.pt-fakta{grid-template-columns:minmax(0,1fr);gap:10px}
+.pt-fakta>div{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
+.pt-fakta dt{flex:0 0 auto;font-size:15px}
+.pt-fakta dd{margin:0;font-size:15px;text-align:right}
+.pt-teks .tombol{justify-self:stretch}
+}
+@media(prefers-reduced-motion:reduce){.pt-latar{animation:none!important}.pt-teks,.pt-teks *{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+<script type="module" src="tandan3d.js"></script>
 </head><body><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
 
 <div class="grain"></div>
@@ -527,6 +586,39 @@ footer::after{right:0;left:auto;background:url("tandan-kanan.jpg") center/cover 
 <div class="ticker-track" id="tickerTrack"><div class="ticker-group"><span><span class="dot"></span><b>HARGA TBS RESMI PER PROVINSI</b></span><span class="sep">/</span><span>Penetapan Dinas Perkebunan • Umur 10–20 tahun</span><span class="sep">/</span></div><div class="ticker-group" aria-hidden="true"><span><span class="dot"></span><b>HARGA TBS RESMI PER PROVINSI</b></span><span class="sep">/</span><span>Penetapan Dinas Perkebunan • Umur 10–20 tahun</span><span class="sep">/</span></div></div>
 
 </div>
+
+<section class="pentas" id="pentas" data-jenis="bunga" aria-label="Bunga dan tandan sawit">
+<div class="pt-latar" data-jenis="tandan"></div><div class="pt-latar" data-jenis="bunga"></div>
+<div class="pt-isi">
+<div class="pt-naskah">
+<div class="pt-teks" data-jenis="bunga" aria-hidden="false">
+<h2><span>Bunga sawit</span></h2>
+<p>Rangkaian bunga muda, masa sebelum tandan terbentuk di pohon.</p>
+<dl class="pt-fakta">
+<div><dt>Dari penyerbukan ke buah</dt><dd>Sekitar 6 bulan</dd></div>
+<div><dt>Bunga jantan dan betina</dt><dd>Tumbuh di pohon yang sama</dd></div>
+<div><dt>Penyerbuk utama</dt><dd>Kumbang Elaeidobius kamerunicus</dd></div>
+</dl>
+<a class="tombol garis" href="kalkulator.html">Hitung hasil panen</a>
+</div>
+<div class="pt-teks" data-jenis="tandan" aria-hidden="true">
+<h2><span>Tandan matang</span></h2>
+<p>Tandan Buah Segar siap panen, yang harganya Anda pantau di sini.</p>
+<dl class="pt-fakta">
+<div><dt>Isi satu tandan</dt><dd>Sekitar 600 sampai 2.000 buah</dd></div>
+<div><dt>Tanda siap panen</dt><dd>Buah mulai lepas dan jatuh</dd></div>
+<div><dt>Hasil olahan</dt><dd>Minyak CPO dan inti sawit</dd></div>
+</dl>
+<a class="tombol garis" href="harga-resmi.html">Lihat harga TBS resmi</a>
+</div>
+</div>
+<div class="pt-ruang"><img data-jenis="tandan" src="tandan-3d.webp" alt="" width="720" height="720" loading="lazy" draggable="false"><img data-jenis="bunga" src="bunga-3d.webp" alt="" width="720" height="720" loading="lazy" draggable="false"></div>
+<div class="pt-pilih">
+<button type="button" data-jenis="bunga" aria-pressed="true"><span><img src="bunga-3d.webp" alt="" width="720" height="720" loading="lazy"></span>Bunga sawit</button>
+<button type="button" data-jenis="tandan" aria-pressed="false"><span><img src="tandan-3d.webp" alt="" width="720" height="720" loading="lazy"></span>Tandan matang</button>
+</div>
+</div>
+</section>
 
 <main class="main">
 <section class="panel hasil" id="hasil" aria-live="polite" hidden>
