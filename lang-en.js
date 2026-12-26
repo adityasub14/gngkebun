@@ -65,7 +65,7 @@ window.GK_EN={
 "Ringkasan berita sawit terbaru: harga TBS, pasar CPO, kebijakan, dan kemitraan petani, lengkap dengan tautan ke sumber aslinya":"Latest palm oil news in brief: FFB prices, the CPO market, policy and farmer partnerships, with links to the original sources",
 
 "HARGA TERTINGGI TBS Swadaya":"HIGHEST INDEPENDENT FFB PRICES",
-"Data per kecamatan • Update di hari kerja":"Data per sub-district • Updated on working days",
+"Data per kecamatan, Update di hari kerja":"Data per sub-district, Updated on working days",
 "HARGA RATA-RATA":"AVERAGE PRICE",
 "RP":"RP",
 "/ KG":"/ KG",
@@ -94,9 +94,9 @@ window.GK_EN={
 "Harga TBS setiap kecamatan berbeda-beda":"FFB prices differ in every sub-district",
 "KECAMATAN TERDATA":"SUB-DISTRICTS RECORDED",
 "Harga TBS Daerah":"Regional FFB Prices",
-"Penetapan resmi Disbun · umur 10–20 th":"Official Plantation Office pricing · age 10–20 yrs",
+"Penetapan resmi Disbun, umur 10–20 th":"Official Plantation Office pricing, age 10–20 yrs",
 "Acuan Pasar CPO":"CPO Market Benchmarks",
-"Tender KPBN Inacom · Rp/kg":"KPBN Inacom tender · Rp/kg",
+"Tender KPBN Inacom, Rp/kg":"KPBN Inacom tender, Rp/kg",
 "KPBN terakhir":"Latest KPBN",
 "Bursa Malaysia":"Bursa Malaysia",
 "Rotterdam":"Rotterdam",
@@ -241,12 +241,12 @@ window.GK_EN={
 "Tulis pertanyaan Anda":"Write your question",
 
 "Pantau harga minyak sawit mentah di tiga pasar acuan, KPBN Inacom, Bursa Malaysia, dan Rotterdam, lalu lihat bagaimana perubahannya sampai ke harga TBS di kebun":"Track crude palm oil prices in three benchmark markets, KPBN Inacom, Bursa Malaysia and Rotterdam, and see how their changes reach the FFB price at the farm",
-"KPBN Inacom · tender CPO":"KPBN Inacom · CPO tender",
-"Bursa Malaysia · FCPO":"Bursa Malaysia · FCPO",
-"Rotterdam · kontrak Des":"Rotterdam · Dec contract",
+"KPBN Inacom, tender CPO":"KPBN Inacom, CPO tender",
+"Bursa Malaysia, FCPO":"Bursa Malaysia, FCPO",
+"Rotterdam, kontrak Des":"Rotterdam, Dec contract",
 "Acuan harga sawit dunia":"World palm oil benchmark",
 "Grafik FCPO Bursa Malaysia":"Bursa Malaysia FCPO chart",
-"HARGA RATA-RATA BULANAN · US$ PER TON":"MONTHLY AVERAGE PRICE · US$ PER TON",
+"HARGA RATA-RATA BULANAN, US$ PER TON":"MONTHLY AVERAGE PRICE, US$ PER TON",
 "1 TAHUN":"1 YEAR",
 "3 TAHUN":"3 YEARS",
 "Bulan terakhir":"Latest month",
@@ -322,10 +322,10 @@ window.GK_EN={
 "Selisih antar provinsi":"Gap between provinces",
 "Tertinggi dikurangi terendah":"Highest minus lowest",
 "Sebaran harga per pulau":"Price spread by island",
-"RATA-RATA PROVINSI · ANGKA DALAM RIBU RUPIAH PER KG":"PROVINCIAL AVERAGE · FIGURES IN THOUSAND RUPIAH PER KG",
+"RATA-RATA PROVINSI, ANGKA DALAM RIBU RUPIAH PER KG":"PROVINCIAL AVERAGE, FIGURES IN THOUSAND RUPIAH PER KG",
 "Klik kartu pulau untuk menyaring peringkat dan tabel":"Click an island card to filter the ranking and table",
 "Peringkat harga TBS resmi":"Official FFB price ranking",
-"RUPIAH PER KG · UMUR 10–20 TAHUN · PENETAPAN TERBARU":"RUPIAH PER KG · AGE 10–20 YEARS · LATEST PRICING",
+"RUPIAH PER KG, UMUR 10–20 TAHUN, PENETAPAN TERBARU":"RUPIAH PER KG, AGE 10–20 YEARS, LATEST PRICING",
 "Rincian penetapan":"Pricing details",
 "Harga / kg":"Price / kg",
 "Indeks K":"K index",
@@ -385,14 +385,14 @@ window.GK_EN={
 "Cari berita, provinsi, atau topik":"Search news, provinces or topics",
 "Cari berita":"Search news",
 "BACA DI SUMBER":"READ AT SOURCE",
-"Foto ·":"Photo ·",
+"Foto,":"Photo,",
 "Terbaru lainnya":"More latest news",
 "Tidak ada berita yang cocok. Coba kata lain atau pilih SEMUA.":"No matching news. Try another word or choose ALL.",
 
-"HARGA RESMI DISBUN · ACUAN CPO · BERITA":"OFFICIAL PRICES · CPO BENCHMARKS · NEWS",
+"HARGA RESMI DISBUN, ACUAN CPO, BERITA":"OFFICIAL PRICES, CPO BENCHMARKS, NEWS",
 "TBS":"FFB",
 "Terendah":"Lowest",
-"· tertinggi":"· highest",
+", tertinggi":", highest",
 "tetap":"unchanged",
 "tawaran":"bid",
 "UNDUH RINGKASAN SEMUA PROVINSI (CSV)":"DOWNLOAD SUMMARY FOR ALL PROVINCES (CSV)",
@@ -454,7 +454,7 @@ window.GK_EN_HTML={
 "Ringkasan, bukan salinanRingkasan di setiap kartu kami tulis sendiri dari artikel aslinya. Untuk isi lengkap, angka rinci, dan konteksnya, buka artikel di situs media dengan tombol BACA DI SUMBER.":'<b>Summaries, not copies</b>We write the summary on each card ourselves from the original article. For the full story, detailed figures and context, open the article on the media site with the READ AT SOURCE button.',
 "Harga bisa berubah tiap periodeBerita harga TBS berlaku untuk periode yang disebut di judulnya. Harga resmi terbaru setiap provinsi ada di halaman Harga TBS Resmi, dan harga di kecamatan Anda di Harga TBS.":'<b>Prices change every period</b>FFB price news applies to the period named in its headline. The latest official price for each province is on the <a href="harga-resmi.html" style="color:var(--green-deep);font-weight:700">Official FFB Prices</a> page, and the price in your sub-district on <a href="index.html#harga" style="color:var(--green-deep);font-weight:700">FFB Prices</a>.',
 "Punya kabar sawit?Petani, KUD, atau pabrik yang punya informasi harga dan kegiatan di daerahnya bisa mengirimkannya lewat Kontak. Kami cek dulu sebelum dimuat.":'<b>Have palm oil news?</b>Farmers, village cooperatives or mills with price or activity news from their area can send it through the <a href="bantuan.html" style="color:var(--green-deep);font-weight:700">Contact page</a>. We check it before publishing.',
-"Terendah - · tertinggi -":'Lowest <b id="heatMin">-</b> · highest <b id="heatMax">-</b>'
+"Terendah -, tertinggi -":'Lowest <b id="heatMin">-</b>, highest <b id="heatMax">-</b>'
 };
 
 (function(){
@@ -474,10 +474,10 @@ window.GK_EN_HTML={
     [/^Lihat Semua (\d+) Provinsi$/,'See All $1 Provinces'],
     [/^(\d+) PROVINSI$/,'$1 PROVINCES'],
     [/^(HARGA TBS|PASAR CPO|KEBIJAKAN|PETANI & KEMITRAAN|INDUSTRI & RISET) \((\d+)\)$/,function(m,a,b){return ({"HARGA TBS":"FFB PRICES","PASAR CPO":"CPO MARKET","KEBIJAKAN":"POLICY","PETANI & KEMITRAAN":"FARMERS & PARTNERSHIPS","INDUSTRI & RISET":"INDUSTRY & RESEARCH"})[a]+' ('+b+')';}],
-    [/^MITRA ·/,'PARTNER ·'],[/^PLASMA ·/,'PLASMA ·'],[/^SWADAYA ·/,'INDEPENDENT ·'],
-    [/· Wilayah timur\b/g,'· eastern region'],[/· Wilayah barat\b/g,'· western region'],[/· Wilayah (\w+)/g,'· $1 region'],
+    [/^MITRA,/,'PARTNER,'],[/^PLASMA,/,'PLASMA,'],[/^SWADAYA,/,'INDEPENDENT,'],
+    [/, Wilayah timur\b/g,', eastern region'],[/, Wilayah barat\b/g,', western region'],[/, Wilayah (\w+)/g,', $1 region'],
     [/\/kg TBS\b/g,'/kg FFB'],[/\/KG TBS\b/g,'/KG FFB'],
-    [/^TBS • /,'FFB • '],
+    [/^TBS, /,'FFB, '],
     [/^([A-Z][\w.]+(?: [A-Z][\w.]+)?) dan ([A-Z][\w.]+(?: [A-Z][\w.]+)?)$/,'$1 and $2'],
     [/% minggu ini\b/g,'% this week'],
     [/\bdari minggu lalu\b/g,'from last week'],
@@ -485,12 +485,12 @@ window.GK_EN_HTML={
     [/\bpenawaran tertinggi\b/g,'highest bid'],
     [/\btawaran tertinggi\b/g,'highest bid'],
     [/\bhari bursa terakhir\b/g,'latest trading days'],
-    [/· rekap APKASINDO/g,'· APKASINDO recap'],
-    [/^Resmi Disbun ·/,'Official Plantation Office ·'],
-    [/\bprovinsi · update\b/g,'provinces · updated'],
-    [/\bprovinsi · selisih Rp\b/g,'provinces · gap Rp'],
-    [/^Tender KPBN Inacom ·/,'KPBN Inacom tender ·'],
-    [/^Berita utama ·/,'Top story ·'],
+    [/, rekap APKASINDO/g,', APKASINDO recap'],
+    [/^Resmi Disbun,/,'Official Plantation Office,'],
+    [/\bprovinsi, update\b/g,'provinces, updated'],
+    [/\bprovinsi, selisih Rp\b/g,'provinces, gap Rp'],
+    [/^Tender KPBN Inacom,/,'KPBN Inacom tender,'],
+    [/^Berita utama,/,'Top story,'],
     [/^SEMUA \(/,'ALL ('],
     [/^Menampilkan harga Kec\./,'Showing prices for Kec.'],
     [/\bdipilih — lanjut pilih kabupaten\/kota\./,'selected — now choose a regency/city.'],
@@ -518,7 +518,7 @@ window.GK_EN_HTML={
     [/\bsetiap minggu\b/g,'weekly'],
     [/\bdua minggu\b/g,'two weeks'],
     [/\bdan\b(?=\s+\d)/g,'and'],
-    [/^(Penetapan Disbun & harga petani|KPBN, Bursa Malaysia, Rotterdam|Ekspor, pungutan, biodiesel|Plasma, koperasi, peremajaan|Produksi, teknologi, riset)(?= ·)/,function(m){return (window.GK_EN&&window.GK_EN[m])||m;}],
+    [/^(Penetapan Disbun & harga petani|KPBN, Bursa Malaysia, Rotterdam|Ekspor, pungutan, biodiesel|Plasma, koperasi, peremajaan|Produksi, teknologi, riset)(?=,)/,function(m){return (window.GK_EN&&window.GK_EN[m])||m;}],
     [/\bPeriode (I{1,3}|IV)\b/g,'Period $1'],
     [/\bMinggu (I{1,3}|IV)[–\-](I{1,3}|IV)\b/g,'Weeks $1–$2'],
     [/^PERIODE /,'PERIOD ']
@@ -605,8 +605,8 @@ Object.assign(window.GK_EN,{
 "Buka Harga CPO Global":"Open Global CPO Prices",
 "Semua Berita Sawit":"All Palm Oil News",
 "INVESTING.COM":"INVESTING.COM",
-"Creator Labs":"Creator Labs",
-"GunungKebun - Creator Labs":"GunungKebun - Creator Labs",
+"Creator Lab":"Creator Lab",
+"GunungKebun - Creator Lab":"GunungKebun - Creator Lab",
 "Aditya Subarna berjaket merah di kebun sawit":"Aditya Subarna in a red jacket at an oil palm plantation",
 "Foto kegiatan di kebun":"Photos from the plantation",
 "Tandan buah segar":"Fresh fruit bunches",
@@ -680,9 +680,9 @@ Object.assign(window.GK_EN,{
 
 Object.assign(window.GK_EN,{
 "HARGA TBS RESMI PER PROVINSI":"OFFICIAL FFB PRICES BY PROVINCE",
-"Penetapan Dinas Perkebunan • Umur 10–20 tahun":"Set by provincial plantation offices • Trees aged 10–20 years",
+"Penetapan Dinas Perkebunan, Umur 10–20 tahun":"Set by provincial plantation offices, Trees aged 10–20 years",
 "Riwayat harga per provinsi":"Price history by province",
-"RUPIAH PER KG · UMUR 10–20 TAHUN · SETIAP PERIODE PENETAPAN":"RUPIAH PER KG · TREES AGED 10–20 YEARS · EVERY PRICING PERIOD",
+"RUPIAH PER KG, UMUR 10–20 TAHUN, SETIAP PERIODE PENETAPAN":"RUPIAH PER KG, TREES AGED 10–20 YEARS, EVERY PRICING PERIOD",
 "Provinsi":"Province",
 "Pilih provinsi untuk riwayat harga":"Choose a province for its price history",
 "Titik pada grafik adalah harga tiap periode penetapan yang tercatat di GunungKebun. Riwayat Riau diambil dari data mingguan halaman Tren Pasar. Provinsi lain makin panjang riwayatnya setiap kali periode baru ditambahkan.":"Each point on the chart is the price for one pricing period recorded on GunungKebun. Riau's history comes from the weekly data on the Market Trends page. Other provinces build a longer history each time a new period is added.",
@@ -779,8 +779,8 @@ window.GK_EN_RULES.push(
   [/^Semua \(/,'All ('],
   [/^Periode (?=\d)/,'Period '],
   [/^(Harga TBS|Pasar CPO|Kebijakan|Petani & Kemitraan|Industri & Riset) \((\d+)\)$/,function(m,a,b){return ({"Harga TBS":"FFB prices","Pasar CPO":"CPO market","Kebijakan":"Policy","Petani & Kemitraan":"Farmers & partnerships","Industri & Riset":"Industry & research"})[a]+' ('+b+')';}],
-  [/^Mitra ·/,'Partner ·'],
-  [/^Swadaya ·/,'Independent ·'],
+  [/^Mitra,/,'Partner,'],
+  [/^Swadaya,/,'Independent,'],
   [/^Unduh ringkasan harga (.+) \(CSV\)$/,'Download price summary for $1 (CSV)']
 );
 Object.assign(window.GK_EN_HTML,{
@@ -853,3 +853,22 @@ window.GK_EN_RULES.push(
 [/^(\d+) (?:provinsi|provinces) punya harga resmi$/,'$1 provinces have an official price'],
 [/^(?:dan|and) (\d+) lainnya$/,'and $1 more']
 );
+Object.assign(window.GK_EN,{
+"Baca":"Read",
+"Ringkasan di setiap kartu kami tulis sendiri dari artikel aslinya. Klik kartunya untuk membuka artikel lengkap di situs media. Artikel yang tidak punya foto memakai foto kebun kami sebagai ilustrasi.":"We write the summary on each card ourselves from the original article. Click a card to open the full article on the media site. Articles without a photo use our own plantation photos as illustration.",
+"Ringkasan ditulis tim GunungKebun. Artikel tanpa foto memakai foto kebun kami sebagai ilustrasi.":"Summaries are written by the GunungKebun team. Articles without a photo use our own plantation photos as illustration.",
+"Harga CPO dan harga inti berpengaruh positif dan signifikan pada harga TBS, dengan R² 0,94. Pada 2023 harga TBS domestik turun 14,34% ketika harga CPO dunia turun 30,53%.":"CPO and kernel prices have a positive and significant effect on FFB prices, with an R² of 0.94. In 2023 domestic FFB prices fell 14.34% when world CPO prices fell 30.53%.",
+"Penurunan harga pada 2023":"Price drop in 2023","CPO dunia":"World CPO","TBS domestik":"Domestic FFB",
+"Masa data yang diteliti":"Period of data studied","12 tahun data bulanan":"12 years of monthly data",
+"Tingkat kesalahan MAPE, makin pendek makin baik":"MAPE error rate, shorter is better",
+"Rata-rata kesalahan MAE, makin pendek makin baik":"Mean absolute error (MAE), shorter is better",
+"Regresi linier":"Linear regression",
+"Tingkat kesalahan MAPE pada SVR":"SVR error rate (MAPE)","Sebelum diatur":"Before tuning","Sesudah diatur":"After tuning",
+"Jumlah data yang tersedia":"Amount of data available","Penelitian LSTM, paling sedikit":"LSTM studies, at minimum","Harga TBS resmi per tahun":"Official FFB prices per year"
+});
+window.GK_EN_RULES.push(
+[/^naik (?=[\d.,]+ \()/,'up '],
+[/^turun (?=[\d.,]+ \()/,'down ']
+);
+window.GK_EN_HTML=window.GK_EN_HTML||{};
+window.GK_EN_HTML["Ringkasan, bukan salinanRingkasan di setiap kartu kami tulis sendiri dari artikel aslinya. Klik kartunya untuk membuka artikel lengkap di situs media. Artikel yang tidak punya foto memakai foto kebun kami sebagai ilustrasi."]='<b>Summaries, not copies</b>We write the summary on each card ourselves from the original article. Click a card to open the full article on the media site. Articles without a photo use our own plantation photos as illustration.';

@@ -165,7 +165,7 @@ select,input{height:46px}
 .chips{gap:4px 12px!important}
 .topik-item i{flex:0 0 auto!important;width:auto!important;height:auto!important;display:inline!important;color:var(--green-deep)!important;padding-top:1px!important}
 .missing{gap:4px 0!important}
-.missing span:not(:last-child)::after{content:" · ";white-space:pre}
+.missing span:not(:last-child)::after{content:", ";white-space:pre}
 .tag-jenis,.tag-rekap{text-transform:lowercase!important;letter-spacing:.02em!important;margin-left:2px!important}
 .info-card span[style*="width: 22px"]{width:auto!important;color:var(--forest)!important;min-width:16px}
 .live-badge .dot,.live-badge::before{display:none}
@@ -595,6 +595,7 @@ html:root:root:root[data-theme="dark"]::before{background:linear-gradient(rgba(6
   .menu-grup+.menu-grup{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
 }
 </style>
+<link href="desain.css?v=1" rel="stylesheet">
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -621,7 +622,7 @@ GUNUNG<em>KEBUN</em>
 </div>
 <div class="menu-grup"><p>Tentang kami</p>
 <a href="bantuan.html">Kontak &amp; Konsultasi</a>
-<a href="profil.html">Creator Labs</a>
+<a href="profil.html">Creator Lab</a>
 </div>
 </div>
 </div>
@@ -659,7 +660,7 @@ GUNUNG<em>KEBUN</em>
 </form>
 </aside>
 </div>
-<section class="panel mitra-panel" id="program">
+<section class="panel buka mitra-panel" id="program">
 <h3 class="panel-title">Program kemitraan per provinsi</h3>
 <p class="panel-sub">Perusahaan, PKS, dan koperasi pengumpul TBS yang bermitra dengan petani</p>
 <div class="mitra-filters">
@@ -685,7 +686,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 </a>
 <p class="footer-text"><strong>Hadir</strong> membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami</p>
 </div>
-<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Kontak</a><a href="profil.html">Creator Labs</a></div>
+<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Kontak</a><a href="profil.html">Creator Lab</a></div>
 </div>
 <div class="copyright" style="max-width:none;justify-content:center;text-align:center"><span style="color:#7A857B;opacity:1">© 2026 GUNUNGKEBUN.COM — All Rights Reserved&nbsp;&nbsp; team@gunungkebun.com</span></div>
 </footer>
@@ -726,7 +727,7 @@ function renderList(){
   $('count').textContent=list.length+" PKS dan perusahaan sawit"+(p?" di "+p:"");
   $('pksMore').hidden=list.length<=tampilPks;
   if(!list.length){$('pksList').innerHTML='<div class="empty">Tidak ada PKS yang cocok</div>';return;}
-  $('pksList').innerHTML=list.slice(0,tampilPks).map(r=>'<article class="pks"><div class="pks-name">'+esc(r.nama_pks)+'</div><div class="pks-loc">'+esc(r.kabupaten+" • "+r.provinsi)+'</div></article>').join('');
+  $('pksList').innerHTML=list.slice(0,tampilPks).map(r=>'<article class="pks"><div class="pks-name">'+esc(r.nama_pks)+'</div><div class="pks-loc">'+esc(r.kabupaten+", "+r.provinsi)+'</div></article>').join('');
 }
 function saring(){tampilPks=8;renderList();}
 $('pksMore').addEventListener('click',()=>{tampilPks+=20;renderList();});
@@ -753,10 +754,10 @@ $('fCari').addEventListener('input',saring);
     $('mCount').textContent=list.length+" program kemitraan"+(p?" di "+p:"");
     if(!list.length){$('mitraList').innerHTML='<div class="empty">Tidak ada program yang cocok</div>';return;}
     $('mitraList').innerHTML=list.map(r=>'<article class="pks"><div class="pks-name">'+esc(r.nama)+'</div>'+
-      '<div class="pks-loc"><span>'+esc(r.wilayah)+'</span> • <span>'+esc(r.provinsi)+'</span></div>'+
-      '<div class="mitra-skema"><span>'+esc(JENIS[r.jenis]||"")+'</span> · <span>'+esc(r.skema)+'</span></div>'+
+      '<div class="pks-loc"><span>'+esc(r.wilayah)+'</span>, <span>'+esc(r.provinsi)+'</span></div>'+
+      '<div class="mitra-skema"><span>'+esc(JENIS[r.jenis]||"")+'</span>, <span>'+esc(r.skema)+'</span></div>'+
       '<div class="pks-addr">'+esc(r.ringkasan)+'</div>'+
-      '<div class="mitra-src"><span>Sumber:</span> <a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.sumber)+'</a> · <span>'+esc(tgl(r.tanggal))+'</span></div></article>').join('');
+      '<div class="mitra-src"><span>Sumber:</span> <a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.sumber)+'</a>, <span>'+esc(tgl(r.tanggal))+'</span></div></article>').join('');
   }
   function init(){
     if(typeof KEMITRAAN==="undefined"||!KEMITRAAN.length){$('mitraList').innerHTML='<div class="empty">Data program kemitraan belum tersedia</div>';return;}

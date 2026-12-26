@@ -193,7 +193,7 @@ td a{color:var(--green-deep);font:600 11px var(--font-mono)}
 .chips{gap:4px 12px!important}
 .topik-item i{flex:0 0 auto!important;width:auto!important;height:auto!important;display:inline!important;color:var(--green-deep)!important;padding-top:1px!important}
 .missing{gap:4px 0!important}
-.missing span:not(:last-child)::after{content:" · ";white-space:pre}
+.missing span:not(:last-child)::after{content:", ";white-space:pre}
 .tag-jenis,.tag-rekap{text-transform:lowercase!important;letter-spacing:.02em!important;margin-left:2px!important}
 .info-card span[style*="width: 22px"]{width:auto!important;color:var(--forest)!important;min-width:16px}
 .live-badge .dot,.live-badge::before{display:none}
@@ -635,6 +635,7 @@ footer::after{right:0;left:auto;background:url("tandan-kanan.jpg") center/cover 
   .menu-grup+.menu-grup{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
 }
 </style>
+<link href="desain.css?v=1" rel="stylesheet">
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -661,7 +662,7 @@ GUNUNG<em>KEBUN</em>
 </div>
 <div class="menu-grup"><p>Tentang kami</p>
 <a href="bantuan.html">Kontak &amp; Konsultasi</a>
-<a href="profil.html">Creator Labs</a>
+<a href="profil.html">Creator Lab</a>
 </div>
 </div>
 </div>
@@ -678,7 +679,7 @@ GUNUNG<em>KEBUN</em>
 <div class="stat"><div class="stat-label">Harga CPO terbaru</div><div class="stat-value" id="sCpo">-</div><div class="stat-sub" id="sCpoSub"></div></div>
 <div class="stat"><div class="stat-label">Periode penetapan</div><div class="stat-value" id="sPeriode" style="font-size:20px">-</div><div class="stat-sub" id="sPeriodeSub"></div></div>
 </div>
-<section class="panel">
+<section class="panel gelap">
 <div class="chart-head">
 <h3 class="panel-title" style="margin:0">Grafik harga</h3>
 <div class="range" id="range"><button class="btn btn-ghost" data-n="8" type="button">8 minggu</button><button class="btn btn-ghost active" data-n="26" type="button">6 bulan</button><button class="btn btn-ghost" data-n="0" type="button">Semua</button></div>
@@ -686,7 +687,7 @@ GUNUNG<em>KEBUN</em>
 <div class="chart-block"><h4 class="chart-title" id="tbsTitle">Harga TBS Riau umur 10–20 tahun</h4><div class="chart-unit">Rupiah per kg</div><div class="chart" id="chartTbs"><div class="empty">Memuat data</div></div></div>
 <div class="chart-block"><h4 class="chart-title">Harga CPO acuan penetapan</h4><div class="chart-unit">Rupiah per kg</div><div class="chart" id="chartCpo"><div class="empty">Memuat data</div></div></div>
 </section>
-<section class="panel">
+<section class="panel buka">
 <h3 class="panel-title">Ringkasan periode</h3>
 <div class="panel-sub" id="sumSub">Harga TBS umur 10–20 tahun dalam rentang yang dipilih</div>
 <div class="sum-row">
@@ -702,19 +703,19 @@ GUNUNG<em>KEBUN</em>
 <div class="table-wrap"><table><thead><tr><th>Periode</th><th>TBS / kg</th><th>Perubahan</th><th>CPO / kg</th><th>Sumber</th></tr></thead><tbody id="tBody"><tr><td colspan="5" class="empty">Memuat data</td></tr></tbody></table></div>
 <div class="src-note">Harga TBS penetapan Disbun Riau berlaku untuk petani mitra, harga di wilayah Anda bisa berbeda, cek di halaman <a href="index.html#harga" style="color:var(--green-deep);font-weight:700">Harga TBS</a></div>
 </section>
-<section class="panel">
+<section class="panel buka">
 <h3 class="panel-title">Apa yang menggerakkan harga TBS</h3>
 <div class="faktor">
-<div><h4>Harga CPO</h4><p>Penentu terbesar. Tim penetapan memakai rata-rata harga jual CPO perusahaan di Riau pada minggu sebelumnya, sehingga perubahan harga CPO biasanya terasa di harga TBS satu minggu kemudian.</p></div>
-<div><h4>Harga inti sawit (kernel)</h4><p>Ikut dihitung bersama CPO. Saat harga kernel jatuh, harga TBS bisa turun walaupun harga CPO naik tipis, seperti yang terjadi akhir November 2026.</p></div>
-<div><h4>Indeks K dan rendemen</h4><p>Indeks K adalah bagian harga yang diterima petani, sekitar 93 persen di Riau. Rendemen menurut umur tanaman membuat harga umur 9 tahun dan 10–20 tahun sedikit berbeda.</p></div>
+<div class="faktor-kartu"><img src="foto-muat.jpg" alt="" loading="lazy" width="880" height="495"><h4>Harga CPO</h4><p>Penentu terbesar. Tim penetapan memakai rata-rata harga jual CPO perusahaan di Riau pada minggu sebelumnya, sehingga perubahan harga CPO biasanya terasa di harga TBS satu minggu kemudian.</p></div>
+<div class="faktor-kartu"><img src="foto-malam.jpg" alt="" loading="lazy" width="880" height="495"><h4>Harga inti sawit (kernel)</h4><p>Ikut dihitung bersama CPO. Saat harga kernel jatuh, harga TBS bisa turun walaupun harga CPO naik tipis, seperti yang terjadi akhir November 2026.</p></div>
+<div class="faktor-kartu"><img src="foto-lahan.jpg" alt="" loading="lazy" width="880" height="495"><h4>Indeks K dan rendemen</h4><p>Indeks K adalah bagian harga yang diterima petani, sekitar 93 persen di Riau. Rendemen menurut umur tanaman membuat harga umur 9 tahun dan 10–20 tahun sedikit berbeda.</p></div>
 </div>
 </section>
-<section class="panel" id="berita">
+<section class="panel buka" id="berita">
 <h3 class="panel-title">Berita pasar sawit</h3>
 <div class="panel-sub">Pilihan redaksi yang sama dengan halaman utama</div>
-<div class="news-grid" id="newsList"><div class="empty">Memuat berita</div></div>
-<div class="news-foot"><span class="form-note">Ringkasan ditulis tim GunungKebun, baca lengkapnya di media sumber</span><a class="btn btn-ghost" href="berita.html">Lihat semua berita</a></div>
+<div class="artikel-grid" id="newsList"><div class="empty">Memuat berita</div></div>
+<div class="news-foot"><span class="form-note">Ringkasan ditulis tim GunungKebun. Artikel tanpa foto memakai foto kebun kami sebagai ilustrasi.</span><a class="btn btn-ghost" href="berita.html">Lihat semua berita</a></div>
 </section>
 </main>
 <footer>
@@ -726,7 +727,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 </a>
 <p class="footer-text"><strong>Hadir</strong> membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami</p>
 </div>
-<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Kontak</a><a href="profil.html">Creator Labs</a></div>
+<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Kontak</a><a href="profil.html">Creator Lab</a></div>
 </div>
 <div class="copyright" style="max-width:none;justify-content:center;text-align:center"><span style="color:#7A857B;opacity:1">© 2026 GUNUNGKEBUN.COM — All Rights Reserved&nbsp;&nbsp; team@gunungkebun.com</span></div>
 </footer>
@@ -754,6 +755,7 @@ function showToast(msg,ok=true){
 function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
 </script>
 <script src="tren-data.js"></script>
+<script src="kartu-artikel.js?v=1"></script>
 <script src="berita-data.js"></script>
 <script src="data-otomatis.js"></script>
 <script src="data-sheet.js"></script>
@@ -769,7 +771,7 @@ function chg(a,b){
   if(a==null||b==null)return "";
   const d=a-b,p=b?d/b*100:0;
   const c=Math.abs(d)<0.5?"flat":d>0?"up":"down";
-  const s=c==="flat"?"tetap":(d>0?"▲ ":"▼ ")+Math.abs(Math.round(d)).toLocaleString("id-ID")+" ("+Math.abs(p).toLocaleString("id-ID",{maximumFractionDigits:2})+"%)";
+  const s=c==="flat"?"tetap":(d>0?"naik ":"turun ")+Math.abs(Math.round(d)).toLocaleString("id-ID")+" ("+Math.abs(p).toLocaleString("id-ID",{maximumFractionDigits:2})+"%)";
   return '<span class="chg '+c+'">'+s+'</span>';
 }
 function kosong(msg){
@@ -892,14 +894,9 @@ document.addEventListener('DOMContentLoaded',()=>{if(lastView.length)renderSum(l
 function renderNews(){
   const el=$('newsList');
   try{
-    const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    const aman=u=>/^https?:\/\//i.test(u)?u:"#";
-    const fotoB=(x,esc)=>{const ok=/^https?:\/\//i.test(String(x.foto||""));return '<span class="foto-b'+(ok?'':' kosong')+'"><i>'+esc(x.kategori||"Berita")+'</i>'+(ok?'<img src="'+esc(x.foto)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'kosong\');this.remove()">':'')+'</span>';};
-    const fotoK=(x,esc)=>'<span class="foto-kredit">Foto · <b>'+esc(x.sumber||"")+'</b></span>';
-    const tg=iso=>{const d=new Date(iso+"T00:00:00");return isNaN(d)?iso:d.getDate()+" "+BLN[d.getMonth()]+" "+d.getFullYear();};
     const b=(typeof BERITA!=="undefined"?BERITA:[]).filter(x=>x&&x.judul&&x.url).slice().sort((a,c)=>a.tanggal<c.tanggal?1:a.tanggal>c.tanggal?-1:0);
     const pilih=b.filter(x=>x.sorotan).concat(b.filter(x=>!x.sorotan)).slice(0,6);
-    el.innerHTML=pilih.map(x=>'<a class="news-item" href="'+esc(aman(x.url))+'" target="_blank" rel="noopener">'+fotoB(x,esc)+fotoK(x,esc)+'<span class="meta"><em>'+esc(x.kategori)+'</em> · '+esc(tg(x.tanggal))+' · '+esc(x.sumber)+'</span><b>'+esc(x.judul)+'</b>'+(x.ringkasan?'<p>'+esc(x.ringkasan)+'</p>':'')+'</a>').join('')||'<div class="empty">Belum ada berita</div>';
+    el.innerHTML=pilih.map(gkArtikel).join('')||'<div class="empty">Belum ada berita</div>';
   }catch(e){console.error("Berita:",e);el.innerHTML='<div class="empty">Belum ada berita</div>';}
 }
 renderNews();

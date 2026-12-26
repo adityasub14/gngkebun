@@ -277,7 +277,7 @@ td .sub{display:block;font:500 10px var(--font-mono);color:var(--muted);margin-t
 .chips{gap:4px 12px!important}
 .topik-item i{flex:0 0 auto!important;width:auto!important;height:auto!important;display:inline!important;color:var(--green-deep)!important;padding-top:1px!important}
 .missing{gap:4px 0!important}
-.missing span:not(:last-child)::after{content:" · ";white-space:pre}
+.missing span:not(:last-child)::after{content:", ";white-space:pre}
 .tag-jenis,.tag-rekap{text-transform:lowercase!important;letter-spacing:.02em!important;margin-left:2px!important}
 .info-card span[style*="width: 22px"]{width:auto!important;color:var(--forest)!important;min-width:16px}
 .live-badge .dot,.live-badge::before{display:none}
@@ -724,6 +724,7 @@ footer::after{right:0;left:auto;background:url("tandan-kanan.jpg") center/cover 
   .menu-grup+.menu-grup{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
 }
 </style>
+<link href="desain.css?v=1" rel="stylesheet">
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -750,7 +751,7 @@ GUNUNG<em>KEBUN</em>
 </div>
 <div class="menu-grup"><p>Tentang kami</p>
 <a href="bantuan.html">Kontak &amp; Konsultasi</a>
-<a href="profil.html">Creator Labs</a>
+<a href="profil.html">Creator Lab</a>
 </div>
 </div>
 </div>
@@ -768,24 +769,24 @@ GUNUNG<em>KEBUN</em>
 <div class="stat"><div class="stat-label">Sumber media</div><div class="stat-value" id="sSumber">-</div><div class="stat-sub">Media berbeda</div></div>
 </div>
 
-<section class="panel" id="sorotan"><div class="empty">Memuat berita</div></section>
+<section class="panel sorot" id="sorotan"><div class="empty">Memuat berita</div></section>
 
-<section class="panel">
+<section class="panel buka">
 <div class="chart-head">
 <div><h3 class="panel-title" style="margin:0">Semua berita</h3><div class="panel-sub" style="margin:4px 0 0">Urut dari yang terbaru</div></div>
 <div class="field search"><input id="cari" placeholder="Cari berita, provinsi, atau topik" type="search" aria-label="Cari berita"></div>
 </div>
 <div class="filters" id="filters" style="margin-top:14px"></div>
-<div class="news-grid" id="grid"><div class="empty">Memuat berita</div></div>
+<div class="artikel-grid" id="grid"><div class="empty">Memuat berita</div></div>
 <div class="news-more" id="moreWrap" hidden><button class="btn btn-ghost" id="more" type="button">Tampilkan lebih banyak</button></div>
 </section>
 
-<section class="panel">
+<section class="panel buka">
 <h3 class="panel-title">Tentang halaman berita</h3>
 <div class="info-grid">
-<div class="info"><b>Ringkasan, bukan salinan</b>Ringkasan di setiap kartu kami tulis sendiri dari artikel aslinya. Untuk isi lengkap, angka rinci, dan konteksnya, buka artikel di situs media dengan tombol Baca di sumber.</div>
-<div class="info"><b>Harga bisa berubah tiap periode</b>Berita harga TBS berlaku untuk periode yang disebut di judulnya. Harga resmi terbaru setiap provinsi ada di halaman <a href="harga-resmi.html" style="color:var(--green-deep);font-weight:700">Harga TBS Resmi</a>, dan harga di kecamatan Anda di <a href="index.html#harga" style="color:var(--green-deep);font-weight:700">Harga TBS</a>.</div>
-<div class="info"><b>Punya kabar sawit?</b>Petani, KUD, atau pabrik yang punya informasi harga dan kegiatan di daerahnya bisa mengirimkannya lewat <a href="bantuan.html" style="color:var(--green-deep);font-weight:700">Kontak</a>. Kami cek dulu sebelum dimuat.</div>
+<div class="info"><img src="foto-lereng.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Ringkasan, bukan salinan</b>Ringkasan di setiap kartu kami tulis sendiri dari artikel aslinya. Klik kartunya untuk membuka artikel lengkap di situs media. Artikel yang tidak punya foto memakai foto kebun kami sebagai ilustrasi.</div></div>
+<div class="info"><img src="foto-panen.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Harga bisa berubah tiap periode</b>Berita harga TBS berlaku untuk periode yang disebut di judulnya. Harga resmi terbaru setiap provinsi ada di halaman <a href="harga-resmi.html" style="color:var(--green-deep);font-weight:700">Harga TBS Resmi</a>, dan harga di kecamatan Anda di <a href="index.html#harga" style="color:var(--green-deep);font-weight:700">Harga TBS</a>.</div></div>
+<div class="info"><img src="foto-muat.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Punya kabar sawit?</b>Petani, KUD, atau pabrik yang punya informasi harga dan kegiatan di daerahnya bisa mengirimkannya lewat <a href="bantuan.html" style="color:var(--green-deep);font-weight:700">Kontak</a>. Kami cek dulu sebelum dimuat.</div></div>
 </div>
 </section>
 </main>
@@ -798,7 +799,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 </a>
 <p class="footer-text"><strong>Hadir</strong> membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami</p>
 </div>
-<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Kontak</a><a href="profil.html">Creator Labs</a></div>
+<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Kontak</a><a href="profil.html">Creator Lab</a></div>
 </div>
 <div class="copyright" style="max-width:none;justify-content:center;text-align:center"><span style="color:#7A857B;opacity:1">© 2026 GUNUNGKEBUN.COM — All Rights Reserved&nbsp;&nbsp; team@gunungkebun.com</span></div>
 </footer>
@@ -812,6 +813,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   window.addEventListener('scroll',()=>h.classList.toggle('scrolled',window.scrollY>10),{passive:true});
 })();
 </script>
+<script src="kartu-artikel.js?v=1"></script>
 <script src="berita-data.js"></script>
 <script src="data-otomatis.js"></script>
 <script src="data-sheet.js"></script>
@@ -829,30 +831,15 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const aman=u=>/^https?:\/\//i.test(String(u||""))?u:"#";
 function tgl(s){const d=new Date(String(s).slice(0,10)+"T00:00:00");return isNaN(d)?"":d.getDate()+" "+BULAN[d.getMonth()]+" "+d.getFullYear();}
 function kat(n){return KATEGORI.find(k=>k.nama===n)||{nama:n||"Lainnya",kelas:"",halaman:"",label:""};}
-const fotoB=(x,esc)=>{const ok=/^https?:\/\//i.test(String(x.foto||""));return '<span class="foto-b'+(ok?'':' kosong')+'"><i>'+esc(x.kategori||"Berita")+'</i>'+(ok?'<img src="'+esc(x.foto)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'kosong\');this.remove()">':'')+'</span>';};
-const fotoK=(x,esc)=>'<span class="foto-kredit">Foto · <b>'+esc(x.sumber||"")+'</b></span>';
 let semua=[],pilihKat="",kata="",tampil=9;
 
-function kartu(b){
-  const k=kat(b.kategori);
-  const meta=[b.sumber?"<b>"+esc(b.sumber)+"</b>":"",b.wilayah?esc(b.wilayah):""].filter(Boolean).join(" · ");
-  return '<article class="news-card">'+fotoB(b,esc)+fotoK(b,esc)+'<div class="news-top"><span class="tag-kat '+k.kelas+'">'+esc(k.nama)+'</span><span class="news-date">'+tgl(b.tanggal)+'</span></div>'+
-   '<h4><a href="'+esc(aman(b.url))+'" target="_blank" rel="noopener">'+esc(b.judul)+'</a>'+(b.bahasa==="en"?'<span class="lang">EN</span>':'')+'</h4>'+
-   '<p>'+esc(b.ringkasan)+'</p><div class="news-meta">'+meta+'</div>'+
-   '<div class="news-actions"><a class="btn" href="'+esc(aman(b.url))+'" target="_blank" rel="noopener">Baca di sumber</a>'+
-   (k.halaman?'<a class="btn btn-ghost" href="'+k.halaman+'">'+k.label+'</a>':'')+'</div></article>';
-}
 function sorotan(){
   const utama=semua.find(b=>b.sorotan===true||String(b.sorotan).toLowerCase()==="true")||semua[0];
   if(!utama){$('sorotan').innerHTML='<div class="empty">Belum ada berita</div>';return;}
-  const k=kat(utama.kategori),lain=semua.filter(b=>b!==utama).slice(0,4);
-  $('sorotan').innerHTML='<div class="feature"><div class="feature-main">'+fotoB(utama,esc)+fotoK(utama,esc)+'<div class="eyebrow">Berita utama · '+tgl(utama.tanggal)+'</div>'+
-   '<h2><a href="'+esc(aman(utama.url))+'" target="_blank" rel="noopener">'+esc(utama.judul)+'</a></h2>'+
-   '<p>'+esc(utama.ringkasan)+'</p><div class="news-meta" style="margin-top:14px"><span class="tag-kat '+k.kelas+'">'+esc(k.nama)+'</span>&nbsp; <b>'+esc(utama.sumber)+'</b>'+(utama.wilayah?" · "+esc(utama.wilayah):"")+'</div>'+
-   '<div class="form-actions"><a class="btn btn-lime" href="'+esc(aman(utama.url))+'" target="_blank" rel="noopener">Baca di sumber</a>'+(k.halaman?'<a class="btn btn-ghost" href="'+k.halaman+'">'+k.label+'</a>':'')+'</div></div>'+
-   '<div class="dark-card feature-side"><div class="dark-label">Terbaru lainnya</div>'+
-   lain.map(b=>'<a class="side-item ada-foto" href="'+esc(aman(b.url))+'" target="_blank" rel="noopener">'+fotoB(b,esc)+'<div><b>'+esc(b.judul)+'</b><span>'+tgl(b.tanggal)+' · '+esc(b.sumber)+'</span></div></a>').join('')+
-   '</div></div>';
+  const k=kat(utama.kategori);
+  $('sorotan').innerHTML=gkFotoArtikel(utama)+'<div class="sorot-isi"><h2><a href="'+esc(aman(utama.url))+'" target="_blank" rel="noopener">'+esc(utama.judul)+'</a></h2>'+
+   '<p>'+esc(utama.ringkasan)+'</p><div class="sorot-sumber"><b>'+esc(utama.sumber)+'</b><span>'+tgl(utama.tanggal)+'</span></div>'+
+   '<div class="form-actions"><a class="btn" href="'+esc(aman(utama.url))+'" target="_blank" rel="noopener">Baca di sumber</a>'+(k.halaman?'<a class="btn btn-ghost" href="'+k.halaman+'">'+k.label+'</a>':'')+'</div></div>';
 }
 function filterBtn(){
   const ada=KATEGORI.filter(k=>semua.some(b=>b.kategori===k.nama));
@@ -866,7 +853,7 @@ function filterBtn(){
 function daftar(){
   const q=kata.trim().toLowerCase();
   const list=semua.filter(b=>(!pilihKat||b.kategori===pilihKat)&&(!q||[b.judul,b.ringkasan,b.wilayah,b.sumber,b.kategori].join(" ").toLowerCase().includes(q)));
-  $('grid').innerHTML=list.length?list.slice(0,tampil).map(kartu).join(''):'<div class="empty" style="grid-column:1/-1">Tidak ada berita yang cocok. Coba kata lain atau pilih Semua.</div>';
+  $('grid').innerHTML=list.length?list.slice(0,tampil).map(gkArtikel).join(''):'<div class="empty" style="grid-column:1/-1">Tidak ada berita yang cocok. Coba kata lain atau pilih Semua.</div>';
   $('moreWrap').hidden=list.length<=tampil;
 }
 function mulai(rows){

@@ -251,7 +251,7 @@ td a{color:var(--green-deep);font:600 11px var(--font-mono)}
 .chips{gap:4px 12px!important}
 .topik-item i{flex:0 0 auto!important;width:auto!important;height:auto!important;display:inline!important;color:var(--green-deep)!important;padding-top:1px!important}
 .missing{gap:4px 0!important}
-.missing span:not(:last-child)::after{content:" · ";white-space:pre}
+.missing span:not(:last-child)::after{content:", ";white-space:pre}
 .tag-jenis,.tag-rekap{text-transform:lowercase!important;letter-spacing:.02em!important;margin-left:2px!important}
 .info-card span[style*="width: 22px"]{width:auto!important;color:var(--forest)!important;min-width:16px}
 .live-badge .dot,.live-badge::before{display:none}
@@ -681,6 +681,7 @@ footer::after{right:0;left:auto;background:url("tandan-kanan.jpg") center/cover 
   .menu-grup+.menu-grup{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
 }
 </style>
+<link href="desain.css?v=1" rel="stylesheet">
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -707,7 +708,7 @@ GUNUNG<em>KEBUN</em>
 </div>
 <div class="menu-grup"><p>Tentang kami</p>
 <a href="bantuan.html">Kontak &amp; Konsultasi</a>
-<a href="profil.html">Creator Labs</a>
+<a href="profil.html">Creator Lab</a>
 </div>
 </div>
 </div>
@@ -720,14 +721,14 @@ GUNUNG<em>KEBUN</em>
 </section>
 <main class="page-main">
 <div class="stat-row">
-<div class="stat dark"><div class="stat-label">KPBN Inacom · tender CPO</div><div class="stat-value" id="sKpbn">-</div><div class="stat-sub" id="sKpbnSub"></div></div>
-<div class="stat"><div class="stat-label">Bursa Malaysia · FCPO</div><div class="stat-value" id="sFcpo">-</div><div class="stat-sub" id="sFcpoSub"></div></div>
-<div class="stat"><div class="stat-label">Rotterdam · kontrak Des</div><div class="stat-value" id="sRtd">-</div><div class="stat-sub" id="sRtdSub"></div></div>
+<div class="stat dark"><div class="stat-label">KPBN Inacom, tender CPO</div><div class="stat-value" id="sKpbn">-</div><div class="stat-sub" id="sKpbnSub"></div></div>
+<div class="stat"><div class="stat-label">Bursa Malaysia, FCPO</div><div class="stat-value" id="sFcpo">-</div><div class="stat-sub" id="sFcpoSub"></div></div>
+<div class="stat"><div class="stat-label">Rotterdam, kontrak Des</div><div class="stat-value" id="sRtd">-</div><div class="stat-sub" id="sRtdSub"></div></div>
 </div>
 
-<section class="panel" id="live">
+<section class="panel gelap" id="live">
 <div class="chart-head">
-<div><div class="eyebrow">Acuan harga sawit dunia</div><h3 class="panel-title" style="margin:6px 0 0">Grafik FCPO Bursa Malaysia</h3><div class="panel-sub" style="margin:6px 0 0">Harga rata-rata bulanan, US$ per ton</div></div>
+<div><h3 class="panel-title" style="margin:6px 0 0">Grafik FCPO Bursa Malaysia</h3><div class="panel-sub" style="margin:6px 0 0">Harga rata-rata bulanan, US$ per ton</div></div>
 <div class="range" id="rangeBulan"><button class="btn btn-ghost" data-n="12" type="button">1 tahun</button><button class="btn btn-ghost" data-n="36" type="button">3 tahun</button><button class="btn btn-ghost active" data-n="0" type="button">Semua</button></div>
 </div>
 <div class="chart" id="chartBulan" style="margin-top:14px"><div class="empty">Memuat data</div></div>
@@ -736,7 +737,7 @@ GUNUNG<em>KEBUN</em>
 <div class="tv-meta"><span>Jam bursa (WIB): <b>09.30–11.30</b> dan <b>13.30–17.00</b>, sesi malam <b>20.00–22.30</b></span></div>
 </section>
 
-<section class="panel">
+<section class="panel buka">
 <div class="chart-head">
 <div><h3 class="panel-title" style="margin:0">Grafik harga CPO global</h3><div class="panel-sub" style="margin:4px 0 0" id="periodNote">-</div></div>
 <div class="range" id="range"><button class="btn btn-ghost" data-n="7" type="button">7 hari bursa</button><button class="btn btn-ghost active" data-n="0" type="button">Semua</button></div>
@@ -756,7 +757,6 @@ GUNUNG<em>KEBUN</em>
 
 <div class="two-col">
 <section class="panel">
-<div class="eyebrow">Dari harga CPO ke harga TBS</div>
 <h3 class="panel-title" style="margin-top:8px">Rumus penetapan harga TBS</h3>
 <p class="panel-lead">Di Provinsi Jambi harga TBS ditetapkan setiap minggu oleh tim penetapan harga dengan rumus dari Peraturan Gubernur Jambi Nomor 36 Tahun 2021. Harga CPO adalah bahan utama rumus ini.</p>
 <div class="formula">Harga TBS = K × (Harga CPO × Rendemen CPO + Harga Inti × Rendemen Inti)</div>
@@ -788,23 +788,23 @@ GUNUNG<em>KEBUN</em>
 </section>
 </div>
 
-<section class="panel" id="riset" style="margin-top:16px;scroll-margin-top:96px">
-<div class="eyebrow">Dari riset</div>
+<section class="panel buka" id="riset">
 <h3 class="panel-title" style="margin-top:8px">Apa kata penelitian tentang meramal harga sawit</h3>
 <p class="panel-lead">Ringkasan dari studi literatur atas 19 penelitian nasional dan internasional tahun 2023 sampai 2026 tentang prediksi harga minyak sawit dan komoditas pertanian, serta pengaruh harga CPO pada harga TBS.</p>
 <div class="finding-grid">
-<div class="finding"><div class="tag">Harga CPO → TBS</div><h4>Harga CPO menggerakkan harga TBS</h4><p>Harga CPO dan harga inti berpengaruh positif dan signifikan pada harga TBS. Pada 2023 harga TBS domestik turun 14,34% ketika harga CPO dunia turun 30,53%.</p><div class="metric">R² 0,94<small>Harga TBS dan CPO domestik</small></div></div>
-<div class="finding"><div class="tag">Pasar Jambi</div><h4>Terhubung dalam jangka panjang</h4><p>Harga TBS petani swadaya Jambi bergerak bersama harga CPO internasional dalam jangka panjang, tetapi tidak dalam jangka pendek karena posisi tawar petani masih lemah.</p><div class="metric">2010–2021<small>Data bulanan</small></div></div>
-<div class="finding"><div class="tag">SVR vs Random Forest</div><h4>SVR unggul pada harga sawit</h4><p>Pada harga CPO spot harian SVR lebih akurat dari Random Forest. Random Forest lebih sering unggul pada harga pangan, tetapi tidak bisa mengikuti harga yang melampaui rentang data latih.</p><div class="metric">1,69% vs 2,52%<small>MAPE SVR vs RF</small></div></div>
-<div class="finding"><div class="tag">Model sederhana</div><h4>Regresi linier tetap perlu jadi pembanding</h4><p>Pada harga jual CPO regresi linier lebih akurat dari Random Forest, dan pada harga CPO Thailand model dasar yang paling sederhana justru mengalahkan Random Forest dan LSTM. Model rumit tidak selalu lebih baik.</p><div class="metric">MAE 114 vs 204<small>Regresi linier vs RF</small></div></div>
-<div class="finding"><div class="tag">Pengaturan parameter</div><h4>SVR sangat bergantung pada parameter</h4><p>Pada harga CPO berjangka Malaysia, kesalahan SVR turun tajam setelah parameternya diatur dengan simulated annealing.</p><div class="metric">28,82% → 2,10%<small>MAPE sebelum dan sesudah</small></div></div>
-<div class="finding"><div class="tag">Data mingguan</div><h4>Deep learning butuh data panjang</h4><p>LSTM, GRU, dan CNN LSTM memberi MAPE sekitar 6 sampai 10% dengan 384 sampai lebih dari seribu data, sedangkan harga TBS resmi hanya sekitar 52 data per tahun.</p><div class="metric">±52<small>Data TBS per tahun</small></div></div>
+<div class="finding"><div class="viz"><p>Penurunan harga pada 2023</p><div class="ukur buah"><span>CPO dunia</span><b>30,53%</b><i style="width:100%"></i></div><div class="ukur"><span>TBS domestik</span><b>14,34%</b><i style="width:47%"></i></div></div><h4>Harga CPO menggerakkan harga TBS</h4><p>Harga CPO dan harga inti berpengaruh positif dan signifikan pada harga TBS, dengan R² 0,94. Pada 2023 harga TBS domestik turun 14,34% ketika harga CPO dunia turun 30,53%.</p></div>
+<div class="finding"><div class="viz"><p>Masa data yang diteliti</p><div class="tahun"><b>2010–2021</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>12 tahun data bulanan</span></div></div><h4>Terhubung dalam jangka panjang</h4><p>Harga TBS petani swadaya Jambi bergerak bersama harga CPO internasional dalam jangka panjang, tetapi tidak dalam jangka pendek karena posisi tawar petani masih lemah.</p></div>
+<div class="finding"><div class="viz"><p>Tingkat kesalahan MAPE, makin pendek makin baik</p><div class="ukur"><span>SVR</span><b>1,69%</b><i style="width:67%"></i></div><div class="ukur buah"><span>Random Forest</span><b>2,52%</b><i style="width:100%"></i></div></div><h4>SVR unggul pada harga sawit</h4><p>Pada harga CPO spot harian SVR lebih akurat dari Random Forest. Random Forest lebih sering unggul pada harga pangan, tetapi tidak bisa mengikuti harga yang melampaui rentang data latih.</p></div>
+<div class="finding"><div class="viz"><p>Rata-rata kesalahan MAE, makin pendek makin baik</p><div class="ukur"><span>Regresi linier</span><b>114</b><i style="width:56%"></i></div><div class="ukur buah"><span>Random Forest</span><b>204</b><i style="width:100%"></i></div></div><h4>Regresi linier tetap perlu jadi pembanding</h4><p>Pada harga jual CPO regresi linier lebih akurat dari Random Forest, dan pada harga CPO Thailand model dasar yang paling sederhana justru mengalahkan Random Forest dan LSTM. Model rumit tidak selalu lebih baik.</p></div>
+<div class="finding"><div class="viz"><p>Tingkat kesalahan MAPE pada SVR</p><div class="ukur buah"><span>Sebelum diatur</span><b>28,82%</b><i style="width:100%"></i></div><div class="ukur"><span>Sesudah diatur</span><b>2,10%</b><i style="width:7.3%"></i></div></div><h4>SVR sangat bergantung pada parameter</h4><p>Pada harga CPO berjangka Malaysia, kesalahan SVR turun tajam setelah parameternya diatur dengan simulated annealing.</p></div>
+<div class="finding"><div class="viz"><p>Jumlah data yang tersedia</p><div class="ukur"><span>Penelitian LSTM, paling sedikit</span><b>384</b><i style="width:100%"></i></div><div class="ukur buah"><span>Harga TBS resmi per tahun</span><b>52</b><i style="width:13.5%"></i></div></div><h4>Deep learning butuh data panjang</h4><p>LSTM, GRU, dan CNN LSTM memberi MAPE sekitar 6 sampai 10% dengan 384 sampai lebih dari seribu data, sedangkan harga TBS resmi hanya sekitar 52 data per tahun.</p></div>
 </div>
 </section>
 
-<section class="panel">
-<div class="eyebrow">Arah pengembangan</div>
-<h3 class="panel-title" style="margin-top:8px">Menuju prediksi harga TBS mingguan</h3>
+<section class="panel berfoto">
+<img src="foto-kebun.jpg" alt="Tumpukan tandan buah segar di kebun sawit" loading="lazy" width="640" height="736">
+<div>
+<h3 class="panel-title">Menuju prediksi harga TBS mingguan</h3>
 <p class="panel-lead">Dari 19 penelitian yang dikaji, belum ada yang meramal harga TBS resmi hasil penetapan provinsi. Berdasarkan celah tersebut, fitur prediksi GunungKebun disiapkan dengan rancangan berikut.</p>
 <ol class="steps">
 <li><b>Data</b>Harga TBS resmi mingguan umur 10–20 tahun, dengan masukan harga CPO minggu ini dan minggu lalu serta harga TBS minggu ini, 1, dan 2 minggu lalu</li>
@@ -818,6 +818,7 @@ GUNUNG<em>KEBUN</em>
 <li>Palm Oil Magazine, <a href="https://www.palmoilmagazine.com/ffb-price/2025/01/31/jambi-ffb-prices-drop-by-idr-58-14-kg-for-january-31-february-6-2025" rel="noopener" target="_blank">Harga TBS Jambi 31 Januari–6 Februari 2025</a></li>
 <li>Saputra dan Salam (2026), Wijaya dan Fauziah (2023), Siripirom dan Tancharoen (2023), Goh dkk. (2024), Shabri (2025), Putri dkk. (2026), Tardini dan Suharjito (2024), Budianto dan Mubarok (2026), Varwasih dkk. (2023), Gultom dkk. (2023), Pusdatin Kementan (2024)</li>
 </ol>
+</div>
 </section>
 </main>
 <footer>
@@ -829,7 +830,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 </a>
 <p class="footer-text"><strong>Hadir</strong> membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami</p>
 </div>
-<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Kontak</a><a href="profil.html">Creator Labs</a></div>
+<div class="footer-links"><a href="index.html#harga">Harga TBS</a><a href="kalkulator.html">Kalkulator</a><a href="tren.html">Tren Pasar</a><a href="cpo.html">Harga CPO</a><a href="harga-resmi.html">Harga Resmi</a><a href="berita.html">Berita</a><a href="bantuan.html">Kontak</a><a href="profil.html">Creator Lab</a></div>
 </div>
 <div class="copyright" style="max-width:none;justify-content:center;text-align:center"><span style="color:#7A857B;opacity:1">© 2026 GUNUNGKEBUN.COM — All Rights Reserved&nbsp;&nbsp; team@gunungkebun.com</span></div>
 </footer>
@@ -873,7 +874,7 @@ function chg(a,b){
   if(a==null||b==null)return "";
   const d=a-b,p=b?d/b*100:0;
   const c=Math.abs(d)<0.5?"flat":d>0?"up":"down";
-  const s=c==="flat"?"tetap":(d>0?"▲ ":"▼ ")+angka(Math.abs(Math.round(d)))+" ("+angka(Math.abs(p),2)+"%)";
+  const s=c==="flat"?"tetap":(d>0?"naik ":"turun ")+angka(Math.abs(Math.round(d)))+" ("+angka(Math.abs(p),2)+"%)";
   return '<span class="chg '+c+'">'+s+'</span>';
 }
 function niceTicks(min,max,n){
@@ -936,7 +937,7 @@ function renderBulan(){
   const v=(bulanN?BULANAN.slice(-bulanN):BULANAN).map(r=>({x:r.tanggal,y:r.harga}));
   drawLine($('chartBulan'),v,"US$ ","ton",blnTahun);
   if(!v.length)return;
-  const teks=d=>"US$ "+angka(d.y)+" · "+blnTahun(d.x);
+  const teks=d=>"US$ "+angka(d.y)+", "+blnTahun(d.x);
   $('bAkhir').textContent=teks(v[v.length-1]);
   $('bMaks').textContent=teks(v.reduce((a,b)=>b.y>a.y?b:a));
   $('bMin').textContent=teks(v.reduce((a,b)=>b.y<a.y?b:a));
@@ -952,7 +953,7 @@ function statOne(key,idVal,idSub,pre,unit){
   const s=seri(key);if(!s.length){$(idVal).textContent="-";$(idSub).textContent="Belum ada data";return;}
   const a=s[s.length-1],b=s[s.length-2];
   $(idVal).innerHTML=pre+angka(a[key])+'<small>/'+unit.toLowerCase()+'</small>';
-  $(idSub).innerHTML=(b?chg(a[key],b[key])+' ':'')+tglPanjang(a.tanggal)+(key==="kpbn"&&a.kpbn_status&&a.kpbn_status!=="deal"?' · '+(a.kpbn_status==="WD"?"tawaran tertinggi":a.kpbn_status):'');
+  $(idSub).innerHTML=(b?chg(a[key],b[key])+' ':'')+tglPanjang(a.tanggal)+(key==="kpbn"&&a.kpbn_status&&a.kpbn_status!=="deal"?', '+(a.kpbn_status==="WD"?"tawaran tertinggi":a.kpbn_status):'');
 }
 function renderStat(){
   statOne("kpbn","sKpbn","sKpbnSub","Rp ","kg");
@@ -963,7 +964,7 @@ function hostDari(u){try{return u?new URL(u).hostname.replace(/^www\./,""):"";}c
 function renderTable(){
   const list=(rangeN?rows.slice(-rangeN):rows).slice().reverse();
   $('tBody').innerHTML=list.map(r=>{
-    const st=r.kpbn_status?'<span class="status '+(r.kpbn_status.toLowerCase()==="deal"?"deal":"")+'">'+r.kpbn_status+(r.kpbn_lokasi&&r.kpbn_lokasi!=="Belawan"?" · "+r.kpbn_lokasi:"")+'</span>':"-";
+    const st=r.kpbn_status?'<span class="status '+(r.kpbn_status.toLowerCase()==="deal"?"deal":"")+'">'+r.kpbn_status+(r.kpbn_lokasi&&r.kpbn_lokasi!=="Belawan"?", "+r.kpbn_lokasi:"")+'</span>':"-";
     const src=[r.sumber,r.sumber_fcpo].filter(Boolean).map(u=>'<a href="'+u+'" rel="noopener" target="_blank">'+hostDari(u)+'</a>').join(" ");
     return '<tr><td>'+tglPanjang(r.tanggal)+'</td><td class="num">'+(r.kpbn!=null?"Rp "+angka(r.kpbn):"-")+'</td><td>'+st+'</td><td class="num">'+(r.fcpo!=null?"RM "+angka(r.fcpo):"-")+'</td><td class="num">'+(r.rotterdam!=null?"US$ "+angka(r.rotterdam):"-")+'</td><td>'+(src||"-")+'</td></tr>';
   }).join('');
