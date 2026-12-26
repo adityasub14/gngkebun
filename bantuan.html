@@ -558,12 +558,11 @@ html:root:root:root[data-theme="dark"]::before{background:linear-gradient(rgba(6
 .page-hero{background:none!important}
 </style>
 <style id="foto-footer">
-footer::before,footer::after{content:""!important;display:block!important;position:absolute;top:auto;bottom:0;width:400px;height:100%;min-height:220px;transform:none;pointer-events:none;z-index:0;opacity:.9}
-footer::before{left:0;right:auto;background:url("tandan-kiri.jpg") center/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 0 100%,#000 0,rgba(0,0,0,.82) 32%,rgba(0,0,0,.4) 60%,rgba(0,0,0,.12) 82%,transparent 100%);mask-image:radial-gradient(ellipse 100% 100% at 0 100%,#000 0,rgba(0,0,0,.82) 32%,rgba(0,0,0,.4) 60%,rgba(0,0,0,.12) 82%,transparent 100%)}
-footer::after{right:0;left:auto;background:url("tandan-kanan.jpg") center/cover no-repeat;-webkit-mask-image:radial-gradient(ellipse 100% 100% at 100% 100%,#000 0,rgba(0,0,0,.82) 32%,rgba(0,0,0,.4) 60%,rgba(0,0,0,.12) 82%,transparent 100%);mask-image:radial-gradient(ellipse 100% 100% at 100% 100%,#000 0,rgba(0,0,0,.82) 32%,rgba(0,0,0,.4) 60%,rgba(0,0,0,.12) 82%,transparent 100%)}
-@media (min-width:1101px){footer .footer-inner{max-width:min(1200px,calc(100% - 560px))}footer .footer-inner>div:first-child{flex:1 1 50%}footer .footer-inner .footer-links{flex:0 1 46%}}
-@media (max-width:1100px){footer{padding-bottom:190px}footer::before,footer::after{width:46%;height:230px;min-height:0}}
-@media (max-width:560px){footer{padding-bottom:130px}footer::before,footer::after{width:48%;height:165px}}
+footer{background:linear-gradient(to bottom,rgba(7,34,21,0) 0,rgba(7,34,21,.4) 55px,rgba(7,34,21,.8) 125px,rgba(7,30,19,.92) 210px,rgba(7,26,17,.97) 100%)!important;border-top:0!important;box-shadow:none!important}
+footer::before,footer::after{content:none!important;display:none!important}
+footer .footer-inner{padding-top:140px}
+footer .footer-text{color:#DCE4DA}
+@media (max-width:600px){footer .footer-inner{padding-top:120px}}
 </style>
 <style id="menu-kategori">
 .menu-list{display:none;position:absolute;right:0;top:54px;width:590px;max-width:calc(100vw - 28px);max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-lg);padding:20px 16px;z-index:100}
