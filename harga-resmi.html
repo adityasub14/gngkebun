@@ -853,8 +853,8 @@ GUNUNG<em>KEBUN</em>
 <details open><summary>Siapa yang menetapkan harga TBS resmi?</summary><p>Tim penetapan harga TBS di tiap provinsi, dipimpin Dinas Perkebunan dan melibatkan perusahaan, asosiasi petani, dan pemerintah daerah. Dasarnya Permentan Nomor 13 Tahun 2024 dan peraturan gubernur masing-masing.</p></details>
 <details><summary>Apa itu indeks K?</summary><p>Indeks K adalah persentase bagian harga yang diterima petani dari nilai CPO dan inti sawit, setelah dikurangi biaya olah, pemasaran, dan penyusutan pabrik. Makin besar indeks K, makin besar bagian petani.</p></details>
 <details><summary>Kenapa harga di kebun saya lebih rendah?</summary><p>Harga resmi berlaku bagi petani plasma dan petani yang bermitra dengan pabrik. Petani yang menjual lewat pengepul biasanya menerima harga lebih rendah karena ada ongkos angkut, sortasi, dan margin pengepul.</p></details>
-<details><summary>Kenapa ada provinsi bertanda REKAP?</summary><p>Untuk provinsi yang dokumen penetapannya belum kami terima, kami memakai rekap 22 provinsi dari APKASINDO yang dimuat media. Angkanya bulat dan tanpa rincian CPO atau indeks K. Tanda ini hilang begitu angka resmi Disbun lengkap tercatat.</p></details>
-<details><summary>Kenapa Kepulauan Riau dan Jawa Barat belum ada harganya?</summary><p>Sampai 22 Desember 2026 kami belum menemukan pengumuman harga TBS resmi dari kedua provinsi ini, dan rekap 22 provinsi APKASINDO juga tidak memuatnya. Pemerintah Provinsi Jawa Barat bahkan melarang penanaman sawit baru sejak 29 Desember 2025. Kami tidak mengisi angka perkiraan. Harganya akan dicatat begitu ada penetapan resmi.</p></details>
+<details><summary>Kenapa ada provinsi bertanda rekap?</summary><p>Untuk provinsi yang dokumen penetapannya belum kami terima, kami memakai rekap 22 provinsi dari APKASINDO yang dimuat media. Angkanya bulat dan tanpa rincian CPO atau indeks K. Tanda ini hilang begitu angka resmi Disbun lengkap tercatat.</p></details>
+<details><summary>Kenapa Kepulauan Riau dan Jawa Barat belum ada harganya?</summary><p>Sampai 26 Desember 2026 kami belum menemukan pengumuman harga TBS resmi dari kedua provinsi ini, dan rekap 22 provinsi APKASINDO juga tidak memuatnya. Pemerintah Provinsi Jawa Barat bahkan melarang penanaman sawit baru sejak 29 Desember 2025. Kami tidak mengisi angka perkiraan. Harganya akan dicatat begitu ada penetapan resmi.</p></details>
 <details><summary>Seberapa sering harga diperbarui?</summary><p>Mengikuti jadwal tiap provinsi: ada yang setiap minggu, dua minggu, atau sebulan sekali. Lihat kolom periode di tabel rincian.</p></details>
 </section>
 </div>
@@ -873,8 +873,8 @@ GUNUNG<em>KEBUN</em>
 <h3 class="panel-title">Cara membaca harga resmi</h3>
 <div class="info-grid">
 <div class="info"><img src="foto-panen.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Plasma dan mitra</b>Harga resmi berlaku untuk petani plasma dan petani swadaya yang bermitra dengan pabrik lewat kelembagaan pekebun. Petani yang menjual ke pengepul biasanya menerima harga lebih rendah.</div></div>
-<div class="info"><img src="foto-tandan.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Dihitung dari harga CPO</b>Tim penetapan memakai rata-rata harga CPO dan inti sawit periode sebelumnya, rendemen, dan indeks K. Sekitar 84% nilai TBS berasal dari CPO, lihat halaman <a href="cpo.html" style="color:var(--green-deep);font-weight:700">Harga CPO Global</a>.</div></div>
-<div class="info"><img src="foto-lereng.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Periode berbeda tiap provinsi</b>Riau, Jambi, Sumut, Sumbar, dan Kalbar menetapkan setiap minggu, Bengkulu dan Kaltim setiap dua minggu, sedangkan Aceh untuk tiga minggu sekaligus. Bandingkan dengan melihat tanggal periodenya.</div></div>
+<div class="info"><img src="foto-tandan.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Dihitung dari harga CPO</b>Tim penetapan memakai rata-rata harga CPO dan inti sawit periode sebelumnya, rendemen, dan indeks K. Sekitar 82 sampai 84% nilai TBS berasal dari CPO, lihat halaman <a href="cpo.html" style="color:var(--green-deep);font-weight:700">Harga CPO Global</a>.</div></div>
+<div class="info"><img src="foto-lereng.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Periode berbeda tiap provinsi</b>Riau, Jambi, Sumut, Sumbar, dan Kalbar menetapkan setiap minggu, sedangkan Aceh, Sumsel, Bengkulu, Babel, Kalteng, dan Kaltim setiap dua minggu. Di akhir tahun periodenya bisa lebih panjang, misalnya Riau sampai 12 Januari dan Jambi sampai 7 Januari 2027. Bandingkan dengan melihat tanggal periodenya.</div></div>
 </div>
 <div class="src-note">Harga di kecamatan Anda bisa dicek di halaman <a href="index.html#harga" style="color:var(--green-deep);font-weight:700">Harga TBS</a></div>
 </section>
@@ -1001,17 +1001,17 @@ function renderPulau(){
   $('pulauGrid').innerHTML=grup.map(g=>{
     const avg=g.list.reduce((a,b)=>a+b.harga,0)/g.list.length;
     return '<button class="pulau" type="button" data-pulau="'+g.nama+'"><div class="pulau-top"><span class="pulau-name">'+g.nama+'</span><span class="pulau-n">'+g.list.length+' provinsi</span></div>'+
-      '<div class="pulau-avg">'+rp(avg).replace(/,\d+$/,"")+'<small>/kg rata-rata</small></div>'+
+      '<div class="pulau-avg">'+'Rp '+angka(avg,0)+'<small>/kg rata-rata</small></div>'+
       '<div class="pulau-range">'+(g.list.length>1?angka(g.list[g.list.length-1].harga,0)+' – '+angka(g.list[0].harga,0):'satu provinsi')+'</div>'+
       '<div class="chips">'+g.list.map(p=>{const t=mx>mn?(p.harga-mn)/(mx-mn):1;return '<span class="chip" title="'+esc(p.provinsi)+' '+rp(p.harga)+'" style="background:'+warna(p.harga)+';color:'+(t>.55?'#fff':'var(--forest)')+'">'+esc(p.provinsi.replace("Sumatera","Sum.").replace("Kalimantan","Kal.").replace("Sulawesi","Sul.").replace("Bangka Belitung","Babel"))+' '+angka(p.harga/1000,2)+'</span>';}).join('')+'</div></button>';
   }).join('');
-  $('heatMin').textContent=rp(mn).replace(/,\d+$/,"");$('heatMax').textContent=rp(mx).replace(/,\d+$/,"");
+  $('heatMin').textContent='Rp '+angka(mn,0);$('heatMax').textContent='Rp '+angka(mx,0);
   $('pulauGrid').querySelectorAll('.pulau').forEach(b=>b.addEventListener('click',()=>{pilihPulau(pulau===b.dataset.pulau?"":b.dataset.pulau);$('rank').scrollIntoView({behavior:'smooth',block:'center'});}));
 }
 let hitungSiap=false;
 function siapkanHitung(){
   const list=rows.slice().sort((a,b)=>a.provinsi<b.provinsi?-1:1);
-  $('cProv').innerHTML=list.map((r,i)=>'<option value="'+rows.indexOf(r)+'">'+esc(nama(r))+', '+rp(r.harga).replace(/,\d+$/,"")+'/kg</option>').join('');
+  $('cProv').innerHTML=list.map((r,i)=>'<option value="'+rows.indexOf(r)+'">'+esc(nama(r))+', Rp '+angka(r.harga,0)+'/kg</option>').join('');
   const top=rows.slice().sort((a,b)=>b.harga-a.harga)[0];$('cProv').value=String(rows.indexOf(top));
   if(!hitungSiap){
     hitungSiap=true;

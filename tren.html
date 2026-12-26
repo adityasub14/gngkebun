@@ -835,8 +835,8 @@ function render(){
 }
 function renderStat(){
   const t=rows.filter(r=>r[seriKey]!=null),c=rows.filter(r=>r.cpo!=null);
-  if(t.length){const a=t[t.length-1],b=t[t.length-2];$('sTbs').innerHTML=fmt(a[seriKey])+'<small>/kg</small>';$('sTbsSub').innerHTML=b?chg(a[seriKey],b[seriKey])+' dari minggu lalu':'';}
-  if(c.length){const a=c[c.length-1],b=c[c.length-2];$('sCpo').innerHTML=fmt(a.cpo)+'<small>/kg</small>';$('sCpoSub').innerHTML=b?chg(a.cpo,b.cpo)+' dari minggu lalu':'';}
+  if(t.length){const a=t[t.length-1],b=t[t.length-2];$('sTbs').innerHTML=fmt(a[seriKey])+'<small>/kg</small>';$('sTbsSub').innerHTML=b?chg(a[seriKey],b[seriKey])+' dari periode lalu':'';}
+  if(c.length){const a=c[c.length-1],b=c[c.length-2];$('sCpo').innerHTML=fmt(a.cpo)+'<small>/kg</small>';$('sCpoSub').innerHTML=b?chg(a.cpo,b.cpo)+' dari periode lalu':'';}
   const last=rows[rows.length-1];
   $('sPeriode').textContent=last.periode||tgl(last.tanggal);
   $('sPeriodeSub').textContent=rows.length+" minggu tercatat";

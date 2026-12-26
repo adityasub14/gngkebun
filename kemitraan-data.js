@@ -41,6 +41,12 @@ const KEMITRAAN=[
  ringkasan_en:"Plasma talks with three cooperatives, about 904 hectares in total: Koperasi Produsen Tungkal Ulu in Merlung (213 ha), Koperasi Maju Bersama in Sungai Gelam (145.32 ha) and Koperasi Pemasaran Tanjung Lanjut Jaya Mandiri (546 ha). Land and legal checks come next, before a cooperation agreement is signed.",
  tanggal:"2026-08-14",sumber:"Agrinas Palma Nusantara",url:"https://agrinaspalma.co.id/news/pt-agrinas-palma-nusantara-persero-perkuat-kemitraan-plasma-bersama-tiga-koperasi-di-jambi"},
 
+{nama:"PT Agrinas Palma Nusantara (Persero)",jenis:"perusahaan",provinsi:"Kalimantan Selatan",wilayah:"Desa Angsana, Satui, Tanah Bumbu",
+ skema:"Kerja sama panen dengan koperasi",skema_en:"Harvest partnership with a cooperative",
+ ringkasan:"Agrinas memulai panen perdana pada 23 Desember 2026 di kebun eks PT Kirana Chatulistiwa bersama Koperasi Borneo Gemilang Makmur. Kerja sama ini melibatkan warga yang terdampak penertiban kawasan hutan, dengan bagi hasil proporsional menurut perjanjian.",
+ ringkasan_en:"Agrinas held the first harvest on 23 December 2026 at the former PT Kirana Chatulistiwa estate with Koperasi Borneo Gemilang Makmur. The partnership involves residents affected by the forest area enforcement, with proportional profit sharing under the agreement.",
+ tanggal:"2026-12-24",sumber:"InfoSAWIT",url:"https://www.infosawit.com/2026/12/24/agrinas-palma-nusantara-mulai-panen-perdana-di-kebun-eks-pt-kirana-chatulistiwa-libatkan-koperasi/"},
+
 {nama:"PT Agrinas Palma Nusantara (Persero)",jenis:"perusahaan",provinsi:"Sumatera Utara",wilayah:"Sumatera Utara",
  skema:"Percontohan plasma berbasis koperasi",skema_en:"Cooperative-based plasma pilot",
  ringkasan:"Agrinas menyiapkan proyek percontohan kemitraan plasma dengan petani yang tergabung dalam koperasi, termasuk koperasi sebagai vendor, untuk dijadikan model di daerah lain. Minimal 20 persen areal disiapkan untuk kebun rakyat.",

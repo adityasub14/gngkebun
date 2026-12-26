@@ -1024,13 +1024,16 @@ function gkRenderPasar(){
     const kini=new Date().toISOString().slice(0,10);const akhir=list.map(r=>r.tanggal_akhir).filter(d=>d<=kini).sort().pop()||kini;
     if(list.length){
       g('semuaProv').textContent="Lihat Semua "+list.length+" Provinsi";
-      g('tbsAvg').textContent='Rp '+fmt(list.reduce((a,b)=>a+b.harga,0)/list.length);
+      const zona={};data.forEach(r=>{(zona[r.provinsi]=zona[r.provinsi]||[]).push(r.harga);});
+      const rataProv=Object.values(zona).map(h=>h.reduce((a,b)=>a+b,0)/h.length);
+      g('tbsAvg').textContent='Rp '+fmt(rataProv.reduce((a,b)=>a+b,0)/rataProv.length);
       g('heroHarga').textContent=g('tbsAvg').textContent;g('heroSub').textContent="Rata-rata "+list.length+" provinsi";
       g('tbsAvgSub').textContent="Rata-rata "+list.length+" provinsi";
       const beda=list.filter(r=>r.harga_lalu).map(r=>r.harga-r.harga_lalu);
       const naik=beda.filter(d=>d>=.5).length,turun=beda.filter(d=>d<=-.5).length;
       g('tbsArah').innerHTML='<span class="arah naik">Naik di '+naik+' provinsi</span>, <span class="arah turun">turun di '+turun+' provinsi</span>';
-      g('pasarTgl').textContent=tgl(akhir);
+      const kabar=GK_B.filter(b=>b&&b.kategori==="Harga TBS"&&b.tanggal<=kini).map(b=>b.tanggal).sort().pop()||"";
+      g('pasarTgl').textContent=tgl(kabar>akhir?kabar:akhir);
     }
   }catch(e){console.error("Kartu TBS daerah:",e);}
 

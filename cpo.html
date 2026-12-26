@@ -743,7 +743,7 @@ GUNUNG<em>KEBUN</em>
 </div>
 <div class="chart-grid" style="margin-top:14px">
 <div class="chart-block"><h4 class="chart-title">KPBN Inacom (Indonesia)</h4><div class="chart-unit">Rupiah per kg</div><div class="chart" id="chartKpbn"><div class="empty">Memuat data</div></div></div>
-<div class="chart-block"><h4 class="chart-title">Bursa Malaysia, kontrak Feb 2027</h4><div class="chart-unit">Ringgit per ton</div><div class="chart" id="chartFcpo"><div class="empty">Memuat data</div></div></div>
+<div class="chart-block"><h4 class="chart-title">Bursa Malaysia, kontrak acuan</h4><div class="chart-unit">Ringgit per ton</div><div class="chart" id="chartFcpo"><div class="empty">Memuat data</div></div></div>
 <div class="chart-block"><h4 class="chart-title">Rotterdam, kontrak Desember</h4><div class="chart-unit">US$ per ton</div><div class="chart" id="chartRtd"><div class="empty">Memuat data</div></div></div>
 </div>
 </section>
@@ -751,7 +751,7 @@ GUNUNG<em>KEBUN</em>
 <section class="panel">
 <h3 class="panel-title">Riwayat harian</h3>
 <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>KPBN / kg</th><th>Status tender</th><th>FCPO / ton</th><th>Rotterdam / ton</th><th>Sumber</th></tr></thead><tbody id="tBody"><tr><td colspan="6" class="empty">Memuat data</td></tr></tbody></table></div>
-<div class="src-note">Angka KPBN adalah harga tender CPO Franco Belawan (Dumai bila Belawan tidak ditenderkan). Status <b>deal</b> berarti terjadi transaksi pada harga itu. Status <b>WD</b> (withdraw) berarti penjual menarik barang karena tawaran pembeli terlalu rendah, sehingga yang dicatat adalah tawaran tertinggi pembeli. Rotterdam memakai kontrak pengiriman Desember. Tanda strip berarti harga hari itu belum tercatat. Harga referensi ekspor CPO Indonesia Desember 2026 ditetapkan US$951,18/ton (<a href="https://palmoilmagazine.com/cpo-price/2026/12/01/indonesia-sets-december-2026-cpo-reference-price-at-us951-18-mt-export-duty-at-us124/" rel="noopener" target="_blank" style="color:var(--green-deep);font-weight:700">sumber</a>)</div>
+<div class="src-note">Angka KPBN adalah harga tender CPO Franco Belawan (Dumai bila Belawan tidak ditenderkan). Status <b>deal</b> berarti terjadi transaksi pada harga itu. Status <b>WD</b> (withdraw) berarti penjual menarik barang karena tawaran pembeli terlalu rendah, sehingga yang dicatat adalah tawaran tertinggi pembeli. Tender KPBN libur setelah 18 Desember 2026 dan dibuka lagi awal Januari 2027. Bursa Malaysia memakai kontrak acuan bulan ketiga, yaitu Februari 2027 sampai 15 Desember dan Maret 2027 sesudahnya. Rotterdam memakai kontrak pengiriman Desember. Tanda strip berarti tidak ada harga yang tercatat hari itu. Harga referensi ekspor CPO Indonesia Desember 2026 ditetapkan US$951,18/ton (<a href="https://palmoilmagazine.com/cpo-price/2026/12/01/indonesia-sets-december-2026-cpo-reference-price-at-us951-18-mt-export-duty-at-us124/" rel="noopener" target="_blank" style="color:var(--green-deep);font-weight:700">sumber</a>)</div>
 </section>
 
 <div class="two-col">
@@ -760,12 +760,12 @@ GUNUNG<em>KEBUN</em>
 <p class="panel-lead">Di Provinsi Jambi harga TBS ditetapkan setiap minggu oleh tim penetapan harga dengan rumus dari Peraturan Gubernur Jambi Nomor 36 Tahun 2021. Harga CPO adalah bahan utama rumus ini.</p>
 <div class="formula">Harga TBS = K × (Harga CPO × Rendemen CPO + Harga Inti × Rendemen Inti)</div>
 <ul class="legend-list">
-<li><b>K</b> indeks bagian yang diterima pekebun, sekitar 93 sampai 95%</li>
-<li><b>Rendemen CPO</b> 21,85% untuk tanaman tenera umur 10 sampai 20 tahun</li>
+<li><b>K</b> indeks bagian yang diterima pekebun, sekitar 92 sampai 95%</li>
+<li><b>Rendemen CPO</b> 21,85% untuk tanaman tenera umur 10 sampai 20 tahun di tabel 2021, sedangkan penetapan akhir Desember 2026 memakai 22,53%</li>
 <li><b>Rendemen inti</b> 5,31% untuk umur yang sama</li>
 </ul>
 <div class="share-bar" id="shareBar"><span class="s-cpo" style="width:84%">CPO 84%</span><span class="s-pk" style="width:16%">Inti 16%</span></div>
-<div class="share-cap"><span id="shareCap">Porsi nilai TBS umur 10–20 tahun, penetapan Jambi 31 Jan–6 Feb 2025</span><span>Rumus ini menghasilkan Rp3.299,70/kg, sama dengan harga resmi Rp3.299,65/kg. Pada Desember 2026 porsi CPO sekitar 82%</span></div>
+<div class="share-cap"><span id="shareCap">Porsi nilai TBS umur 10–20 tahun, penetapan Jambi 31 Jan–6 Feb 2025</span><span>Rumus ini menghasilkan Rp3.299,70/kg, sama dengan harga resmi Rp3.299,65/kg. Pada akhir Desember 2026 porsi CPO sekitar 83%</span></div>
 </section>
 
 <section class="dark-card">
@@ -783,7 +783,7 @@ GUNUNG<em>KEBUN</em>
 <div><span>Jika CPO naik Rp100/kg</span><b id="outSens">-</b></div>
 <div><span>Rumus tabel rendemen 2021 tanpa koreksi</span><b id="outMurni">-</b></div>
 </div>
-<p>Angka awal diisi dengan harga CPO, harga inti, dan indeks K penetapan Jambi 18–24 Des 2026, yang harga resminya Rp3.587,41/kg. Sepanjang 2026 harga resmi Jambi sekitar 2,55% di atas hasil rumus dengan tabel rendemen 2021, jadi hasil di atas sudah ditambah koreksi itu. Ini perkiraan harga di pabrik untuk petani mitra. Harga di pengepul biasanya lebih rendah karena ada margin dan ongkos angkut.</p>
+<p>Angka awal diisi dengan harga CPO, harga inti, dan indeks K penetapan Jambi 25 Des 2026–7 Jan 2027, yang harga resminya Rp3.758,47/kg. Sepanjang 2026 harga resmi Jambi sekitar 2,55% di atas hasil rumus dengan tabel rendemen 2021 karena rendemen yang dipakai sekarang lebih tinggi, jadi hasil di atas sudah ditambah koreksi itu. Ini perkiraan harga di pabrik untuk petani mitra. Harga di pengepul biasanya lebih rendah karena ada margin dan ongkos angkut.</p>
 </section>
 </div>
 
@@ -854,7 +854,7 @@ const RENDEMEN=[
  ["8 tahun",20.87,4.94],["9 tahun",21.31,5.00],["10–20 tahun",21.85,5.31],["21 tahun",21.52,5.30],["22 tahun",21.19,5.28],
  ["23 tahun",21.09,5.23],["24 tahun",20.64,5.23],["25 tahun",19.99,5.22]
 ];
-const CPO_AWAL=14252.75,HARGA_INTI_AWAL=12408.93,K_AWAL=92.79;
+const CPO_AWAL=15055.81,HARGA_INTI_AWAL=12476.00,K_AWAL=92.79;
 const KOREKSI_2026=1.0255;
 
 const $=id=>document.getElementById(id);
