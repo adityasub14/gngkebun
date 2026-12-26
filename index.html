@@ -467,13 +467,16 @@ footer::after{right:0;left:auto;background:url("tandan-kanan.jpg") center/cover 
 }
 </style>
 <style id="pentas-3d">
-.pentas{position:relative;z-index:1;overflow:hidden;color:#fff;background:linear-gradient(180deg,#A8321A 0%,#651409 46%,#1E0504 100%)}
+.pentas{position:relative;z-index:1;overflow:hidden;color:var(--ink)}
+.pentas .tombol.garis{border-color:currentColor;color:var(--ink)}
+.pentas .tombol.garis:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pentas .tombol:focus-visible{outline-color:var(--green)}
 .pt-isi{max-width:1200px;margin:auto;padding:56px 28px;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:28px 40px;align-items:center}
 .pt-teks{min-width:0}
 .pt-teks h2{margin:0;font:800 clamp(48px,6.6vw,92px)/1.04 var(--font-display);letter-spacing:-.045em}
-.pt-teks>p{margin:18px 0 40px;max-width:470px;font-size:18px;line-height:1.6;color:#F1F4EA}
+.pt-teks>p{margin:18px 0 40px;max-width:470px;font-size:18px;line-height:1.6}
 .pt-fakta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;margin:0 0 28px}
-.pt-fakta dt{font-size:14px;line-height:1.45;color:#F0DCD3}
+.pt-fakta dt{font-size:14px;line-height:1.45;font-weight:600}
 .pt-fakta dd{margin:4px 0 0;font-size:17px;line-height:1.45;font-weight:700}
 .pt-ruang{position:relative;height:clamp(420px,46vw,560px);min-width:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .pt-ruang:active{cursor:grabbing}
@@ -497,7 +500,7 @@ footer::after{right:0;left:auto;background:url("tandan-kanan.jpg") center/cover 
 .pt-fakta dd{margin:0;font-size:15px;text-align:right}
 }
 </style>
-<script type="module" src="tandan3d.js?v=2"></script>
+<script type="module" src="tandan3d.js?v=3"></script>
 </head><body><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
 
 <div class="grain"></div>

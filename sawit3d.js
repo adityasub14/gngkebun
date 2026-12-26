@@ -10,14 +10,6 @@ function acak(benih){
   return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
 }
 
-function kurva(titik,x){
-  for(let i=1;i<titik.length;i++)if(x<=titik[i][0]){
-    const [x0,y0]=titik[i-1],[x1,y1]=titik[i];
-    return campur(y0,y1,halus(0,1,(x-x0)/(x1-x0)));
-  }
-  return titik[titik.length-1][1];
-}
-
 function warnai(geo,fn){
   const p=geo.attributes.position,w=new Float32Array(p.count*3),v=new T.Vector3(),c=new T.Color();
   for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);fn(v,c,i);w[i*3]=c.r;w[i*3+1]=c.g;w[i*3+2]=c.b;}
@@ -158,126 +150,10 @@ export function buatTandan(kulit){
   return grup;
 }
 
-function bentukSisik(){
-  const p=[[0,-.62,0],[.56,0,0],[0,.74,.06],[-.56,0,0],[0,.3,.4]],w=[[.02,.008,.008],[.075,.032,.018],[.4,.21,.075],[.075,.032,.018],[.07,.024,.023]];
-  const muka=[[0,1,4],[1,2,4],[2,3,4],[3,0,4]],pos=[],war=[];
-  for(const f of muka)for(const i of f){pos.push(...p[i]);war.push(...w[i]);}
-  const h=new T.BufferGeometry();
-  h.setAttribute('position',new T.Float32BufferAttribute(pos,3));
-  h.setAttribute('color',new T.Float32BufferAttribute(war,3));
-  h.computeVertexNormals();
-  return h;
-}
-
-const tebalJari=t=>.137*Math.pow(Math.max(0,1-Math.pow(t,3)),.6)*campur(.6,1,halus(0,.3,t));
-
-function isiJari(j,r,sisik,saring){
-  const a=new T.Vector3(),b=new T.Vector3(),tg=new T.Vector3(),sx=new T.Vector3(),sz=new T.Vector3(),nor=new T.Vector3(),m=new T.Matrix4(),y=new T.Vector3(),x=new T.Vector3();
-  const keliling=13,baris=Math.round(j.panjang/.043);
-  for(let i=0;i<baris;i++){
-    const t=(i+.5)/baris*.915;
-    j.jalur(t,a);j.jalur(Math.min(1,t+.01),b);tg.subVectors(b,a).normalize();
-    sx.crossVectors(tg,Math.abs(tg.z)<.9?new T.Vector3(0,0,1):new T.Vector3(1,0,0)).normalize();sz.crossVectors(sx,tg).normalize();
-    const g=tebalJari(t)*j.gemuk;
-    for(let k=0;k<keliling;k++){
-      const s=(k+(i%2)*.5)/keliling*TAU+i*.05;
-      nor.copy(sx).multiplyScalar(Math.cos(s)).addScaledVector(sz,Math.sin(s));
-      const px=a.x+nor.x*g,py=a.y+nor.y*g,pz=a.z+nor.z*g;
-      if(saring&&!saring(px,py,pz,nor,t))continue;
-      y.copy(tg).addScaledVector(nor,.1).normalize();x.crossVectors(y,nor).normalize();
-      const z=new T.Vector3().crossVectors(x,y);
-      const lebar=g*TAU/keliling*1.06,u=campur(.95,1.08,r());
-      m.makeBasis(x.clone().multiplyScalar(lebar*u),y.clone().multiplyScalar(.074*u),z.multiplyScalar(.05));
-      m.setPosition(px,py,pz);
-      sisik.push({m:m.clone(),t,g:campur(.72,1.22,r())});
-    }
-  }
-}
-
-function warnaSisik(s,c){
-  const pangkal=1-halus(.02,.26,s.t);
-  return c.setRGB(campur(1,3.4,pangkal),campur(1,3.9,pangkal),campur(1,2.4,pangkal)).multiplyScalar(s.g);
-}
-
-function jadikanSisik(sisik,mat){
-  const mesh=new T.InstancedMesh(bentukSisik(),mat,sisik.length),c=new T.Color();
-  sisik.forEach((s,i)=>{mesh.setMatrixAt(i,s.m);mesh.setColorAt(i,warnaSisik(s,c));});
-  return mesh;
-}
-
-function batangJari(j){
-  const pos=[],nor=[],war=[],idx=[],a=new T.Vector3(),b=new T.Vector3(),tg=new T.Vector3(),sx=new T.Vector3(),sz=new T.Vector3(),n=new T.Vector3(),c=new T.Color(),ruas=28,sisi=9;
-  for(let i=0;i<=ruas;i++){
-    const t=i/ruas;
-    j.jalur(t,a);j.jalur(t+.01,b);tg.subVectors(b,a).normalize();
-    sx.crossVectors(tg,Math.abs(tg.z)<.9?new T.Vector3(0,0,1):new T.Vector3(1,0,0)).normalize();sz.crossVectors(sx,tg).normalize();
-    const ujung=halus(.86,.93,t),g=(t>.89?campur(tebalJari(.89)*.93,.008,Math.pow((t-.89)/.11,1.15)):tebalJari(t)*.95)*j.gemuk;
-    c.setRGB(campur(.02,.43,ujung),campur(.009,.17,ujung),campur(.007,.1,ujung)).multiplyScalar(t>.985?.45:1);
-    for(let k=0;k<=sisi;k++){
-      const s=k/sisi*TAU;n.copy(sx).multiplyScalar(Math.cos(s)).addScaledVector(sz,Math.sin(s));
-      pos.push(a.x+n.x*g,a.y+n.y*g,a.z+n.z*g);nor.push(n.x,n.y,n.z);war.push(c.r,c.g,c.b);
-      if(i<ruas&&k<sisi){const p=i*(sisi+1)+k;idx.push(p,p+1,p+sisi+1,p+1,p+sisi+2,p+sisi+1);}
-    }
-  }
-  const h=new T.BufferGeometry();
-  h.setAttribute('position',new T.Float32BufferAttribute(pos,3));h.setAttribute('normal',new T.Float32BufferAttribute(nor,3));h.setAttribute('color',new T.Float32BufferAttribute(war,3));h.setIndex(idx);
-  return h;
-}
-
-export function buatBunga(){
-  const r=acak(5),grup=new T.Group(),jari=[];
-  const lingkar=[[11,.485,1.6,-1.12,0],[8,.33,1.92,-1.06,.3],[4,.15,2.15,-1,.1]];
-  for(const [n,jarak,panjang,dasar,geser] of lingkar)for(let i=0;i<n;i++){
-    const a=(i+geser)/n*TAU+(r()-.5)*.12,l=panjang*campur(.8,1.13,r()),jr=jarak*campur(.93,1.1,r()),putar=(r()-.5)*.22,lengkung=(r()-.5)*.09,ca=Math.cos(a),sa=Math.sin(a);
-    const jalur=(t,v)=>{
-      const keluar=jr*kurva([[0,.4],[.42,1.1],[.75,1.1],[1.02,.9]],t),b=a+putar*t+lengkung*Math.sin(t*5);
-      return v.set(Math.cos(b)*keluar,dasar+l*t,Math.sin(b)*keluar);
-    };
-    jari.push({jalur,panjang:l,gemuk:campur(.94,1.08,r()),ca,sa,luar:jarak});
-  }
-  const sisik=[];
-  for(const j of jari)isiJari(j,r,sisik,(x,y,z,nor,t)=>{
-    if(t>.62)return true;
-    return nor.x*j.ca+nor.z*j.sa>(j.luar>.4?-.45:j.luar>.3?-.1:.1);
-  });
-  grup.add(jadikanSisik(sisik,bahan({roughness:.5,flatShading:true,envMapIntensity:.95})));
-  grup.add(new T.Mesh(gabung(jari.map(batangJari)),bahan({roughness:.62})));
-  const kuncup=new T.SphereGeometry(1,8,6);
-  warnai(kuncup,(v,c)=>c.setRGB(.5,.27,.075).lerp(new T.Color(.2,.045,.03),halus(.35,1,v.y)));
-  const nk=74,km=new T.InstancedMesh(kuncup,bahan({roughness:.5}),nk),o=new T.Object3D(),atas=new T.Vector3(0,1,0);
-  for(let i=0;i<nk;i++){
-    const a=i*EMAS,t=i/nk,jr=campur(.22,.36,Math.pow(t,.7));
-    o.position.set(Math.cos(a)*jr,campur(-1.3,-.86,t)+(r()-.5)*.05,Math.sin(a)*jr);
-    o.quaternion.setFromUnitVectors(atas,new T.Vector3(Math.cos(a)*.6,1,Math.sin(a)*.6).normalize());
-    const s=campur(.03,.052,r());o.scale.set(s,s*1.9,s);o.updateMatrix();km.setMatrixAt(i,o.matrix);
-    km.setColorAt(i,new T.Color().setScalar(campur(.75,1.25,r())));
-  }
-  grup.add(km);
-  const pelepah=new T.InstancedMesh(warnai(new T.SphereGeometry(1,12,8,0,Math.PI,0,Math.PI),(v,c)=>c.setRGB(.5,.17,.045).lerp(new T.Color(.62,.33,.11),halus(-.6,.5,v.y))),bahan({roughness:.55,side:T.DoubleSide}),7);
-  for(let i=0;i<7;i++){
-    const a=i/7*TAU+.3;
-    o.position.set(Math.sin(a)*.2,-1.34+(i%3)*.05,Math.cos(a)*.2);o.rotation.set(.22,a,(r()-.5)*.3,'YXZ');
-    o.scale.set(.15,campur(.17,.3,r()),.09);o.updateMatrix();pelepah.setMatrixAt(i,o.matrix);
-  }
-  grup.add(pelepah);
-  const tangkai=new T.LatheGeometry([[0,-1.72],[.165,-1.72],[.185,-1.69],[.19,-1.5],[.2,-1.36],[.3,-1.2],[.3,-1.02],[0,-.95]].map(p=>new T.Vector2(p[0],p[1])),20);
-  warnai(tangkai,(v,c)=>c.setRGB(.5,.33,.15).multiplyScalar(campur(.8,1.05,halus(-1.72,-1.3,v.y))));
-  grup.add(new T.Mesh(tangkai,bahan({roughness:.8})));
-  return grup;
-}
-
 export function buatButir(kulit,gelap,benih){
   const r=acak(benih),g=bentukBuah(22),c=warnaBuah(r,gelap),mat=bahan({map:kulit,roughness:.25,envMapIntensity:1.15});
   mat.color.copy(c);
   return new T.Mesh(g,mat);
-}
-
-export function buatJari(benih){
-  const r=acak(benih),grup=new T.Group(),sisik=[];
-  const j={panjang:1.25,gemuk:1,jalur:(t,v)=>v.set(Math.sin(t*2.2)*.12,-.62+1.25*t,0)};
-  isiJari(j,r,sisik);
-  grup.add(jadikanSisik(sisik,bahan({roughness:.5,flatShading:true})),new T.Mesh(batangJari(j),bahan({roughness:.6})));
-  return grup;
 }
 
 export function studio(render){

@@ -4,28 +4,28 @@ const senggang=()=>new Promise(r=>'requestIdleCallback' in window?requestIdleCal
 async function buka(){
   if(document.readyState!=='complete')await new Promise(r=>addEventListener('load',r,{once:true}));
   await senggang();
-  const pentas=document.getElementById('pentas'),slot=[...document.querySelectorAll('.sawit3d')];
-  if(!pentas&&!slot.length)return;
-  const S=await import('./sawit3d.js?v=2');
+  const pentas=document.getElementById('pentas');
+  if(!pentas)return;
+  const S=await import('./sawit3d.js?v=3');
   const {T,TAU,batas,campur,acak}=S;
 
   class Panggung{
-    constructor(kanvas,jenis,opsi){
+    constructor(kanvas,opsi){
       this.k=kanvas;this.o=opsi;
       Object.assign(this,S.siapkan(kanvas));
       this.rasio=Math.min(devicePixelRatio||1,2);
-      this.pusat=new T.Group();this.poros=jenis==='tandan'?S.buatTandan(this.kulit):S.buatBunga();this.pusat.add(this.poros);this.adegan.add(this.pusat);
+      this.pusat=new T.Group();this.poros=S.buatTandan(this.kulit);this.pusat.add(this.poros);this.adegan.add(this.pusat);
       this.putar=.4;this.dorong=0;this.pacu=0;
       this.arahX=0;this.arahY=0;this.tujuX=0;this.tujuY=0;this.waktu=0;this.berat=0;this.hitung=0;
-      this.buatApung(jenis);
+      this.buatApung();
     }
-    buatApung(jenis){
-      const r=acak(jenis==='tandan'?11:29),n=this.o.apung;
-      const contoh=jenis==='tandan'?[S.buatButir(this.kulit,false,3),S.buatButir(this.kulit,true,8),S.buatButir(this.kulit,false,14)]:[S.buatJari(3)];
+    buatApung(){
+      const r=acak(11),n=this.o.apung;
+      const contoh=[S.buatButir(this.kulit,false,3),S.buatButir(this.kulit,true,8),S.buatButir(this.kulit,false,14)];
       this.apung=[];
       for(let i=0;i<n;i++){
         const b=contoh[i%contoh.length].clone(),a=(i+.5)/n*TAU+(r()-.5)*.5,j=campur(.62,.98,r());
-        b.userData={x:Math.cos(a)*j*this.o.lebar,y:batas(Math.sin(a)*j*.62,Math.cos(a)<0?-.26:-.4,this.o.atas),z:campur(-1.1,.9,r()),s:campur(.62,1.12,r())*(jenis==='tandan'?.33:.8),f:r()*TAU,v:campur(.25,.6,r())*(r()<.5?-1:1)};
+        b.userData={x:Math.cos(a)*j*this.o.lebar,y:batas(Math.sin(a)*j*.62,Math.cos(a)<0?-.26:-.4,this.o.atas),z:campur(-1.1,.9,r()),s:campur(.62,1.12,r())*.33,f:r()*TAU,v:campur(.25,.6,r())*(r()<.5?-1:1)};
         b.rotation.set(r()*TAU,r()*TAU,r()*TAU);this.adegan.add(b);this.apung.push(b);
       }
     }
@@ -85,10 +85,10 @@ async function buka(){
     },{passive:true});
   }
 
-  function pasang(wadah,ruang,jenis,opsi,letak){
+  function pasang(wadah,ruang,opsi,letak){
     const kanvas=document.createElement('canvas');kanvas.className='kanvas3d';kanvas.setAttribute('aria-hidden','true');
     let p;
-    try{p=new Panggung(kanvas,jenis,opsi);}catch(e){return;}
+    try{p=new Panggung(kanvas,opsi);}catch(e){return;}
     kanvas.addEventListener('webglcontextlost',()=>{wadah.classList.remove('hidup');kanvas.remove();});
     wadah.append(kanvas);
     seret(ruang,p);lirik(p,ruang);
@@ -107,14 +107,11 @@ async function buka(){
     bangun();
   }
 
-  if(pentas){
-    const ruang=pentas.querySelector('.pt-ruang'),kecil=innerWidth<=760;
-    pasang(pentas,ruang,'tandan',{lebar:kecil?.56:.66,atas:kecil?.4:.5,apung:kecil?7:9},()=>{
-      const a=pentas.getBoundingClientRect(),r=ruang.getBoundingClientRect();
-      return {x:r.left-a.left+r.width/2,y:r.top-a.top+r.height/2,t:Math.min(r.height*.84,r.width)};
-    });
-  }
-  for(const el of slot)pasang(el,el,el.dataset.jenis,{lebar:.6,atas:.5,apung:el.dataset.jenis==='tandan'?5:4},k=>({x:k.clientWidth/2,y:k.clientHeight/2,t:Math.min(k.clientHeight*.7,k.clientWidth*.8)}));
+  const ruang=pentas.querySelector('.pt-ruang'),kecil=innerWidth<=760;
+  pasang(pentas,ruang,{lebar:kecil?.56:.66,atas:kecil?.4:.5,apung:kecil?7:9},()=>{
+    const a=pentas.getBoundingClientRect(),r=ruang.getBoundingClientRect();
+    return {x:r.left-a.left+r.width/2,y:r.top-a.top+r.height/2,t:Math.min(r.height*.84,r.width)};
+  });
 }
 
 buka();
