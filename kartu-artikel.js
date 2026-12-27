@@ -12,6 +12,11 @@
     document.querySelectorAll('.info img,.faktor-kartu img,.kenal>img').forEach(i=>{const k=KEBUN.indexOf(i.getAttribute('src'));if(k>=0)n[k]++;});
     return terpakai[judul]=KEBUN[n.indexOf(Math.min(...n))];
   }
+  const UTAMA=["CNN Indonesia","detikcom","Liputan6","Metro TV"];
+  window.gkUrutBerita=function(a,b){
+    const x=UTAMA.includes(a.sumber)?0:1,y=UTAMA.includes(b.sumber)?0:1;
+    return x-y||(a.tanggal<b.tanggal?1:a.tanggal>b.tanggal?-1:0);
+  };
   window.gkFotoArtikel=function(b){
     const j=String(b.judul||"");
     const f=web(b.foto)&&(pemilik[b.foto]||(pemilik[b.foto]=j))===j?b.foto:cadangan(j);

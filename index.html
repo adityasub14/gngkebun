@@ -1024,7 +1024,7 @@ cek();
 <script src="data-sheet.js"></script>
 <script src="harga-resmi-data.js"></script>
 <script src="cpo-data.js"></script>
-<script src="kartu-artikel.js?v=3"></script>
+<script src="kartu-artikel.js?v=4"></script>
 <script src="berita-data.js"></script>
 <script src="data-otomatis.js"></script>
 <script>
@@ -1081,7 +1081,7 @@ function gkRenderPasar(){
   }catch(e){console.error("Kartu CPO:",e);}
 
   try{
-    const b=GK_B.filter(x=>x&&x.judul&&x.url).slice().sort((a,c)=>a.tanggal<c.tanggal?1:a.tanggal>c.tanggal?-1:0);
+    const b=GK_B.filter(x=>x&&x.judul&&x.url).slice().sort(gkUrutBerita);
     const aman=u=>/^https?:\/\//i.test(u)?u:"#";
     const pilih=b.filter(x=>x.sorotan).concat(b.filter(x=>!x.sorotan)).slice(0,6);
     g('beritaList').innerHTML=pilih.map(gkArtikel).join('')||'<p>Belum ada berita</p>';

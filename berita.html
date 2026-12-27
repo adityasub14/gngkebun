@@ -817,7 +817,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   window.addEventListener('scroll',()=>h.classList.toggle('scrolled',window.scrollY>10),{passive:true});
 })();
 </script>
-<script src="kartu-artikel.js?v=3"></script>
+<script src="kartu-artikel.js?v=4"></script>
 <script src="berita-data.js"></script>
 <script src="data-otomatis.js"></script>
 <script src="data-sheet.js"></script>
@@ -862,12 +862,12 @@ function daftar(){
 }
 function mulai(rows){
   semua=rows.filter(b=>b&&b.judul&&b.url).map(b=>Object.assign({},b,{tanggal:String(b.tanggal||"").slice(0,10)}))
-   .sort((a,b)=>a.tanggal<b.tanggal?1:a.tanggal>b.tanggal?-1:0);
+   .sort(gkUrutBerita);
   $('sJml').innerHTML=semua.length+'<small>artikel</small>';
-  const t=semua.map(b=>b.tanggal).filter(Boolean);
+  const t=semua.map(b=>b.tanggal).filter(Boolean).sort().reverse();
   $('sJmlSub').textContent=t.length?"Periode "+tgl(t[t.length-1])+" – "+tgl(t[0]):"";
   $('sBaru').textContent=t.length?tgl(t[0]):"-";
-  $('sBaruSub').textContent=semua[0]?String(semua[0].sumber||""):"";
+  $('sBaruSub').textContent=t.length?String(semua.find(b=>b.tanggal===t[0]).sumber||""):"";
   $('sSumber').textContent=new Set(semua.map(b=>b.sumber)).size;
   sorotan();filterBtn();
   if(window.__gkHashSudah){daftar();return;}window.__gkHashSudah=true;

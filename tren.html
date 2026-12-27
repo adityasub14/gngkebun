@@ -759,7 +759,7 @@ function showToast(msg,ok=true){
 function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
 </script>
 <script src="tren-data.js"></script>
-<script src="kartu-artikel.js?v=3"></script>
+<script src="kartu-artikel.js?v=4"></script>
 <script src="berita-data.js"></script>
 <script src="data-otomatis.js"></script>
 <script src="data-sheet.js"></script>
@@ -898,7 +898,7 @@ document.addEventListener('DOMContentLoaded',()=>{if(lastView.length)renderSum(l
 function renderNews(){
   const el=$('newsList');
   try{
-    const b=(typeof BERITA!=="undefined"?BERITA:[]).filter(x=>x&&x.judul&&x.url).slice().sort((a,c)=>a.tanggal<c.tanggal?1:a.tanggal>c.tanggal?-1:0);
+    const b=(typeof BERITA!=="undefined"?BERITA:[]).filter(x=>x&&x.judul&&x.url).slice().sort(gkUrutBerita);
     const pilih=b.filter(x=>x.sorotan).concat(b.filter(x=>!x.sorotan)).slice(0,6);
     el.innerHTML=pilih.map(gkArtikel).join('')||'<div class="empty">Belum ada berita</div>';
   }catch(e){console.error("Berita:",e);el.innerHTML='<div class="empty">Belum ada berita</div>';}
