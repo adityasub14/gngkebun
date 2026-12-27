@@ -51,7 +51,6 @@ main.page-main .formula{font-size:15px}
 .artikel h4{margin-top:14px;font-size:16px}
 .artikel p{margin-top:7px!important;font-size:14px}
 .artikel-asal{font-size:13px}
-.artikel-baca{font-size:14px}
 
 main.page-main .panel.sorot{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;padding:16px}
 .sorot .artikel-foto{height:auto;min-height:0;aspect-ratio:16/10}
@@ -132,7 +131,7 @@ main.page-main .panel.buka .pulau{padding:14px 16px}
 .artikel{padding:8px 8px 10px;border-radius:14px}
 .artikel-foto{height:84px;aspect-ratio:auto;border-radius:9px}
 .artikel h4,.artikel.tanpa-ringkasan h4{margin:9px 3px 0;font-size:14px;-webkit-line-clamp:3}
-.artikel p,.artikel-baca{display:none}
+.artikel p{display:none}
 .artikel>h4{margin-bottom:9px!important}
 .artikel-kaki{margin:auto 3px 0;padding-top:8px}
 .artikel-asal{font-size:12px}

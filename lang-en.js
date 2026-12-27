@@ -210,7 +210,7 @@ window.GK_EN={
 "Memuat berita":"Loading news",
 "Belum ada berita":"No news yet",
 
-"Lihat daftar pabrik kelapa sawit (PKS) di berbagai wilayah, atau ajak GunungKebun bekerja sama membuka informasi harga TBS untuk petani swadaya di sekitar pabrik Anda":"Browse palm oil mills (PKS) across regions, or partner with GunungKebun to open up FFB price information for independent farmers around your mill",
+"Lihat daftar pabrik kelapa sawit (PKS) di berbagai wilayah, atau ajak GunungKebun bekerja sama membuka informasi harga TBS untuk petani di sekitar pabrik Anda":"Browse palm oil mills (PKS) across regions, or partner with GunungKebun to open up FFB price information for farmers around your mill",
 "Daftar PKS":"Mill directory",
 "Semua provinsi":"All provinces",
 "Cari nama PKS atau kabupaten":"Search mill name or regency",
@@ -420,8 +420,7 @@ window.GK_EN_HTML={
 "Lihat update harga Tandan Buah Segar kelapa sawit (TBS) kapan saja Anda butuhkan di berbagai wilayah di Indonesia Data jelas, mudah dibaca, untuk keputusan panen yang lebih tepat":'See the latest oil palm Fresh Fruit Bunch (FFB) prices whenever you need them, across regions of Indonesia<br/> Clear, easy-to-read data for better harvest decisions',
 "HARGA TBSHARI INI DI":'TODAY\'S FFB<br/><span class="">PRICES IN</span>',
 "PANTAUPASAR SAWIT":'WATCH THE<br/><span>PALM MARKET</span>',
-"Hadir membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami Informasi disajikan berdasarkan wilayah kecamatan, sehingga petani dapat mengetahui gambaran harga TBS yang berlaku di wilayahnya":'<strong>Here</strong> to help Indonesia\'s independent oil palm farmers get open, easy-to-understand FFB price information<span class="k"></span> Prices are shown by sub-district, so farmers can see the FFB price that applies in their area',
-"Hadir membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami":'<strong>Here</strong> to help Indonesia\'s independent oil palm farmers get open, easy-to-understand FFB price information',
+"GunungKebun menyajikan informasi harga TBS, perkembangan pasar CPO, dan pengetahuan budidaya kelapa sawit secara terbuka sebagai bahan pertimbangan bagi petani Indonesia":'<strong>GunungKebun</strong> openly presents FFB prices, CPO market developments and oil palm cultivation knowledge as a reference for Indonesia\'s farmers',
 "Setor Harga TBS Terkini":'Submit <span class="fab-sub">Latest FFB</span> Price',
 "HITUNG PERKIRAAN HASIL PANEN ANDA":'ESTIMATE YOUR <span class="highlight">HARVEST INCOME</span>',
 "PERGERAKAN HARGA TBS & CPO SETIAP MINGGU":'WEEKLY <span class="highlight">FFB &amp; CPO</span> PRICE MOVEMENTS',
@@ -446,7 +445,7 @@ window.GK_EN_HTML={
 "Palm Oil Magazine, Harga TBS Jambi 31 Januari–6 Februari 2025":'Palm Oil Magazine, <a href="https://www.palmoilmagazine.com/ffb-price/2025/01/31/jambi-ffb-prices-drop-by-idr-58-14-kg-for-january-31-february-6-2025" rel="noopener" target="_blank">Jambi FFB prices 31 January–6 February 2025</a>',
 "HARGA TBS RESMI & PLASMA SETIAP PROVINSI":'<span class="highlight">OFFICIAL &amp; PLASMA</span> FFB PRICES IN EVERY PROVINCE',
 "Belum dipotong sortasi, susut, dan ongkos angkut Untuk hitungan rinci per umur tanaman pakai Kalkulator Hasil Panen":'Before grading, shrinkage and transport deductions<span class="k"></span> For a detailed calculation by tree age use the <a href="kalkulator.html" style="color:var(--lime);font-weight:700">Harvest Calculator</a>',
-"Plasma dan mitraHarga resmi berlaku untuk petani plasma dan petani swadaya yang bermitra dengan pabrik lewat kelembagaan pekebun Petani yang menjual ke pengepul biasanya menerima harga lebih rendah":'<b>Plasma and partners</b>Official prices apply to plasma farmers and independent farmers partnered with a mill through a farmer organisation<span class="k"></span> Farmers who sell to collectors usually get a lower price',
+"Plasma dan mitraHarga resmi berlaku untuk petani yang bermitra dengan pabrik lewat kelembagaan pekebun Petani yang menjual ke pengepul biasanya menerima harga lebih rendah":'<b>Plasma and partners</b>Official prices apply to farmers partnered with a mill through a farmer organisation<span class="k"></span> Farmers who sell to collectors usually get a lower price',
 "Dihitung dari harga CPOTim penetapan memakai rata-rata harga CPO dan inti sawit periode sebelumnya, rendemen, dan indeks K Sekitar 82 sampai 84% nilai TBS berasal dari CPO, lihat halaman Harga CPO Global":'<b>Calculated from the CPO price</b>The pricing team uses the previous period\'s average CPO and palm kernel prices, yields and the K index<span class="k"></span> About 82 to 84% of FFB value comes from CPO, see the <a href="cpo.html" style="color:var(--green-deep);font-weight:700">Global CPO Prices</a> page',
 "Periode berbeda tiap provinsiRiau, Jambi, Sumut, Sumbar, dan Kalbar menetapkan setiap minggu, sedangkan Aceh, Sumsel, Bengkulu, Babel, Kalteng, dan Kaltim setiap dua minggu Di akhir tahun periodenya bisa lebih panjang, misalnya Riau sampai 12 Januari dan Jambi sampai 7 Januari 2027 Bandingkan dengan melihat tanggal periodenya":'<b>Periods differ by province</b>Riau, Jambi, North Sumatra, West Sumatra and West Kalimantan set prices weekly, while Aceh, South Sumatra, Bengkulu, Bangka Belitung, Central Kalimantan and East Kalimantan do so every two weeks<span class="k"></span> Periods can be longer at year end, such as Riau until 12 January and Jambi until 7 January 2027<span class="k"></span> Compare by checking the period dates',
 "Harga di kecamatan Anda bisa dicek di halaman Harga TBS":'You can check the price in your sub-district on the <a href="index.html#harga" style="color:var(--green-deep);font-weight:700">FFB Prices</a> page',
@@ -715,8 +714,8 @@ if(window.GK_EN_RULES&&window.GK_EN_RULES.push){
 }
 
 Object.assign(window.GK_EN,{
-"Pantau harga jual TBS swadaya di setiap wilayah":"Track independent FFB selling prices in every region",
-"Pilih wilayah kebun Anda untuk melihat acuan harga Tandan Buah Segar kelapa sawit":"Select your plantation area to see the reference price for oil palm Fresh Fruit Bunches",
+"Acuan harga TBS bagi petani kelapa sawit Indonesia":"FFB price reference for Indonesia's oil palm farmers",
+"Tentukan provinsi, kabupaten, dan kecamatan kebun Anda untuk memperoleh perkiraan harga jual Tandan Buah Segar di tingkat pengepul":"Select the province, regency and sub-district of your plantation to see the estimated Fresh Fruit Bunch price paid by local collectors",
 "Selamat datang":"Welcome",
 "penetapan resmi Dinas Perkebunan":"official Plantation Office pricing",
 "Cek harga wilayah Anda":"Check the price in your area",
@@ -827,11 +826,14 @@ Object.assign(window.GK_EN,{
 "Harga sawit":"Palm prices","Pasar dan berita":"Market and news","Untuk petani":"For farmers","Tentang kami":"About us"
 });
 Object.assign(window.GK_EN,{
-"Tandan matang":"Ripe bunch",
-"Tandan Buah Segar siap panen, yang harganya Anda pantau di sini":"Fresh fruit bunches ready to harvest, the price you track here",
-"Isi satu tandan":"Fruits in one bunch","Sekitar 600 sampai 2.000 buah":"About 600 to 2,000 fruits",
-"Tanda siap panen":"Sign of ripeness","Buah mulai lepas dan jatuh":"Fruits start to come loose and fall",
-"Hasil olahan":"Processed into","Minyak CPO dan inti sawit":"Crude palm oil and kernels",
+"Tandan Buah Segar siap panen":"Fresh fruit bunches ready to harvest",
+"Tandan Buah Segar atau TBS adalah hasil panen kebun kelapa sawit yang harganya disajikan di situs ini":"Fresh fruit bunches, or FFB, are the oil palm harvest whose prices are presented on this site",
+"Buah per tandan":"Fruits per bunch",
+"600 sampai 2.000":"600 to 2,000",
+"Ciri kematangan":"Sign of ripeness",
+"Buah mulai lepas":"Fruits start to loosen",
+"Minyak CPO dan inti sawit":"Crude palm oil and kernels",
+"Hasil olahan":"Processed into",
 "Lihat harga TBS resmi":"See official FFB prices"
 });
 Object.assign(window.GK_EN,{
@@ -855,7 +857,6 @@ window.GK_EN_RULES.push(
 [/^(?:dan|and) (\d+) lainnya$/,'and $1 more']
 );
 Object.assign(window.GK_EN,{
-"Baca":"Read",
 "Ringkasan di setiap kartu kami tulis sendiri dari artikel aslinya Klik kartunya untuk membuka artikel lengkap di situs media Artikel yang tidak punya foto memakai foto kebun sebagai ilustrasi":"We write the summary on each card ourselves from the original article\nClick a card to open the full article on the media site\nArticles without a photo use plantation photos as illustration",
 "Ringkasan ditulis tim GunungKebun Artikel tanpa foto memakai foto kebun sebagai ilustrasi":"Summaries are written by the GunungKebun team\nArticles without a photo use plantation photos as illustration",
 "Harga CPO dan harga inti berpengaruh positif dan signifikan pada harga TBS, dengan R² 0,94 Pada 2023 harga TBS domestik turun 14,34% ketika harga CPO dunia turun 30,53%":"CPO and kernel prices have a positive and significant effect on FFB prices, with an R² of 0.94\nIn 2023 domestic FFB prices fell 14.34% when world CPO prices fell 30.53%",
@@ -904,7 +905,7 @@ Object.assign(window.GK_EN,{
 "Kira-kira berapa hasilnya":"Roughly how much it earns","Contoh kebun petani yang sudah menghasilkan, dengan rata-rata harga TBS resmi di Sumatera":"Example of a farm already in production, using the average official FFB price in Sumatra",
 "Luas kebun":"Farm size","1 hektare":"1 hectare","2 hektare":"2 hectares","4 hektare":"4 hectares","Panen per tahun":"Harvest per year","15 ton":"15 tonnes","30 ton":"30 tonnes","60 ton":"60 tonnes","Harga TBS per kg":"FFB price per kg","Hasil jual per tahun":"Sales per year","Biaya kebun per tahun":"Farm costs per year","Perkiraan bersih per bulan":"Estimated net per month",
 "Belum termasuk harga lahan, bibit, dan masa 3 tahun sebelum panen":"Excludes land, seedlings and the 3 years before the first harvest",
-"Hitungan memakai panen 15 ton per hektare per tahun, kira-kira rata-rata kebun rakyat, potongan sortasi 3%, serta biaya awal di Kalkulator Hasil Panen Petani swadaya biasanya menerima harga di bawah harga resmi, dan harga bisa turun Angka ini gambaran, bukan janji keuntungan":"The estimate uses 15 tonnes per hectare per year, roughly the smallholder average, a 3% grading deduction and the default costs in the Harvest Calculator\nIndependent farmers usually receive less than the official price, and prices can fall\nThis is an illustration, not a promise of profit",
+"Hitungan memakai panen 15 ton per hektare per tahun, kira-kira rata-rata kebun rakyat, potongan sortasi 3%, serta biaya awal di Kalkulator Hasil Panen Petani yang menjual ke pengepul biasanya menerima harga di bawah harga resmi, dan harga bisa turun Angka ini gambaran, bukan janji keuntungan":"The estimate uses 15 tonnes per hectare per year, roughly the smallholder average, a 3% grading deduction and the default costs in the Harvest Calculator\nFarmers who sell to collectors usually receive less than the official price, and prices can fall\nThis is an illustration, not a promise of profit",
 "Hitung lebih rinci":"Calculate in detail","Lihat harga tiap provinsi":"See prices by province",
 "Kebun sawit di lereng":"Oil palm farm on a slope","Kelompok tani, tempat petani belajar bersama":"Farmer groups, where farmers learn together",
 "Kelompok tani adalah kumpulan petani yang dibentuk oleh petani sendiri karena punya kepentingan yang sama Beberapa kelompok bisa bergabung menjadi gabungan kelompok tani, koperasi, atau perkumpulan":"A farmer group (kelompok tani) is formed by farmers themselves around a shared interest\nSeveral groups can join into a group federation, a cooperative or an association",
@@ -914,8 +915,8 @@ Object.assign(window.GK_EN,{
 "Contoh kelompok petani sawit di Sumatera":"Examples of oil palm farmer groups in Sumatra","Semuanya punya sumber yang bisa Anda buka sendiri Jumlah anggota dan luas mengikuti tanggal sumbernya":"Each one has a source you can open yourself\nMember numbers and areas are as of the source date",
 "petani":"farmers","luas kebun":"farm area",
 "Anggotanya tersebar di 39 desa Meraih sertifikat RSPO pada November 2026 setelah didampingi belajar budidaya yang baik":"Members are spread across 39 villages\nEarned RSPO certification in November 2026 after support in good farming practice",
-"Koperasi petani swadaya di Desa Kampung Perlabian yang mengikuti audit sertifikasi RSPO":"An independent farmers' cooperative in Kampung Perlabian village that went through an RSPO certification audit",
-"Petani swadaya di Kampung Koto Ringin, Kecamatan Mempura, yang mengikuti audit perpanjangan sertifikat RSPO pada 2026":"Independent farmers in Kampung Koto Ringin, Mempura district, going through RSPO recertification in 2026",
+"Koperasi petani di Desa Kampung Perlabian yang mengikuti audit sertifikasi RSPO":"A farmers' cooperative in Kampung Perlabian village that went through an RSPO certification audit",
+"Petani di Kampung Koto Ringin, Kecamatan Mempura, yang mengikuti audit perpanjangan sertifikat RSPO pada 2026":"Farmers in Kampung Koto Ringin, Mempura district, going through RSPO recertification in 2026",
 "Salah satu dari tiga kelompok di Jambi yang meraih sertifikat RSPO dan ISPO sekaligus pada 2026":"One of three groups in Jambi that earned both RSPO and ISPO certificates in 2026",
 "Menjual TBS langsung ke pabrik lebih dari setahun Menurut koperasi, harganya lebih tinggi daripada petani yang tidak bermitra":"Has sold FFB directly to a mill for over a year\nThe cooperative says the price is higher than for farmers without a partnership",
 "Koperasi petani yang sudah punya pabrik CPO sendiri, dengan kapasitas olah 45 ton TBS per jam":"A farmers' cooperative with its own CPO mill, able to process 45 tonnes of FFB per hour",
@@ -940,7 +941,7 @@ Object.assign(window.GK_EN,{
 "Apakah harga TBS selalu naik?":"Do FFB prices always go up?",
 "Tidak, harga TBS mengikuti harga CPO dunia yang bisa naik dan turun setiap minggu Lihat riwayatnya di halaman Tren Pasar sebelum mengambil keputusan":"No, FFB prices follow world CPO prices, which can rise and fall every week\nSee the history on the Market Trends page before deciding",
 "Bisakah saya mendukung petani tanpa pindah?":"Can I support farmers without moving?",
-"Bisa, pilih produk dengan logo RSPO, karena sebagian petani swadaya menjual sawit bersertifikat Anda juga bisa membagikan halaman ini kepada keluarga atau teman yang punya kebun":"Yes, choose products with the RSPO logo, since some independent farmers sell certified palm oil\nYou can also share this page with family or friends who have a farm",
+"Bisa, pilih produk dengan logo RSPO, karena sebagian petani menjual sawit bersertifikat Anda juga bisa membagikan halaman ini kepada keluarga atau teman yang punya kebun":"Yes, choose products with the RSPO logo, since some farmers sell certified palm oil\nYou can also share this page with family or friends who have a farm",
 "Tertarik ikut kelompok tani?":"Interested in joining a farmer group?","Ceritakan keadaan Anda, kami bantu tunjukkan langkah dan kantor yang tepat untuk dihubungi":"Tell us your situation and we will help point you to the right steps and offices to contact",
 "Kota tempat tinggal":"City you live in","Contoh: Jakarta":"Example: Jakarta","Keadaan Anda":"Your situation","Baru ingin belajar":"Just want to learn","Ingin berkunjung ke kebun":"Want to visit a farm","Berencana pindah dan bertani":"Plan to move and farm","Provinsi yang diminati":"Province of interest","Belum tahu":"Not sure yet","Kirim lewat WhatsApp":"Send via WhatsApp",
 "Isi kota tempat tinggal Anda":"Enter the city you live in","Lanjutkan belajar":"Keep learning","Tiga halaman ini paling berguna untuk pemula":"These three pages are the most useful for beginners","Halaman lanjutan":"Further pages",
@@ -960,7 +961,7 @@ Object.assign(window.GK_EN,{
 "Kelompok tani dan kemitraan, RBTV Bengkulu 2026":"Farmer groups and partnerships, RBTV Bengkulu 2026",
 "Cara jual TBS":"Selling FFB",
 "Cara jual TBS ke pengepul dan solusi tanpa DO":"Selling FFB to collectors and options without a DO",
-"Panduan singkat untuk petani swadaya, dari cek harga sampai menerima uang":"A short guide for independent farmers, from checking prices to getting paid",
+"Panduan singkat untuk petani kelapa sawit, dari cek harga sampai menerima uang":"A short guide for oil palm farmers, from checking prices to getting paid",
 "Enam langkah menjual ke pengepul":"Six steps to sell to a collector",
 "Pengepul disebut juga tengkulak, toke, atau agen Mereka membeli TBS di sekitar kebun lalu menjualnya ke pabrik":"Collectors are also called tengkulak, toke, or agents\nThey buy FFB near the farm and sell it to the mill",
 "Cek harga dulu":"Check the price first",

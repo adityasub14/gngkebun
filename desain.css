@@ -45,14 +45,12 @@ main.page-main .help-layout .dark-card{background-image:linear-gradient(170deg,r
 .artikel-kaki{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:auto 4px 0;padding-top:14px}
 .artikel-asal{display:grid;font:500 14px/1.5 var(--font-sans);color:var(--k-teks)}
 .artikel-asal span{font-weight:600;color:var(--ink)}
-.artikel-baca{font:700 15px/1.5 var(--font-sans);color:var(--green-deep)}
 .artikel:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:22px!important}
 @media(hover:hover){
 .artikel:hover{transform:translateY(-4px);box-shadow:0 22px 40px -18px rgba(8,30,17,.45)}
 .artikel:hover h4{color:var(--green-deep)}
 
 .artikel:hover img{transform:scale(1.04)}
-.artikel:hover .artikel-baca{text-decoration:underline;text-underline-offset:4px}
 }
 .artikel-kaki{position:relative;margin-top:auto}
 .artikel>:nth-last-child(2){margin-bottom:16px!important}

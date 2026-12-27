@@ -118,7 +118,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js"></script>
+<script defer src="lang-en.js?v=4"></script>
 <script defer src="lang.js"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script>try{if(innerHeight>=640||(innerWidth<=640&&innerHeight>=500)){document.documentElement.classList.add('gerak');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!sessionStorage.getItem('gk_masuk')){document.documentElement.classList.add('masuk');sessionStorage.setItem('gk_masuk','1')}}}catch(e){}</script>
@@ -466,41 +466,43 @@ footer .footer-text{color:#DCE4DA}
 }
 </style>
 <style id="pentas-3d">
-.pentas{position:relative;z-index:1;overflow:hidden;color:var(--ink)}
+.pentas{position:relative;z-index:1;overflow:hidden;color:var(--ink);padding:28px 28px 0}
 .pentas .tombol.garis{border-color:currentColor;color:var(--ink)}
 .pentas .tombol.garis:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .pentas .tombol:focus-visible{outline-color:var(--green)}
-.pt-isi{max-width:1200px;margin:auto;padding:56px 28px;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:28px 40px;align-items:center}
+.pentas .pt-isi{max-width:1144px;margin:auto;padding:28px 36px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:0 44px;align-items:center;background:var(--k-latar);border-radius:20px;box-shadow:var(--k-bayang)}
 .pt-teks{min-width:0}
-.pt-teks h2{margin:0;font:700 24px/1.25 var(--font-display)}
-.pt-teks>p{margin:6px 0 24px;max-width:420px;font-size:15px;line-height:1.6}
-.pt-fakta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;margin:0 0 28px}
-.pt-fakta dt{font-size:14px;line-height:1.45;font-weight:600}
-.pt-fakta dd{margin:4px 0 0;font-size:15px;line-height:1.45;font-weight:700}
-.pt-ruang{position:relative;height:clamp(420px,46vw,560px);min-width:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pt-teks h2{margin:0;font:700 20px/1.35 var(--font-display);text-wrap:balance}
+.pt-teks>p{margin:8px 0 0;max-width:500px;font-size:15px;line-height:1.6;color:var(--k-teks);text-wrap:pretty}
+.pt-fakta{margin:18px 0 22px;border-top:1px solid var(--k-garis)}
+.pt-fakta>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--k-garis)}
+.pt-fakta dt{font-size:15px;line-height:1.5;color:var(--k-teks)}
+.pt-fakta dd{margin:0;font-size:15px;line-height:1.5;font-weight:700;text-wrap:balance}
+.pt-ruang{position:relative;min-width:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .pt-ruang:active{cursor:grabbing}
 .pt-ruang img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:opacity .4s}
 .pentas.hidup .pt-ruang img{opacity:0}
 .kanvas3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 @media(max-width:900px){
-.pt-isi{padding:40px 20px 36px;grid-template-columns:minmax(0,1fr);gap:0}
+.pentas{padding:24px 28px 0}
+.pentas .pt-isi{padding:24px;gap:0 24px}
+.pt-fakta>div{grid-template-columns:130px minmax(0,1fr);gap:12px}
+}
+@media(max-width:640px){.pentas{padding:20px 14px 0}}
+@media(max-width:700px){
+.pentas .pt-isi{padding:20px 18px;grid-template-columns:minmax(0,1fr)}
 .pt-teks{display:contents}
 .pt-teks h2{order:1}
-.pt-teks>p{order:2;margin:6px 0 0}
-.pt-ruang{order:3;height:min(96vw,430px)}
-.pt-fakta{order:4;margin:14px 0 22px;gap:14px 18px}
+.pt-teks>p{order:2;margin-top:6px}
+.pt-ruang{order:3;margin-top:10px}
+.pt-fakta{order:4;margin:10px 0 18px}
 .pt-teks .tombol{order:5;justify-self:start}
-}
-@media(max-width:560px){
-.pt-teks h2{font-size:22px}
-.pt-fakta{grid-template-columns:minmax(0,1fr);gap:10px}
-.pt-fakta>div{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
-.pt-fakta dt{flex:0 0 auto;font-size:15px}
-.pt-fakta dd{margin:0;font-size:15px;text-align:right}
+.pt-fakta>div{grid-template-columns:118px minmax(0,1fr);padding:10px 0}
+.pt-fakta dt,.pt-fakta dd{font-size:14px}
 }
 </style>
 <script type="module" src="tandan3d.js?v=3"></script>
-<link href="desain.css?v=3" rel="stylesheet">
+<link href="desain.css?v=4" rel="stylesheet">
 <style id="kenal-sawit">
 .main .kenal{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:center;padding:18px}
 .kenal>img{display:block;width:100%;height:100%;min-height:270px;object-fit:cover;border-radius:16px}
@@ -513,7 +515,7 @@ footer .footer-text{color:#DCE4DA}
 .kenal .utama-hijau:hover{background:#0C7A36}
 @media(max-width:760px){.main .kenal{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}.kenal>img{min-height:0;height:auto;aspect-ratio:16/9}.kenal>div{padding:14px 10px 14px}.kenal h2{font-size:22px}}
 </style>
-<link href="ukuran.css?v=1" rel="stylesheet">
+<link href="ukuran.css?v=2" rel="stylesheet">
 <link href="kartu-gerak.css?v=1" rel="stylesheet">
 <script defer src="kartu-gerak.js?v=1"></script>
 </head><body><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
@@ -564,8 +566,8 @@ footer .footer-text{color:#DCE4DA}
 <p class="hero-aksi"><a class="tombol" href="#harga">Cek harga wilayah Anda</a><a class="tombol garis" href="harga-resmi.html">Lihat semua provinsi</a></p></div>
 </div></div>
 <div class="babak dua" id="babakDua"><div class="hero-in">
-<h1>Pantau harga jual TBS swadaya di setiap wilayah</h1>
-<p class="hero-copy">Pilih wilayah kebun Anda untuk melihat acuan harga Tandan Buah Segar kelapa sawit</p>
+<h1>Acuan harga TBS bagi petani kelapa sawit Indonesia</h1>
+<p class="hero-copy">Tentukan provinsi, kabupaten, dan kecamatan kebun Anda untuk memperoleh perkiraan harga jual Tandan Buah Segar di tingkat pengepul</p>
 <form class="search-form" id="priceForm">
 <div class="field"><label for="province">Provinsi</label><div class="select-wrap"><select aria-label="Pilih provinsi" id="province"><option value="">Pilih provinsi</option><option value="Aceh">Aceh</option><option value="Sumatera Utara">Sumatera Utara</option><option value="Sumatera Barat">Sumatera Barat</option><option value="Riau">Riau</option><option value="Jambi">Jambi</option><option value="Sumatera Selatan">Sumatera Selatan</option><option value="Kepulauan Bangka Belitung">Kepulauan Bangka Belitung</option><option value="Bengkulu">Bengkulu</option><option value="Lampung">Lampung</option><option value="Kalimantan Barat">Kalimantan Barat</option><option value="Kalimantan Tengah">Kalimantan Tengah</option><option value="Kalimantan Timur">Kalimantan Timur</option><option value="Kalimantan Selatan">Kalimantan Selatan</option><option value="Kalimantan Utara">Kalimantan Utara</option><option value="Sulawesi Barat">Sulawesi Barat</option><option value="Sulawesi Tengah">Sulawesi Tengah</option><option value="Sulawesi Selatan">Sulawesi Selatan</option><option value="Sulawesi Tenggara">Sulawesi Tenggara</option><option value="Gorontalo">Gorontalo</option><option value="Papua Barat">Papua Barat</option></select></div></div>
 <div class="field"><label for="regency">Kabupaten/kota</label><div class="select-wrap"><select disabled="" id="regency"><option value="">Pilih kabupaten/kota</option></select></div></div>
@@ -585,11 +587,11 @@ footer .footer-text{color:#DCE4DA}
 <section class="pentas" id="pentas" aria-labelledby="pentasJudul">
 <div class="pt-isi">
 <div class="pt-teks">
-<h2 id="pentasJudul">Tandan matang</h2>
-<p>Tandan Buah Segar siap panen, yang harganya Anda pantau di sini</p>
+<h2 id="pentasJudul">Tandan Buah Segar siap panen</h2>
+<p>Tandan Buah Segar atau TBS adalah hasil panen kebun kelapa sawit yang harganya disajikan di situs ini</p>
 <dl class="pt-fakta">
-<div><dt>Isi satu tandan</dt><dd>Sekitar 600 sampai 2.000 buah</dd></div>
-<div><dt>Tanda siap panen</dt><dd>Buah mulai lepas dan jatuh</dd></div>
+<div><dt>Buah per tandan</dt><dd>600 sampai 2.000</dd></div>
+<div><dt>Ciri kematangan</dt><dd>Buah mulai lepas</dd></div>
 <div><dt>Hasil olahan</dt><dd>Minyak CPO dan inti sawit</dd></div>
 </dl>
 <a class="tombol garis" href="harga-resmi.html">Lihat harga TBS resmi</a>
@@ -705,7 +707,7 @@ footer .footer-text{color:#DCE4DA}
 <span class="logo-mark" style="display:none;">◈</span>
   GUNUNG<em style="color:#a5c331">KEBUN</em>
 </a>
-<p class="footer-text"><strong>Hadir</strong> membantu petani swadaya kelapa sawit Indonesia mendapatkan informasi harga TBS yang terbuka dan mudah dipahami<span class="k"></span> Informasi disajikan berdasarkan wilayah kecamatan, sehingga petani dapat mengetahui gambaran harga TBS yang berlaku di wilayahnya</p>
+<p class="footer-text"><strong>GunungKebun</strong> menyajikan informasi harga TBS, perkembangan pasar CPO, dan pengetahuan budidaya kelapa sawit secara terbuka sebagai bahan pertimbangan bagi petani Indonesia</p>
 </div>
 <div class="footer-links"><a href="mengenal-sawit.html">Mengenal Sawit</a><a href="rawat-kebun.html">Rawat Kebun</a><a href="jual-tbs.html">Cara Jual TBS</a><a class="" href="#harga" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Harga TBS</a><a class="" href="#panduan" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Panduan Petani</a><a class="" href="cpo.html"  style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Harga CPO Global</a><a class="" href="harga-resmi.html"  style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Harga TBS Resmi</a><a class="" href="berita.html"  style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Berita Sawit</a><a class="" href="profil.html"  style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(217, 255, 61, 0.25); color: rgb(243, 247, 232); font-size: 13px; font-weight: 700; letter-spacing: 0.02em; transition: 0.25s; backdrop-filter: blur(8px);">Creator Lab</a></div>
 </div>
@@ -1042,7 +1044,7 @@ cek();
 <script src="data-sheet.js"></script>
 <script src="harga-resmi-data.js"></script>
 <script src="cpo-data.js"></script>
-<script src="kartu-artikel.js?v=4"></script>
+<script src="kartu-artikel.js?v=5"></script>
 <script src="berita-data.js"></script>
 <script src="data-otomatis.js"></script>
 <script>

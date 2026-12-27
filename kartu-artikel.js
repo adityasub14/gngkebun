@@ -25,7 +25,7 @@
   window.gkArtikel=function(b){
     return '<a class="artikel'+(b.ringkasan?'':' tanpa-ringkasan')+'" href="'+(web(b.url)?esc(b.url):'#')+'" target="_blank" rel="noopener">'+gkFotoArtikel(b)+
       '<h4>'+esc(b.judul)+'</h4>'+(b.ringkasan?'<p>'+esc(String(b.ringkasan).split('\n')[0])+'</p>':'')+
-      '<span class="artikel-kaki"><span class="artikel-asal"><span>'+esc(b.sumber)+'</span><time>'+tgl(b.tanggal)+'</time></span><span class="artikel-baca">Baca</span></span></a>';
+      '<span class="artikel-kaki"><span class="artikel-asal"><span>'+esc(b.sumber)+'</span><time>'+tgl(b.tanggal)+'</time></span></span></a>';
   };
   document.addEventListener('error',e=>{
     const i=e.target;
