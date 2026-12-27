@@ -2,8 +2,8 @@ name: Perbarui data
 
 on:
   schedule:
-    - cron: "17 23 23-29 12 *"
-    - cron: "17 6,12 23-30 12 *"
+    - cron: "17 6,12,23 27-31 12 *"
+    - cron: "17 6,12,23 * 1 *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -24,7 +24,7 @@ jobs:
     steps:
       - id: masa
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Asia/Jakarta date +%Y%m%d)" -gt 20261230 ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Asia/Jakarta date +%Y%m%d)" -gt 20270131 ]; then
             echo "aktif=tidak" >> "$GITHUB_OUTPUT"
           else
             echo "aktif=ya" >> "$GITHUB_OUTPUT"
