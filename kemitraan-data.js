@@ -1,14 +1,14 @@
 const KEMITRAAN=[
 {nama:"PTPN IV Regional III (PalmCo)",jenis:"perusahaan",provinsi:"Riau",wilayah:"Kabupaten Rokan Hulu",
  skema:"Plasma satu manajemen dan PSR",skema_en:"Single-management plasma and replanting (PSR)",
- ringkasan:"Bermitra dengan lebih dari 2.500 petani dalam tujuh lembaga pekebun, total 5.271 hektare\nKebun dikelola satu manajemen dari peremajaan sampai panen, dan perusahaan menjamin produksi PSR di atas standar nasional\nKoperasi Makarti Jaya dan Dayo Mukti sudah bersertifikat RSPO",
- ringkasan_en:"Partners with more than 2,500 farmers in seven grower groups, 5,271 hectares in total\nThe plantations are run under one management from replanting to harvest, and the company guarantees replanting (PSR) output above the national standard\nThe Makarti Jaya and Dayo Mukti cooperatives are RSPO certified",
+ ringkasan:"Bermitra dengan lebih dari 2.500 petani dalam tujuh lembaga pekebun, total 5.271 hektare\nKebun dikelola satu manajemen dari peremajaan sampai panen, dan menurut perusahaan produksi PSR dijamin di atas standar nasional\nKoperasi Makarti Jaya dan Dayo Mukti sudah bersertifikat RSPO",
+ ringkasan_en:"Partners with more than 2,500 farmers in seven grower groups, 5,271 hectares in total\nThe plantations are run under one management from replanting to harvest, and the company says it guarantees replanting (PSR) output above the national standard\nThe Makarti Jaya and Dayo Mukti cooperatives are RSPO certified",
  tanggal:"2026-01-14",sumber:"ANTARA Riau",url:"https://riau.antaranews.com/berita/433877/ptpn-iv-regional-iii-jalin-kemitraan-dengan-ribuan-petani-plasma-rokan-hulu"},
 
 {nama:"PTPN IV PalmCo",jenis:"perusahaan",provinsi:"Lintas provinsi",wilayah:"Wilayah kerja PalmCo",
  skema:"Rekomtek PSR dan pembeli TBS (offtaker)",skema_en:"PSR technical recommendation and FFB offtaker",
- ringkasan:"PalmCo menerbitkan rekomendasi teknis (rekomtek) agar petani bisa mengakses dana PSR, mendampingi peremajaan dengan praktik budidaya yang baik, lalu menyerap TBS petani dengan harga yang adil\nPetani atau KUD di sekitar kebun PalmCo bisa menanyakan program ini ke kantor kebun terdekat",
- ringkasan_en:"PalmCo issues technical recommendations (rekomtek) so farmers can access PSR replanting funds, supports replanting with good agricultural practice, then buys the farmers' FFB at a fair price\nFarmers or village cooperatives near a PalmCo estate can ask about the programme at the nearest estate office",
+ ringkasan:"PalmCo menerbitkan rekomendasi teknis (rekomtek) agar petani bisa mengakses dana PSR, mendampingi peremajaan dengan praktik budidaya yang baik, lalu membeli TBS petani\nPetani atau KUD di sekitar kebun PalmCo bisa menanyakan program ini ke kantor kebun terdekat",
+ ringkasan_en:"PalmCo issues technical recommendations (rekomtek) so farmers can access PSR replanting funds, supports replanting with good agricultural practice, then buys the farmers' FFB\nFarmers or village cooperatives near a PalmCo estate can ask about the programme at the nearest estate office",
  tanggal:"2026-10-07",sumber:"RMOL",url:"https://rmol.id/read/2026/10/07/724235/peringati-hari-tani-palmco-dorong-kemandirian-kud-melalui-tata-kelola-sawit-berkelanjutan"},
 
 {nama:"Asian Agri",jenis:"perusahaan",provinsi:"Riau",wilayah:"Riau dan Jambi",

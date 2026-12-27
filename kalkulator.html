@@ -181,7 +181,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=4"></script>
+<script defer src="lang-en.js?v=5"></script>
 <script defer src="lang.js"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -691,8 +691,8 @@ GUNUNG<em>KEBUN</em>
 <div class="form-grid two">
 <div class="field"><label for="kKondisi">Kondisi kebun</label><div class="select-wrap"><select id="kKondisi">
 <option value="1">Terawat baik</option>
-<option value="0.8" selected>Sedang</option>
-<option value="0.6">Kurang terawat</option>
+<option value="0.8">Sedang</option>
+<option value="0.6" selected>Rata-rata kebun rakyat</option>
 </select></div></div>
 <div class="field"><label for="kProd">Produktivitas (ton/ha/tahun)</label><input id="kProd" class="angka desimal" inputmode="decimal" type="text" autocomplete="off"></div>
 <div class="field"><label for="kRotasi">Rotasi panen</label><div class="select-wrap"><select id="kRotasi">
@@ -815,7 +815,7 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
 <script>
 (function(){
   const $=id=>document.getElementById(id);
-  const YIELD={3:5,4:10,5:14,6:17,7:20,8:22,9:24,10:25,11:26,12:26,13:26,14:26,15:25,16:25,17:24,18:24,19:23,20:22,21:21,22:20,23:19,24:18,25:17,26:15};
+  const YIELD={3:5,4:10,5:14,6:17,7:20,8:22,9:24,10:25,11:26,12:26,13:26,14:25,15:24.5,16:23.5,17:22,18:21,19:20,20:19,21:18,22:17,23:16,24:15,25:14,26:13};
   const FAKTOR_HARGA={3:.81,4:.89,5:.93,6:.96,7:.97,8:.99,9:1.00,21:.99,22:.98,23:.97,24:.94,25:.92,26:.91};
 
   function baca(el){
@@ -905,7 +905,7 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
       const b=bersih/d;
       return "<tr><td>"+l+"</td><td class=\"num\">"+kg(jualKg/d)+"</td><td class=\"num\">"+rp(kotor/d)+"</td><td class=\"num\">"+rp(biaya/d)+"</td><td class=\"num"+(b<0?" neg":"")+"\">"+rp(b)+"</td></tr>";
     }).join("");
-    $('kNote').textContent=bersih<0?"Biaya lebih besar dari hasil, cek harga dan biaya":"Perkiraan per bulan, hasil nyata naik turun mengikuti musim buah";
+    $('kNote').textContent=bersih<0?"Biaya lebih besar dari hasil, cek harga dan biaya":"Perkiraan per bulan, hasil naik turun mengikuti musim dan harga di pengepul biasanya di bawah harga resmi";
     K.sudah=true;
   }
   ['kLuas','kProd','kPotong','kUpah','kAngkut','kPupuk','kRawat'].forEach(id=>$(id).addEventListener('input',()=>K.ulang()));
