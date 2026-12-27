@@ -764,7 +764,7 @@ GUNUNG<em>KEBUN</em>
 <section class="page-hero">
 <div class="eyebrow">Berita Sawit</div>
 <h1>Kabar terbaru <span class="highlight">sawit &amp; CPO</span> untuk petani</h1>
-<p>Ringkasan berita harga TBS, pasar CPO, kebijakan, dan kemitraan petani dari media sawit tepercaya. Setiap kartu menautkan ke artikel aslinya</p>
+<p>Ringkasan berita harga TBS, pasar CPO, kebijakan, dan kemitraan petani dari media sawit tepercaya<span class="k"></span> Setiap kartu menautkan ke artikel aslinya</p>
 </section>
 <main class="page-main" style="--foto-angka:url(foto-hamparan.jpg)">
 <div class="stat-row">
@@ -788,9 +788,9 @@ GUNUNG<em>KEBUN</em>
 <section class="panel buka">
 <h3 class="panel-title">Tentang halaman berita</h3>
 <div class="info-grid">
-<div class="info"><img src="foto-kebun.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Ringkasan, bukan salinan</b>Ringkasan di setiap kartu kami tulis sendiri dari artikel aslinya. Klik kartunya untuk membuka artikel lengkap di situs media. Artikel yang tidak punya foto memakai foto kebun sebagai ilustrasi.</div></div>
-<div class="info"><img src="foto-persemaian.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Harga bisa berubah tiap periode</b>Berita harga TBS berlaku untuk periode yang disebut di judulnya. Harga resmi terbaru setiap provinsi ada di halaman <a href="harga-resmi.html" style="color:var(--green-deep);font-weight:700">Harga TBS Resmi</a>, dan harga di kecamatan Anda di <a href="index.html#harga" style="color:var(--green-deep);font-weight:700">Harga TBS</a>.</div></div>
-<div class="info"><img src="foto-pohon-muda.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Punya kabar sawit?</b>Petani, KUD, atau pabrik yang punya informasi harga dan kegiatan di daerahnya bisa mengirimkannya lewat <a href="bantuan.html" style="color:var(--green-deep);font-weight:700">Kontak</a>. Kami cek dulu sebelum dimuat.</div></div>
+<div class="info"><img src="foto-kebun.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Ringkasan, bukan salinan</b>Ringkasan di setiap kartu kami tulis sendiri dari artikel aslinya<span class="k"></span> Klik kartunya untuk membuka artikel lengkap di situs media<span class="k"></span> Artikel yang tidak punya foto memakai foto kebun sebagai ilustrasi</div></div>
+<div class="info"><img src="foto-persemaian.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Harga bisa berubah tiap periode</b>Berita harga TBS berlaku untuk periode yang disebut di judulnya<span class="k"></span> Harga resmi terbaru setiap provinsi ada di halaman <a href="harga-resmi.html" style="color:var(--green-deep);font-weight:700">Harga TBS Resmi</a>, dan harga di kecamatan Anda di <a href="index.html#harga" style="color:var(--green-deep);font-weight:700">Harga TBS</a></div></div>
+<div class="info"><img src="foto-pohon-muda.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Punya kabar sawit?</b>Petani, KUD, atau pabrik yang punya informasi harga dan kegiatan di daerahnya bisa mengirimkannya lewat <a href="bantuan.html" style="color:var(--green-deep);font-weight:700">Kontak</a><span class="k"></span> Kami cek dulu sebelum dimuat</div></div>
 </div>
 </section>
 </main>
@@ -842,7 +842,7 @@ function sorotan(){
   if(!utama){$('sorotan').innerHTML='<div class="empty">Belum ada berita</div>';return;}
   const k=kat(utama.kategori);
   $('sorotan').innerHTML=gkFotoArtikel(utama)+'<div class="sorot-isi"><h2><a href="'+esc(aman(utama.url))+'" target="_blank" rel="noopener">'+esc(utama.judul)+'</a></h2>'+
-   '<p>'+esc(utama.ringkasan)+'</p><div class="sorot-sumber"><b>'+esc(utama.sumber)+'</b><span>'+tgl(utama.tanggal)+'</span></div>'+
+   '<p>'+esc(utama.ringkasan).replace(/\n/g,'<span class="k"></span> ')+'</p><div class="sorot-sumber"><b>'+esc(utama.sumber)+'</b><span>'+tgl(utama.tanggal)+'</span></div>'+
    '<div class="form-actions"><a class="btn" href="'+esc(aman(utama.url))+'" target="_blank" rel="noopener">Baca di sumber</a>'+(k.halaman?'<a class="btn btn-ghost" href="'+k.halaman+'">'+k.label+'</a>':'')+'</div></div>';
 }
 function filterBtn(){
@@ -857,7 +857,7 @@ function filterBtn(){
 function daftar(){
   const q=kata.trim().toLowerCase();
   const list=semua.filter(b=>(!pilihKat||b.kategori===pilihKat)&&(!q||[b.judul,b.ringkasan,b.wilayah,b.sumber,b.kategori].join(" ").toLowerCase().includes(q)));
-  $('grid').innerHTML=list.length?list.slice(0,tampil).map(gkArtikel).join(''):'<div class="empty" style="grid-column:1/-1">Tidak ada berita yang cocok. Coba kata lain atau pilih Semua.</div>';
+  $('grid').innerHTML=list.length?list.slice(0,tampil).map(gkArtikel).join(''):'<div class="empty" style="grid-column:1/-1">Tidak ada berita yang cocok, coba kata lain atau pilih Semua</div>';
   $('moreWrap').hidden=list.length<=tampil;
 }
 function mulai(rows){

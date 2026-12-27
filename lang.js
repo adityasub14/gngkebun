@@ -15,7 +15,7 @@
       if(typeof BERITA!=='undefined' && BERITA && BERITA.forEach){
         BERITA.forEach(function(b){
           if(b.judul_en) EN[norm(b.judul)]=b.judul_en;
-          if(b.ringkasan_en) EN[norm(b.ringkasan)]=b.ringkasan_en;
+          if(b.ringkasan_en){ EN[norm(b.ringkasan)]=b.ringkasan_en; EN[norm(String(b.ringkasan).split('\n')[0])]=String(b.ringkasan_en).split('\n')[0]; }
         });
       }
     }catch(e){}
@@ -62,6 +62,18 @@
     return hasText&&hasTag;
   }
 
+  function baris(el){
+    var ada=false;
+    for(var c=el.firstChild;c;c=c.nextSibling){
+      if(c.nodeType===3){ if(c.data.trim()) ada=true; }
+      else if(c.nodeType!==1||c.tagName!=='SPAN'||c.className!=='k') return null;
+    }
+    if(!ada) return null;
+    var k=norm(el.textContent), v=Object.prototype.hasOwnProperty.call(EN,k)?EN[k]:null;
+    if(v==null||(v.indexOf('\n')<0&&!el.querySelector('.k'))) return null;
+    return v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<span class="k"></span> ');
+  }
+
   function inH(n){ for(var a=n;a;a=a.parentNode){ if(a.__gkH) return true; } return false; }
 
   function walk(el){
@@ -78,6 +90,8 @@
         var o=el.innerHTML; el.innerHTML=HTML[k]; el.__gkH={orig:o,set:norm(el.textContent)}; return;
       }
     }
+    var v=lang==='en'?baris(el):null;
+    if(v!=null){ var o2=el.innerHTML; el.innerHTML=v; el.__gkH={orig:o2,set:norm(el.textContent)}; return; }
     for(var c=el.firstChild;c;c=c.nextSibling) walk(c);
   }
 

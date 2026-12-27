@@ -648,7 +648,7 @@ GUNUNG<em>KEBUN</em>
 <div class="count" id="count"></div>
 <div class="pks-list" id="pksList"><div class="empty">Memuat data</div></div>
 <button class="btn btn-ghost" hidden id="pksMore" style="margin-top:16px" type="button">Tampilkan lebih banyak</button>
-<div class="src-note" id="pksNote" style="margin-top:18px">Disusun dari perusahaan sawit dalam daftar resmi peserta PROPER 2025–2026, <a href="https://proper.kemenlh.go.id/propercms/uploads/magazine/docs/sk/magazineSK_2709_TAHUN_2026_-_PESERTA_PROPER_2026.pdf" rel="noopener" target="_blank">Kementerian Lingkungan Hidup</a>. Sebagian tercatat dengan nama perusahaannya saja, dan daftar ini belum mencakup semua PKS. Pastikan dulu ke pabriknya sebelum mengantar TBS.</div>
+<div class="src-note" id="pksNote" style="margin-top:18px">Disusun dari perusahaan sawit dalam daftar resmi peserta PROPER 2025–2026, <a href="https://proper.kemenlh.go.id/propercms/uploads/magazine/docs/sk/magazineSK_2709_TAHUN_2026_-_PESERTA_PROPER_2026.pdf" rel="noopener" target="_blank">Kementerian Lingkungan Hidup</a><span class="k"></span> Sebagian tercatat dengan nama perusahaannya saja, dan daftar ini belum mencakup semua PKS<span class="k"></span> Pastikan dulu ke pabriknya sebelum mengantar TBS</div>
 </section>
 <aside class="side">
 <form class="panel" id="kerjasamaForm" novalidate>
@@ -675,9 +675,9 @@ GUNUNG<em>KEBUN</em>
 <div class="count" id="mCount"></div>
 <div class="mitra-list" id="mitraList"><div class="empty">Memuat data</div></div>
 <div class="mitra-note">
-<p><strong>Cara bergabung.</strong> Petani bisa menanyakan program ke kantor kebun atau PKS terdekat, ke koperasi atau KUD di desa, dan ke Dinas Perkebunan kabupaten. Bawa fotokopi KTP, bukti kepemilikan lahan, dan STD-B bila sudah ada.</p>
-<p>Daftar ini disusun dari berita dan rilis resmi, lengkap dengan sumbernya. GunungKebun tidak berafiliasi dengan perusahaan atau koperasi di atas, jadi pastikan langsung ke pihak terkait sebelum bertransaksi. Nomor pribadi pengepul tidak kami cantumkan.</p>
-<p>Punya usaha pengepul, koperasi, atau PKS yang membuka kemitraan? <a href="#kerjasamaForm">Daftarkan lewat formulir kerja sama</a> agar kami cek dan tambahkan.</p>
+<p><strong>Cara bergabung</strong><span class="k"></span> Petani bisa menanyakan program ke kantor kebun atau PKS terdekat, ke koperasi atau KUD di desa, dan ke Dinas Perkebunan kabupaten<span class="k"></span> Bawa fotokopi KTP, bukti kepemilikan lahan, dan STD-B bila sudah ada</p>
+<p>Daftar ini disusun dari berita dan rilis resmi, lengkap dengan sumbernya<span class="k"></span> GunungKebun tidak berafiliasi dengan perusahaan atau koperasi di atas, jadi pastikan langsung ke pihak terkait sebelum bertransaksi<span class="k"></span> Nomor pribadi pengepul tidak kami cantumkan</p>
+<p>Punya usaha pengepul, koperasi, atau PKS yang membuka kemitraan? <a href="#kerjasamaForm">Daftarkan lewat formulir kerja sama</a> agar kami cek dan tambahkan</p>
 </div>
 </section>
 </main>
@@ -760,7 +760,7 @@ $('fCari').addEventListener('input',saring);
     $('mitraList').innerHTML=list.map(r=>'<article class="pks"><div class="pks-name">'+esc(r.nama)+'</div>'+
       '<div class="pks-loc"><span>'+esc(r.wilayah)+'</span>, <span>'+esc(r.provinsi)+'</span></div>'+
       '<div class="mitra-skema"><span>'+esc(JENIS[r.jenis]||"")+'</span>, <span>'+esc(r.skema)+'</span></div>'+
-      '<div class="pks-addr">'+esc(r.ringkasan)+'</div>'+
+      '<div class="pks-addr">'+esc(r.ringkasan).replace(/\n/g,'<span class="k"></span> ')+'</div>'+
       '<div class="mitra-src"><span>Sumber:</span> <a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.sumber)+'</a>, <span>'+esc(tgl(r.tanggal))+'</span></div></article>').join('');
   }
   function init(){

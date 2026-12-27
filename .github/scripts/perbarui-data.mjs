@@ -319,11 +319,11 @@ export function susun({ infosawit, setara, palmoil, bawaan, lama }) {
     tambah({
       judul: b.judul,
       ringkasan: `Harga TBS ${r.jenis} ${r.provinsi} umur 10–20 tahun untuk ${r.periode.replace(/^Periode/, "periode")} ditetapkan Rp${teksHarga} per kg` +
-        (beda ? `, ${arah} Rp${rupiah(Math.abs(Math.round(beda * 100) / 100))} dari periode sebelumnya` : "") + "." + (acuan ? ` Penetapan memakai ${acuan}.` : ""),
+        (beda ? `, ${arah} Rp${rupiah(Math.abs(Math.round(beda * 100) / 100))} dari periode sebelumnya` : "") + (acuan ? `\nPenetapan memakai ${acuan}` : ""),
       tanggal: b.tanggal, kategori: "Harga TBS", wilayah: r.provinsi, sumber: b.media || "InfoSAWIT", url: b.url, bahasa: "id",
       judul_en: `${r.provinsi} official FFB price set at Rp${rupiahEn(r.harga)}/kg for the period ending ${akhirEn}`,
       ringkasan_en: `The official price for palms aged 10–20 years in ${r.provinsi} is Rp${rupiahEn(r.harga)} per kg` +
-        (beda ? `, ${arahEn} Rp${rupiahEn(Math.abs(Math.round(beda * 100) / 100))} from the previous period` : "") + "." + (acuanEn ? ` It is based on ${acuanEn}.` : "")
+        (beda ? `, ${arahEn} Rp${rupiahEn(Math.abs(Math.round(beda * 100) / 100))} from the previous period` : "") + (acuanEn ? `\nIt is based on ${acuanEn}` : "")
     });
   }
 
@@ -334,11 +334,11 @@ export function susun({ infosawit, setara, palmoil, bawaan, lama }) {
     tambah({
       judul: b.judul,
       ringkasan: (wd ? `Tender KPBN Inacom ${tanggalId(r.tanggal)} berakhir tanpa transaksi, dengan penawaran tertinggi Rp${rupiah(r.kpbn)} per kg` : `Tender KPBN Inacom ${tanggalId(r.tanggal)} ditutup di Rp${rupiah(r.kpbn)} per kg`) +
-        (r.kpbn_lokasi ? ` di ${r.kpbn_lokasi}` : "") + (beda ? `, ${beda > 0 ? "naik" : "turun"} Rp${rupiah(Math.abs(beda))} dari catatan ${tanggalId(acuan.tanggal)}` : "") + ".",
+        (r.kpbn_lokasi ? ` di ${r.kpbn_lokasi}` : "") + (beda ? `, ${beda > 0 ? "naik" : "turun"} Rp${rupiah(Math.abs(beda))} dari catatan ${tanggalId(acuan.tanggal)}` : ""),
       tanggal: b.tanggal, kategori: "Pasar CPO", wilayah: "Indonesia", sumber: "InfoSAWIT", url: b.url, bahasa: "id",
       judul_en: `KPBN CPO tender on ${tanggalEn(r.tanggal)}: ${wd ? "withdrawn, highest bid" : "closed at"} Rp${rupiahEn(r.kpbn)}/kg`,
       ringkasan_en: (wd ? `The KPBN Inacom tender ended without a deal, with a highest bid of Rp${rupiahEn(r.kpbn)} per kg` : `The KPBN Inacom tender closed at Rp${rupiahEn(r.kpbn)} per kg`) +
-        (r.kpbn_lokasi ? ` in ${r.kpbn_lokasi}` : "") + (beda ? `, ${beda > 0 ? "up" : "down"} Rp${rupiahEn(Math.abs(beda))} from ${tanggalEn(acuan.tanggal)}` : "") + "."
+        (r.kpbn_lokasi ? ` in ${r.kpbn_lokasi}` : "") + (beda ? `, ${beda > 0 ? "up" : "down"} Rp${rupiahEn(Math.abs(beda))} from ${tanggalEn(acuan.tanggal)}` : "")
     });
   }
 

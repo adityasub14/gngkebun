@@ -668,7 +668,7 @@ GUNUNG<em>KEBUN</em>
 <section class="page-hero">
 <div class="eyebrow">Kalkulator Hasil Panen Sawit</div>
 <h1>Hitung perkiraan <span class="highlight">hasil panen</span> Anda</h1>
-<p>Hitung hasil panen sawit dengan harga TBS resmi provinsi.</p>
+<p>Hitung hasil panen sawit dengan harga TBS resmi provinsi</p>
 </section>
 <main class="page-main" style="--foto-gelap:url(foto-tandan.jpg)">
 <div class="mode-tabs" role="tablist">
@@ -905,7 +905,7 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
       const b=bersih/d;
       return "<tr><td>"+l+"</td><td class=\"num\">"+kg(jualKg/d)+"</td><td class=\"num\">"+rp(kotor/d)+"</td><td class=\"num\">"+rp(biaya/d)+"</td><td class=\"num"+(b<0?" neg":"")+"\">"+rp(b)+"</td></tr>";
     }).join("");
-    $('kNote').textContent=bersih<0?"Biaya lebih besar dari hasil. Cek harga dan biaya.":"Perkiraan per bulan, hasil nyata naik turun mengikuti musim buah.";
+    $('kNote').textContent=bersih<0?"Biaya lebih besar dari hasil, cek harga dan biaya":"Perkiraan per bulan, hasil nyata naik turun mengikuti musim buah";
     K.sudah=true;
   }
   ['kLuas','kProd','kPotong','kUpah','kAngkut','kPupuk','kRawat'].forEach(id=>$(id).addEventListener('input',()=>K.ulang()));
@@ -930,7 +930,7 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
     $('rHarga').textContent=rp(h)+"/kg";
     $('rKotor').textContent=rp(kotor);
     $('rOngkos').textContent=rp(-ongkos);
-    $('rNote').textContent=lebih?"Upah dan angkut lebih besar dari hasil kotor. Cek lagi angka upahnya.":kg(bayarKg)+" × "+rp(h)+" = "+rp(kotor);
+    $('rNote').textContent=lebih?"Upah dan angkut lebih besar dari hasil kotor, cek lagi angka upahnya":kg(bayarKg)+" × "+rp(h)+" = "+rp(kotor);
     T.sudah=true;
   }
   ['tBerat','tPotong','tOngkos'].forEach(id=>$(id).addEventListener('input',()=>T.ulang()));
