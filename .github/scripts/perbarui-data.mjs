@@ -8,6 +8,11 @@ const BERKAS = join(AKAR, "data-otomatis.js");
 const INFOSAWIT = "https://www.infosawit.com/feed/";
 const PALMOIL = "https://palmoilmagazine.com/category/cpo-price/feed/";
 const SETARA = "https://sawitsetara.co";
+const MEDIA_UMUM = [
+  ["CNN Indonesia", "https://www.cnnindonesia.com/ekonomi/rss"],
+  ["detikcom", "https://finance.detik.com/rss"],
+  ["Liputan6", "https://feed.liputan6.com/rss/bisnis"]
+];
 const MULAI_BERITA = "2026-12-21";
 const BATAS_BERITA = 200;
 const UMUM_PER_HARI = 3;
@@ -237,7 +242,12 @@ const kunciResmi = r => [r.provinsi, r.wilayah || "", String(r.jenis || "").toLo
 const sebelum = (rows, r) => rows.filter(x => x.provinsi === r.provinsi && !(x.wilayah || "") && x.tanggal_akhir < r.tanggal_akhir)
   .sort((a, b) => a.tanggal_akhir < b.tanggal_akhir ? 1 : -1)[0];
 
-export function susun({ infosawit, setara, palmoil, bawaan, lama }) {
+export function sawitUmum(b) {
+  if (!/\bsawit\b|\bCPO\b|\bTBS\b|biodiesel|\bB50\b/i.test(b.judul) || /^\s*(video|foto|potret)\b|harga tbs|tewas|tersangka|korupsi|dicuri|pencuri|penghargaan|promo/i.test(b.judul)) return "";
+  return jenisBerita(b) || (/petani|pekebun|koperasi|plasma/i.test(b.judul) ? "Petani & Kemitraan" : /ekspor|impor|harga|bursa/i.test(b.judul) ? "Pasar CPO" : "Industri & Riset");
+}
+
+export function susun({ infosawit, setara, palmoil, umum = [], bawaan, lama }) {
   const catat = [];
   const salin = rows => rows.map(r => ({ ...r }));
   const resmi = salin(lama.resmi), cpo = salin(lama.cpo), tren = salin(lama.tren), berita = salin(lama.berita);
@@ -343,7 +353,16 @@ export function susun({ infosawit, setara, palmoil, bawaan, lama }) {
   }
 
   const jumlah = {};
-  for (const x of berita) if (!x.ringkasan) jumlah[x.tanggal] = (jumlah[x.tanggal] || 0) + 1;
+  const jumlahUmum = {};
+  const namaUmum = MEDIA_UMUM.map(m => m[0]);
+  for (const x of berita) if (namaUmum.includes(x.sumber)) jumlahUmum[x.tanggal] = (jumlahUmum[x.tanggal] || 0) + 1;
+  for (const b of umum) {
+    const kategori = sawitUmum(b);
+    if (!kategori || (jumlahUmum[b.tanggal] || 0) >= UMUM_PER_HARI || b.tanggal < MULAI_BERITA || sudah.has(alamat(b.url))) continue;
+    jumlahUmum[b.tanggal] = (jumlahUmum[b.tanggal] || 0) + 1;
+    tambah({ judul: b.judul, ringkasan: "", tanggal: b.tanggal, kategori, wilayah: "", sumber: b.media, url: b.url, bahasa: "id" });
+  }
+  for (const x of berita) if (!x.ringkasan && !namaUmum.includes(x.sumber)) jumlah[x.tanggal] = (jumlah[x.tanggal] || 0) + 1;
   for (const b of infosawit) {
     const kategori = jenisBerita(b);
     if (!kategori || (jumlah[b.tanggal] || 0) >= UMUM_PER_HARI || b.tanggal < MULAI_BERITA || sudah.has(alamat(b.url))) continue;
@@ -422,9 +441,12 @@ export function bacaBawaan() {
 
 async function utama() {
   const lama = bacaBerkas("data-otomatis.js", "window.DATA_OTOMATIS") || { cpo: [], resmi: [], tren: [], berita: [] };
+  const umum = (await Promise.all(MEDIA_UMUM.map(([nama, url]) => unduh(url).then(bacaFeed)
+    .then(rows => { console.log(`${nama}: ${rows.length} artikel`); return rows.map(x => ({ ...x, media: nama })); })
+    .catch(e => { console.log(`${nama} gagal: ${e.message}`); return []; })))).flat();
   const [a, b, c] = await Promise.allSettled([unduh(INFOSAWIT).then(bacaFeed), ambilSetara(), unduh(PALMOIL).then(bacaFeed)]);
   const isi = (h, nama) => { if (h.status === "fulfilled") { console.log(`${nama}: ${h.value.length} artikel`); return h.value; } console.log(`${nama} gagal: ${h.reason.message}`); return []; };
-  const hasil = susun({ infosawit: isi(a, "InfoSAWIT"), setara: isi(b, "Sawit Setara"), palmoil: isi(c, "Palm Oil Magazine"), bawaan: bacaBawaan(), lama });
+  const hasil = susun({ infosawit: isi(a, "InfoSAWIT"), setara: isi(b, "Sawit Setara"), palmoil: isi(c, "Palm Oil Magazine"), umum, bawaan: bacaBawaan(), lama });
   for (const x of hasil.baru) { const f = await foto(x.url); if (f) x.foto = f; }
   hasil.catat.forEach(x => console.log(x));
   if (hasil.catat.length || !existsSync(BERKAS)) writeFileSync(BERKAS, tulis(hasil.data));
