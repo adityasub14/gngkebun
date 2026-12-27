@@ -634,7 +634,8 @@ footer .footer-text{color:#DCE4DA}
   .menu-grup+.menu-grup{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
 }
 </style>
-<link href="desain.css?v=2" rel="stylesheet">
+<link href="desain.css?v=3" rel="stylesheet">
+<link href="ukuran.css?v=1" rel="stylesheet">
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -674,7 +675,7 @@ GUNUNG<em>KEBUN</em>
 <h1>Pergerakan harga <span class="highlight">TBS &amp; CPO</span> setiap minggu</h1>
 <p>Diperbarui setiap minggu dari hasil penetapan harga TBS mitra plasma oleh Tim Penetapan Harga TBS Provinsi Riau, acuan harga yang dipakai banyak petani di Sumatera</p>
 </section>
-<main class="page-main">
+<main class="page-main" style="--foto-angka:url(foto-jalan.jpg)">
 <div class="stat-row">
 <div class="stat dark"><div class="stat-label">Harga TBS terbaru</div><div class="stat-value" id="sTbs">-</div><div class="stat-sub" id="sTbsSub"></div></div>
 <div class="stat"><div class="stat-label">Harga CPO terbaru</div><div class="stat-value" id="sCpo">-</div><div class="stat-sub" id="sCpoSub"></div></div>
@@ -707,9 +708,9 @@ GUNUNG<em>KEBUN</em>
 <section class="panel buka">
 <h3 class="panel-title">Apa yang menggerakkan harga TBS</h3>
 <div class="faktor">
-<div class="faktor-kartu"><img src="tandan-kiri.jpg" alt="" loading="lazy" width="880" height="495"><h4>Harga CPO</h4><p>Penentu terbesar. Tim penetapan memakai rata-rata harga jual CPO perusahaan di Riau pada minggu sebelumnya, sehingga perubahan harga CPO biasanya terasa di harga TBS satu minggu kemudian.</p></div>
+<div class="faktor-kartu"><img src="foto-muat.jpg" alt="" loading="lazy" width="880" height="495"><h4>Harga CPO</h4><p>Penentu terbesar. Tim penetapan memakai rata-rata harga jual CPO perusahaan di Riau pada minggu sebelumnya, sehingga perubahan harga CPO biasanya terasa di harga TBS satu minggu kemudian.</p></div>
 <div class="faktor-kartu"><img src="foto-biji.jpg" alt="" loading="lazy" width="880" height="495"><h4>Harga inti sawit (kernel)</h4><p>Ikut dihitung bersama CPO. Saat harga kernel jatuh, harga TBS bisa turun walaupun harga CPO naik tipis, seperti yang terjadi akhir November 2026.</p></div>
-<div class="faktor-kartu"><img src="foto-pohon-muda.jpg" alt="" loading="lazy" width="880" height="495"><h4>Indeks K dan rendemen</h4><p>Indeks K adalah bagian harga yang diterima petani, sekitar 93 persen di Riau. Rendemen menurut umur tanaman membuat harga umur 9 tahun dan 10–20 tahun sedikit berbeda.</p></div>
+<div class="faktor-kartu"><img src="foto-panen.jpg" alt="" loading="lazy" width="880" height="495"><h4>Indeks K dan rendemen</h4><p>Indeks K adalah bagian harga yang diterima petani, sekitar 93 persen di Riau. Rendemen menurut umur tanaman membuat harga umur 9 tahun dan 10–20 tahun sedikit berbeda.</p></div>
 </div>
 </section>
 <section class="panel buka" id="berita">
@@ -756,7 +757,7 @@ function showToast(msg,ok=true){
 function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
 </script>
 <script src="tren-data.js"></script>
-<script src="kartu-artikel.js?v=2"></script>
+<script src="kartu-artikel.js?v=3"></script>
 <script src="berita-data.js"></script>
 <script src="data-otomatis.js"></script>
 <script src="data-sheet.js"></script>

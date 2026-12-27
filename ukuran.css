@@ -1,0 +1,159 @@
+.hero-label{font-size:16px}
+.hero .hero-harga,.gerak .hero .hero-harga{font-size:clamp(42px,4.6vw,62px)!important;letter-spacing:-.035em}
+.hero .hero-harga small{font-size:17px}
+.hero .hero-copy{font-size:15px}
+.hero h1,.gerak .babak.dua h1{font-size:clamp(24px,2.6vw,34px)!important;line-height:1.2!important}
+.gerbang p{font-size:clamp(26px,3vw,40px)}
+.search-form select,.search-btn{height:46px;font-size:15px}
+.lang-switch,.lang-switch button{font-size:12px!important}
+
+.page-hero,.pf-hero{padding-top:116px;padding-bottom:36px}
+.page-hero h1,.pf-hero h1{font-size:clamp(24px,2.5vw,34px)!important;line-height:1.22!important}
+.page-hero p,.pf-hero .pf-bio{font-size:15px;line-height:1.7}
+.page-hero .eyebrow,.pf-hero .eyebrow{font-size:14px}
+
+main .panel h2,main .panel .panel-title,main.page-main .panel .panel-title,main.page-main .calc h3,main .peta-tbs h3.pt-judul,.pt-teks h2,.kenal h2{font-size:20px!important;line-height:1.35!important}
+main .panel h3:not(.panel-title),main .panel .chart-title{font-size:16px}
+main .sumber .panel-title,main .ringkas .panel-title,main .langkah-judul{font-size:17px!important}
+main .panel .panel-lead,main .bacaan,.kenal p{font-size:15px;line-height:1.65}
+main .panel-head{margin-bottom:18px}
+
+.main .utuh .utama .utama-harga{font-size:clamp(34px,3.4vw,44px)}
+.main .utama-harga small{font-size:15px}
+.main .utama-label,.main .utama-ket,.main .utama-ket .arah{font-size:15px}
+.main .cpo-harga{font-size:28px}
+.main .cpo-harga small{font-size:15px}
+.main .banding b,.main .nilai b{font-size:16px}
+.main .nama{font-size:15px}
+.main .kode-kartu b{font-size:16px}
+.main .taut{font-size:15px}
+.main .utuh .kode-kartu{padding:12px 14px}
+
+main.page-main .stat-row .stat-value{font-size:23px!important}
+main.page-main .stat-row .stat{padding:18px 20px}
+main.page-main .stat-row .stat-label{font-size:14px}
+main.page-main .stat-row .stat-value small{font-size:14px}
+main.page-main .result-big,main.page-main .calc-out .big,.hasil-angka strong{font-size:26px!important}
+main.page-main .contact-num{font-size:22px}
+main.page-main .sum-value,main.page-main .pulau-avg{font-size:20px}
+main.page-main .finding .metric,.tahun b{font-size:19px}
+.ukur b{font-size:16px}
+.poktan dd{font-size:18px}
+.poktan h4,.jalan h4,.umur-isi b,.istilah dt,.langkah b{font-size:16px}
+main.page-main .mitra-panel .pks-name,main.page-main .pks-name{font-size:16px}
+main .panel.buka :is(.info b,.info h3,.faktor-kartu h4),main.page-main .finding h4{font-size:16px}
+main .panel.buka :is(.info,.faktor-kartu),main.page-main .finding p{font-size:14px}
+main.page-main .formula{font-size:15px}
+.lanjut a{font-size:15px}
+
+.artikel{padding:12px 12px 12px;border-radius:18px}
+.artikel-foto{aspect-ratio:2/1;border-radius:12px}
+.artikel h4{margin-top:14px;font-size:16px}
+.artikel p{margin-top:7px!important;font-size:14px}
+.artikel-asal{font-size:13px}
+.artikel-baca{font-size:14px}
+
+main.page-main .panel.sorot{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;padding:16px}
+.sorot .artikel-foto{height:auto;min-height:0;aspect-ratio:16/10}
+.sorot-isi{padding:6px 16px 6px 0}
+.sorot h2{margin-bottom:8px;font-size:20px!important}
+.sorot p{font-size:15px;line-height:1.65}
+.sorot-sumber{margin:12px 0 14px;font-size:14px}
+
+main.page-main .panel.berfoto{grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:30px;align-items:start}
+main .berfoto>img{height:auto;min-height:0;aspect-ratio:1/1}
+main .berfoto>div{padding:8px 16px 10px 0}
+main .panel.buka :is(.info,.faktor-kartu) img{aspect-ratio:21/10;margin-bottom:14px}
+main .panel.buka :is(.info,.faktor-kartu){padding:12px 12px 18px;border-radius:18px}
+main.page-main .panel.buka .info{padding:12px 16px 18px}
+
+.main .kenal{grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:30px;padding:16px}
+.main .kenal>img{height:auto;min-height:0;aspect-ratio:3/2}
+.main .kenal>div{padding:6px 16px 6px 0}
+.kenal-aksi{margin-top:16px}
+.kenal .utama-hijau{height:42px;padding:0 18px;font-size:14px}
+.topik-grid{gap:14px}
+.topik-grid a{min-height:164px;padding:14px;border-radius:16px}
+.topik-grid h3{font-size:16px}
+.topik-grid p,.topik-grid small{font-size:13px}
+.topik-grid small{margin-top:5px}
+
+.pt-isi{padding-top:36px;padding-bottom:36px}
+.pt-ruang{height:320px}
+main.page-main .pf-slider{--sw:clamp(180px,17vw,220px);padding:34px 0 30px!important}
+.pf-hero .pf-photo{width:140px}
+.pf-hero .pf-photo figcaption.pf-credit{font-size:13px}
+.pf-hero .pf-photo figcaption.pf-credit *{font-size:12px}
+.pf-slide .pf-cap b{font-size:18px}
+
+@media(max-width:1000px){
+main.page-main .panel.sorot{grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px}
+main.page-main .panel.berfoto{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px}
+.main .kenal{grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px}
+.topik-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.topik-grid a,.topik-grid a:nth-child(n+4){grid-column:auto;min-height:150px;padding:12px}
+.main .utuh .duo>.utama{min-height:220px}
+}
+@media(min-width:641px) and (max-width:1000px){
+.artikel-grid{gap:16px}
+.artikel-foto{height:140px;aspect-ratio:auto}
+.artikel h4{font-size:15px}
+}
+@media(min-width:641px) and (max-width:1000px){
+main.page-main .stat-row:has(>.stat:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:1000px){main.page-main .stat-row .stat:nth-child(3):last-child{grid-column:auto!important}}
+@media(max-width:900px){.pt-ruang{height:260px}.pt-isi{padding-top:30px;padding-bottom:28px}}
+@media(max-width:760px){
+main .panel.buka :is(.info,.faktor-kartu),main.page-main .panel.buka .info,main.page-main #dekat .info{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px;align-content:start;align-items:start;padding:12px 14px 14px 12px}
+main .panel.buka :is(.info,.faktor-kartu) img,main.page-main .panel.buka .info img{grid-column:1;grid-row:1/3;width:88px;max-width:88px;height:88px;aspect-ratio:auto;margin:0}
+main .panel.buka :is(.info,.faktor-kartu)>:not(img){grid-column:2;margin-left:0;margin-right:0}
+main .panel.buka :is(.info,.faktor-kartu)>div{grid-row:1/3;min-width:0}
+main .panel.buka :is(.info-grid,.faktor){gap:12px}
+}
+@media(max-width:640px){
+.page-hero,.pf-hero{padding-top:92px;padding-bottom:24px}
+.hero .hero-harga small{font-size:15px}
+main .panel h2,main .panel .panel-title,main.page-main .panel .panel-title,main.page-main .calc h3,.pt-teks h2,.kenal h2{font-size:18px!important}
+main.page-main .stat-row{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+main.page-main .stat-row .stat{padding:14px}
+main.page-main .stat-row .stat:first-child:nth-last-child(3){grid-column:1/-1}
+main.page-main .stat-row .stat-value{font-size:19px!important}
+main.page-main .stat-row :is(.stat-label,.stat-sub,.stat-sub b){font-size:13px}
+main.page-main .result-big,main.page-main .calc-out .big,.hasil-angka strong{font-size:23px!important}
+main.page-main .sum-value,main.page-main .pulau-avg{font-size:18px}
+main.page-main .sum-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+main.page-main .panel.buka .sum{padding:14px}
+main.page-main .pulau-grid{gap:12px!important}
+main.page-main .panel.buka .pulau{padding:14px 16px}
+
+.artikel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+#beritaList .artikel:nth-child(-n+6),#newsList .artikel:nth-child(-n+6){display:flex}
+.artikel{padding:8px 8px 10px;border-radius:14px}
+.artikel-foto{height:84px;aspect-ratio:auto;border-radius:9px}
+.artikel h4,.artikel.tanpa-ringkasan h4{margin:9px 3px 0;font-size:14px;-webkit-line-clamp:3}
+.artikel p,.artikel-baca{display:none}
+.artikel>h4{margin-bottom:9px!important}
+.artikel-kaki{margin:auto 3px 0;padding-top:8px}
+.artikel-asal{font-size:12px}
+
+main.page-main .panel.sorot{grid-template-columns:minmax(0,1fr);gap:4px;padding:12px}
+.sorot .artikel-foto{width:100%;height:150px;aspect-ratio:auto}
+.sorot-isi{padding:10px 6px 8px}
+.sorot h2{font-size:17px!important}
+.sorot p{font-size:14px}
+main.page-main .panel.berfoto,.main .kenal{grid-template-columns:minmax(0,1fr);gap:4px;padding:12px}
+main .berfoto>img,.main .kenal>img{height:130px;aspect-ratio:auto}
+main .berfoto>div,.main .kenal>div{padding:12px 8px 10px}
+
+.topik-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.topik-grid a,.topik-grid a:nth-child(n+4){min-height:118px}
+.topik-grid a:first-child{min-height:104px}
+.main .utuh .duo>.utama{min-height:0;padding:18px;gap:0}
+.main .utuh .utama .utama-label{margin-top:18px}
+.pt-ruang{height:220px}
+main.page-main .pf-slider{--sw:min(44vw,180px);padding:24px 0 22px!important}
+.pf-hero .pf-photo{width:112px}
+.pf-hero .pf-bio{font-size:15px}
+}
+main.page-main .stat-row .stat-value#sPeriode{font-size:17px!important;line-height:1.35!important}

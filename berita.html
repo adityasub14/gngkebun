@@ -723,7 +723,8 @@ footer .footer-text{color:#DCE4DA}
   .menu-grup+.menu-grup{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
 }
 </style>
-<link href="desain.css?v=2" rel="stylesheet">
+<link href="desain.css?v=3" rel="stylesheet">
+<link href="ukuran.css?v=1" rel="stylesheet">
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -763,7 +764,7 @@ GUNUNG<em>KEBUN</em>
 <h1>Kabar terbaru <span class="highlight">sawit &amp; CPO</span> untuk petani</h1>
 <p>Ringkasan berita harga TBS, pasar CPO, kebijakan, dan kemitraan petani dari media sawit tepercaya. Setiap kartu menautkan ke artikel aslinya</p>
 </section>
-<main class="page-main">
+<main class="page-main" style="--foto-angka:url(foto-hamparan.jpg)">
 <div class="stat-row">
 <div class="stat dark"><div class="stat-label">Jumlah berita</div><div class="stat-value" id="sJml">-</div><div class="stat-sub" id="sJmlSub"></div></div>
 <div class="stat"><div class="stat-label">Terakhir diperbarui</div><div class="stat-value" id="sBaru">-</div><div class="stat-sub" id="sBaruSub"></div></div>
@@ -785,9 +786,9 @@ GUNUNG<em>KEBUN</em>
 <section class="panel buka">
 <h3 class="panel-title">Tentang halaman berita</h3>
 <div class="info-grid">
-<div class="info"><img src="foto-bunga.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Ringkasan, bukan salinan</b>Ringkasan di setiap kartu kami tulis sendiri dari artikel aslinya. Klik kartunya untuk membuka artikel lengkap di situs media. Artikel yang tidak punya foto memakai foto kebun sebagai ilustrasi.</div></div>
+<div class="info"><img src="foto-kebun.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Ringkasan, bukan salinan</b>Ringkasan di setiap kartu kami tulis sendiri dari artikel aslinya. Klik kartunya untuk membuka artikel lengkap di situs media. Artikel yang tidak punya foto memakai foto kebun sebagai ilustrasi.</div></div>
 <div class="info"><img src="foto-persemaian.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Harga bisa berubah tiap periode</b>Berita harga TBS berlaku untuk periode yang disebut di judulnya. Harga resmi terbaru setiap provinsi ada di halaman <a href="harga-resmi.html" style="color:var(--green-deep);font-weight:700">Harga TBS Resmi</a>, dan harga di kecamatan Anda di <a href="index.html#harga" style="color:var(--green-deep);font-weight:700">Harga TBS</a>.</div></div>
-<div class="info"><img src="foto-jalan.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Punya kabar sawit?</b>Petani, KUD, atau pabrik yang punya informasi harga dan kegiatan di daerahnya bisa mengirimkannya lewat <a href="bantuan.html" style="color:var(--green-deep);font-weight:700">Kontak</a>. Kami cek dulu sebelum dimuat.</div></div>
+<div class="info"><img src="foto-pohon-muda.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Punya kabar sawit?</b>Petani, KUD, atau pabrik yang punya informasi harga dan kegiatan di daerahnya bisa mengirimkannya lewat <a href="bantuan.html" style="color:var(--green-deep);font-weight:700">Kontak</a>. Kami cek dulu sebelum dimuat.</div></div>
 </div>
 </section>
 </main>
@@ -814,7 +815,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   window.addEventListener('scroll',()=>h.classList.toggle('scrolled',window.scrollY>10),{passive:true});
 })();
 </script>
-<script src="kartu-artikel.js?v=2"></script>
+<script src="kartu-artikel.js?v=3"></script>
 <script src="berita-data.js"></script>
 <script src="data-otomatis.js"></script>
 <script src="data-sheet.js"></script>
@@ -832,7 +833,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const aman=u=>/^https?:\/\//i.test(String(u||""))?u:"#";
 function tgl(s){const d=new Date(String(s).slice(0,10)+"T00:00:00");return isNaN(d)?"":d.getDate()+" "+BULAN[d.getMonth()]+" "+d.getFullYear();}
 function kat(n){return KATEGORI.find(k=>k.nama===n)||{nama:n||"Lainnya",kelas:"",halaman:"",label:""};}
-let semua=[],pilihKat="",kata="",tampil=9;
+let semua=[],pilihKat="",kata="",tampil=12;
 
 function sorotan(){
   const utama=semua.find(b=>b.sorotan===true||String(b.sorotan).toLowerCase()==="true")||semua[0];
@@ -848,7 +849,7 @@ function filterBtn(){
    ada.map(k=>'<button class="btn btn-ghost" data-kat="'+esc(k.nama)+'" type="button">'+esc(k.nama)+' ('+semua.filter(b=>b.kategori===k.nama).length+')</button>').join('');
   $('filters').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
     $('filters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
-    pilihKat=b.dataset.kat;tampil=9;daftar();
+    pilihKat=b.dataset.kat;tampil=12;daftar();
   }));
 }
 function daftar(){
@@ -872,8 +873,8 @@ function mulai(rows){
   if(hk){const t=[...$('filters').querySelectorAll('button')].find(x=>x.dataset.kat===hk);if(t){t.click();setTimeout(()=>$('filters').scrollIntoView({behavior:'smooth',block:'start'}),300);return;}}
   daftar();
 }
-$('cari').addEventListener('input',e=>{kata=e.target.value;tampil=9;daftar();});
-$('more').addEventListener('click',()=>{tampil+=9;daftar();});
+$('cari').addEventListener('input',e=>{kata=e.target.value;tampil=12;daftar();});
+$('more').addEventListener('click',()=>{tampil+=12;daftar();});
 
 const bawaan=typeof BERITA!=="undefined"?BERITA:[];
 mulai(bawaan);

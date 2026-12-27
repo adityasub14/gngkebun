@@ -14,7 +14,7 @@ main .panel.buka .panel-sub,main .panel.buka .panel-lead,main .panel.buka .panel
 
 main.page-main .stat-row{background:none;box-shadow:none;padding:0;gap:20px!important}
 main.page-main .stat-row .stat{background:var(--k-latar)!important;border-radius:20px;padding:24px 26px;box-shadow:var(--k-bayang)}
-main.page-main .stat-row .stat:first-child{background:linear-gradient(150deg,rgba(10,74,38,.86),rgba(9,44,25,.95)),url("foto-hamparan.jpg") center/cover!important;color:#fff!important}
+main.page-main .stat-row .stat:first-child{background:linear-gradient(150deg,rgba(10,74,38,.86),rgba(9,44,25,.95)),var(--foto-angka,url("foto-hamparan.jpg")) center/cover!important;color:#fff!important}
 main.page-main .stat-row .stat:first-child :is(.stat-label,.stat-value,.stat-value small,.stat-sub,.stat-sub b,.chg){color:#fff!important}
 
 main .panel.gelap,main.page-main .panel.gelap{background:linear-gradient(155deg,#12492B,#0A2C19 70%);color:#fff;--ink:#fff;--text-2:#CFE0D1;--green-deep:#9BE3AE;--green:#7ED996;--line:rgba(255,255,255,.28);--line-soft:rgba(255,255,255,.14)}
@@ -31,9 +31,9 @@ main.page-main .panel.gelap .btn-ghost.active{background:#fff;border-color:#fff;
 .panel.gelap .arah,.panel.gelap .chg{color:#9BE3AE}
 .panel.gelap .arah.turun,.panel.gelap .chg.down{color:#FFB596!important}
 
-main.page-main .dark-card{background:linear-gradient(170deg,rgba(9,44,25,.8),rgba(9,40,23,.95) 55%),url("foto-pohon-muda.jpg") center/cover}
-main.page-main .calc-layout .dark-card{background-image:linear-gradient(170deg,rgba(9,44,25,.78),rgba(9,40,23,.95) 60%),url("foto-pupuk.jpg")}
-main.page-main .help-layout .dark-card{background-image:linear-gradient(170deg,rgba(9,44,25,.74),rgba(9,40,23,.94) 65%),url("foto-bibit.jpg")}
+main.page-main .dark-card{background:linear-gradient(170deg,rgba(9,44,25,.8),rgba(9,40,23,.95) 55%),var(--foto-gelap,url("foto-pohon-muda.jpg")) center/cover}
+main.page-main .calc-layout .dark-card{background-image:linear-gradient(170deg,rgba(9,44,25,.78),rgba(9,40,23,.95) 60%),var(--foto-gelap,url("foto-pupuk.jpg"))}
+main.page-main .help-layout .dark-card{background-image:linear-gradient(170deg,rgba(9,44,25,.74),rgba(9,40,23,.94) 65%),var(--foto-gelap,url("foto-bibit.jpg"))}
 
 .artikel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:22px}
 .artikel{display:flex;flex-direction:column;min-width:0;padding:16px 16px 14px;border-radius:22px;background:var(--k-latar);border:1px solid var(--k-garis);color:var(--ink);text-decoration:none;box-shadow:var(--k-bayang);transition:transform .25s,box-shadow .25s}
@@ -147,7 +147,7 @@ main.page-main .faq summary{padding:16px 0}
 
 .main .panel.utuh .duo{gap:36px;align-items:stretch;grid-template-columns:1fr 1fr}
 .main .panel.utuh{padding:18px 18px 32px}
-.main .utuh .duo>.utama{padding:32px 32px 30px;border-radius:16px;color:#fff;background:linear-gradient(170deg,rgba(9,60,31,.72),rgba(8,38,21,.95) 70%),url("foto-hamparan.jpg") center/cover;display:flex;flex-direction:column}
+.main .utuh .duo>.utama{padding:32px 32px 30px;border-radius:16px;color:#fff;background:linear-gradient(170deg,rgba(9,60,31,.72),rgba(8,38,21,.95) 70%),url("foto-kebun.jpg") center/cover;display:flex;flex-direction:column}
 .main .utuh .utama :is(.panel-head p,.utama-label,.utama-ket,.utama-harga small){color:#E2EEE2}
 .main .utuh .utama .utama-label{margin-top:auto}
 .main .utuh .utama .utama-harga{color:#fff;font-size:clamp(48px,6vw,76px)}
