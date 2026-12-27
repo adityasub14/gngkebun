@@ -108,6 +108,43 @@ if(tukar){
     if(harga){ if(dariUang) kg=Math.max(100,Math.round(uang/harga/100)*100); else uang=Math.max(100000,Math.round(kg*harga/100000)*100000); }
     dariUang=!dariUang; susun();
   });
+  var ikon={
+    kirim:'<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
+    salin:'<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5V4.5A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/>',
+    ulang:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/>',
+    hitung:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16.5h.01M12 16.5h.01M15 16.5h.01"/>',
+    jadi:'<path d="m5 12.5 4.5 4.5L19 7.5"/>'
+  };
+  var gambar=function(e,n){ e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ikon[n]+'</svg>'; };
+  var pesan=function(){
+    var e=en(), n=harga?(dariUang?Math.ceil(uang/harga):kg*harga):0;
+    var s=dariUang?(e?'To get Rp '+fmt(uang)+' you need to sell about '+fmt(n)+' kg of FFB':'Untuk mendapat Rp '+fmt(uang)+' perlu menjual sekitar '+fmt(n)+' kg TBS'):(e?fmt(kg)+' kg of FFB is worth about Rp '+fmt(n):fmt(kg)+' kg TBS nilainya sekitar Rp '+fmt(n));
+    return s+'\n'+(e?'Average official price Rp ':'Harga resmi rata-rata Rp ')+fmt(harga)+'/kg\nhttps://gunungkebun.com';
+  };
+  var aksi=document.createElement('div'); aksi.className='aksi';
+  var daftar=[['kirim','Kirim ke WhatsApp','Send on WhatsApp',-54,-29],['salin','Salin hasil','Copy result',-5,-30],['ulang','Ulangi','Start over',28,6],['hitung','Kalkulator lengkap','Full calculator',30,55]].map(function(d,n){
+    var t=document.createElement(d[0]==='hitung'?'a':'button');
+    if(d[0]==='hitung') t.href='kalkulator.html'; else t.type='button';
+    t.style.cssText='--n:'+n+';--x:'+d[3]+'px;--y:'+d[4]+'px';
+    gambar(t,d[0]); aksi.appendChild(t);
+    return {t:t,d:d};
+  });
+  wadah.insertBefore(aksi,wadah.firstChild);
+  var tandai=function(){ var t=daftar[1].t; gambar(t,'jadi'); t.classList.add('jadi'); setTimeout(function(){ gambar(t,'salin'); t.classList.remove('jadi'); },1600); };
+  daftar[0].t.addEventListener('click',function(){ if(harga) window.open('https://wa.me/?text='+encodeURIComponent(pesan()),'_blank','noopener'); });
+  daftar[1].t.addEventListener('click',function(){ if(harga&&navigator.clipboard) navigator.clipboard.writeText(pesan()).then(tandai,function(){}); });
+  daftar[2].t.addEventListener('click',function(){ kg=1000; uang=5000000; dariUang=false; susun(); });
+  var namai=function(){ daftar.forEach(function(x){ var s=x.d[en()?2:1]; x.t.title=s; x.t.setAttribute('aria-label',s); }); };
+  namai(); document.addEventListener('gk:lang',namai);
+  var tunda=0, buka=function(b){ clearTimeout(tunda); if(b) wadah.classList.add('buka'); else tunda=setTimeout(function(){ if(!aksi.contains(document.activeElement)||!document.activeElement.matches(':focus-visible')) wadah.classList.remove('buka'); },260); };
+  if(matchMedia('(hover:hover)').matches){
+    wadah.addEventListener('pointerenter',function(){ buka(true); });
+    wadah.addEventListener('pointerleave',function(){ buka(false); });
+    wadah.addEventListener('focusin',function(){ buka(true); });
+    wadah.addEventListener('focusout',function(){ if(!wadah.matches(':hover')) buka(false); });
+  } else if(window.IntersectionObserver){
+    new IntersectionObserver(function(r){ wadah.classList.toggle('buka',r[r.length-1].isIntersecting); },{threshold:.55}).observe(wadah);
+  } else wadah.classList.add('buka');
   var bacaHarga=function(){ harga=+(sumber?sumber.textContent:'').replace(/\D/g,'')||0; susun(); };
   if(sumber) new MutationObserver(bacaHarga).observe(sumber,{childList:true,characterData:true,subtree:true});
   bacaHarga(); document.addEventListener('gk:lang',susun);
