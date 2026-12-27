@@ -500,7 +500,7 @@ footer .footer-text{color:#DCE4DA}
 }
 </style>
 <script type="module" src="tandan3d.js?v=3"></script>
-<link href="desain.css?v=1" rel="stylesheet">
+<link href="desain.css?v=2" rel="stylesheet">
 <style id="kenal-sawit">
 .main .kenal{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:center;padding:18px}
 .kenal>img{display:block;width:100%;height:100%;min-height:270px;object-fit:cover;border-radius:16px}
@@ -656,7 +656,7 @@ footer .footer-text{color:#DCE4DA}
 </section>
 </div>
 <section class="panel kenal" id="kenalSawit">
-<img src="foto-lereng.jpg" alt="Kebun sawit di lereng" loading="lazy" width="880" height="495">
+<img src="foto-jalan.jpg" alt="Jalan kebun di tengah hamparan sawit" loading="lazy" width="736" height="520">
 <div>
 <h2>Baru mengenal sawit?</h2>
 <p>Tidak punya kebun dan tinggal jauh dari Sumatera juga bisa mulai belajar. Kenali istilahnya, umur pohonnya, perkiraan hasilnya, lalu lihat cara ikut kelompok tani.</p>
@@ -670,8 +670,8 @@ footer .footer-text{color:#DCE4DA}
 <section class="panel buka" id="panduan">
 <div class="panel-head"><h2>Harga yang baik dimulai dari informasi yang baik</h2></div>
 <div class="info-grid">
-<div class="info"><img src="foto-lereng.jpg" alt="" loading="lazy" width="880" height="495"><h3>Temukan harga lokal</h3><p>Pilih provinsi, kabupaten/kota, lalu kecamatan Anda untuk melihat acuan harga TBS terbaru di daerah kebun</p></div>
-<div class="info"><img src="foto-panen.jpg" alt="" loading="lazy" width="880" height="495"><h3>Sesuaikan dengan kebun</h3><p>Harga TBS berbeda berdasarkan usia tanaman. Gunakan kelompok usia yang tepat</p></div>
+<div class="info"><img src="foto-bibit.jpg" alt="" loading="lazy" width="880" height="495"><h3>Temukan harga lokal</h3><p>Pilih provinsi, kabupaten/kota, lalu kecamatan Anda untuk melihat acuan harga TBS terbaru di daerah kebun</p></div>
+<div class="info"><img src="foto-pohon-muda.jpg" alt="" loading="lazy" width="880" height="495"><h3>Sesuaikan dengan kebun</h3><p>Harga TBS berbeda berdasarkan usia tanaman. Gunakan kelompok usia yang tepat</p></div>
 <div class="info"><img src="foto-muat.jpg" alt="" loading="lazy" width="880" height="495"><h3>Bekal keputusan mantap</h3><p>Acuan informasi ini sebagai bekal saat bernegosiasi dengan pengepul</p></div>
 </div>
 </section>
@@ -1022,7 +1022,7 @@ cek();
 <script src="data-sheet.js"></script>
 <script src="harga-resmi-data.js"></script>
 <script src="cpo-data.js"></script>
-<script src="kartu-artikel.js?v=1"></script>
+<script src="kartu-artikel.js?v=2"></script>
 <script src="berita-data.js"></script>
 <script src="data-otomatis.js"></script>
 <script>
@@ -1084,11 +1084,11 @@ function gkRenderPasar(){
     const pilih=b.filter(x=>x.sorotan).concat(b.filter(x=>!x.sorotan)).slice(0,6);
     g('beritaList').innerHTML=pilih.map(gkArtikel).join('')||'<p>Belum ada berita</p>';
     const TOPIK=[
-      {nama:"Harga TBS",ket:"Penetapan Disbun & harga petani",foto:"foto-tandan.jpg"},
+      {nama:"Harga TBS",ket:"Penetapan Disbun & harga petani",foto:"foto-biji.jpg"},
       {nama:"Pasar CPO",ket:"KPBN, Bursa Malaysia, Rotterdam",foto:"foto-malam.jpg"},
-      {nama:"Kebijakan",ket:"Ekspor, pungutan, biodiesel",foto:"foto-lahan.jpg"},
-      {nama:"Petani & Kemitraan",ket:"Plasma, koperasi, peremajaan",foto:"foto-lereng.jpg"},
-      {nama:"Industri & Riset",ket:"Produksi, teknologi, riset",foto:"foto-muat.jpg"}];
+      {nama:"Kebijakan",ket:"Ekspor, pungutan, biodiesel",foto:"foto-persemaian.jpg"},
+      {nama:"Petani & Kemitraan",ket:"Plasma, koperasi, peremajaan",foto:"foto-pupuk.jpg"},
+      {nama:"Industri & Riset",ket:"Produksi, teknologi, riset",foto:"foto-bunga.jpg"}];
     g('topikGrid').innerHTML=TOPIK.map(t=>{const n=b.filter(x=>x.kategori===t.nama).length;return '<a href="berita.html#kat='+encodeURIComponent(t.nama)+'" style="background-image:url('+t.foto+')"><h3>'+esc(t.nama)+'</h3><p>'+esc(t.ket)+'</p><small>'+n+' berita</small></a>';}).join('');
   }catch(e){console.error("Kartu berita:",e);}
 }

@@ -856,8 +856,8 @@ window.GK_EN_RULES.push(
 );
 Object.assign(window.GK_EN,{
 "Baca":"Read",
-"Ringkasan di setiap kartu kami tulis sendiri dari artikel aslinya. Klik kartunya untuk membuka artikel lengkap di situs media. Artikel yang tidak punya foto memakai foto kebun kami sebagai ilustrasi.":"We write the summary on each card ourselves from the original article. Click a card to open the full article on the media site. Articles without a photo use our own plantation photos as illustration.",
-"Ringkasan ditulis tim GunungKebun. Artikel tanpa foto memakai foto kebun kami sebagai ilustrasi.":"Summaries are written by the GunungKebun team. Articles without a photo use our own plantation photos as illustration.",
+"Ringkasan di setiap kartu kami tulis sendiri dari artikel aslinya. Klik kartunya untuk membuka artikel lengkap di situs media. Artikel yang tidak punya foto memakai foto kebun sebagai ilustrasi.":"We write the summary on each card ourselves from the original article. Click a card to open the full article on the media site. Articles without a photo use plantation photos as illustration.",
+"Ringkasan ditulis tim GunungKebun. Artikel tanpa foto memakai foto kebun sebagai ilustrasi.":"Summaries are written by the GunungKebun team. Articles without a photo use plantation photos as illustration.",
 "Harga CPO dan harga inti berpengaruh positif dan signifikan pada harga TBS, dengan R² 0,94. Pada 2023 harga TBS domestik turun 14,34% ketika harga CPO dunia turun 30,53%.":"CPO and kernel prices have a positive and significant effect on FFB prices, with an R² of 0.94. In 2023 domestic FFB prices fell 14.34% when world CPO prices fell 30.53%.",
 "Penurunan harga pada 2023":"Price drop in 2023","CPO dunia":"World CPO","TBS domestik":"Domestic FFB",
 "Masa data yang diteliti":"Period of data studied","12 tahun data bulanan":"12 years of monthly data",
@@ -872,7 +872,7 @@ window.GK_EN_RULES.push(
 [/^turun (?=[\d.,]+ \()/,'down ']
 );
 window.GK_EN_HTML=window.GK_EN_HTML||{};
-window.GK_EN_HTML["Ringkasan, bukan salinanRingkasan di setiap kartu kami tulis sendiri dari artikel aslinya. Klik kartunya untuk membuka artikel lengkap di situs media. Artikel yang tidak punya foto memakai foto kebun kami sebagai ilustrasi."]='<b>Summaries, not copies</b>We write the summary on each card ourselves from the original article. Click a card to open the full article on the media site. Articles without a photo use our own plantation photos as illustration.';
+window.GK_EN_HTML["Ringkasan, bukan salinanRingkasan di setiap kartu kami tulis sendiri dari artikel aslinya. Klik kartunya untuk membuka artikel lengkap di situs media. Artikel yang tidak punya foto memakai foto kebun sebagai ilustrasi."]='<b>Summaries, not copies</b>We write the summary on each card ourselves from the original article. Click a card to open the full article on the media site. Articles without a photo use plantation photos as illustration.';
 
 Object.assign(window.GK_EN,{
 "Belajar dan bertani":"Learn and farm","Mengenal Sawit dari Nol":"Oil Palm from Scratch","Mengenal Sawit":"Learn Oil Palm","Mengenal sawit":"Learn oil palm","Kelompok Tani Sumatera":"Sumatra Farmer Groups","Kelompok tani":"Farmer groups",
@@ -946,3 +946,4 @@ Object.assign(window.GK_EN,{
 "Isi kota tempat tinggal Anda":"Enter the city you live in","Lanjutkan belajar":"Keep learning","Tiga halaman ini paling berguna untuk pemula":"These three pages are the most useful for beginners","Halaman lanjutan":"Further pages",
 "Jumlah petani, Katadata":"Number of farmers, Katadata","Kebun petani 41%, ANTARA":"Smallholder share 41%, ANTARA","Luas kebun BPS, Kontan":"BPS plantation area, Kontan","Budidaya sawit, BBPP Binuang":"Oil palm cultivation, BBPP Binuang","Hasil kebun rakyat, Jurnal Littri 2014":"Smallholder yields, Jurnal Littri 2014","Kelompok tani, Kementerian Pertanian":"Farmer groups, Ministry of Agriculture","Lahan pertanian, Permen ATR/BPN 18 Tahun 2016":"Farmland, ATR/BPN Regulation 18 of 2016","Petunjuk teknis STDB 2025":"STDB technical guide 2025","Dana peremajaan, IDX Channel":"Replanting funds, IDX Channel","Ciri investasi ilegal, OJK":"Signs of illegal investment, OJK","Deforestasi, Mongabay":"Deforestation, Mongabay","Museum Perkebunan Indonesia, detikSumut":"Indonesian Plantation Museum, detikSumut"
 });
+Object.assign(window.GK_EN,{"Jalan kebun di tengah hamparan sawit":"Farm road through an oil palm plantation","Pohon sawit muda yang mulai berbuah":"Young oil palm starting to bear fruit","Karung pupuk di jalan kebun":"Fertiliser bags on a farm track"});

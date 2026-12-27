@@ -1,13 +1,19 @@
 (function(){
   const BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
-  const KEBUN=["foto-panen.jpg","foto-muat.jpg","foto-tandan.jpg","tandan.jpg","foto-kebun.jpg"];
+  const KEBUN=["tandan-kanan.jpg","foto-lahan.jpg","foto-lereng.jpg","foto-tandan.jpg","foto-panen.jpg","tandan-kiri.jpg","foto-hamparan.jpg","foto-persemaian.jpg","foto-pupuk.jpg","foto-malam.jpg","foto-bunga.jpg","foto-bibit.jpg","foto-pohon-muda.jpg","foto-biji.jpg","foto-muat.jpg","foto-jalan.jpg"];
+  const terpakai={};
   const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const web=u=>/^https?:\/\//i.test(String(u||""));
   const tgl=s=>{const d=new Date(String(s).slice(0,10)+"T00:00:00");return isNaN(d)?"":d.getDate()+" "+BLN[d.getMonth()]+" "+d.getFullYear();};
-  function cadangan(b){let n=0;for(const c of String(b.judul||""))n=(n*31+c.charCodeAt(0))>>>0;return KEBUN[n%KEBUN.length];}
+  function cadangan(judul){
+    if(terpakai[judul])return terpakai[judul];
+    const n=KEBUN.map(()=>0);
+    Object.keys(terpakai).forEach(j=>n[KEBUN.indexOf(terpakai[j])]++);
+    return terpakai[judul]=KEBUN[n.indexOf(Math.min(...n))];
+  }
   window.gkFotoArtikel=function(b){
-    const c=cadangan(b);
-    return '<span class="artikel-foto"><img src="'+esc(web(b.foto)?b.foto:c)+'" data-cadangan="'+c+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>';
+    const j=String(b.judul||"");
+    return '<span class="artikel-foto"><img src="'+esc(web(b.foto)?b.foto:cadangan(j))+'" data-cadangan="'+esc(j)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>';
   };
   window.gkArtikel=function(b){
     return '<a class="artikel'+(b.ringkasan?'':' tanpa-ringkasan')+'" href="'+(web(b.url)?esc(b.url):'#')+'" target="_blank" rel="noopener">'+gkFotoArtikel(b)+
@@ -16,6 +22,6 @@
   };
   document.addEventListener('error',e=>{
     const i=e.target;
-    if(i&&i.dataset&&i.dataset.cadangan){i.src=i.dataset.cadangan;delete i.dataset.cadangan;}
+    if(i&&i.dataset&&i.dataset.cadangan!==undefined){const j=i.dataset.cadangan;delete i.dataset.cadangan;i.src=cadangan(j);}
   },true);
 })();
