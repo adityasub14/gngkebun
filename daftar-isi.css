@@ -1,0 +1,45 @@
+.daftar-isi{--di-garis:#CBD6C8;--di-aktif:#0F7F3B;--di-redup:#5A665D;font-family:var(--font-sans);z-index:6}
+html[data-theme="dark"] .daftar-isi{--di-garis:#3A5444;--di-aktif:#7ED996;--di-redup:#A3B19C}
+.di-kotak{border-radius:18px;background:var(--k-latar);box-shadow:var(--k-bayang)}
+.di-kepala{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px;line-height:1.4}
+.di-kepala b{font-weight:700;color:var(--ink)}
+.di-sisa{flex:none;font-size:13px;font-weight:500;color:var(--di-redup);font-variant-numeric:tabular-nums}
+.daftar-isi.tamat .di-sisa{color:var(--di-aktif);font-weight:600}
+.di-badan{position:relative}
+.di-badan svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.di-badan path{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.di-jalur{stroke:var(--di-garis)}
+.di-lewat{stroke:var(--di-aktif);stroke-width:3!important}
+.di-badan ol{margin:0;padding:0;list-style:none}
+.di-badan a{display:block;padding:5px 0 5px calc(22px + var(--t)*12px);font-size:14px;line-height:1.4;font-weight:500;color:var(--di-redup);text-decoration:none;transition:color .2s}
+.di-badan a.lewat{color:var(--ink)}
+.di-badan a.aktif{color:var(--di-aktif);font-weight:600}
+.di-badan a:focus-visible,.di-tombol:focus-visible{outline:2px solid var(--di-aktif);outline-offset:2px;border-radius:6px}
+@media(hover:hover){.di-badan a:hover{color:var(--di-aktif)}}
+
+@media(min-width:1100px){
+main.page-main.ada-isi{grid-template-columns:minmax(0,1fr) 264px}
+main.page-main.ada-isi>*{grid-column:1}
+main.page-main.ada-isi>.daftar-isi{grid-column:2;grid-row:1/span var(--baris);align-self:start;position:sticky;top:96px}
+.di-tombol{display:none}
+.di-kotak{padding:20px 18px 18px 20px;max-height:calc(100vh - 116px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.di-badan{margin-top:12px}
+main.page-main.ada-isi .langkah.empat{grid-template-columns:1fr 1fr}
+}
+@media(max-width:1099px){
+main.page-main.ada-isi{grid-template-rows:56px}
+main.page-main.ada-isi>*{grid-column:1;grid-row:calc(var(--urut) + 1)}
+main.page-main.ada-isi>.daftar-isi{grid-row:1/span calc(var(--baris) + 1);align-self:start;position:sticky;top:var(--di-kepala,68px);height:56px}
+main.page-main.ada-isi [id],main.page-main.ada-isi [data-isi]{scroll-margin-top:calc(var(--di-kepala,68px) + 72px)}
+.di-tombol{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 14px;align-content:center;align-items:center;width:100%;height:56px;padding:0 16px;border:0;border-radius:14px;background:var(--k-latar);box-shadow:var(--k-bayang);color:var(--ink);text-align:left;font:500 13px/1.35 var(--font-sans)}
+.di-tombol::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--di-aktif);transform:scaleX(var(--maju,0));transform-origin:0 50%}
+.di-tombol span{color:var(--di-redup)}
+.di-tombol b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:700}
+.di-tombol .di-buka{font-weight:600;color:var(--di-aktif);text-align:right}
+.di-tombol .di-sisa{text-align:right}
+.di-kotak{display:none;position:absolute;left:0;right:0;top:60px;padding:14px 16px;max-height:calc(100vh - var(--di-kepala,68px) - 96px);max-height:calc(100dvh - var(--di-kepala,68px) - 96px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 18px 44px -12px rgba(8,30,17,.45)}
+.daftar-isi.buka .di-kotak{display:block}
+.di-kepala{display:none}
+.di-badan a{padding-top:8px;padding-bottom:8px;font-size:15px}
+}
+@media print{.daftar-isi{display:none}}

@@ -1,0 +1,51 @@
+.main .gerak-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.main .gerak-duo>.panel{display:flex;flex-direction:column;padding:26px 28px 24px}
+.gerak-duo h2{margin:0}
+.gerak-duo{--g-1:#12853F;--g-2:#D9861A;--g-3:#2E7FB8;--g-4:#C4481C;--g-5:#7A5BB0;--g-6:#93A096;--g-mati:#DCE3DA;--g-sisi:#000;--g-redup:#5A665D}
+html[data-theme="dark"] .gerak-duo{--g-1:#219A50;--g-5:#8E70C4;--g-4:#D0552A;--g-6:#75857A;--g-mati:#30463A;--g-redup:#A3B19C}
+
+.cincin{position:relative;width:100%;max-width:380px;margin:8px auto 0}
+.cincin svg{display:block;width:100%;height:auto;overflow:visible}
+.cincin g{cursor:pointer;transition:transform .45s cubic-bezier(.2,.9,.3,1.15);outline:none}
+.cincin path{stroke-linejoin:round;stroke-width:7;transition:fill .3s,stroke .3s}
+.cincin .atas{fill:var(--w);stroke:var(--w)}
+.cincin .sisi{fill:color-mix(in srgb,var(--w) 70%,#000);stroke:color-mix(in srgb,var(--w) 70%,#000)}
+.cincin.pilih g:not(.on){--w:var(--g-mati)!important}
+.cincin.pilih g:not(.on) .sisi{fill:color-mix(in srgb,var(--w) 86%,#000);stroke:color-mix(in srgb,var(--w) 86%,#000)}
+.cincin-isi{position:absolute;left:0;right:0;top:50.5%;transform:translateY(-50%);text-align:center;pointer-events:none;color:var(--ink)}
+.cincin-isi b{display:block;font:800 26px/1.15 var(--font-display);letter-spacing:-.02em}
+.cincin-isi span.sat{font-size:14px;font-weight:500;color:var(--g-redup)}
+#kebunSawit{container-type:inline-size}
+.cincin-ket{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 14px;width:100%;max-width:300px;margin:auto auto 0;padding:6px 0 4px;list-style:none}
+@container (min-width:420px){.cincin-ket{grid-template-columns:repeat(2,minmax(0,1fr));max-width:470px}}
+.cincin-ket button{display:flex;align-items:center;gap:9px;width:100%;min-height:34px;text-align:left;padding:4px 10px;border:0;border-radius:8px;background:none;color:var(--ink);font:600 14px/1.4 var(--font-sans);transition:background .2s,opacity .2s}
+.cincin-ket button::before{content:"";width:14px;height:4px;border-radius:2px;background:var(--w)}
+.cincin-ket button span{margin-left:auto;font-weight:500;color:var(--g-redup)}
+.cincin-ket.pilih button:not(.on){opacity:.5}
+.cincin-ket button.on{background:var(--k-lembut)}
+
+.tukar{position:relative;flex:1;display:grid;grid-template-rows:1fr 1fr;gap:8px;margin:18px 0 0}
+.tukar-kotak{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;align-content:center;padding:20px 22px;border-radius:18px;background:var(--k-lembut);cursor:default}
+.tukar-kotak.isi{cursor:text}
+.tukar-kotak label,.tukar-kotak small{grid-column:1/-1;font-size:14px;line-height:1.4;font-weight:500;color:var(--g-redup)}
+.tukar-kotak small:empty{display:none}
+main.main .tukar-kotak input,.tukar-kotak output{display:block;width:100%;min-width:0;height:38px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;outline:none;color:var(--ink);font:800 28px/38px var(--font-display);letter-spacing:-.02em;white-space:nowrap}
+main.main .tukar-kotak input{caret-color:var(--g-1)}
+.tukar-kotak:focus-within{box-shadow:inset 0 0 0 2px var(--g-1)}
+.tukar-kotak b{font-size:15px;font-weight:700;color:var(--ink)}
+.tukar-balik{position:absolute;left:50%;top:50%;z-index:1;display:grid;place-items:center;width:46px;height:46px;margin:-23px 0 0 -23px;padding:0;border:4px solid var(--k-latar);border-radius:50%;background:#0F7F3B;color:#fff;transition:background .2s,transform .15s}
+.tukar-balik:active{transform:scale(.94)}
+.tukar-balik svg{width:18px;height:18px;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.tukar.balik .tukar-balik svg{transform:rotate(180deg)}
+.gerak-duo button:focus-visible,.cincin g:focus-visible .atas{outline:2px solid var(--g-1);outline-offset:2px}
+@media(hover:hover){.tukar-balik:hover{background:#0B6A30}}
+.angka i{display:inline-block;font-style:normal;white-space:pre;animation:angka .4s both cubic-bezier(.2,.8,.3,1);animation-delay:calc(var(--n)*22ms)}
+@keyframes angka{from{opacity:0;filter:blur(6px);transform:translateY(.35em)}}
+@media(max-width:760px){
+.main .gerak-duo{grid-template-columns:minmax(0,1fr);gap:20px}
+.main .gerak-duo>.panel{padding:20px 18px 18px}
+.cincin{max-width:310px}
+.tukar{margin:16px 0 0}
+.tukar-kotak{padding:16px 18px}
+}
+@media(prefers-reduced-motion:reduce){.cincin g,.cincin path,.tukar-balik svg{transition:none}.angka i{animation:none}}

@@ -514,6 +514,8 @@ footer .footer-text{color:#DCE4DA}
 @media(max-width:760px){.main .kenal{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px}.kenal>img{min-height:0;height:auto;aspect-ratio:16/9}.kenal>div{padding:14px 10px 14px}.kenal h2{font-size:22px}}
 </style>
 <link href="ukuran.css?v=1" rel="stylesheet">
+<link href="kartu-gerak.css?v=1" rel="stylesheet">
+<script defer src="kartu-gerak.js?v=1"></script>
 </head><body><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
 
 <div class="grain"></div>
@@ -639,6 +641,22 @@ footer .footer-text{color:#DCE4DA}
 <button class="kode-lagi" id="kodeLagi" type="button" aria-controls="kodeGrid" aria-expanded="false">Lihat lainnya</button>
 </div>
 </section>
+<div class="gerak-duo" data-no-tr>
+<section class="panel" id="kebunSawit">
+<h2>Luas kebun sawit Indonesia</h2>
+<div class="cincin"><svg viewBox="0 0 380 280" role="img"></svg><div class="cincin-isi" aria-live="polite"><b class="angka">16,0</b><span class="sat">juta ha</span></div></div>
+<ul class="cincin-ket"></ul>
+<p class="kecil" style="text-align:center">Badan Pusat Statistik, 2024</p>
+</section>
+<section class="panel" id="tukarTbs">
+<h2>Hitung uang TBS</h2>
+<div class="tukar">
+<div class="tukar-kotak"><label for="tukarKg">Anda jual</label><input id="tukarKg" type="text" inputmode="numeric" autocomplete="off"><output for="tukarRp"></output><b>kg TBS</b><small></small></div>
+<div class="tukar-kotak"><label for="tukarRp">Perkiraan uang</label><input id="tukarRp" type="text" inputmode="numeric" autocomplete="off"><output for="tukarKg"></output><b>rupiah</b><small></small></div>
+<button class="tukar-balik" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+</div>
+</section>
+</div>
 <div class="pasar" id="pasar">
 <section class="panel gelap" id="kartuCpo">
 <div class="panel-head"><h2>Acuan Pasar CPO</h2><p id="cpoLbl"></p></div>

@@ -659,6 +659,8 @@ main.page-main #dekat .info b{align-self:end;margin:0 0 2px}
 }
 </style>
 <link href="ukuran.css?v=1" rel="stylesheet">
+<link href="daftar-isi.css?v=1" rel="stylesheet">
+<script defer src="daftar-isi.js?v=1"></script>
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -708,7 +710,7 @@ GUNUNG<em>KEBUN</em>
 </section>
 
 <section class="panel buka" id="dekat">
-<h3 class="panel-title">Sawit sudah ada di rumah Anda</h3>
+<h3 class="panel-title" data-isi="Sawit di rumah Anda|Palm oil at home">Sawit sudah ada di rumah Anda</h3>
 <p class="panel-lead">Tinggal di kota tanpa kebun sawit pun, Anda memakainya hampir setiap hari</p>
 <div class="info-grid">
 <div class="info"><img src="tandan-kanan.jpg" alt="" loading="lazy" width="880" height="495"><b>Di dapur</b><p>Minyak goreng, margarin, dan banyak makanan kemasan memakai minyak sawit</p></div>
@@ -720,7 +722,7 @@ GUNUNG<em>KEBUN</em>
 <section class="panel berfoto" id="istilah">
 <img src="foto-pohon-muda.jpg" alt="Pohon sawit muda yang mulai berbuah" loading="lazy">
 <div>
-<h3 class="panel-title">Istilah yang sering muncul</h3>
+<h3 class="panel-title" data-isi="Istilah penting|Key terms" data-tingkat="1">Istilah yang sering muncul</h3>
 <dl class="istilah">
 <div><dt>TBS</dt><dd>Tandan Buah Segar, buah sawit yang dijual petani dalam satuan kilogram</dd></div>
 <div><dt>PKS</dt><dd>Pabrik Kelapa Sawit, tempat TBS diolah menjadi minyak</dd></div>
@@ -735,7 +737,7 @@ GUNUNG<em>KEBUN</em>
 </section>
 
 <section class="panel gelap" id="umur">
-<h3 class="panel-title">Perjalanan satu pohon sawit</h3>
+<h3 class="panel-title" data-isi="Perjalanan pohon sawit|Life of a palm">Perjalanan satu pohon sawit</h3>
 <p class="panel-sub">Sawit adalah usaha jangka panjang, tahun-tahun pertama belum ada hasil</p>
 <div class="umur-bar" aria-hidden="true"><i></i><i></i><i></i></div>
 <ol class="umur-isi">
@@ -746,7 +748,7 @@ GUNUNG<em>KEBUN</em>
 </section>
 
 <section class="panel" id="hasil">
-<h3 class="panel-title">Kira-kira berapa hasilnya</h3>
+<h3 class="panel-title" data-isi="Perkiraan hasil|Expected yield" data-tingkat="1">Kira-kira berapa hasilnya</h3>
 <p class="panel-sub">Contoh kebun petani yang sudah menghasilkan, dengan rata-rata harga TBS resmi di Sumatera</p>
 <div class="hasil-tata">
 <div>
@@ -767,7 +769,7 @@ GUNUNG<em>KEBUN</em>
 <section class="panel berfoto" id="kelompok-tani">
 <img src="foto-pupuk.jpg" alt="Karung pupuk di jalan kebun" loading="lazy">
 <div>
-<h3 class="panel-title">Kelompok tani, tempat petani belajar bersama</h3>
+<h3 class="panel-title" data-isi="Kelompok tani|Farmer groups">Kelompok tani, tempat petani belajar bersama</h3>
 <p class="panel-lead">Kelompok tani adalah kumpulan petani yang dibentuk oleh petani sendiri karena punya kepentingan yang sama<span class="k"></span> Beberapa kelompok bisa bergabung menjadi gabungan kelompok tani, koperasi, atau perkumpulan</p>
 <dl class="istilah satu">
 <div><dt>Kelas belajar</dt><dd>Berbagi cara memilih bibit, memupuk, dan memanen, didampingi penyuluh pertanian</dd></div>
@@ -778,21 +780,21 @@ GUNUNG<em>KEBUN</em>
 </section>
 
 <section class="panel buka" id="sumatera">
-<h3 class="panel-title">Contoh kelompok petani sawit di Sumatera</h3>
+<h3 class="panel-title" data-isi="Contoh di Sumatera|Examples in Sumatra" data-tingkat="1">Contoh kelompok petani sawit di Sumatera</h3>
 <p class="panel-lead">Semuanya punya sumber yang bisa Anda buka sendiri<span class="k"></span> Jumlah anggota dan luas mengikuti tanggal sumbernya</p>
 <div class="poktan-grid" id="poktanGrid"></div>
 <p class="src-note poktan-catatan">Untuk Sumatera Barat, Bengkulu, Lampung, Bangka Belitung, dan Kepulauan Riau, kami belum menemukan data kelompok yang bisa dicek<span class="k"></span> GunungKebun tidak berafiliasi dengan kelompok di atas</p>
 </section>
 
 <section class="panel" id="cara-ikut">
-<h3 class="panel-title">Saya tinggal di Jakarta atau Jawa, bisa ikut?</h3>
+<h3 class="panel-title" data-isi="Cara ikut dari kota|Joining from the city">Saya tinggal di Jakarta atau Jawa, bisa ikut?</h3>
 <p class="panel-lead">Bisa, tetapi tidak dengan menitipkan uang dari jauh<span class="k"></span> Anggota kelompok tani adalah petani yang mengelola kebun di wilayah kelompoknya<span class="k"></span> Pilih jalan yang cocok dengan keadaan Anda</p>
 <div class="jalan">
 <div><h4>Baru ingin tahu</h4><p>Mulai dari halaman ini dan ikuti harganya<span class="k"></span> Saat ke Medan, Museum Perkebunan Indonesia punya ruang khusus tentang sawit<span class="k"></span> Untuk melihat kebun, minta izin berkunjung ke pengurus kelompok atau koperasi</p></div>
 <div><h4>Punya keluarga atau lahan di Sumatera</h4><p>Hubungi penyuluh pertanian di kecamatan letak lahan<span class="k"></span> Keluarga yang mengelola kebun di sana bisa menjadi anggota, dan Anda belajar bersama dari kebun sendiri</p></div>
 <div><h4>Siap pindah dan bertani</h4><p>Lahan pertanian pada dasarnya hanya boleh dibeli orang yang berdomisili di kecamatan yang sama, dengan KTP setempat<span class="k"></span> Jadi pindah dan belajar dulu, baru membeli lahan</p></div>
 </div>
-<h4 class="langkah-judul">Langkah bergabung</h4>
+<h4 class="langkah-judul" data-isi="Langkah bergabung|Steps to join" data-tingkat="1">Langkah bergabung</h4>
 <ol class="langkah">
 <li><b>Temui penyuluh</b><p>Datangi Balai Penyuluhan Pertanian di kecamatan atau Dinas Perkebunan kabupaten, lalu tanyakan kelompok yang aktif</p></li>
 <li><b>Ikut pertemuannya</b><p>Kenali pengurus, aturan, iuran, dan cara kelompok menjual TBS sebelum memutuskan</p></li>
@@ -802,7 +804,7 @@ GUNUNG<em>KEBUN</em>
 </section>
 
 <section class="panel faq" id="tanya-jawab">
-<h3 class="panel-title">Yang sering ditanyakan orang kota</h3>
+<h3 class="panel-title" data-isi="Tanya jawab|Questions">Yang sering ditanyakan orang kota</h3>
 <details><summary>Ada tawaran investasi kebun sawit dengan untung tetap, amankah?</summary><p>Hati-hati, OJK menyebut keuntungan yang dijamin dan tidak wajar sebagai ciri investasi ilegal<span class="k"></span> Minta izin usahanya, lihat kebun dan surat tanahnya langsung, lalu tanyakan ke OJK di nomor 157 atau WhatsApp 081 157 157 157<span class="k"></span> GunungKebun tidak menjual lahan dan tidak menerima titipan modal</p></details>
 <details><summary>Apakah sawit merusak hutan?</summary><p>Sebagian kebun memang dibuka dari hutan, dan itu masalah nyata<span class="k"></span> Analisis Trase mencatat deforestasi akibat sawit di Indonesia sekitar 32.000 hektare pada 2024, rendah dibanding masa lalu, tetapi di Papua naik lagi pada 2025<span class="k"></span> Karena itu pilih lahan yang sah di luar kawasan hutan<span class="k"></span> Meremajakan kebun lama lebih baik daripada membuka lahan baru</p></details>
 <details><summary>Berapa modal untuk memulai?</summary><p>Sebagai gambaran, dana pemerintah untuk peremajaan sawit rakyat adalah Rp60 juta per hektare<span class="k"></span> Angka itu belum termasuk harga lahan, dan Anda perlu penghasilan lain selama kebun belum panen</p></details>
@@ -812,7 +814,7 @@ GUNUNG<em>KEBUN</em>
 
 <div class="help-layout" id="tanya">
 <form class="panel" id="minatForm" novalidate>
-<h3 class="panel-title">Tertarik ikut kelompok tani?</h3>
+<h3 class="panel-title" data-isi="Kirim pertanyaan|Send a question">Tertarik ikut kelompok tani?</h3>
 <p class="panel-sub">Ceritakan keadaan Anda, kami bantu tunjukkan langkah dan kantor yang tepat untuk dihubungi</p>
 <div class="form-grid">
 <div class="field"><label for="mNama">Nama</label><input autocomplete="name" id="mNama" type="text"></div>
@@ -831,7 +833,7 @@ GUNUNG<em>KEBUN</em>
 </div>
 
 <section class="panel sumber" id="sumber">
-<h3 class="panel-title">Sumber</h3>
+<h3 class="panel-title" data-isi="Sumber|Sources">Sumber</h3>
 <p class="sumber-teks"><a href="https://katadata.co.id/amp/berita/nasional/6a2ffc5c239a2/2-6-juta-petani-sawit-hadapi-tantangan-besar-masuk-rantai-pasok-global" rel="noopener" target="_blank">Jumlah petani, Katadata</a><a href="https://en.antaranews.com/news/424524/smallholders-manage-41-percent-of-national-palm-oil-bpdp-says" rel="noopener" target="_blank">Kebun petani 41%, ANTARA</a><a href="https://nasional.kontan.co.id/news/banjir-sumatra-2025-ini-data-lengkap-luas-kebun-sawit-resmi-bps" rel="noopener" target="_blank">Luas kebun BPS, Kontan</a><a href="https://katadata.co.id/berita/industri/6a448ff9bab5c/b50-berlaku-hari-ini-gapki-pastikan-stok-cpo-aman" rel="noopener" target="_blank">B50, Katadata</a><a href="https://repository.pertanian.go.id/bitstreams/91a0c674-954b-47a8-b80a-e37d29f5923b/download" rel="noopener" target="_blank">Budidaya sawit, BBPP Binuang</a><a href="https://media.neliti.com/media/publications/130938-ID-peluang-peningkatan-produktivitas-kelapa.pdf" rel="noopener" target="_blank">Hasil kebun rakyat, Jurnal Littri 2014</a><a href="https://repository.pertanian.go.id/bitstreams/70a5d59f-a3f9-4b92-908c-d18ca6ffc136/download" rel="noopener" target="_blank">Kelompok tani, Kementerian Pertanian</a><a href="https://peraturan.bpk.go.id/Download/246895/Permen%20No%20%2018%20Tahun%202016%20Pengendalian%20Penguasaan%20Tanah%20Pertanian.pdf" rel="noopener" target="_blank">Lahan pertanian, Permen ATR/BPN 18 Tahun 2016</a><a href="https://dinpanpertan.bangka.go.id/sites/default/files/file/artikel/Petunjuk%20Teknis%20e-STDB%202025.pdf" rel="noopener" target="_blank">Petunjuk teknis STDB 2025</a><a href="https://www.idxchannel.com/economics/bpdp-targetkan-peremajaan-sawit-rakyat-120-ribu-hektare-di-2026" rel="noopener" target="_blank">Dana peremajaan, IDX Channel</a><a href="https://ojk.go.id/waspada-investasi/id/FAQ.aspx" rel="noopener" target="_blank">Ciri investasi ilegal, OJK</a><a href="https://news.mongabay.com/2026/11/indonesias-domestic-palm-oil-market-carries-the-biggest-deforestation-footprint/" rel="noopener" target="_blank">Deforestasi, Mongabay</a><a href="https://www.detik.com/sumut/wisata/d-7434824/ruang-imersif-ulas-sejarah-sawit-hadir-di-museum-medan-ini-tarif-masuknya" rel="noopener" target="_blank">Museum Perkebunan Indonesia, detikSumut</a></p>
 </section>
 </main>
