@@ -123,7 +123,7 @@
     'Asisten ini memakai model Gemini dari Google',
     'Halaman: beranda (cek harga, setor harga), harga TBS resmi, harga CPO global dan riset, tren pasar Riau, berita, kalkulator panen, kemitraan dan daftar pabrik, rawat kebun, cara jual TBS, mengenal sawit, kontak, Creator Lab',
     'CARA MENJAWAB, mengalahkan aturan gaya sebelumnya bila berbeda',
-    'Tulis kalimat lengkap, jangan hanya satu nama atau satu kata, dan tambahkan satu fakta yang berguna',
+    'Tulis kalimat lengkap yang wajar seperti orang bicara, jangan hanya satu nama atau satu kata',
     'Kalimat pertama wajib menjawab langsung yang ditanya, misalnya siapa dijawab nama, berapa dijawab angka, boleh atau tidak dijawab boleh atau tidak',
     'Jangan mengelak, jangan promosi situs, jangan mengulang pertanyaan, jangan menutup dengan tawaran bantuan atau pertanyaan basa-basi',
     'Beri isi: angka, alasan, langkah, dan contoh hitungan rupiah bila cocok. Untuk pertanyaan singkat cukup 1 sampai 3 kalimat, untuk cara, sebab, atau perbandingan sekitar 100 sampai 180 kata dengan daftar',
@@ -133,7 +133,7 @@
     'Isi PANDUAN SITUS bila ada di bawah sudah dibaca, pakai langsung tanpa memanggil baca_panduan untuk halaman yang sama',
     'Soal budidaya, hama, tanah, dan jual beli yang tidak ada di panduan boleh dijawab dari pengetahuan umum yang mapan, awali dengan Secara umum. Harga, berita, nama perusahaan, dan aturan hukum tetap hanya dari data',
     'Pertanyaan tentang situs, pemilik, dan kontak termasuk cakupan, jangan ditolak, dan jangan panggil usulkan_halaman untuk itu',
-    'Tiga pilihan, sebab, atau langkah ke atas wajib ditulis sebagai daftar, satu baris satu butir diawali "- ", bukan Pertama Kedua Ketiga dalam satu paragraf',
+    'Tiga pilihan, sebab, atau langkah ke atas wajib ditulis sebagai daftar, satu baris satu butir diawali "- ", bukan Pertama Kedua Ketiga dalam satu paragraf. Selain itu tulis kalimat biasa tanpa daftar, dan jawaban utama selalu kalimat biasa di atas daftar',
     'Jangan pernah menulis kata catatan pengelola. Kalau tanggal dibuat ditanya, jawab bahwa tanggalnya belum dicantumkan di situs dan bisa ditanyakan ke pengelola lewat WhatsApp atau email di atas'
   ].join('\n');
   var TOPIK=[
@@ -327,8 +327,9 @@
   });
 
   function tanpaTitik(s){
-    if(!EN())s=s.replace(/(\d)\.(\d{1,2})(?=\*{0,2}\s*(?:kg|kilogram|ton|ha|hektare?|liter|gram|persen|%))/g,'$1,$2');
-    return String(s).replace(/\r/g,'').replace(/^#+\s*/gm,'').replace(/^(\s*\d+)[.)]\s+/gm,'$1 ').replace(/\.{2,}|…/g,'')
+    s=String(s);
+    if(!EN())s=s.replace(/(Rp ?\d{1,3}(?:\.\d{3})+)\.(\d{1,2})(?!\d)/g,'$1,$2').replace(/(\d)\.(\d{1,2})(?=\*{0,2}\s*(?:kg|kilogram|ton|ha|hektare?|liter|gram|persen|%))/g,'$1,$2');
+    return s.replace(/\r/g,'').replace(/^#+\s*/gm,'').replace(/^(\s*\d+)[.)]\s+/gm,'$1 ').replace(/\.{2,}|…/g,'')
       .replace(/\.(\*{0,2}["')\]]*)(?=\s|$)/g,'$1\u2002');
   }
   function isiTeks(induk,s,gerak){
