@@ -211,7 +211,7 @@
   var Suara=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!Suara)bMik.hidden=true;
   form.append(kotak,bMik,bKirim);
-  var catatan=el('p','ag-catatan');bawah.append(form,catatan);
+  bawah.append(form);
   panel.append(atas,log,bawah);akar.appendChild(panel);document.body.appendChild(akar);
 
   var isi=[],riwayat=[],sibuk=null,tunggu=null,model=UTAMA;
@@ -228,7 +228,6 @@
     judul.textContent=t('Tanya AI','Ask AI');[[bBaru,t('Obrolan baru','New chat')],[bTutup,t('Tutup','Close')]].forEach(function(x){x[0].title=x[1];x[0].setAttribute('aria-label',x[1]);});
     kotak.placeholder=t('Tulis pertanyaan','Type a question');kotak.setAttribute('aria-label',kotak.placeholder);
     bMik.setAttribute('aria-label',t('Bicara','Speak'));bMik.title=t('Bicara','Speak');
-    catatan.textContent=t('Dijawab Gemini dan bisa keliru, jangan tulis data pribadi','Answered by Gemini and can be wrong, do not share personal data');
     tombolKirim();if(log.querySelector('.ag-sambut'))sambut();
   }
   function sambut(){
