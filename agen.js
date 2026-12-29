@@ -151,11 +151,25 @@
     'Isi uraian sesuai kebutuhan: angka dari data dengan periodenya, sebab dan akibat, hitungan, perbandingan, risiko, dan langkah yang bisa dikerjakan. Pakai tabel markdown bila membandingkan dua hal atau lebih, paling banyak 4 kolom',
     'Tulis asumsi yang dipakai bila data pengunjung kurang, lalu tetap jawab. Jangan bertanya balik kecuali benar-benar tidak bisa dihitung',
     'Bedakan yang berasal dari data situs dan yang Secara umum. Jangan memastikan harga di masa depan, beri kemungkinan naik dan turun beserta alasannya',
-    'Kalau membandingkan, langsung sebut selisihnya dalam rupiah dan persen lewat rumus, cukup sekali di tabel tanpa mengulang angka yang sama di daftar. Kalau soal keputusan sekarang atau nanti, hitung akibat uangnya untuk beberapa tahun dari patokan hasil menurut umur, termasuk tahun tanpa panen, sebut titik baliknya, lalu beri pilihan yang tegas beserta syarat yang bisa mengubahnya',
+    'Kalau membandingkan, langsung sebut selisihnya dalam rupiah dan persen lewat rumus, cukup sekali di tabel tanpa mengulang angka yang sama di daftar. Kalau soal keputusan sekarang atau nanti, hitung akibat uangnya untuk beberapa tahun dari patokan hasil menurut umur, termasuk tahun tanpa panen. Bila ada baris HASIL JUAL KOTOR atau SIMULASI, pakai angkanya apa adanya dan jangan menghitung ulang per umur,  lalu beri pilihan yang tegas beserta syarat yang bisa mengubahnya',
     'Tutup dengan langkah nyata yang bisa dikerjakan, bukan kalimat basa-basi',
     'Jangan mengulang hal yang sama dan jangan mengisi dengan kalimat umum yang tidak membantu'
   ].join('\n');
   function cuplik(f,re){return ambilTeks(f).then(function(h){var m=h.match(re);return m?m[1]:'';});}
+  function uangKebun(s,x){
+    var y=new Function('return '+x[0])(),f=new Function('return '+x[1])(),um=(s.match(/(?:umur|usia|age[d]?)\D{0,12}(\d{1,2})/i)||s.match(/(\d{1,2})\s*(?:tahun|years?)/i)||[])[1];
+    function uang(u,h){u=Math.min(26,u);return y[u]?y[u]*1000*h*(f[u]||1):0;}
+    return x[2].map(function(p){
+      var r=x[3].resmi.filter(function(z){return z.provinsi===p&&z.harga;}).sort(function(a,b){return a.tanggal_akhir<b.tanggal_akhir?1:-1;})[0];
+      if(!r)return '';
+      var b='\nHASIL JUAL KOTOR PER HA SETAHUN di '+p+' menurut umur, sudah dihitung dengan harga '+r.harga+' dan pengalinya, kalikan saja dengan luas kebun: '+Object.keys(y).map(function(u){return u+' tahun Rp'+Math.round(uang(+u,r.harga));}).join('; ');
+      if(um>=17)[10,15].forEach(function(n){
+        function jumlah(tunda){var j=0;for(var i=0;i<n;i++)j+=i<tunda?uang(+um+i,r.harga):uang(i-tunda,r.harga);return Math.round(j);}
+        b+='\nSIMULASI '+n+' TAHUN PER HA di '+p+' mulai umur '+um+', jumlah hasil jual kotor dengan harga tetap dan belum dikurangi biaya tanam ulang: diremajakan sekarang Rp'+jumlah(0)+', ditunda 3 tahun Rp'+jumlah(3)+', tidak diremajakan sama sekali Rp'+jumlah(n);
+      });
+      return b;
+    }).join('');
+  }
   function dataTerkait(s,rumit){
     var hasil=[],kerja=[],rs=' '+rapi(s)+' ';
     function ada(re){return re.test(s);}
@@ -192,8 +206,8 @@
       return 'BERITA TERKAIT\n'+d.berita.map(function(b){var x=(b.judul+' '+b.ringkasan+' '+b.wilayah+' '+b.kategori).toLowerCase();return {b:b,n:k.filter(function(w){return x.indexOf(w)>=0;}).length};})
         .sort(function(a,b){return b.n-a.n||(a.b.tanggal<b.b.tanggal?1:-1);}).slice(0,6).map(function(x){return x.b.tanggal+' '+x.b.sumber+': '+x.b.judul+', '+String(x.b.ringkasan||'').slice(0,260);}).join('\n');
     }));
-    if(ada(/hasil|produksi|panen|\bton\b|hektar|\bha\b|laba|untung|rugi|modal|biaya|investasi|umur|tahun|remaja|replant|yield|profit|cost|hectare|harvest/i))tambah(Promise.all([cuplik('kalkulator.html',/const YIELD=(\{[^}]+\})/),cuplik('kalkulator.html',/const FAKTOR_HARGA=(\{[^}]+\})/)]).then(function(x){
-      return x[0]&&'PATOKAN KALKULATOR SITUS\nPerkiraan hasil TBS menurut umur pohon, ton per ha per tahun: '+x[0]+'\nPengali harga menurut umur terhadap harga umur 10-20 tahun (yang tidak tertulis berarti 1, umur 26 berarti di atas 25): '+x[1]+'\nSatu ha berisi 130 sampai 143 pohon';
+    if(ada(/hasil|produksi|panen|\bton\b|hektar|\bha\b|laba|untung|rugi|modal|biaya|investasi|umur|tahun|remaja|replant|yield|profit|cost|hectare|harvest/i))tambah(Promise.all([cuplik('kalkulator.html',/const YIELD=(\{[^}]+\})/),cuplik('kalkulator.html',/const FAKTOR_HARGA=(\{[^}]+\})/),wil,data()]).then(function(x){
+      return x[0]&&'PATOKAN KALKULATOR SITUS\nPerkiraan hasil TBS menurut umur pohon, ton per ha per tahun: '+x[0]+'\nPengali harga menurut umur terhadap harga umur 10-20 tahun (yang tidak tertulis berarti 1, umur 26 berarti di atas 25): '+x[1]+'\nSatu ha berisi 130 sampai 143 pohon'+uangKebun(s,x);
     }));
     if(ada(/bibit|benih|varietas|tanam|remaja|replant|seed/i))tambah(cuplik('cari-bibit.js',/(var KEMENTAN=[\s\S]*?var BIBIT=\[[\s\S]*?\n\];)/).then(function(x){
       return x&&'BIBIT RESMI DI SITUS\n'+new Function(x+'return BIBIT;')().map(function(b){return b[0]+' dari '+b[1][0]+', '+b[1][1]+': '+Object.keys(b[2]).map(function(k){return b[2][k][0];}).join(', ');}).join('\n');
@@ -386,7 +400,7 @@
 
   function tanpaTitik(s){
     s=String(s);
-    if(!EN())s=s.replace(/(Rp ?\d{1,3}(?:\.\d{3})+)\.(\d{1,2})(?!\d)/g,'$1,$2').replace(/(^|[^\d.,])0\.(\d+)/g,'$10,$2').replace(/(\d)\.(\d{1,2})(?=\*{0,2}\s*(?:kg|kilogram|ton|ha|hektare?|liter|gram|persen|%))/g,'$1,$2');
+    if(!EN())s=s.replace(/(^|[^\d.,])(\d{4,6})\.(\d{1,2})(?![\d.])/g,function(_,a,b,c){return a+Number(b).toLocaleString('id-ID')+','+c;}).replace(/(Rp ?\d{1,3}(?:\.\d{3})+)\.(\d{1,2})(?!\d)/g,'$1,$2').replace(/(^|[^\d.,])0\.(\d+)/g,'$10,$2').replace(/(\d)\.(\d{1,2})(?=\*{0,2}\s*(?:kg|kilogram|ton|ha|hektare?|liter|gram|persen|%))/g,'$1,$2');
     return s.replace(/\r/g,'').replace(/^(\s*\d+)[.)]\s+/gm,'$1\u2003').replace(/\.{2,}|…/g,'')
       .replace(/\.(\*{0,2}["')\]]*)(?=\s|$)/g,'$1\u2002');
   }
@@ -571,7 +585,7 @@
           });
       }
       coba();
-      cadangan=setTimeout(function(){coba();cadangan=setTimeout(coba,9000);},rumit?12000:6000);
+      cadangan=setTimeout(function(){coba();cadangan=setTimeout(coba,9000);},rumit?9000:6000);
       waktu=setTimeout(function(){if(usai)return;tutupi();stop();gagal(new Error('sibuk'));},rumit?55000:40000);
     });
   }
