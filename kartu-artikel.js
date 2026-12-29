@@ -33,10 +33,9 @@
     const n=Math.round((k-d)/864e5);
     return n===0?"Hari ini":n===1?"Kemarin":n>1&&n<=7?n+" hari lalu":tgl(s);
   }
-  const RONA=[142,28,205,350,48,175,262,95];
   window.gkMedia=function(b){
-    const s=String(b.sumber||""),h=RONA[[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%997,7)%RONA.length];
-    return '<span class="media"><span class="media-bola" style="--h:'+h+'" aria-hidden="true" data-no-tr>'+esc(s.charAt(0).toUpperCase())+'</span><span class="artikel-asal"><span>'+esc(s)+'</span><time datetime="'+esc(String(b.tanggal||"").slice(0,10))+'" title="'+tgl(b.tanggal)+'">'+lalu(b.tanggal)+'</time></span></span>';
+    const s=String(b.sumber||"");
+    return '<span class="media"><span class="artikel-asal"><span>'+esc(s)+'</span><time datetime="'+esc(String(b.tanggal||"").slice(0,10))+'" title="'+tgl(b.tanggal)+'">'+lalu(b.tanggal)+'</time></span></span>';
   };
   const KUNCI="gk_berita_simpan",kenal={};
   let simpanan=[];
