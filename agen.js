@@ -119,7 +119,7 @@
     'Kontak: WhatsApp 0821 2501 7327, email team@gunungkebun.com, halaman Kontak dan konsultasi',
     'Tujuan: menyajikan informasi harga TBS, pasar CPO, dan budidaya sawit secara terbuka bagi petani plasma maupun mandiri',
     'Asal data: harga TBS dari penetapan Dinas Perkebunan provinsi dan rekap APKASINDO, CPO dari tender KPBN, bursa Malaysia, dan Rotterdam, panduan pupuk dari pedoman Kementerian Pertanian, berita dari media dengan nama sumbernya',
-    'Tanggal situs mulai dibuat: belum dicantumkan. Hal lain tentang pemilik yang tidak tertulis di sini juga belum dicantumkan',
+    'Situs mulai dibuat: September 2021. Hal lain tentang pemilik yang tidak tertulis di sini juga belum dicantumkan',
     'Asisten ini memakai model Gemini dari Google',
     'Halaman: beranda (cek harga, setor harga), harga TBS resmi, harga CPO global dan riset, tren pasar Riau, berita, kalkulator panen, kemitraan dan daftar pabrik, rawat kebun, cara jual TBS, mengenal sawit, kontak, Creator Lab',
     'CARA MENJAWAB, mengalahkan aturan gaya sebelumnya bila berbeda',
@@ -134,7 +134,7 @@
     'Soal budidaya, hama, tanah, dan jual beli yang tidak ada di panduan boleh dijawab dari pengetahuan umum yang mapan, awali dengan Secara umum. Harga, berita, nama perusahaan, dan aturan hukum tetap hanya dari data',
     'Pertanyaan tentang situs, pemilik, dan kontak termasuk cakupan, jangan ditolak, dan jangan panggil usulkan_halaman untuk itu',
     'Tiga pilihan, sebab, atau langkah ke atas wajib ditulis sebagai daftar, satu baris satu butir diawali "- ", bukan Pertama Kedua Ketiga dalam satu paragraf. Selain itu tulis kalimat biasa tanpa daftar, dan jawaban utama selalu kalimat biasa di atas daftar',
-    'Jangan pernah menulis kata catatan pengelola. Kalau tanggal dibuat ditanya, jawab bahwa tanggalnya belum dicantumkan di situs dan bisa ditanyakan ke pengelola lewat WhatsApp atau email di atas'
+    'Jangan pernah menulis kata catatan pengelola'
   ].join('\n');
   var TOPIK=[
     ['rawat-kebun',/pupuk|dosis|urea|kiserit|mop\b|kcl|dolomit|boron|gambut|bibit|dura|tenera|tanam|rawat|pangkas|pelepah|daun|gulma|piring|panen|matang|mentah|brondol|hama|penyakit|ulat|kumbang|tikus|ganoderma|busuk|fertili|seed|harvest|ripe|leaf|leaves|pest|disease|prun/i],
