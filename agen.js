@@ -2,7 +2,6 @@
   'use strict';
   var URL_AGEN="https://script.google.com/macros/s/AKfycbzNL20K0R3iKf6UYmIPCVKulugL_beQUhEoQw4-JiA-t41ZWLN9sjGUqwdC9BNtxaSt0A/exec",UTAMA="gemini-3.5-flash-lite";
   var ALAMAT=window.GK_AGEN_URL||URL_AGEN;
-  if(!/[?&]agen=uji/.test(location.search)&&!window.GK_AGEN_URL)return;
   if(!ALAMAT||!window.fetch||!window.Promise||document.getElementById('agen'))return;
 
   var EN=function(){return document.documentElement.lang==='en'||(function(){try{return localStorage.getItem('gk_lang')==='en';}catch(e){return false;}})();};
@@ -127,7 +126,7 @@
       teks:function(){return t('Membaca harga CPO','Reading CPO prices');},
       jalan:function(){return data().then(function(d){
         var u=d.cpo.slice().sort(function(x,y){return x.tanggal<y.tanggal?1:-1;}),kp=u.filter(function(r){return r.kpbn;}).slice(0,5),s=u.filter(function(r,i){return (i<6&&(r.kpbn||r.fcpo||r.rotterdam))||kp.indexOf(r)>=0;});
-        return {hasil:{satuan:{kpbn:'Rp per kg',fcpo:'RM per ton',rotterdam:'USD per ton'},harga:s.map(function(r){return {tanggal:r.tanggal,kpbn:r.kpbn,kpbn_status:r.kpbn_status,kpbn_lokasi:r.kpbn_lokasi,fcpo:r.fcpo,rotterdam:r.rotterdam};})},info:s.length+t(' hari',' days'),
+        return {hasil:{satuan:{kpbn:'Rp per kg',fcpo:'RM per ton',rotterdam:'USD per ton'},kpbn_terakhir:kp[0]&&{tanggal:kp[0].tanggal,harga:kp[0].kpbn,catatan:'harga CPO dalam negeri, sebut lebih dulu'},harga:s.map(function(r){return {tanggal:r.tanggal,kpbn:r.kpbn,kpbn_status:r.kpbn_status,kpbn_lokasi:r.kpbn_lokasi,fcpo:r.fcpo,rotterdam:r.rotterdam};})},info:s.length+t(' hari',' days'),
           kartu:{judul:t('Harga CPO KPBN','KPBN CPO price'),baris:kp.map(function(r){return [tgl(r.tanggal),rp(r.kpbn)+'/kg'];})}};
       });}
     },
@@ -232,7 +231,7 @@
     var w=el('div','ag-sambut'),o=bola(132,true);w.appendChild(o.c);
     w.append(el('h2','',t('Mau tanya apa soal sawit','What would you like to know')),el('p','',t('Harga TBS, pupuk, panen, sampai cara jual ke pengepul','Prices, fertiliser, harvesting and selling your fruit')));
     var s=el('div','ag-saran');
-    [[ 'Berapa harga TBS di Riau sekarang','What is the FFB price in Riau now'],['Jadwal pupuk sawit umur 5 tahun','Fertiliser schedule for 5 year old palms'],['Hitung uang dari 2 ton TBS','Calculate income from 2 tonnes of FFB']].forEach(function(x){s.appendChild(tombol(t(x[0],x[1]),'',function(){kirim(t(x[0],x[1]));}));});
+    [[ 'Berapa harga TBS di Riau sekarang','What is the FFB price in Riau now'],['Pupuk untuk sawit umur 12 bulan','Fertiliser for 12 month old palms'],['Hitung uang dari 2 ton TBS','Calculate income from 2 tonnes of FFB']].forEach(function(x){s.appendChild(tombol(t(x[0],x[1]),'',function(){kirim(t(x[0],x[1]));}));});
     w.appendChild(s);log.appendChild(w);log.scrollTop=0;requestAnimationFrame(o.mulai);
   }
   function keBawah(paksa){if(paksa||log.scrollHeight-log.scrollTop-log.clientHeight<140)log.scrollTop=log.scrollHeight;}
