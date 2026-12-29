@@ -123,14 +123,23 @@
     'Asisten ini memakai model Gemini dari Google',
     'Halaman: beranda (cek harga, setor harga), harga TBS resmi, harga CPO global dan riset, tren pasar Riau, berita, kalkulator panen, kemitraan dan daftar pabrik, rawat kebun, cara jual TBS, mengenal sawit, kontak, Creator Lab',
     'CARA MENJAWAB, mengalahkan aturan gaya sebelumnya bila berbeda',
+    'Tulis kalimat lengkap, jangan hanya satu nama atau satu kata, dan tambahkan satu fakta yang berguna',
     'Kalimat pertama wajib menjawab langsung yang ditanya, misalnya siapa dijawab nama, berapa dijawab angka, boleh atau tidak dijawab boleh atau tidak',
     'Jangan mengelak, jangan promosi situs, jangan mengulang pertanyaan, jangan menutup dengan tawaran bantuan atau pertanyaan basa-basi',
     'Beri isi: angka, alasan, langkah, dan contoh hitungan rupiah bila cocok. Untuk pertanyaan singkat cukup 1 sampai 3 kalimat, untuk cara, sebab, atau perbandingan sekitar 100 sampai 180 kata dengan daftar',
     'Kalau pengunjung mengulang atau protes, berarti jawaban tadi meleset. Jawab intinya langsung tanpa berputar',
     'Kalau faktanya tidak ada di catatan, alat, atau obrolan, katakan terus terang datanya belum ada, sebut apa yang ada, jangan menebak sifat atau sejarah situs',
+    'Dosis pupuk pohon umur 3 tahun ke atas wajib diambil dari baris DOSIS POHON DEWASA, yaitu kebutuhan SETAHUN. Tabel umur bulan hanya untuk tanaman di bawah 3 tahun. Sebut kg per pohon setahun, total setahun untuk jumlah pohonnya, lalu bagi 2 atau 3 kali memupuk',
+    'Isi PANDUAN SITUS bila ada di bawah sudah dibaca, pakai langsung tanpa memanggil baca_panduan untuk halaman yang sama',
     'Soal budidaya, hama, tanah, dan jual beli yang tidak ada di panduan boleh dijawab dari pengetahuan umum yang mapan, awali dengan Secara umum. Harga, berita, nama perusahaan, dan aturan hukum tetap hanya dari data',
     'Pertanyaan tentang situs, pemilik, dan kontak termasuk cakupan, jangan ditolak'
   ].join('\n');
+  var TOPIK=[
+    ['rawat-kebun',/pupuk|dosis|urea|kiserit|mop\b|kcl|dolomit|boron|gambut|bibit|dura|tenera|tanam|rawat|pangkas|pelepah|daun|gulma|piring|panen|matang|mentah|brondol|hama|penyakit|ulat|kumbang|tikus|ganoderma|busuk|fertili|seed|harvest|ripe|leaf|leaves|pest|disease|prun/i],
+    ['jual-tbs',/pengepul|tengkulak|peron|jual|\bdo\b|delivery order|potong|sortasi|timbang|ram\b|loading|nota|sell|collector|deduct|weigh/i],
+    ['mengenal-sawit',/kelompok tani|poktan|koperasi|gapoktan|plasma|rendemen|domisili|\bktp\b|absentee|beli kebun|apa itu|umur berapa|farmer group|cooperative/i]
+  ];
+  function panduanUntuk(s){return TOPIK.filter(function(x){return x[1].test(s);}).map(function(x){return x[0];}).slice(0,2);}
   function konteks(){
     var hal=(location.pathname.split('/').pop()||'index').replace('.html','')||'index';
     var dasar=FAKTA+'\nPengunjung sedang di halaman '+((HAL[hal]||[hal])[0]);
@@ -445,14 +454,18 @@
     var batas=new AbortController(),stop=function(){batas.abort();},badan=JSON.stringify({isi:kini,model:model,bahasa:EN()?'en':'id'});
     sinyal.addEventListener('abort',stop);
     return new Promise(function(ok,gagal){
-      var jalan=0,cadangan,waktu,usai=false;
+      var jalan=0,cadangan,waktu,usai=false,ulangi=false;
       function tutupi(){usai=true;clearTimeout(cadangan);clearTimeout(waktu);sinyal.removeEventListener('abort',stop);}
       function coba(){
         jalan++;
         fetch(ALAMAT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:badan,signal:batas.signal})
           .then(function(r){if(!r.ok)throw new Error('sibuk');return r.json();})
           .then(function(j){if(!j||!j.ok)throw new Error((j&&j.kode)||'gagal');if(usai)return;tutupi();stop();model=j.model||UTAMA;ok(j.isi);})
-          .catch(function(e){jalan--;if(!usai&&(!jalan||sinyal.aborted)){tutupi();gagal(e);}});
+          .catch(function(e){
+            jalan--;if(usai||(jalan&&!sinyal.aborted))return;
+            if(!sinyal.aborted&&!ulangi&&/^(sibuk|kosong|gagal)$/.test(e&&e.message)){ulangi=true;clearTimeout(cadangan);cadangan=setTimeout(coba,2500);return;}
+            tutupi();gagal(e);
+          });
       }
       coba();
       cadangan=setTimeout(coba,9000);
@@ -515,6 +528,13 @@
     }
 
     konteks().then(function(k){
+      if(!hidup())throw new Error('batal');
+      return panduanUntuk(tanya).reduce(function(antre,h){return antre.then(function(k){
+        if(!hidup())throw new Error('batal');
+        var a={halaman:h},sls=pk.langkah(ALAT.baca_panduan.teks(a));
+        return ALAT.baca_panduan.jalan(a).then(function(r){sls(r.info);return k+'\nPANDUAN SITUS '+HAL[h][0]+'\n'+r.hasil.isi;},function(){sls(t('gagal','failed'));return k;});
+      });},Promise.resolve(k));
+    }).then(function(k){
       if(!hidup())throw new Error('batal');
       kini=isi.concat({role:'user',parts:[{text:k},{text:'Pertanyaan pengunjung: '+tanya}]});
       return putaran(1);
