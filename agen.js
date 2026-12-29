@@ -165,7 +165,7 @@
       var b='\nHASIL JUAL KOTOR PER HA SETAHUN di '+p+' menurut umur, sudah dihitung dengan harga '+r.harga+' dan pengalinya, kalikan saja dengan luas kebun: '+Object.keys(y).map(function(u){return u+' tahun Rp'+Math.round(uang(+u,r.harga));}).join('; ');
       if(um>=17)[10,15].forEach(function(n){
         function jumlah(tunda){var j=0;for(var i=0;i<n;i++)j+=i<tunda?uang(+um+i,r.harga):uang(i-tunda,r.harga);return Math.round(j);}
-        b+='\nSIMULASI '+n+' TAHUN PER HA di '+p+' mulai umur '+um+', jumlah hasil jual kotor dengan harga tetap dan belum dikurangi biaya tanam ulang: diremajakan sekarang Rp'+jumlah(0)+', ditunda 3 tahun Rp'+jumlah(3)+', tidak diremajakan sama sekali Rp'+jumlah(n);
+        b+='\nSIMULASI '+n+' TAHUN PER HA di '+p+' mulai umur '+um+', jumlah hasil jual kotor dengan harga tetap dan belum dikurangi biaya tanam ulang serta perawatan, WAJIB sebut keterbatasan ini kepada pengunjung: diremajakan sekarang Rp'+jumlah(0)+', ditunda 3 tahun Rp'+jumlah(3)+', tidak diremajakan sama sekali Rp'+jumlah(n);
       });
       return b;
     }).join('');
