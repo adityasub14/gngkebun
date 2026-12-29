@@ -571,22 +571,23 @@
     var batas=new AbortController(),stop=function(){batas.abort();},badan=JSON.stringify({isi:kini,model:model,bahasa:EN()?'en':'id'});
     sinyal.addEventListener('abort',stop);
     return new Promise(function(ok,gagal){
-      var jalan=0,cadangan,waktu,usai=false,ulangi=0;
+      var jalan=0,cadangan,waktu,usai=false,ulangi=0,kali=0;
       function tutupi(){usai=true;clearTimeout(cadangan);clearTimeout(waktu);sinyal.removeEventListener('abort',stop);}
       function coba(){
-        jalan++;
+        jalan++;kali++;
         fetch(ALAMAT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:badan,signal:batas.signal})
           .then(function(r){if(!r.ok)throw new Error('sibuk');return r.json();})
           .then(function(j){if(!j||!j.ok)throw new Error((j&&j.kode)||'gagal');if(usai)return;tutupi();stop();model=j.model||UTAMA;ok(j.isi);})
           .catch(function(e){
             jalan--;if(usai||(jalan&&!sinyal.aborted))return;
-            if(!sinyal.aborted&&ulangi<2&&/^(sibuk|kosong|gagal)$/.test(e&&e.message)){ulangi++;clearTimeout(cadangan);cadangan=setTimeout(coba,2500*ulangi);return;}
+            if(!sinyal.aborted&&ulangi<2&&/^(sibuk|kosong|gagal)$/.test(e&&e.message)){ulangi++;clearTimeout(cadangan);cadangan=setTimeout(function(){coba();jadwal(10000);},2500*ulangi);return;}
             tutupi();gagal(e);
           });
       }
+      function jadwal(m){cadangan=setTimeout(function(){if(usai||kali>=(rumit?5:4))return;coba();jadwal(m<9000?9000:12000);},m);}
       coba();
-      cadangan=setTimeout(function(){coba();cadangan=setTimeout(coba,9000);},rumit?9000:6000);
-      waktu=setTimeout(function(){if(usai)return;tutupi();stop();gagal(new Error('sibuk'));},rumit?55000:40000);
+      jadwal(rumit?9000:6000);
+      waktu=setTimeout(function(){if(usai)return;tutupi();stop();gagal(new Error('sibuk'));},rumit?65000:45000);
     });
   }
   function pesanGagal(k){
