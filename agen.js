@@ -151,6 +151,8 @@
     'Isi uraian sesuai kebutuhan: angka dari data dengan periodenya, sebab dan akibat, hitungan, perbandingan, risiko, dan langkah yang bisa dikerjakan. Pakai tabel markdown bila membandingkan dua hal atau lebih, paling banyak 4 kolom',
     'Tulis asumsi yang dipakai bila data pengunjung kurang, lalu tetap jawab. Jangan bertanya balik kecuali benar-benar tidak bisa dihitung',
     'Bedakan yang berasal dari data situs dan yang Secara umum. Jangan memastikan harga di masa depan, beri kemungkinan naik dan turun beserta alasannya',
+    'Kalau membandingkan, langsung sebut selisihnya dalam rupiah dan persen lewat rumus, cukup sekali di tabel tanpa mengulang angka yang sama di daftar. Kalau soal keputusan sekarang atau nanti, hitung akibat uangnya untuk beberapa tahun dari patokan hasil menurut umur, termasuk tahun tanpa panen, sebut titik baliknya, lalu beri pilihan yang tegas beserta syarat yang bisa mengubahnya',
+    'Tutup dengan langkah nyata yang bisa dikerjakan, bukan kalimat basa-basi',
     'Jangan mengulang hal yang sama dan jangan mengisi dengan kalimat umum yang tidak membantu'
   ].join('\n');
   function cuplik(f,re){return ambilTeks(f).then(function(h){var m=h.match(re);return m?m[1]:'';});}
@@ -384,7 +386,7 @@
 
   function tanpaTitik(s){
     s=String(s);
-    if(!EN())s=s.replace(/(Rp ?\d{1,3}(?:\.\d{3})+)\.(\d{1,2})(?!\d)/g,'$1,$2').replace(/(\d)\.(\d{1,2})(?=\*{0,2}\s*(?:kg|kilogram|ton|ha|hektare?|liter|gram|persen|%))/g,'$1,$2');
+    if(!EN())s=s.replace(/(Rp ?\d{1,3}(?:\.\d{3})+)\.(\d{1,2})(?!\d)/g,'$1,$2').replace(/(^|[^\d.,])0\.(\d+)/g,'$10,$2').replace(/(\d)\.(\d{1,2})(?=\*{0,2}\s*(?:kg|kilogram|ton|ha|hektare?|liter|gram|persen|%))/g,'$1,$2');
     return s.replace(/\r/g,'').replace(/^(\s*\d+)[.)]\s+/gm,'$1\u2003').replace(/\.{2,}|…/g,'')
       .replace(/\.(\*{0,2}["')\]]*)(?=\s|$)/g,'$1\u2002');
   }
