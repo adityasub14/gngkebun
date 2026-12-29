@@ -11,17 +11,16 @@ html[data-theme="dark"] #agen{--ag-biru-2:#9CC8F2;--ag-redup:#A3B19C;--ag-latar:
 #agen .ag-buka:active{transform:scale(.95)}
 #agen .ag-buka span{position:absolute;right:62px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:13px;font-weight:700;background:var(--ag-latar);color:var(--ag-teks);border-radius:10px;padding:6px 11px;box-shadow:0 8px 22px -10px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s}
 #agen .ag-buka:hover span,#agen .ag-buka:focus-visible span{opacity:1}
-#agen.ag-kiri .ag-buka,#agen.ag-kiri .ag-panel{right:auto;left:16px}
-#agen.ag-kiri .ag-buka span{right:auto;left:62px}
-#agen.ag-kiri .ag-panel{transform-origin:26px calc(100% - 26px)}
 #agen .ag-panel{position:fixed;right:16px;bottom:16px;z-index:60;width:404px;height:min(660px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--ag-latar);border:1px solid var(--ag-garis);border-radius:22px;box-shadow:0 30px 80px -24px rgba(0,0,0,.55);overflow:hidden;transform-origin:calc(100% - 26px) calc(100% - 26px);animation:ag-masuk .32s cubic-bezier(.2,1.1,.4,1)}
 #agen .ag-panel.ag-tutup{animation:ag-keluar .16s ease-in forwards}
 @keyframes ag-masuk{from{opacity:0;transform:translateY(14px) scale(.94)}}
 @keyframes ag-keluar{to{opacity:0;transform:translateY(8px) scale(.97)}}
-#agen .ag-atas{display:flex;align-items:center;gap:14px;padding:14px 16px 12px 20px}
+#agen .ag-atas{display:flex;align-items:center;gap:2px;padding:12px 12px 10px 20px}
 #agen .ag-atas strong{font-size:15px;font-weight:700;margin-right:auto}
-#agen .ag-atas button{font-size:13px;color:var(--ag-redup);padding:6px 4px}
-#agen .ag-atas button:hover{color:var(--ag-teks)}
+#agen .ag-atas button,#agen .ag-biasa{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--ag-redup);transition:background .15s,color .15s,transform .15s}
+#agen .ag-atas button:hover,#agen .ag-biasa:hover{background:var(--ag-isi);color:var(--ag-teks)}
+#agen .ag-kartu .ag-biasa:hover{background:var(--ag-latar)}
+#agen .ag-atas button:active,#agen .ag-biasa:active{transform:scale(.92)}
 #agen .ag-log{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 16px;scrollbar-width:thin}
 #agen .ag-sambut{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 0}
 #agen .ag-sambut canvas{width:132px;height:132px}
@@ -77,11 +76,9 @@ html[data-theme="dark"] #agen{--ag-biru-2:#9CC8F2;--ag-redup:#A3B19C;--ag-latar:
 #agen .ag-teks{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--ag-latar);border:1px solid var(--ag-garis);border-radius:11px;padding:8px 12px;margin-top:8px;height:auto}
 #agen .ag-kaki{display:flex;align-items:center;gap:14px;margin-top:12px}
 #agen .ag-kaki .ag-utama{margin-left:auto}
-#agen .ag-utama{background:var(--ag-biru)!important;color:#0F2A43!important;font-weight:700!important;font-size:13px!important;border-radius:999px!important;padding:8px 16px!important;transition:opacity .2s,transform .15s}
+#agen .ag-utama{background:var(--ag-biru)!important;color:#0F2A43!important;width:38px!important;height:38px!important;border-radius:50%!important;display:grid;place-items:center;transition:opacity .2s,transform .15s}
 #agen .ag-utama:active{transform:scale(.96)}
 #agen .ag-utama:disabled{opacity:.45;cursor:default}
-#agen .ag-biasa{font-size:13px;color:var(--ag-redup);padding:8px 2px}
-#agen .ag-biasa:hover{color:var(--ag-teks)}
 #agen .ag-kartu.ag-data{padding:0;overflow:hidden}
 #agen .ag-data .ag-kepala{padding:10px 8px 10px 16px;align-items:center;border-bottom:1px solid var(--ag-garis)}
 #agen .ag-data .ag-kepala h3{margin-right:auto;font-size:13.5px}
@@ -91,8 +88,8 @@ html[data-theme="dark"] #agen{--ag-biru-2:#9CC8F2;--ag-redup:#A3B19C;--ag-latar:
 #agen .ag-baris:first-child{margin-top:5px;font-weight:700}
 #agen .ag-baris:last-child{margin-bottom:7px}
 #agen .ag-baris span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
-#agen .ag-gagal{font-size:13.5px;margin:4px 0 12px}
-#agen .ag-gagal button{color:var(--ag-biru-2);font-weight:700;margin-left:8px}
+#agen .ag-gagal{display:flex;align-items:center;gap:6px;font-size:13.5px;margin:4px 0 12px}
+#agen .ag-gagal button{flex:0 0 38px;color:var(--ag-biru-2)}
 #agen .ag-bawah{padding:0 14px 12px}
 #agen .ag-tulis{display:flex;align-items:flex-end;gap:4px;background:var(--ag-isi);border:1px solid transparent;border-radius:20px;padding:5px 5px 5px 16px;transition:border-color .2s}
 #agen .ag-tulis:focus-within{border-color:var(--ag-biru)}
@@ -110,13 +107,16 @@ html[data-theme="dark"] #agen{--ag-biru-2:#9CC8F2;--ag-redup:#A3B19C;--ag-latar:
 #agen .ag-dengar p{color:var(--ag-redup);margin:10px 0 0;min-height:48px}
 #agen .ag-dengar .ag-bola{flex:1;display:grid;place-items:center}
 #agen .ag-dengar canvas{width:216px;height:216px}
-#agen .ag-dengar .ag-kaki{justify-content:center}
+#agen .ag-dengar .ag-kaki{justify-content:center;gap:22px}
+#agen .ag-dengar .ag-kaki button{width:52px!important;height:52px!important;background:var(--ag-isi)}
+#agen .ag-dengar .ag-kaki svg{width:21px;height:21px}
 #agen .ag-dengar .ag-utama{margin:0}
 @media(max-width:640px){
-#agen .ag-panel,#agen.ag-kiri .ag-panel{left:0;right:0;bottom:var(--ag-geser,0px);width:100%;height:min(88dvh,var(--ag-tinggi,88dvh));border-radius:22px 22px 0 0;border-width:1px 0 0;animation-name:ag-naik}
+#agen .ag-panel{left:0;right:0;bottom:var(--ag-geser,0px);width:100%;height:min(88dvh,var(--ag-tinggi,88dvh));border-radius:22px 22px 0 0;border-width:1px 0 0;animation-name:ag-naik}
 #agen .ag-buka,#agen .ag-buka canvas{width:46px;height:46px}
 #agen .ag-bawah{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 }
 @keyframes ag-naik{from{transform:translateY(40%);opacity:0}}
 @media(prefers-reduced-motion:reduce){#agen *,#agen .ag-panel{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}#agen .ag-kilau{color:var(--ag-redup);background:none}}
 @media print{#agen{display:none}}
+.report-fab,.report-fab.compact{right:auto;left:16px}
