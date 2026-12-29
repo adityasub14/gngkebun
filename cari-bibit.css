@@ -31,7 +31,7 @@
 @media(hover:hover){.cb-daftar label:hover{background:var(--k-latar)}}
 
 .cb-hasil{min-width:0}
-.cb-kosong{display:grid;align-content:end;min-height:240px;padding:20px 22px;border-radius:18px;background:linear-gradient(180deg,rgba(9,40,23,.05) 30%,rgba(9,40,23,.86)),url(foto-bibit.jpg) 50% 60%/cover;color:#fff;font:600 15px/1.5 var(--font-sans)}
+.cb-kosong{min-height:240px;border-radius:18px;background:url(foto-bibit.jpg) 50% 60%/cover}
 .cb-jumlah{margin:0 0 4px;min-height:46px;display:flex;align-items:center;font:700 16px/1.4 var(--font-display);color:var(--ink)}
 .cb-varietas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0;padding:0;list-style:none}
 .cb-varietas li{padding:14px 0;border-top:1px solid var(--k-garis);animation:cb-naik .35s calc(var(--n)*40ms) both}
@@ -48,6 +48,6 @@
 @media(max-width:700px){
 .main .cari-bibit{padding:20px 18px 18px}
 .cb-isi{grid-template-columns:minmax(0,1fr);gap:14px}
-.cb-kosong{min-height:150px;padding:16px}
+.cb-kosong{min-height:150px}
 }
 @media(prefers-reduced-motion:reduce){.cari-bibit *{animation:none!important;transition:none!important}}

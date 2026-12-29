@@ -95,7 +95,7 @@ function urut(){
 
 function susunHasil(){
   hasil.textContent='';
-  if(!dipilih.length){ hasil.appendChild(buat('div','cb-kosong',t('Centang satu atau beberapa pilihan, varietas yang sesuai muncul di sini','Tick one or more options and matching varieties appear here'))); return; }
+  if(!dipilih.length){ hasil.appendChild(buat('div','cb-kosong')); return; }
   var u=urut(), n=u.isi.length;
   hasil.appendChild(buat('p','cb-jumlah',u.penuh?n+t(' varietas sesuai',n>1?' matching varieties':' matching variety'):t('Belum ada yang memenuhi semuanya, ini yang paling mendekati','None meets every choice, these come closest')));
   var ul=buat('ul','cb-varietas');
