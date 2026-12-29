@@ -1,0 +1,526 @@
+(function(){
+  'use strict';
+  var URL_AGEN="https://script.google.com/macros/s/AKfycbzNL20K0R3iKf6UYmIPCVKulugL_beQUhEoQw4-JiA-t41ZWLN9sjGUqwdC9BNtxaSt0A/exec",UTAMA="gemini-3.5-flash-lite";
+  var ALAMAT=window.GK_AGEN_URL||URL_AGEN;
+  if(!/[?&]agen=uji/.test(location.search)&&!window.GK_AGEN_URL)return;
+  if(!ALAMAT||!window.fetch||!window.Promise||document.getElementById('agen'))return;
+
+  var EN=function(){return document.documentElement.lang==='en'||(function(){try{return localStorage.getItem('gk_lang')==='en';}catch(e){return false;}})();};
+  var t=function(id,en){return EN()?en:id;};
+  var DIAM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var IKON={
+    cek:'<path d="M4 12.5l5 5L20 6.5"/>',bawah:'<path d="M5 9l7 7 7-7"/>',
+    salin:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15a2 2 0 0 1-1-1.700V6a2 2 0 0 1 2-2h7.300A2 2 0 0 1 15 5"/>',
+    ulang:'<path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5"/>',
+    suka:'<path d="M7 10.500v10M7 20.500H4.500a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1H7l4-7.500c1.700 0 2.800 1.300 2.500 3l-.6 3h5.600a2 2 0 0 1 2 2.400l-1.300 6.500a2 2 0 0 1-2 1.600H7"/>',
+    kirim:'<path d="M12 19V5M6 11l6-6 6 6"/>',henti:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>',
+    mik:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'
+  };
+  IKON.tidak='<g transform="rotate(180 12 12)">'+IKON.suka+'</g>';
+  var HAL={
+    'index':['Harga jual TBS','TBS selling prices'],'harga-resmi':['Harga TBS resmi','Official FFB prices'],'cpo':['Harga CPO global','Global CPO prices'],
+    'tren':['Tren pasar','Market trends'],'berita':['Berita sawit','Palm oil news'],'kalkulator':['Kalkulator panen','Harvest calculator'],
+    'kemitraan':['Kemitraan pabrik','Mill partnerships'],'rawat-kebun':['Cara merawat kebun','Farm care guide'],'jual-tbs':['Cara jual TBS','Selling guide'],
+    'mengenal-sawit':['Mengenal sawit','Palm oil basics'],'bantuan':['Kontak dan konsultasi','Contact and consultation']
+  };
+
+  function el(tag,kelas,teks){var e=document.createElement(tag);if(kelas)e.className=kelas;if(teks!=null)e.textContent=teks;return e;}
+  function ikon(n){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=IKON[n];return s;}
+  function tombolIkon(n,label,fn,kelas){var b=el('button',kelas);b.type='button';b.setAttribute('aria-label',label);b.title=label;b.appendChild(ikon(n));b.addEventListener('click',fn);return b;}
+  function tombol(teks,kelas,fn){var b=el('button',kelas,teks);b.type='button';b.addEventListener('click',fn);return b;}
+
+  var bola=(function(){
+    var kanvas=document.createElement('canvas'),gl=null,u={},pakai=[],jalan=false,mulai=performance.now(),akhir=0;
+    kanvas.width=kanvas.height=432;
+    var FS='precision highp float;uniform float w;uniform float g;varying vec2 p;'+
+      'float h(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7)))*43758.5453);}'+
+      'float n(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}'+
+      'float b(vec2 a){return n(a)*.55+n(a*2.1+3.7)*.3+n(a*4.3+9.1)*.15;}'+
+      'void main(){float r=length(p);vec2 q=p*(1.+.18*r*r);'+
+      'float k=(b(q*1.25+vec2(w*.2,-w*.12))-.5)*(.62+g*.75)+(b(q*3.1+vec2(-w*.26,w*.18))-.5)*(.2+g*.28);'+
+      'float d=q.y*.86+q.x*.55+.05*sin(w*.5)+k*.85;'+
+      'float c=b(q*1.5+vec2(5.+w*.1,w*.16));'+
+      'vec3 biru=mix(vec3(.38,.63,.88),vec3(.71,.86,.97),smoothstep(.25,.75,c));'+
+      'vec3 hijau=mix(vec3(.12,.36,.24),vec3(.29,.60,.42),smoothstep(.2,.8,c+q.y*.15));'+
+      'vec3 krem=vec3(.95,.94,.84);'+
+      'vec3 o=mix(hijau,biru,smoothstep(-.09,.11,d));'+
+      'o=mix(o,krem,exp(-pow(abs(d)/(.06+.09*c),2.))*.9);'+
+      'o=mix(o,vec3(.62,.72,.62),smoothstep(.72,1.,r)*.42);'+
+      'o*=1.-.16*smoothstep(.5,1.,r)*smoothstep(.35,-.6,p.y);'+
+      'float a=1.-smoothstep(.975,.995,r);gl_FragColor=vec4(o*a,a);}';
+    try{
+      gl=kanvas.getContext('webgl',{premultipliedAlpha:true,preserveDrawingBuffer:true});
+      if(gl){
+        var pr=gl.createProgram();
+        [[gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 p;void main(){p=a;gl_Position=vec4(a,0,1);}'],[gl.FRAGMENT_SHADER,FS]].forEach(function(x){
+          var s=gl.createShader(x[0]);gl.shaderSource(s,x[1]);gl.compileShader(s);gl.attachShader(pr,s);});
+        gl.linkProgram(pr);
+        if(!gl.getProgramParameter(pr,gl.LINK_STATUS))gl=null;
+        else{
+          gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+          gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+          var a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+          u.w=gl.getUniformLocation(pr,'w');u.g=gl.getUniformLocation(pr,'g');
+        }
+      }
+    }catch(e){gl=null;}
+    function gambar(o,w){
+      var c=o.c.getContext('2d'),s=o.c.width;c.clearRect(0,0,s,s);
+      if(gl){gl.viewport(0,0,432,432);gl.uniform1f(u.w,w);gl.uniform1f(u.g,o.g);gl.drawArrays(gl.TRIANGLES,0,3);c.drawImage(kanvas,0,0,s,s);return;}
+      var gr=c.createLinearGradient(s*.75,s*.05,s*.3,s);gr.addColorStop(0,'#8FBCE9');gr.addColorStop(.44,'#B5D8F5');gr.addColorStop(.52,'#F2F0D8');gr.addColorStop(.6,'#4A996B');gr.addColorStop(1,'#1F5C3E');
+      c.fillStyle=gr;c.beginPath();c.arc(s/2,s/2,s/2-1,0,7);c.fill();
+    }
+    function putar(k){
+      pakai=pakai.filter(function(o){return !o.lepas;});
+      var hidup=pakai.filter(function(o){return o.gerak&&o.c.isConnected&&o.c.offsetWidth;});
+      if(!hidup.length||document.hidden){jalan=false;return;}
+      if(k-akhir>30){akhir=k;hidup.forEach(function(o){o.g+=((o.tuju||0)-o.g)*.08;gambar(o,(k-mulai)/1000+o.beda);});}
+      requestAnimationFrame(putar);
+    }
+    function bangun(){if(!jalan&&!DIAM){jalan=true;requestAnimationFrame(putar);}}
+    document.addEventListener('visibilitychange',bangun);
+    return function(ukuran,gerak){
+      var c=document.createElement('canvas');c.width=c.height=Math.round(ukuran*Math.min(2,devicePixelRatio||1));c.setAttribute('aria-hidden','true');
+      var o={c:c,g:0,tuju:0,gerak:gerak,beda:7.3,set:function(b){o.gerak=b;bangun();},mulai:bangun};
+      gambar(o,o.beda);pakai.push(o);return o;
+    };
+  })();
+
+  var muatData=null;
+  function ambilTeks(f){return fetch(f,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(f);return r.text();});}
+  function data(){
+    if(!muatData){
+      muatData=Promise.all(['harga-resmi-data.js','cpo-data.js','tren-data.js','berita-data.js','data-otomatis.js'].map(ambilTeks)).then(function(s){
+        return new Function(s.join('\n;\n')+'\n;return{resmi:HARGA_RESMI,riwayat:HARGA_RESMI_RIWAYAT,cpo:CPO_HARIAN,berita:BERITA};')();
+      });
+      muatData.catch(function(){muatData=null;});
+    }
+    return muatData;
+  }
+  var simpanan={};
+  function dataLain(f,nama){return simpanan[f]||(simpanan[f]=ambilTeks(f).then(function(s){return new Function(s+'\n;return '+nama+';')();}).catch(function(e){delete simpanan[f];throw e;}));}
+  function rapi(s){return String(s||'').toLowerCase().replace(/provinsi|kabupaten|kota|\bkab\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+  var SINGKAT={sumut:'sumatera utara',sumbar:'sumatera barat',sumsel:'sumatera selatan',kalbar:'kalimantan barat',kalteng:'kalimantan tengah',kalsel:'kalimantan selatan',kaltim:'kalimantan timur',kaltara:'kalimantan utara',babel:'bangka belitung',kepri:'kepulauan riau',jabar:'jawa barat',sulbar:'sulawesi barat',sulsel:'sulawesi selatan',sulteng:'sulawesi tengah',sultra:'sulawesi tenggara'};
+  function prov(s){s=rapi(s);return SINGKAT[s]||s;}
+  function cocok(a,b){a=prov(a);b=prov(b);return a===b||(b!=='riau'&&b!=='papua'&&b.length>3&&a.indexOf(b)>=0);}
+  function rp(n,d){return 'Rp'+Number(n).toLocaleString('id-ID',{minimumFractionDigits:d==null&&n%1?2:0,maximumFractionDigits:d==null?2:d});}
+  function tgl(s){var d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString(EN()?'en-GB':'id-ID',{day:'numeric',month:'short',year:'numeric'});}
+  function ringkasResmi(r){return {provinsi:r.provinsi,wilayah:r.wilayah||undefined,jenis:r.jenis,periode:r.periode,berlaku_sampai:r.tanggal_akhir,harga_rp_per_kg:r.harga,harga_periode_sebelumnya:r.harga_lalu||undefined,rekap_mingguan:r.rekap||undefined};}
+
+  var ALAT={
+    harga_tbs:{
+      teks:function(a){return a.provinsi?t('Membaca harga TBS ','Reading FFB prices for ')+a.provinsi:t('Membaca harga TBS semua provinsi','Reading FFB prices for all provinces');},
+      jalan:function(a){return data().then(function(d){
+        if(!a.provinsi){
+          var s=d.resmi.slice().sort(function(x,y){return y.harga-x.harga;});
+          return {hasil:{harga:s.map(ringkasResmi)},info:s.length+t(' data',' records')};
+        }
+        var kini=d.resmi.filter(function(r){return cocok(r.provinsi,a.provinsi);});
+        if(!kini.length)return {hasil:{harga:[],catatan:'Tidak ada harga resmi untuk provinsi ini di situs',provinsi_tersedia:d.resmi.map(function(r){return r.provinsi;}).filter(function(x,i,l){return l.indexOf(x)===i;})},info:t('belum ada','none yet')};
+        kini.sort(function(x,y){return x.tanggal_akhir<y.tanggal_akhir?1:-1;});
+        var k=kini[0],lama=d.riwayat.filter(function(r){return r.harga&&r.provinsi===k.provinsi&&(r.wilayah||'')===(k.wilayah||'')&&r.jenis===k.jenis;}).sort(function(x,y){return x.tanggal_akhir<y.tanggal_akhir?1:-1;}).slice(0,5);
+        return {hasil:{terbaru:kini.map(ringkasResmi),riwayat:lama.map(ringkasResmi)},info:lama.length+t(' periode',' periods'),
+          kartu:{judul:t('Harga TBS ','FFB price ')+k.provinsi+(k.wilayah?', '+k.wilayah:''),baris:lama.map(function(r){return [r.periode||tgl(r.tanggal_akhir),rp(r.harga)+'/kg'];})}};
+      });}
+    },
+    harga_cpo:{
+      teks:function(){return t('Membaca harga CPO','Reading CPO prices');},
+      jalan:function(){return data().then(function(d){
+        var u=d.cpo.slice().sort(function(x,y){return x.tanggal<y.tanggal?1:-1;}),kp=u.filter(function(r){return r.kpbn;}).slice(0,5),s=u.filter(function(r,i){return (i<6&&(r.kpbn||r.fcpo||r.rotterdam))||kp.indexOf(r)>=0;});
+        return {hasil:{satuan:{kpbn:'Rp per kg',fcpo:'RM per ton',rotterdam:'USD per ton'},harga:s.map(function(r){return {tanggal:r.tanggal,kpbn:r.kpbn,kpbn_status:r.kpbn_status,kpbn_lokasi:r.kpbn_lokasi,fcpo:r.fcpo,rotterdam:r.rotterdam};})},info:s.length+t(' hari',' days'),
+          kartu:{judul:t('Harga CPO KPBN','KPBN CPO price'),baris:kp.map(function(r){return [tgl(r.tanggal),rp(r.kpbn)+'/kg'];})}};
+      });}
+    },
+    cari_berita:{
+      teks:function(a){return a.kata_kunci?t('Mencari berita ','Searching news for ')+a.kata_kunci:t('Membaca berita terbaru','Reading the latest news');},
+      jalan:function(a){return data().then(function(d){
+        var k=rapi(a.kata_kunci).split(' ').filter(function(x){return x.length>2;});
+        var s=d.berita.map(function(b){var x=(b.judul+' '+(b.ringkasan||'')+' '+(b.wilayah||'')+' '+(b.kategori||'')).toLowerCase();return {b:b,n:k.filter(function(w){return x.indexOf(w)>=0;}).length};});
+        if(k.length)s=s.filter(function(x){return x.n;});
+        s.sort(function(x,y){return y.n-x.n||(x.b.tanggal<y.b.tanggal?1:-1);});
+        s=s.slice(0,6);
+        return {hasil:{berita:s.map(function(x){return {judul:x.b.judul,ringkasan:x.b.ringkasan,tanggal:x.b.tanggal,sumber:x.b.sumber};})},info:s.length+t(' berita',' articles')};
+      });}
+    },
+    baca_panduan:{
+      teks:function(a){return t('Membaca panduan ','Reading the guide ')+((HAL[a.halaman]||[])[EN()?1:0]||'');},
+      jalan:function(a){
+        if(['rawat-kebun','jual-tbs','mengenal-sawit'].indexOf(a.halaman)<0)return Promise.resolve({hasil:{galat:'halaman tidak ada'},info:''});
+        return ambilTeks(a.halaman+'.html').then(function(h){
+          var d=new DOMParser().parseFromString(h,'text/html'),m=d.querySelector('main');
+          m.querySelectorAll('script,style,svg,button,select,input,#sumber').forEach(function(x){x.remove();});
+          m.querySelectorAll('p,li,h1,h2,h3,h4,tr,div,section,summary,span.k').forEach(function(x){x.appendChild(d.createTextNode('\n'));});
+          m.querySelectorAll('td,th').forEach(function(x){x.appendChild(d.createTextNode(' | '));});
+          var s=m.textContent.replace(/[ \t\u00a0]+/g,' ').replace(/\s*\n\s*/g,'\n').trim().slice(0,12000);
+          return {hasil:{isi:s},info:m.querySelectorAll('section').length+t(' bagian',' sections')};
+        });
+      }
+    },
+    program_kemitraan:{
+      teks:function(a){return t('Mencari program kemitraan ','Finding partnerships in ')+(a.provinsi||'');},
+      jalan:function(a){return dataLain('kemitraan-data.js','KEMITRAAN').then(function(k){
+        var s=k.filter(function(x){return cocok(x.provinsi,a.provinsi);});
+        return {hasil:{program:s.slice(0,10).map(function(x){return {nama:x.nama,jenis:x.jenis,wilayah:x.wilayah,skema:x.skema,ringkasan:x.ringkasan,sumber:x.sumber,tanggal:x.tanggal};})},info:s.length+t(' program',' programmes')};
+      });}
+    },
+    daftar_pabrik:{
+      teks:function(a){return t('Mencari pabrik di ','Finding mills in ')+(a.kabupaten||a.provinsi||'');},
+      jalan:function(a){return dataLain('pks-data.js','PKS_DATA').then(function(k){
+        var p=Object.keys(k).filter(function(x){return cocok(x,a.provinsi);})[0],h={},n=0,s=0;
+        if(p)Object.keys(k[p]).forEach(function(b){
+          if(a.kabupaten&&rapi(b).indexOf(rapi(a.kabupaten))<0)return;
+          n+=k[p][b].length;
+          if(s<60)h[b]=k[p][b].slice(0,60-s);
+          s+=k[p][b].length;
+        });
+        return {hasil:{provinsi:p||null,jumlah_pabrik:n,pabrik:h,catatan:n>60?'Hanya 60 nama pertama, sarankan sebut kabupaten':undefined},info:n+t(' pabrik',' mills')};
+      });}
+    },
+    hitung_hasil:{
+      teks:function(){return t('Menghitung hasil panen','Calculating harvest income');},
+      jalan:function(a){
+        var b=+a.berat_kg,h=+a.harga_per_kg,p=Math.min(100,Math.max(0,+a.potongan_persen||0)),o=Math.max(0,+a.ongkos_rp||0);
+        if(!(b>0&&h>0))return Promise.resolve({hasil:{galat:'berat dan harga harus lebih dari nol'},info:''});
+        var dibayar=b*(1-p/100),kotor=dibayar*h,bersih=kotor-o;
+        return Promise.resolve({hasil:{berat_dibayar_kg:dibayar,kotor_rp:Math.round(kotor),ongkos_rp:o,bersih_rp:Math.round(bersih)},info:'',
+          kartu:{judul:t('Hitungan panen','Harvest calculation'),baris:[[t('Uang bersih','Net income'),rp(bersih,0)],[t('Berat dibayar','Paid weight'),dibayar.toLocaleString('id-ID',{maximumFractionDigits:1})+' kg'],[t('Harga per kg','Price per kg'),rp(h)],[t('Hasil kotor','Gross'),rp(kotor,0)]].concat(o?[[t('Upah dan angkut','Labour and transport'),rp(o,0)]]:[])}});
+      }
+    },
+    tanya_petani:{teks:function(){return t('Menunggu jawaban Anda','Waiting for your answer');}},
+    usulkan_halaman:{teks:function(){return t('Menyiapkan halaman terkait','Preparing a related page');},
+      jalan:function(a){return Promise.resolve(HAL[a.halaman]?{hasil:{ditampilkan:true},info:'',halaman:a}:{hasil:{galat:'halaman tidak ada'},info:''});}}
+  };
+
+  var akar=el('div');akar.id='agen';akar.setAttribute('data-no-tr','');
+  if(document.getElementById('reportFab'))akar.className='ag-kiri';
+  var bolaBuka=bola(52,false),buka=el('button','ag-buka');buka.type='button';buka.appendChild(bolaBuka.c);
+  var labelBuka=el('span');buka.appendChild(labelBuka);akar.appendChild(buka);
+  buka.addEventListener('pointerenter',function(){bolaBuka.set(true);});
+  buka.addEventListener('pointerleave',function(){bolaBuka.set(false);});
+  var panel=el('div','ag-panel');panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-labelledby','agJudul');
+  var atas=el('div','ag-atas'),judul=el('strong');judul.id='agJudul';
+  var bBaru=tombol('','',function(){mulaiBaru();}),bTutup=tombol('','',tutup);
+  atas.append(judul,bBaru,bTutup);
+  var log=el('div','ag-log');log.setAttribute('role','log');log.setAttribute('aria-live','polite');
+  var bawah=el('div','ag-bawah'),form=el('form','ag-tulis'),kotak=el('textarea');kotak.rows=1;kotak.maxLength=1000;
+  var bMik=tombolIkon('mik','',dengar,'ag-mik'),bKirim=el('button','ag-kirim');bKirim.type='submit';
+  var Suara=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!Suara)bMik.hidden=true;
+  form.append(kotak,bMik,bKirim);
+  var catatan=el('p','ag-catatan');bawah.append(form,catatan);
+  panel.append(atas,log,bawah);akar.appendChild(panel);document.body.appendChild(akar);
+
+  var isi=[],riwayat=[],sibuk=null,tunggu=null,model=UTAMA;
+  try{var s0=JSON.parse(sessionStorage.getItem('gk_agen')||'null');if(s0&&Array.isArray(s0.isi)&&Array.isArray(s0.riwayat)){isi=s0.isi;riwayat=s0.riwayat;model=s0.model||UTAMA;}}catch(e){}
+  function simpan(){try{sessionStorage.setItem('gk_agen',JSON.stringify({isi:isi,riwayat:riwayat.slice(-30),model:model}));}catch(e){}}
+
+  function tombolKirim(){
+    bKirim.replaceChildren(ikon(sibuk&&!tunggu?'henti':'kirim'));
+    bKirim.setAttribute('aria-label',sibuk&&!tunggu?t('Hentikan','Stop'):t('Kirim','Send'));
+    bKirim.disabled=!(sibuk&&!tunggu)&&!kotak.value.trim();
+  }
+  function namai(){
+    labelBuka.textContent=t('Tanya AI','Ask AI');buka.setAttribute('aria-label',t('Tanya AI','Ask AI'));
+    judul.textContent=t('Tanya AI','Ask AI');bBaru.textContent=t('Obrolan baru','New chat');bTutup.textContent=t('Tutup','Close');
+    kotak.placeholder=t('Tulis pertanyaan','Type a question');kotak.setAttribute('aria-label',kotak.placeholder);
+    bMik.setAttribute('aria-label',t('Bicara','Speak'));bMik.title=t('Bicara','Speak');
+    catatan.textContent=t('Dijawab Gemini dan bisa keliru, jangan tulis data pribadi','Answered by Gemini and can be wrong, do not share personal data');
+    tombolKirim();if(log.querySelector('.ag-sambut'))sambut();
+  }
+  function sambut(){
+    log.replaceChildren();
+    var w=el('div','ag-sambut'),o=bola(132,true);w.appendChild(o.c);
+    w.append(el('h2','',t('Mau tanya apa soal sawit','What would you like to know')),el('p','',t('Harga TBS, pupuk, panen, sampai cara jual ke pengepul','Prices, fertiliser, harvesting and selling your fruit')));
+    var s=el('div','ag-saran');
+    [[ 'Berapa harga TBS di Riau sekarang','What is the FFB price in Riau now'],['Jadwal pupuk sawit umur 5 tahun','Fertiliser schedule for 5 year old palms'],['Hitung uang dari 2 ton TBS','Calculate income from 2 tonnes of FFB']].forEach(function(x){s.appendChild(tombol(t(x[0],x[1]),'',function(){kirim(t(x[0],x[1]));}));});
+    w.appendChild(s);log.appendChild(w);log.scrollTop=0;requestAnimationFrame(o.mulai);
+  }
+  function keBawah(paksa){if(paksa||log.scrollHeight-log.scrollTop-log.clientHeight<140)log.scrollTop=log.scrollHeight;}
+  function keJawab(){var b=log.querySelectorAll('.ag-saya'),x=b[b.length-1];log.scrollTop=x?Math.min(log.scrollHeight,x.offsetTop-10):log.scrollHeight;}
+  function mulaiBaru(){if(sibuk)sibuk.abort();tunggu=null;isi=[];riwayat=[];model=UTAMA;simpan();sambut();kotak.focus();}
+  function bukaPanel(){
+    panel.classList.remove('ag-tutup');panel.hidden=false;buka.hidden=true;
+    if(!log.childNodes.length){
+      if(riwayat.length)riwayat.forEach(function(r){if(r.s)log.appendChild(el('div','ag-saya',r.s));else log.appendChild(jawaban(r.a,false));});
+      else sambut();
+    }
+    ukur();if(riwayat.length)keBawah(true);
+    if(matchMedia('(hover:hover)').matches)kotak.focus();
+  }
+  function tutup(){
+    hentiDengar();panel.classList.add('ag-tutup');
+    setTimeout(function(){panel.hidden=true;buka.hidden=false;buka.focus({preventScroll:true});},DIAM?0:150);
+  }
+  function ukur(){
+    var v=window.visualViewport;if(!v||panel.hidden)return;
+    var g=Math.max(0,innerHeight-v.height-v.offsetTop);
+    panel.style.setProperty('--ag-geser',g+'px');
+    if(g>80)panel.style.setProperty('--ag-tinggi',(v.height-8)+'px');else panel.style.removeProperty('--ag-tinggi');
+  }
+  if(window.visualViewport){visualViewport.addEventListener('resize',ukur);visualViewport.addEventListener('scroll',ukur);}
+  buka.addEventListener('click',bukaPanel);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){if(dgr)hentiDengar();else tutup();}});
+  kotak.addEventListener('input',function(){kotak.style.height='37px';kotak.style.height=Math.min(112,kotak.scrollHeight)+'px';tombolKirim();});
+  kotak.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit();}});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(sibuk&&!tunggu){sibuk.abort();return;}
+    var s=kotak.value.trim();if(!s)return;
+    kotak.value='';kotak.style.height='37px';
+    if(tunggu){var f=tunggu;log.appendChild(el('div','ag-saya',s));f(s);}else kirim(s);
+    tombolKirim();
+  });
+
+  function tanpaTitik(s){
+    return String(s).replace(/\r/g,'').replace(/^#+\s*/gm,'').replace(/^(\s*\d+)[.)]\s+/gm,'$1 ').replace(/\.{2,}|…/g,'')
+      .replace(/\.(\*{0,2}["')\]]*)(?=\s|$)/g,'$1\u2002');
+  }
+  function isiTeks(induk,s,gerak){
+    s.split(/(\*\*[^*]+\*\*)/).forEach(function(b){
+      var tebal=/^\*\*[^*]+\*\*$/.test(b),wadah=tebal?el('b'):induk;
+      if(tebal)b=b.slice(2,-2);else b=b.replace(/\*\*/g,'');
+      if(!gerak)wadah.appendChild(document.createTextNode(b));
+      else b.split(/(\s+)/).forEach(function(k){
+        if(!k)return;
+        if(/^\s+$/.test(k)){wadah.appendChild(document.createTextNode(k));return;}
+        var x=el('span','ag-kata',k);x.style.animationDelay=(gerak.n++*gerak.d)+'ms';wadah.appendChild(x);
+      });
+      if(tebal)induk.appendChild(wadah);
+    });
+  }
+  function jawaban(s,gerak){
+    var w=el('div','ag-jawab'),ul=null,bersih=tanpaTitik(s),g=gerak&&!DIAM?{n:0,d:Math.min(28,2200/Math.max(1,bersih.split(/\s+/).length))}:null;
+    bersih.split('\n').forEach(function(b){
+      b=b.trim();if(!b){ul=null;return;}
+      var m=b.match(/^[-*•]\s+(.*)/);
+      if(m){if(!ul){ul=el('ul');w.appendChild(ul);}var li=el('li');isiTeks(li,m[1],g);ul.appendChild(li);}
+      else{ul=null;var p=el('p');isiTeks(p,b,g);w.appendChild(p);}
+    });
+    w.dataset.lama=g?g.n*g.d+300:0;
+    return w;
+  }
+  function salin(s,b){
+    var beres=function(){b.replaceChildren(ikon('cek'));setTimeout(function(){b.replaceChildren(ikon('salin'));},1600);};
+    if(navigator.clipboard)navigator.clipboard.writeText(s).then(beres,function(){});
+  }
+  function aksi(s,tanya){
+    var w=el('div','ag-aksi');
+    w.appendChild(tombolIkon('salin',t('Salin','Copy'),function(e){salin(tanpaTitik(s).replace(/\*\*/g,''),e.currentTarget);}));
+    var u=tombolIkon('ulang',t('Jawab ulang','Try again'),function(){if(!sibuk)kirim(tanya,true);});u.classList.add('ag-ulangi');w.appendChild(u);
+    var nilai=[['suka',t('Membantu','Helpful'),1],['tidak',t('Kurang membantu','Not helpful'),0]].map(function(x){
+      var b=tombolIkon(x[0],x[1],function(){
+        nilai.forEach(function(y){y.setAttribute('aria-pressed',String(y===b));});
+        if(typeof window.gtag==='function')window.gtag('event','nilai_jawaban_ai',{membantu:x[2]});
+      });
+      b.setAttribute('aria-pressed','false');w.appendChild(b);return b;
+    });
+    return w;
+  }
+  function kartuData(k){
+    var w=el('div','ag-kartu ag-data'),h=el('div','ag-kepala'),st=el('small','',t('Menulis','Writing')),b=el('div');
+    h.append(el('h3','',k.judul),st,tombolIkon('salin',t('Salin','Copy'),function(e){salin(k.judul+'\n'+k.baris.map(function(x){return x.join('  ');}).join('\n'),e.currentTarget);}));
+    k.baris.forEach(function(x,i){var r=el('div','ag-baris');r.style.animationDelay=(DIAM?0:i*110)+'ms';r.append(el('span','',x[0]),el('span','',x[1]));b.appendChild(r);});
+    setTimeout(function(){st.textContent=t('Siap','Ready');},DIAM?0:k.baris.length*110+250);
+    w.append(h,b);return w;
+  }
+  function kartuHalaman(a){
+    var w=el('div','ag-kartu'),nama=HAL[a.halaman][EN()?1:0];
+    w.append(el('h3','',t('Buka halaman ','Open the page ')+nama),el('p','ag-ket',tanpaTitik(a.alasan||'').trim()));
+    var k=el('div','ag-kaki'),ya=tombol(t('Buka','Open'),'ag-utama',function(){location.href=a.halaman+'.html';});
+    ya.style.marginLeft='0';
+    k.append(ya,tombol(t('Nanti saja','Not now'),'ag-biasa',function(){w.remove();}));
+    w.appendChild(k);return w;
+  }
+  function kartuTanya(daftar,selesai){
+    var w=el('form','ag-kartu'),i=0,jawab=daftar.map(function(){return {pilih:[],teks:''};});
+    function terisi(){return jawab[i].pilih.length||jawab[i].teks.trim();}
+    function lukis(){
+      var q=daftar[i],h=el('div','ag-kepala'),f=el('div','ag-pilih'),satu=q.jenis!=='pilih_banyak';
+      w.replaceChildren();h.appendChild(el('h3','',tanpaTitik(q.judul).trim()));
+      if(daftar.length>1)h.appendChild(el('small','',(i+1)+'/'+daftar.length));
+      w.appendChild(h);if(q.keterangan)w.appendChild(el('p','ag-ket',tanpaTitik(q.keterangan).trim()));
+      var maju=el('button','ag-utama',i<daftar.length-1?t('Lanjut','Next'):t('Kirim jawaban','Submit answer'));maju.type='submit';
+      (q.pilihan||[]).slice(0,5).forEach(function(p){
+        var l=el('label'),x=el('input');x.type=satu?'radio':'checkbox';x.name='ag-p'+i;x.checked=jawab[i].pilih.indexOf(p)>=0;
+        x.addEventListener('change',function(){
+          if(satu)jawab[i].pilih=[p];else jawab[i].pilih=x.checked?jawab[i].pilih.concat(p):jawab[i].pilih.filter(function(y){return y!==p;});
+          maju.disabled=!terisi();
+        });
+        l.append(x,el('span','',tanpaTitik(p).trim()));f.appendChild(l);
+      });
+      w.appendChild(f);
+      var tx=el('input','ag-teks');tx.type='text';tx.maxLength=200;tx.value=jawab[i].teks;tx.placeholder=(q.pilihan||[]).length?t('Jawaban lain','Something else'):t('Tulis jawaban','Type your answer');tx.setAttribute('aria-label',tx.placeholder);
+      tx.addEventListener('input',function(){jawab[i].teks=tx.value;maju.disabled=!terisi();});w.appendChild(tx);
+      var k=el('div','ag-kaki');
+      if(i)k.appendChild(tombol(t('Kembali','Back'),'ag-biasa',function(){i--;lukis();}));
+      maju.disabled=!terisi();k.appendChild(maju);w.appendChild(k);keBawah();
+    }
+    w.addEventListener('submit',function(e){
+      e.preventDefault();if(!terisi())return;
+      if(i<daftar.length-1){i++;lukis();return;}
+      selesai(daftar.map(function(q,n){return {pertanyaan:q.judul,jawaban:jawab[n].pilih.concat(jawab[n].teks.trim()||[]).join(', ')};}));
+    });
+    w.beres=function(r){
+      w.replaceChildren(el('h3','',t('Jawaban terkirim','Answer sent')));
+      r.forEach(function(x){w.appendChild(el('p','ag-ket',tanpaTitik(x.pertanyaan).trim().replace(/([^?])$/,'$1,')+' '+x.jawaban));});
+    };
+    lukis();return w;
+  }
+
+  function pikiran(){
+    var w=el('div','ag-pikir'),kepala=el('div'),kisi=el('span','ag-kisi'),lb=el('span','ag-kilau',t('Berpikir','Thinking')),dt=el('span','ag-detik'),mulai=performance.now(),jeda=0,jedaMulai=0;
+    for(var i=0;i<9;i++){var k=el('i');k.style.animationDelay=((i%3)+(2-Math.floor(i/3)))*120+'ms';kisi.appendChild(k);}
+    dt.setAttribute('aria-hidden','true');kepala.append(kisi,lb,dt);
+    var lk=el('div','ag-langkah'),ol=el('ol');lk.appendChild(ol);w.append(kepala,lk);
+    function lama(){return Math.max(0,(performance.now()-mulai-jeda-(jedaMulai?performance.now()-jedaMulai:0))/1000);}
+    var jam=setInterval(function(){dt.textContent=lama().toLocaleString(EN()?'en-GB':'id-ID',{minimumFractionDigits:1,maximumFractionDigits:1})+t(' dtk',' s');},100);
+    return {el:w,
+      langkah:function(s){
+        var li=el('li','ag-kini');li.append(el('span','ag-putar'),el('span','',s));ol.appendChild(li);keBawah();
+        return function(info){if(!li.classList.contains('ag-kini'))return;li.classList.remove('ag-kini');li.firstChild.replaceWith(ikon('cek'));if(info)li.appendChild(el('small','',info));};
+      },
+      jeda:function(b){if(b)jedaMulai=performance.now();else if(jedaMulai){jeda+=performance.now()-jedaMulai;jedaMulai=0;}},
+      selesai:function(){
+        clearInterval(jam);var n=Math.max(1,Math.round(lama()));
+        var b=el('button','',t('Berpikir ','Thought for ')+n+t(' detik',' s'));b.type='button';b.setAttribute('aria-expanded','false');b.appendChild(ikon('bawah'));
+        kepala.replaceWith(b);lk.classList.add('ag-lipat');
+        b.addEventListener('click',function(){var o=lk.classList.toggle('ag-lipat');b.setAttribute('aria-expanded',String(!o));if(!o)setTimeout(keBawah,320);});
+      },
+      buang:function(){clearInterval(jam);w.remove();}
+    };
+  }
+
+  function pangkas(){
+    var awal=function(c){return c.role==='user'&&c.parts.some(function(p){return p.text;});};
+    while(isi.length>26||JSON.stringify(isi).length>60000){
+      var n=1;while(n<isi.length&&!awal(isi[n]))n++;
+      if(n>=isi.length)break;
+      isi=isi.slice(n);
+    }
+  }
+  function panggil(kini,sinyal){
+    var batas=new AbortController(),waktu=setTimeout(function(){batas.abort();},50000),stop=function(){batas.abort();};
+    sinyal.addEventListener('abort',stop);
+    return fetch(ALAMAT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({isi:kini,model:model,bahasa:EN()?'en':'id'}),signal:batas.signal})
+      .then(function(r){if(!r.ok)throw new Error('jaringan');return r.json();})
+      .then(function(j){if(!j||!j.ok)throw new Error((j&&j.kode)||'gagal');model=j.model||UTAMA;return j.isi;})
+      .finally(function(){clearTimeout(waktu);sinyal.removeEventListener('abort',stop);});
+  }
+  function pesanGagal(k){
+    if(k==='kuota')return t('Sedang banyak yang bertanya, coba lagi satu menit lagi','Many people are asking right now, try again in a minute');
+    if(k==='terlalu_panjang')return t('Obrolannya sudah panjang, mulai obrolan baru','This chat is too long, start a new one');
+    if(k==='belum_ada_kunci'||k==='kunci_salah')return t('Tanya AI sedang tidak aktif','Ask AI is currently unavailable');
+    return t('Jawaban belum bisa diambil, cek sambungan internet','Could not get an answer, check your connection');
+  }
+
+  function kirim(tanya,ulang){
+    if(sibuk)return;
+    if(log.querySelector('.ag-sambut'))log.replaceChildren();
+    log.querySelectorAll('.ag-ulangi').forEach(function(b){b.remove();});
+    if(ulang&&riwayat.length>1){
+      var n=isi.length-1;while(n>0&&!(isi[n].role==='user'&&isi[n].parts.some(function(p){return p.text;})))n--;
+      isi=isi.slice(0,n);riwayat=riwayat.slice(0,-2);
+    }
+    if(model!==UTAMA){
+      isi=isi.map(function(c){return {role:c.role,parts:c.parts.map(function(p){var b=Object.assign({},p);delete b.thoughtSignature;if(b.functionCall)b.thoughtSignature='skip_thought_signature_validator';return b;})};});
+      model=UTAMA;
+    }
+    pangkas();
+    var ctl=sibuk=new AbortController(),kini=isi.concat({role:'user',parts:[{text:tanya}]}),kartu=[],halaman=null;
+    if(!ulang)log.appendChild(el('div','ag-saya',tanya));
+    var pk=pikiran();log.appendChild(pk.el);tombolKirim();keBawah(true);
+    var beres=pk.langkah(t('Memahami pertanyaan','Understanding the question'));
+    var hidup=function(){return sibuk===ctl;};
+
+    function putaran(ke){
+      return panggil(kini,ctl.signal).then(function(m){
+        if(!hidup())throw new Error('batal');
+        beres();kini=kini.concat(m);
+        var minta=m.parts.filter(function(p){return p.functionCall;}).map(function(p){return p.functionCall;});
+        if(!minta.length)return m.parts.filter(function(p){return p.text&&!p.thought;}).map(function(p){return p.text;}).join('');
+        if(ke>=6)throw new Error('gagal');
+        return minta.reduce(function(antre,f){return antre.then(function(hs){
+          if(!hidup())throw new Error('batal');
+          var a=f.args||{},al=Object.prototype.hasOwnProperty.call(ALAT,f.name)?ALAT[f.name]:null,kerja;
+          var sls=pk.langkah(al?al.teks(a):t('Menyiapkan data','Preparing data'));
+          if(!al)kerja=Promise.resolve({hasil:{galat:'alat tidak ada'},info:''});
+          else if(f.name==='tanya_petani')kerja=tanyaPetani(a,pk,ctl);
+          else kerja=al.jalan(a).catch(function(){return {hasil:{galat:'data tidak bisa dibaca sekarang'},info:t('gagal','failed')};});
+          return kerja.then(function(r){
+            sls(r.info);if(r.kartu&&r.kartu.baris.length&&kartu.length<2)kartu.push(r.kartu);if(r.halaman)halaman=r.halaman;
+            var fr={name:f.name,response:r.hasil};if(f.id)fr.id=f.id;
+            hs.push({functionResponse:fr});return hs;
+          });
+        });},Promise.resolve([])).then(function(hs){
+          if(!hidup())throw new Error('batal');
+          kini=kini.concat({role:'user',parts:hs});
+          beres=pk.langkah(t('Menyusun jawaban','Writing the answer'));
+          return putaran(ke+1);
+        });
+      });
+    }
+
+    putaran(1).then(function(s){
+      if(!hidup())return;
+      if(!s.trim())throw new Error('kosong');
+      isi=kini;riwayat.push({s:tanya},{a:s});sibuk=null;simpan();pk.selesai();
+      kartu.forEach(function(k){log.appendChild(kartuData(k));});
+      var w=jawaban(s,true);log.appendChild(w);tombolKirim();keJawab();
+      setTimeout(function(){
+        if(!w.isConnected)return;
+        if(halaman)log.appendChild(kartuHalaman(halaman));
+        var ak=aksi(s,tanya);if(sibuk)ak.querySelector('.ag-ulangi').remove();
+        w.after(ak);keJawab();
+      },+w.dataset.lama);
+    }).catch(function(e){
+      var lepas=!hidup(),henti=ctl.signal.aborted;
+      pk.buang();if(lepas)return;
+      sibuk=null;tunggu=null;tombolKirim();
+      log.querySelectorAll('form.ag-kartu').forEach(function(x){x.remove();});
+      var g=el('div','ag-gagal',henti?t('Dihentikan','Stopped'):pesanGagal(e&&e.message));
+      g.appendChild(tombol(t('Coba lagi','Try again'),'',function(){if(sibuk)return;g.remove();kirimLagi(tanya);}));
+      log.appendChild(g);keBawah(true);
+    });
+  }
+  function kirimLagi(s){
+    var b=log.querySelectorAll('.ag-saya'),x=b[b.length-1];if(x&&x.textContent===s)x.remove();
+    kirim(s);
+  }
+  function tanyaPetani(a,pk,ctl){
+    var d=(Array.isArray(a.pertanyaan)?a.pertanyaan:[]).filter(function(q){return q&&q.judul;}).slice(0,3);
+    if(!d.length)return Promise.resolve({hasil:{galat:'pertanyaan kosong'},info:''});
+    return new Promise(function(ok,gagal){
+      var k,usai=function(r,hasil){tunggu=null;pk.jeda(false);k.beres(r);log.appendChild(pk.el);tombolKirim();keBawah(true);ok({hasil:hasil,info:''});};
+      k=kartuTanya(d,function(r){usai(r,{jawaban:r});});
+      tunggu=function(s){k.remove();tunggu=null;pk.jeda(false);log.appendChild(pk.el);tombolKirim();keBawah(true);ok({hasil:{jawaban_bebas:s},info:''});};
+      ctl.signal.addEventListener('abort',function(){gagal(new Error('batal'));});
+      pk.jeda(true);log.appendChild(k);tombolKirim();keBawah(true);
+    });
+  }
+
+  var dgr=null;
+  function hentiDengar(){if(!dgr)return;var d=dgr;dgr=null;try{d.rec.abort();}catch(e){}d.el.remove();}
+  function dengar(){
+    if(dgr||(sibuk&&!tunggu))return;
+    var w=el('div','ag-dengar'),j=el('strong','',t('Mendengarkan','Listening')),p=el('p','',t('Silakan bicara','Go ahead and speak')),o=bola(216,true),bb=el('div','ag-bola'),k=el('div','ag-kaki');
+    var rec=new Suara(),hasil='',galat='';rec.lang=EN()?'en-US':'id-ID';rec.interimResults=true;
+    bb.appendChild(o.c);p.setAttribute('aria-live','polite');
+    k.append(tombol(t('Batal','Cancel'),'ag-biasa',hentiDengar),tombol(t('Selesai','Done'),'ag-utama',function(){try{rec.stop();}catch(e){}}));
+    w.append(j,p,bb,k);panel.appendChild(w);o.mulai();
+    var ini=dgr={rec:rec,el:w};
+    rec.onspeechstart=function(){o.tuju=1;};rec.onspeechend=function(){o.tuju=0;};
+    rec.onresult=function(e){hasil='';for(var i=0;i<e.results.length;i++)hasil+=e.results[i][0].transcript;p.textContent=hasil;};
+    rec.onerror=function(e){galat=e.error;};
+    rec.onend=function(){
+      if(dgr!==ini)return;
+      hasil=hasil.trim().slice(0,1000);
+      if(hasil){hentiDengar();if(tunggu){log.appendChild(el('div','ag-saya',hasil));tunggu(hasil);}else kirim(hasil);return;}
+      o.set(false);j.textContent=t('Belum terdengar','Nothing heard');
+      p.textContent=galat==='not-allowed'?t('Izinkan mikrofon di peramban, atau tulis pertanyaannya','Allow the microphone in your browser, or type your question'):t('Coba lagi atau tulis pertanyaannya','Try again or type your question');
+      k.replaceChildren(tombol(t('Tulis saja','Type instead'),'ag-biasa',function(){hentiDengar();kotak.focus();}),tombol(t('Coba lagi','Try again'),'ag-utama',function(){hentiDengar();dengar();}));
+    };
+    try{rec.start();}catch(e){hentiDengar();}
+  }
+
+  namai();document.addEventListener('gk:lang',namai);
+})();
