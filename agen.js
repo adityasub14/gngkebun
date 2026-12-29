@@ -399,17 +399,28 @@
     }
   }
   function panggil(kini,sinyal){
-    var batas=new AbortController(),waktu=setTimeout(function(){batas.abort();},50000),stop=function(){batas.abort();};
+    var batas=new AbortController(),stop=function(){batas.abort();},badan=JSON.stringify({isi:kini,model:model,bahasa:EN()?'en':'id'});
     sinyal.addEventListener('abort',stop);
-    return fetch(ALAMAT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({isi:kini,model:model,bahasa:EN()?'en':'id'}),signal:batas.signal})
-      .then(function(r){if(!r.ok)throw new Error('jaringan');return r.json();})
-      .then(function(j){if(!j||!j.ok)throw new Error((j&&j.kode)||'gagal');model=j.model||UTAMA;return j.isi;})
-      .finally(function(){clearTimeout(waktu);sinyal.removeEventListener('abort',stop);});
+    return new Promise(function(ok,gagal){
+      var jalan=0,cadangan,waktu,usai=false;
+      function tutupi(){usai=true;clearTimeout(cadangan);clearTimeout(waktu);sinyal.removeEventListener('abort',stop);}
+      function coba(){
+        jalan++;
+        fetch(ALAMAT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:badan,signal:batas.signal})
+          .then(function(r){if(!r.ok)throw new Error('sibuk');return r.json();})
+          .then(function(j){if(!j||!j.ok)throw new Error((j&&j.kode)||'gagal');if(usai)return;tutupi();stop();model=j.model||UTAMA;ok(j.isi);})
+          .catch(function(e){jalan--;if(!usai&&(!jalan||sinyal.aborted)){tutupi();gagal(e);}});
+      }
+      coba();
+      cadangan=setTimeout(coba,9000);
+      waktu=setTimeout(function(){if(usai)return;tutupi();stop();gagal(new Error('sibuk'));},40000);
+    });
   }
   function pesanGagal(k){
     if(k==='kuota')return t('Sedang banyak yang bertanya, coba lagi satu menit lagi','Many people are asking right now, try again in a minute');
     if(k==='terlalu_panjang')return t('Obrolannya sudah panjang, mulai obrolan baru','This chat is too long, start a new one');
     if(k==='belum_ada_kunci'||k==='kunci_salah')return t('Tanya AI sedang tidak aktif','Ask AI is currently unavailable');
+    if(k==='sibuk')return t('Gemini sedang ramai, coba lagi sebentar lagi','Gemini is busy, try again in a moment');
     return t('Jawaban belum bisa diambil, cek sambungan internet','Could not get an answer, check your connection');
   }
 
