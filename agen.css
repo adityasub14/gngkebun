@@ -56,6 +56,14 @@ html[data-theme="dark"] #agen{--ag-biru-2:#9CC8F2;--ag-redup:#A3B19C;--ag-latar:
 #agen .ag-jawab ul{margin:0 0 9px;padding:0 0 0 18px;list-style:disc outside}
 #agen .ag-jawab li{margin:0 0 4px;padding:0}
 #agen .ag-jawab b{font-weight:700}
+#agen .ag-jawab h4{font-family:inherit;font-size:14px;font-weight:700;line-height:1.45;letter-spacing:0;color:inherit;margin:14px 0 5px}
+#agen .ag-jawab ol{margin:0 0 9px;padding:0 0 0 20px;list-style:none;counter-reset:none}
+#agen .ag-jawab ol li{list-style:decimal outside}
+#agen .ag-jawab ol li::marker{content:counter(list-item) "  ";font-variant-numeric:tabular-nums}
+#agen .ag-tabel{overflow-x:auto;margin:4px 0 12px;-webkit-overflow-scrolling:touch}
+#agen .ag-tabel table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45;margin:0;background:none}
+#agen .ag-tabel th,#agen .ag-tabel td{padding:8px 12px 8px 0;text-align:left;vertical-align:top;border:0;border-bottom:1px solid var(--ag-garis);background:none;color:inherit;font-family:inherit;font-size:13px;letter-spacing:0;text-transform:none;min-width:76px}
+#agen .ag-tabel th{font-weight:700}
 #agen .ag-kata{animation:ag-kata .35s ease backwards}
 @keyframes ag-kata{from{opacity:0;filter:blur(3px)}}
 #agen .ag-aksi{display:flex;gap:4px;margin:2px 0 6px -9px;animation:ag-muncul .3s ease}
