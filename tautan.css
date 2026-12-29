@@ -1,0 +1,57 @@
+html{--taut:#1558C0;--taut-2:#0D3F8F}
+html[data-theme="dark"],html[data-theme="dark"] :is(.artikel,.panel,#agen,.menu-list),header,footer,.hero,.dark-card,.peta-tbs,main .panel.gelap,main .panel.buka,.panduan-foto a,.topik-grid a{--taut:#9CC8FF;--taut-2:#CBE2FF}
+html:not([data-theme="dark"]) :is(.artikel,.info,.mitra-note,.pulau,.poktan,.pks,.filters,.jenis-btns,.menu-list,.news-more,.news-foot .btn,.buka .range){--taut:#1558C0;--taut-2:#0D3F8F}
+html:not([data-theme="dark"]) main.main .panel.buka{--taut:#1558C0;--taut-2:#0D3F8F}
+html main :is(.panduan-foto,.topik-grid) a{--taut:#BBDAFF;--taut-2:#DCEBFF}
+
+a,a *,button,button *,summary,summary *,a:hover,a:hover *,button:hover *,summary:hover{text-decoration:none!important}
+.news-item:hover b,.side-item:hover b,.kabar:hover b,.baris:hover .nama{text-decoration:none!important}
+
+:root:not(#x#x) body a:not(.btn,.tombol,.baris,.kode-kartu,.logo,.report-fab,.active,.aksi a),
+:root:not(#x#x) body summary,
+:root:not(#x#x) body .btn-ghost:not(.active),
+:root:not(#x#x) body .segmen .active,
+:root:not(#x#x) body .tombol:not(.utama-hijau),
+:root:not(#x#x) body .baris .nama,
+:root:not(#x#x) body .kode-kartu :is(b,span),
+:root:not(#x#x) body .kode-lagi,
+:root:not(#x#x) body .cb-tombol .cb-teks,
+:root:not(#x#x) body .topic:not(.active),
+:root:not(#x#x) body .quick button:not(.on),
+:root:not(#x#x) body .pulau-name,
+:root:not(#x#x) body .pf-ctl,
+:root:not(#x#x) body .pt-pilihan button,
+:root:not(#x#x) body .cincin-ket button,
+:root:not(#x#x) body .di-tombol :is(b,.di-buka),
+:root:not(#x#x) body .aksi :is(a,button):not(.jadi),
+:root:not(#x#x) body .simpan[aria-pressed="true"],
+:root:not(#x#x) body :is(.panduan-foto,.topik-grid) a :is(h3,span,small,p),
+:root:not(#x#x) body .artikel h4 a,
+:root:not(#x#x) body .sorot h2 a,
+:root:not(#x#x) .menu-list a:not(.active),
+:root:not(#x#x) .footer-links a,
+:root:not(#x#x) .lang-switch button,
+:root:not(#x#x) #agen .ag-buka span,
+:root:not(#x#x) #agen .ag-saran button,
+:root:not(#x#x) #agen .ag-pikir>button,
+:root:not(#x#x) #agen .ag-jawab a{color:var(--taut)!important}
+
+:root:not(#x#x) body .hero .tombol:not(.garis){--taut:#1558C0;--taut-2:#0D3F8F}
+
+@media(hover:hover){
+:root:not(#x#x) body a:not(.btn,.tombol,.baris,.kode-kartu,.logo,.report-fab,.active,.aksi a):hover,
+:root:not(#x#x) body summary:hover,
+:root:not(#x#x) body .btn-ghost:not(.active):hover,
+:root:not(#x#x) body .tombol:not(.utama-hijau):hover,
+:root:not(#x#x) body .baris:hover .nama,
+:root:not(#x#x) body .kode-kartu:hover :is(b,span),
+:root:not(#x#x) body .kode-lagi:hover,
+:root:not(#x#x) body .pt-pilihan button:hover,
+:root:not(#x#x) body .cincin-ket button:hover,
+:root:not(#x#x) body .artikel:hover h4 a,
+:root:not(#x#x) .menu-list a:not(.active):hover,
+:root:not(#x#x) .footer-links a:hover,
+:root:not(#x#x) .lang-switch button:hover,
+:root:not(#x#x) #agen .ag-saran button:hover{color:var(--taut-2)!important}
+:root:not(#x#x) body .aksi :is(a,button):hover{color:#fff!important}
+}
