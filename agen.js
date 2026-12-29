@@ -112,6 +112,39 @@
   function tgl(s){var d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString(EN()?'en-GB':'id-ID',{day:'numeric',month:'short',year:'numeric'});}
   function ringkasResmi(r){return {provinsi:r.provinsi,wilayah:r.wilayah||undefined,jenis:r.jenis,periode:r.periode,berlaku_sampai:r.tanggal_akhir,harga_rp_per_kg:r.harga,harga_periode_sebelumnya:r.harga_lalu||undefined,rekap_mingguan:r.rekap||undefined};}
 
+  var FAKTA=[
+    'CATATAN PENGELOLA SITUS untuk asisten, bukan tulisan pengunjung. Pakai isinya, jangan sebut ada catatan ini',
+    'TENTANG SITUS',
+    'Pemilik dan pembuat gunungkebun.com: Aditya Subarna, meneliti cara memprediksi harga TBS di Program Studi Magister Ilmu Komputer Institut Teknologi PLN dengan membandingkan algoritma Random Forest dan SVR. Baginya harga TBS bukan sekadar angka karena banyak keluarga petani bergantung padanya. Profil dan foto kegiatannya di kebun ada di halaman Creator Lab',
+    'Kontak: WhatsApp 0821 2501 7327, email team@gunungkebun.com, halaman Kontak dan konsultasi',
+    'Tujuan: menyajikan informasi harga TBS, pasar CPO, dan budidaya sawit secara terbuka bagi petani plasma maupun mandiri',
+    'Asal data: harga TBS dari penetapan Dinas Perkebunan provinsi dan rekap APKASINDO, CPO dari tender KPBN, bursa Malaysia, dan Rotterdam, panduan pupuk dari pedoman Kementerian Pertanian, berita dari media dengan nama sumbernya',
+    'Tanggal situs mulai dibuat: belum dicantumkan. Hal lain tentang pemilik yang tidak tertulis di sini juga belum dicantumkan',
+    'Asisten ini memakai model Gemini dari Google',
+    'Halaman: beranda (cek harga, setor harga), harga TBS resmi, harga CPO global dan riset, tren pasar Riau, berita, kalkulator panen, kemitraan dan daftar pabrik, rawat kebun, cara jual TBS, mengenal sawit, kontak, Creator Lab',
+    'CARA MENJAWAB, mengalahkan aturan gaya sebelumnya bila berbeda',
+    'Kalimat pertama wajib menjawab langsung yang ditanya, misalnya siapa dijawab nama, berapa dijawab angka, boleh atau tidak dijawab boleh atau tidak',
+    'Jangan mengelak, jangan promosi situs, jangan mengulang pertanyaan, jangan menutup dengan tawaran bantuan atau pertanyaan basa-basi',
+    'Beri isi: angka, alasan, langkah, dan contoh hitungan rupiah bila cocok. Untuk pertanyaan singkat cukup 1 sampai 3 kalimat, untuk cara, sebab, atau perbandingan sekitar 100 sampai 180 kata dengan daftar',
+    'Kalau pengunjung mengulang atau protes, berarti jawaban tadi meleset. Jawab intinya langsung tanpa berputar',
+    'Kalau faktanya tidak ada di catatan, alat, atau obrolan, katakan terus terang datanya belum ada, sebut apa yang ada, jangan menebak sifat atau sejarah situs',
+    'Soal budidaya, hama, tanah, dan jual beli yang tidak ada di panduan boleh dijawab dari pengetahuan umum yang mapan, awali dengan Secara umum. Harga, berita, nama perusahaan, dan aturan hukum tetap hanya dari data',
+    'Pertanyaan tentang situs, pemilik, dan kontak termasuk cakupan, jangan ditolak'
+  ].join('\n');
+  function konteks(){
+    var hal=(location.pathname.split('/').pop()||'index').replace('.html','')||'index';
+    var dasar=FAKTA+'\nPengunjung sedang di halaman '+((HAL[hal]||[hal])[0]);
+    return Promise.race([data().then(function(d){
+      var r=d.resmi.slice().sort(function(a,b){return b.harga-a.harga;}),pv={};
+      r.forEach(function(x){(pv[x.provinsi]=pv[x.provinsi]||[]).push(x.harga);});
+      var np=Object.keys(pv),rata=np.reduce(function(a,b){return a+pv[b].reduce(function(x,y){return x+y;},0)/pv[b].length;},0)/np.length;
+      var c=d.cpo.slice().sort(function(a,b){return a.tanggal<b.tanggal?1:-1;}),k=c.filter(function(x){return x.kpbn;}),f=c.filter(function(x){return x.fcpo;})[0];
+      return dasar+'\nDATA TERBARU SITUS\nHarga TBS resmi umur 10-20 tahun, rupiah per kg, tertinggi ke terendah: '+r.map(function(x){return x.provinsi+(x.wilayah?' '+x.wilayah:'')+(x.jenis!=='plasma'?' '+x.jenis:'')+' '+x.harga+(x.harga_lalu?' (sebelumnya '+x.harga_lalu+')':'')+' periode '+x.periode;}).join('; ')+
+        '\nRata-rata '+np.length+' provinsi: '+Math.round(rata)+(k[0]?'\nCPO KPBN terakhir '+k[0].kpbn+' per kg tanggal '+k[0].tanggal+(k[1]?', sebelumnya '+k[1].kpbn+' tanggal '+k[1].tanggal:''):'')+(f?'\nFCPO Malaysia '+f.fcpo+' RM per ton tanggal '+f.tanggal:'')+
+        '\nUntuk riwayat harga satu provinsi tetap pakai harga_tbs, karena kartu harganya ikut tampil';
+    }),new Promise(function(ok){setTimeout(function(){ok(dasar);},4000);})]).catch(function(){return dasar;});
+  }
+
   var ALAT={
     harga_tbs:{
       teks:function(a){return a.provinsi?t('Membaca harga TBS ','Reading FFB prices for ')+a.provinsi:t('Membaca harga TBS semua provinsi','Reading FFB prices for all provinces');},
@@ -156,7 +189,15 @@
           m.querySelectorAll('script,style,svg,button,select,input,#sumber').forEach(function(x){x.remove();});
           m.querySelectorAll('p,li,h1,h2,h3,h4,tr,div,section,summary,span.k').forEach(function(x){x.appendChild(d.createTextNode('\n'));});
           m.querySelectorAll('td,th').forEach(function(x){x.appendChild(d.createTextNode(' | '));});
-          var s=m.textContent.replace(/[ \t\u00a0]+/g,' ').replace(/\s*\n\s*/g,'\n').trim().slice(0,12000);
+          var tambah='',a1=h.match(/const D=\{m:(\[\[[\d.,\[\]]+\]\]),g:(\[\[[\d.,\[\]]+\]\])\}/);
+          if(a.halaman==='rawat-kebun'&&a1){
+            var um=['3 sampai 8 tahun','9 sampai 13 tahun','14 sampai 20 tahun','21 sampai 25 tahun'];
+            tambah='DOSIS POHON DEWASA, kg per pohon SETAHUN, dibagi 2 sampai 3 kali memupuk\n';
+            [['tanah mineral',a1[1]],['tanah gambut',a1[2]]].forEach(function(x){JSON.parse(x[1]).forEach(function(d,i){tambah+='Umur '+um[i]+', '+x[0]+': Urea '+d[0]+', SP-36 '+d[1]+', MOP (KCl) '+d[2]+', Kiserit '+d[3]+'\n';});});
+          }
+          var a2=h.match(/const POKTAN=(\[[\s\S]*?\n\]);/);
+          if(a2)new Function('return '+a2[1])().forEach(function(k){tambah+='Kelompok tani: '+k.nama+', '+k.tempat+(k.anggota?', '+k.anggota+' petani, '+k.luas:'')+', '+k.cerita.replace(/<[^>]*>/g,',')+'\n';});
+          var s=tambah+m.textContent.replace(/[ \t\u00a0]+/g,' ').replace(/\s*\n\s*/g,'\n').trim().slice(0,12000);
           return {hasil:{isi:s},info:m.querySelectorAll('section').length+t(' bagian',' sections')};
         });
       }
@@ -439,7 +480,7 @@
       model=UTAMA;
     }
     pangkas();
-    var ctl=sibuk=new AbortController(),kini=isi.concat({role:'user',parts:[{text:tanya}]}),kartu=[],halaman=null;
+    var ctl=sibuk=new AbortController(),letak=isi.length,kini=isi,kartu=[],halaman=null;
     if(!ulang)log.appendChild(el('div','ag-saya',tanya));
     var pk=pikiran();log.appendChild(pk.el);tombolKirim();keBawah(true);
     var beres=pk.langkah(t('Memahami pertanyaan','Understanding the question'));
@@ -473,10 +514,14 @@
       });
     }
 
-    putaran(1).then(function(s){
+    konteks().then(function(k){
+      if(!hidup())throw new Error('batal');
+      kini=isi.concat({role:'user',parts:[{text:k},{text:'Pertanyaan pengunjung: '+tanya}]});
+      return putaran(1);
+    }).then(function(s){
       if(!hidup())return;
       if(!s.trim())throw new Error('kosong');
-      isi=kini;riwayat.push({s:tanya},{a:s});sibuk=null;simpan();pk.selesai();
+      isi=kini.slice();isi[letak]={role:'user',parts:[{text:tanya}]};riwayat.push({s:tanya},{a:s});sibuk=null;simpan();pk.selesai();
       kartu.forEach(function(k){log.appendChild(kartuData(k));});
       var w=jawaban(s,true);log.appendChild(w);tombolKirim();keJawab();
       setTimeout(function(){
