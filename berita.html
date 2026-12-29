@@ -292,7 +292,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=5"></script>
+<script defer src="lang-en.js?v=6"></script>
 <script defer src="lang.js"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -725,6 +725,7 @@ footer .footer-text{color:#DCE4DA}
 </style>
 <link href="desain.css?v=4" rel="stylesheet">
 <link href="ukuran.css?v=2" rel="stylesheet">
+<link href="komponen.css?v=1" rel="stylesheet">
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -817,7 +818,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   window.addEventListener('scroll',()=>h.classList.toggle('scrolled',window.scrollY>10),{passive:true});
 })();
 </script>
-<script src="kartu-artikel.js?v=5"></script>
+<script src="kartu-artikel.js?v=6"></script>
 <script src="berita-data.js"></script>
 <script src="data-otomatis.js"></script>
 <script src="data-sheet.js"></script>
@@ -835,6 +836,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const aman=u=>/^https?:\/\//i.test(String(u||""))?u:"#";
 function tgl(s){const d=new Date(String(s).slice(0,10)+"T00:00:00");return isNaN(d)?"":d.getDate()+" "+BULAN[d.getMonth()]+" "+d.getFullYear();}
 function kat(n){return KATEGORI.find(k=>k.nama===n)||{nama:n||"Lainnya",kelas:"",halaman:"",label:""};}
+const SIMPAN="*simpan";
 let semua=[],pilihKat="",kata="",tampil=12;
 
 function sorotan(){
@@ -842,13 +844,16 @@ function sorotan(){
   if(!utama){$('sorotan').innerHTML='<div class="empty">Belum ada berita</div>';return;}
   const k=kat(utama.kategori);
   $('sorotan').innerHTML='<a class="sorot-foto" style="display:block;min-width:0" href="'+esc(aman(utama.url))+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">'+gkFotoArtikel(utama)+'</a><div class="sorot-isi"><h2><a href="'+esc(aman(utama.url))+'" target="_blank" rel="noopener">'+esc(utama.judul)+'</a></h2>'+
-   '<p>'+esc(utama.ringkasan).replace(/\n/g,'<span class="k"></span> ')+'</p><div class="sorot-sumber"><b>'+esc(utama.sumber)+'</b><span>'+tgl(utama.tanggal)+'</span></div>'+
-   (k.halaman?'<div class="form-actions"><a class="btn btn-ghost" href="'+k.halaman+'">'+k.label+'</a></div>':'')+'</div>';
+   '<p>'+esc(utama.ringkasan).replace(/\n/g,'<span class="k"></span> ')+'</p><div class="sorot-kaki">'+gkMedia(utama)+'<div class="sorot-aksi">'+(k.halaman?'<a class="btn btn-ghost" href="'+k.halaman+'">'+k.label+'</a>':'')+gkTombolSimpan(utama)+'</div></div></div>';
 }
 function filterBtn(){
   const ada=KATEGORI.filter(k=>semua.some(b=>b.kategori===k.nama));
-  $('filters').innerHTML='<button class="btn btn-ghost active" data-kat="" type="button">Semua ('+semua.length+')</button>'+
-   ada.map(k=>'<button class="btn btn-ghost" data-kat="'+esc(k.nama)+'" type="button">'+esc(k.nama)+' ('+semua.filter(b=>b.kategori===k.nama).length+')</button>').join('');
+  const nSimpan=gkBeritaTersimpan().length;
+  if(pilihKat===SIMPAN&&!nSimpan)pilihKat="";
+  $('filters').innerHTML='<button class="btn btn-ghost" data-kat="" type="button">Semua ('+semua.length+')</button>'+
+   ada.map(k=>'<button class="btn btn-ghost" data-kat="'+esc(k.nama)+'" type="button">'+esc(k.nama)+' ('+semua.filter(b=>b.kategori===k.nama).length+')</button>').join('')+
+   (nSimpan?'<button class="btn btn-ghost" data-kat="'+SIMPAN+'" type="button">Tersimpan ('+nSimpan+')</button>':'');
+  $('filters').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.kat===pilihKat));
   $('filters').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
     $('filters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
     pilihKat=b.dataset.kat;tampil=12;daftar();
@@ -856,7 +861,8 @@ function filterBtn(){
 }
 function daftar(){
   const q=kata.trim().toLowerCase();
-  const list=semua.filter(b=>(!pilihKat||b.kategori===pilihKat)&&(!q||[b.judul,b.ringkasan,b.wilayah,b.sumber,b.kategori].join(" ").toLowerCase().includes(q)));
+  const asal=pilihKat===SIMPAN?gkBeritaTersimpan():semua;
+  const list=asal.filter(b=>(!pilihKat||pilihKat===SIMPAN||b.kategori===pilihKat)&&(!q||[b.judul,b.ringkasan,b.wilayah,b.sumber,b.kategori].join(" ").toLowerCase().includes(q)));
   $('grid').innerHTML=list.length?list.slice(0,tampil).map(gkArtikel).join(''):'<div class="empty" style="grid-column:1/-1">Tidak ada berita yang cocok, coba kata lain atau pilih Semua</div>';
   $('moreWrap').hidden=list.length<=tampil;
 }
@@ -871,10 +877,15 @@ function mulai(rows){
   $('sSumber').textContent=new Set(semua.map(b=>b.sumber)).size;
   sorotan();filterBtn();
   if(window.__gkHashSudah){daftar();return;}window.__gkHashSudah=true;
-  const hk=decodeURIComponent((location.hash.match(/kat=([^&]+)/)||[])[1]||"");
+  const hk=location.hash==="#tersimpan"?SIMPAN:decodeURIComponent((location.hash.match(/kat=([^&]+)/)||[])[1]||"");
   if(hk){const t=[...$('filters').querySelectorAll('button')].find(x=>x.dataset.kat===hk);if(t){t.click();setTimeout(()=>$('filters').scrollIntoView({behavior:'smooth',block:'start'}),300);return;}}
   daftar();
 }
+document.addEventListener('gk:simpan',()=>{
+  if(!semua.length)return;
+  const dulu=pilihKat;filterBtn();
+  if(dulu===SIMPAN)daftar();
+});
 $('cari').addEventListener('input',e=>{kata=e.target.value;tampil=12;daftar();});
 $('more').addEventListener('click',()=>{tampil+=12;daftar();});
 

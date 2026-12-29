@@ -208,7 +208,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=5"></script>
+<script defer src="lang-en.js?v=6"></script>
 <script defer src="lang.js"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -636,6 +636,7 @@ footer .footer-text{color:#DCE4DA}
 </style>
 <link href="desain.css?v=4" rel="stylesheet">
 <link href="ukuran.css?v=2" rel="stylesheet">
+<link href="komponen.css?v=1" rel="stylesheet">
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -685,11 +686,12 @@ GUNUNG<em>KEBUN</em>
 </div>
 <section class="panel gelap">
 <div class="chart-head">
-<h3 class="panel-title" style="margin:0">Grafik harga</h3>
-<div class="range" id="range"><button class="btn btn-ghost" data-n="8" type="button">8 minggu</button><button class="btn btn-ghost active" data-n="26" type="button">6 bulan</button><button class="btn btn-ghost" data-n="0" type="button">Semua</button></div>
+<div><h3 class="panel-title" style="margin:0">Grafik harga</h3><div class="panel-sub" id="grafikSub" data-no-tr style="margin:4px 0 0"></div></div>
+<div class="range segmen" id="range"><button class="btn btn-ghost" data-n="4" type="button">1 bulan</button><button class="btn btn-ghost active" data-n="13" type="button">3 bulan</button><button class="btn btn-ghost" data-n="26" type="button">6 bulan</button><button class="btn btn-ghost" data-n="0" type="button">Semua</button></div>
 </div>
 <div class="chart-block"><h4 class="chart-title" id="tbsTitle">Harga TBS Riau umur 10–20 tahun</h4><div class="chart-unit">Rupiah per kg</div><div class="chart" id="chartTbs"><div class="empty">Memuat data</div></div></div>
 <div class="chart-block"><h4 class="chart-title">Harga CPO acuan penetapan</h4><div class="chart-unit">Rupiah per kg</div><div class="chart" id="chartCpo"><div class="empty">Memuat data</div></div></div>
+<div id="jendela" hidden></div>
 </section>
 <section class="panel buka">
 <h3 class="panel-title">Ringkasan periode</h3>
@@ -719,7 +721,7 @@ GUNUNG<em>KEBUN</em>
 <h3 class="panel-title">Berita pasar sawit</h3>
 <div class="panel-sub">Pilihan redaksi yang sama dengan halaman utama</div>
 <div class="artikel-grid" id="newsList"><div class="empty">Memuat berita</div></div>
-<div class="news-foot"><span class="form-note">Ringkasan ditulis tim GunungKebun<span class="k"></span> Artikel tanpa foto memakai foto kebun sebagai ilustrasi</span><a class="btn btn-ghost" href="berita.html">Lihat semua berita</a></div>
+<div class="news-foot"><span class="form-note">Ringkasan ditulis tim GunungKebun<span class="k"></span> Artikel tanpa foto memakai foto kebun sebagai ilustrasi</span><span class="kaki-berita"><a class="form-note" data-tersimpan hidden href="berita.html#tersimpan"></a><a class="btn btn-ghost" href="berita.html">Lihat semua berita</a></span></div>
 </section>
 </main>
 <footer>
@@ -758,8 +760,9 @@ function showToast(msg,ok=true){
 }
 function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
 </script>
+<script src="grafik-geser.js?v=1"></script>
 <script src="tren-data.js"></script>
-<script src="kartu-artikel.js?v=5"></script>
+<script src="kartu-artikel.js?v=6"></script>
 <script src="berita-data.js"></script>
 <script src="data-otomatis.js"></script>
 <script src="data-sheet.js"></script>
@@ -767,7 +770,7 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
 const URL_API_TREN="https://script.google.com/macros/s/AKfycby7Neph2HMxlhaapyN42YR1pvqowOJ2zbQYBgPSgyM0ClF48KDniDRdolvHHeLP2U80/exec";
 const $=id=>document.getElementById(id);
 const BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
-let rows=[],rangeN=26,seriKey="tbs_10_20";
+let rows=[],rangeN=13,iA=0,iB=0,jendela=null,seriKey="tbs_10_20";
 
 function tgl(iso){const d=new Date(iso+"T00:00:00");return isNaN(d)?iso:d.getDate()+" "+BLN[d.getMonth()];}
 function num(v){const n=parseFloat(v);return isFinite(n)&&n>0?n:null;}
@@ -783,57 +786,10 @@ function kosong(msg){
   $('tBody').innerHTML='<tr><td colspan="5" class="empty">'+msg+'</td></tr>';
 }
 
-function niceTicks(min,max,n){
-  const span=max-min||max||1,raw=span/n,mag=Math.pow(10,Math.floor(Math.log10(raw)));
-  const step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=raw)||mag*10;
-  const lo=Math.floor(min/step)*step,hi=Math.ceil(max/step)*step,t=[];
-  for(let v=lo;v<=hi+step/2;v+=step)t.push(v);
-  return t;
-}
-function drawLine(el,data,unit){
-  el.innerHTML="";
-  if(data.length<2){el.innerHTML='<div class="empty">Data belum cukup untuk grafik, minimal 2 minggu</div>';return;}
-  const W=el.clientWidth||600,H=el.clientHeight||230,L=58,R=14,T=12,B=26;
-  const ys=data.map(d=>d.y),ticks=niceTicks(Math.min(...ys),Math.max(...ys),4);
-  const y0=ticks[0],y1=ticks[ticks.length-1];
-  const X=i=>L+(W-L-R)*(data.length===1?0.5:i/(data.length-1));
-  const Y=v=>T+(H-T-B)*(1-(v-y0)/((y1-y0)||1));
-  const ns="http://www.w3.org/2000/svg";
-  let s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="'+ns+'" role="img" aria-label="Grafik">';
-  s+='<g class="grid">'+ticks.map(t=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(t)+'" y2="'+Y(t)+'"/>').join('')+'</g>';
-  s+='<g class="axis">'+ticks.map(t=>'<text x="'+(L-8)+'" y="'+(Y(t)+3.5)+'" text-anchor="end">'+Math.round(t).toLocaleString("id-ID")+'</text>').join('');
-  const nl=Math.min(data.length,W<480?4:6);
-  const idx=[...new Set(Array.from({length:nl},(_,k)=>Math.round(k*(data.length-1)/(nl-1||1))))];
-  s+=idx.map(i=>'<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="'+(i===0?"start":i===data.length-1?"end":"middle")+'">'+tgl(data[i].x)+'</text>').join('')+'</g>';
-  const pts=data.map((d,i)=>X(i).toFixed(1)+","+Y(d.y).toFixed(1));
-  s+='<path d="M'+pts.join(" L")+' L'+X(data.length-1)+','+(H-B)+' L'+L+','+(H-B)+' Z" fill="rgba(20,153,69,.08)"/>';
-  s+='<path d="M'+pts.join(" L")+'" fill="none" stroke="#0C7A36" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
-  const li=data.length-1;
-  s+='<circle cx="'+X(li)+'" cy="'+Y(data[li].y)+'" r="4.5" fill="#0C7A36" stroke="#FFFEF8" stroke-width="2"/>';
-  s+='<line id="hx" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'" stroke="rgba(14,33,23,.35)" stroke-width="1" style="display:none"/>';
-  s+='<circle id="hd" r="5" fill="#0C7A36" stroke="#FFFEF8" stroke-width="2" style="display:none"/>';
-  s+='<rect x="'+L+'" y="0" width="'+(W-L-R)+'" height="'+H+'" fill="transparent" id="hit"/></svg>';
-  el.innerHTML=s+'<div class="tip"></div>';
-  const svg=el.querySelector('svg'),hx=svg.querySelector('#hx'),hd=svg.querySelector('#hd'),tip=el.querySelector('.tip'),hit=svg.querySelector('#hit');
-  function move(cx){
-    const r=svg.getBoundingClientRect(),x=(cx-r.left)*W/r.width;
-    let i=Math.round((x-L)/((W-L-R)/(data.length-1)));i=Math.max(0,Math.min(data.length-1,i));
-    const px=X(i),py=Y(data[i].y);
-    hx.setAttribute('x1',px);hx.setAttribute('x2',px);hx.style.display='';
-    hd.setAttribute('cx',px);hd.setAttribute('cy',py);hd.style.display='';
-    tip.innerHTML=(data[i].label||tgl(data[i].x))+'<b>'+fmt(data[i].y)+'/'+unit+'</b>';
-    tip.style.left=Math.max(70,Math.min(r.width-70,px*r.width/W))+'px';tip.style.top=(py*r.height/H)+'px';tip.style.opacity=1;
-  }
-  function out(){hx.style.display='none';hd.style.display='none';tip.style.opacity=0;}
-  hit.addEventListener('mousemove',e=>move(e.clientX));
-  hit.addEventListener('mouseleave',out);
-  hit.addEventListener('touchstart',e=>move(e.touches[0].clientX),{passive:true});
-  hit.addEventListener('touchmove',e=>move(e.touches[0].clientX),{passive:true});
-  hit.addEventListener('touchend',out);
-}
+function drawLine(el,data,unit){gkGaris(el,data,{sumbu:tgl,nilai:v=>fmt(v)+"/"+unit});}
 
 function render(){
-  const view=rangeN?rows.slice(-rangeN):rows;
+  const view=rows.slice(iA,iB+1);
   renderSum(view);
   drawLine($('chartTbs'),view.filter(r=>r[seriKey]!=null).map(r=>({x:r.tanggal,y:r[seriKey],label:r.periode})),"kg");
   drawLine($('chartCpo'),view.filter(r=>r.cpo!=null).map(r=>({x:r.tanggal,y:r.cpo,label:r.periode})),"kg");
@@ -847,12 +803,11 @@ function renderStat(){
   $('sPeriodeSub').textContent=rows.length+" minggu tercatat";
 }
 function renderTable(){
-  const all=rows.slice().reverse(),list=rangeN?all.slice(0,rangeN):all;
-  $('tBody').innerHTML=list.map((r,i)=>{
-    const prev=list[i+1]||all[i+1];
+  $('tBody').innerHTML=rows.slice(iA,iB+1).map((r,i)=>{
+    const prev=rows[iA+i-1];
     let host="";try{host=r.sumber?new URL(r.sumber).hostname.replace(/^www\./,""):"";}catch(e){}
     return '<tr><td>'+(r.periode||tgl(r.tanggal))+'</td><td class="num">'+(r[seriKey]!=null?fmt(r[seriKey]):"-")+'</td><td>'+(prev?chg(r[seriKey],prev[seriKey]):"")+'</td><td class="num">'+(r.cpo!=null?fmt(r.cpo):"-")+'</td><td>'+(host?'<a href="'+r.sumber+'" rel="noopener" target="_blank">'+host+'</a>':"-")+'</td></tr>';
-  }).join('');
+  }).reverse().join('');
 }
 
 function EN(){return !!(window.GK_LANG&&window.GK_LANG.get()==="en");}
@@ -871,6 +826,7 @@ function renderSum(view){
   $('sumMax').textContent=fmt(mx[seriKey]);$('sumMaxSub').textContent=per(mx);
   $('sumMin').textContent=fmt(mn[seriKey]);$('sumMinSub').textContent=per(mn);
   $('sumAvg').textContent=fmt(avg);$('sumAvgSub').textContent=t.length+" "+L("minggu","weeks");
+  $('grafikSub').textContent=L("Rata-rata TBS "+fmt(avg)+", "+tgl(a.tanggal)+" sampai "+tgl(z.tanggal)+" "+z.tanggal.slice(0,4),"Average FFB "+fmt(avg)+", "+tgl(a.tanggal)+" to "+tgl(z.tanggal)+" "+z.tanggal.slice(0,4));
   const d=z[seriKey]-a[seriKey],pc=a[seriKey]?d/a[seriKey]*100:0,pct=Math.abs(pc).toLocaleString("id-ID",{maximumFractionDigits:1})+"%";
   $('sumChg').textContent=(d>=0?"+":"−")+fmt(Math.abs(d));
   $('sumChgSub').textContent=d>=0?L("naik "+pct,"up "+pct):L("turun "+pct,"down "+pct);
@@ -886,13 +842,13 @@ function renderSum(view){
       s+=L("Harga CPO acuan "+(fc?"tetap di ":(dc>0?"naik ":"turun ")+fmt(Math.abs(dc))+" menjadi ")+fmt(Z.cpo)+" per kg<span class='k'></span> ",
            "The CPO reference price "+(fc?"stayed at ":(dc>0?"rose ":"fell ")+fmt(Math.abs(dc))+" to ")+fmt(Z.cpo)+" per kg<span class='k'></span> ");}
     if(Z.cpo){const r=(Z[seriKey]/Z.cpo*100).toLocaleString("id-ID",{maximumFractionDigits:1})+"%";s+=L("Harga TBS saat ini setara "+r+" dari harga CPO<span class='k'></span> ","The FFB price now equals "+r+" of the CPO price<span class='k'></span> ");}
-    s+=Z[seriKey]<mx[seriKey]
+    if(view[view.length-1]===rows[rows.length-1])s+=Z[seriKey]<mx[seriKey]
       ?L("Dibanding puncak rentang ini ("+per(mx)+"), harga masih lebih rendah "+fmt(mx[seriKey]-Z[seriKey])+" per kg","Compared with the peak in this range ("+per(mx)+"), the price is still "+fmt(mx[seriKey]-Z[seriKey])+" per kg lower")
       :L("Harga ini adalah yang tertinggi dalam rentang yang dipilih","This is the highest price in the selected range");
   }
   $('bacaan').innerHTML=s;
 }
-document.addEventListener('gk:lang',()=>{if(lastView.length)renderSum(lastView);});
+document.addEventListener('gk:lang',()=>{if(lastView.length)renderSum(lastView);if(jendela)jendela.label();});
 document.addEventListener('DOMContentLoaded',()=>{if(lastView.length)renderSum(lastView);});
 
 function renderNews(){
@@ -908,8 +864,7 @@ renderNews();
 $('range').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   rangeN=+b.dataset.n;
-  document.querySelectorAll('#range .btn').forEach(x=>x.classList.toggle('active',x===b));
-  render();renderTable();
+  if(jendela)jendela.ke(rangeN?Math.max(0,rows.length-rangeN):0,rows.length-1,true);
 });
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(rows.length)render();},150);});
 
@@ -925,7 +880,14 @@ function pasang(list){
   const n1020=rows.filter(r=>r.tbs_10_20!=null).length,n9=rows.filter(r=>r.tbs_9!=null).length;
   seriKey=n9>n1020?"tbs_9":"tbs_10_20";
   $('tbsTitle').textContent=seriKey==="tbs_9"?"Harga TBS Riau umur 9 tahun":"Harga TBS Riau umur 10–20 tahun";
-  renderStat();render();renderTable();
+  renderStat();
+  const n=rows.length;
+  jendela=gkJendela($('jendela'),{nilai:rows.map(r=>r[seriKey]),a:rangeN?Math.max(0,n-rangeN):0,b:n-1,min:3,teks:i=>per(rows[i]),ganti:(a,b)=>{
+    iA=a;iB=b;
+    document.querySelectorAll('#range .btn').forEach(x=>{const k=+x.dataset.n;x.classList.toggle('active',b===n-1&&a===(k?Math.max(0,n-k):0));});
+    render();renderTable();
+  }});
+  if(!jendela){iA=0;iB=n-1;render();renderTable();}
 }
 const BAWAAN=bersih(typeof TREN_RIAU!=="undefined"?TREN_RIAU:[]);
 if(BAWAAN.length)pasang(BAWAAN);

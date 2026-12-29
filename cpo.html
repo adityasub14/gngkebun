@@ -266,7 +266,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=5"></script>
+<script defer src="lang-en.js?v=6"></script>
 <script defer src="lang.js"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -682,6 +682,7 @@ footer .footer-text{color:#DCE4DA}
 </style>
 <link href="desain.css?v=4" rel="stylesheet">
 <link href="ukuran.css?v=2" rel="stylesheet">
+<link href="komponen.css?v=1" rel="stylesheet">
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -733,9 +734,10 @@ GUNUNG<em>KEBUN</em>
 <section class="panel gelap" id="live">
 <div class="chart-head">
 <div><h3 class="panel-title" style="margin:6px 0 0">Grafik FCPO Bursa Malaysia</h3><div class="panel-sub" style="margin:6px 0 0">Harga rata-rata bulanan, US$ per ton</div></div>
-<div class="range" id="rangeBulan"><button class="btn btn-ghost" data-n="12" type="button">1 tahun</button><button class="btn btn-ghost" data-n="36" type="button">3 tahun</button><button class="btn btn-ghost active" data-n="0" type="button">Semua</button></div>
+<div class="range segmen" id="rangeBulan"><button class="btn btn-ghost" data-n="12" type="button">1 tahun</button><button class="btn btn-ghost" data-n="36" type="button">3 tahun</button><button class="btn btn-ghost" data-n="0" type="button">Semua</button></div>
 </div>
 <div class="chart" id="chartBulan" style="margin-top:14px"><div class="empty">Memuat data</div></div>
+<div id="jendelaBulan" hidden></div>
 <div class="tv-meta" id="bulanInfo"><span><span>Bulan terakhir</span> <b id="bAkhir">-</b></span><span><span>Tertinggi</span> <b id="bMaks">-</b></span><span><span>Terendah</span> <b id="bMin">-</b></span></div>
 <div class="src-note">Data bulanan dari <a href="https://fred.stlouisfed.org/series/PPOILUSDM" rel="noopener" target="_blank" style="color:var(--green-deep);font-weight:700">International Monetary Fund, Primary Commodity Prices</a> lewat FRED<span class="k"></span> Harga terkini bisa dilihat di <a href="https://id.tradingview.com/chart/?symbol=MYX%3AFCPO1%21" rel="noopener" target="_blank" style="color:var(--green-deep);font-weight:700">TradingView</a> atau <a href="https://id.investing.com/commodities/palm-oil" rel="noopener" target="_blank" style="color:var(--green-deep);font-weight:700">Investing.com</a><span class="k"></span> Bursa Malaysia mewajibkan izin untuk menampilkannya di situs lain</div>
 <div class="tv-meta"><span>Jam bursa (WIB): <b>09.30–11.30</b> dan <b>13.30–17.00</b>, sesi malam <b>20.00–22.30</b></span></div>
@@ -848,6 +850,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   window.addEventListener('scroll',()=>h.classList.toggle('scrolled',window.scrollY>10),{passive:true});
 })();
 </script>
+<script src="grafik-geser.js?v=1"></script>
 <script src="cpo-data.js"></script>
 <script src="fcpo-data.js"></script>
 <script src="data-otomatis.js"></script>
@@ -881,53 +884,9 @@ function chg(a,b){
   const s=c==="flat"?"tetap":(d>0?"naik ":"turun ")+angka(Math.abs(Math.round(d)))+" ("+angka(Math.abs(p),2)+"%)";
   return '<span class="chg '+c+'">'+s+'</span>';
 }
-function niceTicks(min,max,n){
-  const span=max-min||max||1,raw=span/n,mag=Math.pow(10,Math.floor(Math.log10(raw)));
-  const step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=raw)||mag*10;
-  const lo=Math.floor(min/step)*step,hi=Math.ceil(max/step)*step,t=[];
-  for(let v=lo;v<=hi+step/2;v+=step)t.push(v);
-  return t;
-}
 function blnTahun(iso){const d=new Date(iso+"T00:00:00");return BLN[d.getMonth()]+" "+d.getFullYear();}
 function drawLine(el,data,pre,unit,fmtX){
-  el.innerHTML="";
-  if(data.length<2){el.innerHTML='<div class="empty">Data belum cukup untuk grafik</div>';return;}
-  const W=el.clientWidth||360,H=el.clientHeight||200,L=50,R=12,T=12,B=26;
-  const ys=data.map(d=>d.y),ticks=niceTicks(Math.min(...ys),Math.max(...ys),4);
-  const y0=ticks[0],y1=ticks[ticks.length-1];
-  const X=i=>L+(W-L-R)*(i/(data.length-1));
-  const Y=v=>T+(H-T-B)*(1-(v-y0)/((y1-y0)||1));
-  let s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik">';
-  s+='<g class="grid">'+ticks.map(t=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(t)+'" y2="'+Y(t)+'"/>').join('')+'</g>';
-  s+='<g class="axis">'+ticks.map(t=>'<text x="'+(L-8)+'" y="'+(Y(t)+3.5)+'" text-anchor="end">'+angka(Math.round(t))+'</text>').join('');
-  const nl=Math.min(data.length,W<480?3:5);
-  const idx=[...new Set(Array.from({length:nl},(_,k)=>Math.round(k*(data.length-1)/(nl-1||1))))];
-  s+=idx.map(i=>'<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="'+(i===0?"start":i===data.length-1?"end":"middle")+'">'+(fmtX||tgl)(data[i].x)+'</text>').join('')+'</g>';
-  const pts=data.map((d,i)=>X(i).toFixed(1)+","+Y(d.y).toFixed(1));
-  s+='<path d="M'+pts.join(" L")+' L'+X(data.length-1)+','+(H-B)+' L'+L+','+(H-B)+' Z" fill="rgba(20,153,69,.08)"/>';
-  s+='<path d="M'+pts.join(" L")+'" fill="none" stroke="#0C7A36" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
-  const li=data.length-1;
-  s+='<circle cx="'+X(li)+'" cy="'+Y(data[li].y)+'" r="4.5" fill="#0C7A36" stroke="#FFFEF8" stroke-width="2"/>';
-  s+='<line class="hx" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'" stroke="rgba(14,33,23,.35)" stroke-width="1" style="display:none"/>';
-  s+='<circle class="hd" r="5" fill="#0C7A36" stroke="#FFFEF8" stroke-width="2" style="display:none"/>';
-  s+='<rect class="hit" x="'+L+'" y="0" width="'+(W-L-R)+'" height="'+H+'" fill="transparent"/></svg>';
-  el.innerHTML=s+'<div class="tip"></div>';
-  const svg=el.querySelector('svg'),hx=svg.querySelector('.hx'),hd=svg.querySelector('.hd'),tip=el.querySelector('.tip'),hit=svg.querySelector('.hit');
-  function move(cx){
-    const r=svg.getBoundingClientRect(),x=(cx-r.left)*W/r.width;
-    let i=Math.round((x-L)/((W-L-R)/(data.length-1)));i=Math.max(0,Math.min(data.length-1,i));
-    const px=X(i),py=Y(data[i].y);
-    hx.setAttribute('x1',px);hx.setAttribute('x2',px);hx.style.display='';
-    hd.setAttribute('cx',px);hd.setAttribute('cy',py);hd.style.display='';
-    tip.innerHTML=(fmtX||tglPanjang)(data[i].x)+'<b>'+pre+angka(data[i].y,data[i].y%1?2:0)+'/'+unit+'</b>';
-    tip.style.left=Math.max(70,Math.min(r.width-70,px*r.width/W))+'px';tip.style.top=(py*r.height/H)+'px';tip.style.opacity=1;
-  }
-  function out(){hx.style.display='none';hd.style.display='none';tip.style.opacity=0;}
-  hit.addEventListener('mousemove',e=>move(e.clientX));
-  hit.addEventListener('mouseleave',out);
-  hit.addEventListener('touchstart',e=>move(e.touches[0].clientX),{passive:true});
-  hit.addEventListener('touchmove',e=>move(e.touches[0].clientX),{passive:true});
-  hit.addEventListener('touchend',out);
+  gkGaris(el,data.map(d=>({x:d.x,y:d.y,label:(fmtX||tglPanjang)(d.x)})),{sumbu:fmtX||tgl,nilai:v=>pre+angka(v,v%1?2:0)+"/"+unit});
 }
 function seri(key){return rows.filter(r=>r[key]!=null);}
 function render(){
@@ -936,9 +895,9 @@ function render(){
   if(view.length)$('periodNote').textContent=tglPanjang(view[0].tanggal)+" – "+tglPanjang(view[view.length-1].tanggal);
 }
 const BULANAN=typeof FCPO_BULANAN!=="undefined"?FCPO_BULANAN:[];
-let bulanN=0;
+let bA=0,bB=BULANAN.length-1,jendelaBulan=null;
 function renderBulan(){
-  const v=(bulanN?BULANAN.slice(-bulanN):BULANAN).map(r=>({x:r.tanggal,y:r.harga}));
+  const v=BULANAN.slice(bA,bB+1).map(r=>({x:r.tanggal,y:r.harga}));
   drawLine($('chartBulan'),v,"US$ ","ton",blnTahun);
   if(!v.length)return;
   const teks=d=>"US$ "+angka(d.y)+", "+blnTahun(d.x);
@@ -948,11 +907,16 @@ function renderBulan(){
 }
 $('rangeBulan').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  bulanN=+b.dataset.n;
-  document.querySelectorAll('#rangeBulan .btn').forEach(x=>x.classList.toggle('active',x===b));
-  renderBulan();
+  const n=+b.dataset.n;
+  if(jendelaBulan)jendelaBulan.ke(n?Math.max(0,BULANAN.length-n):0,BULANAN.length-1,true);
 });
-renderBulan();
+jendelaBulan=gkJendela($('jendelaBulan'),{nilai:BULANAN.map(r=>r.harga),a:Math.max(0,BULANAN.length-36),b:BULANAN.length-1,min:5,teks:i=>blnTahun(BULANAN[i].tanggal),ganti:(a,b)=>{
+  bA=a;bB=b;const n=BULANAN.length;
+  document.querySelectorAll('#rangeBulan .btn').forEach(x=>{const k=+x.dataset.n;x.classList.toggle('active',b===n-1&&a===(k?Math.max(0,n-k):0));});
+  renderBulan();
+}});
+if(!jendelaBulan)renderBulan();
+document.addEventListener('gk:lang',()=>{if(jendelaBulan)jendelaBulan.label();});
 function statOne(key,idVal,idSub,pre,unit){
   const s=seri(key);if(!s.length){$(idVal).textContent="-";$(idSub).textContent="Belum ada data";return;}
   const a=s[s.length-1],b=s[s.length-2];

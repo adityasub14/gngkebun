@@ -1239,3 +1239,18 @@ Object.assign(window.GK_EN,{
 window.GK_EN_RULES.push(
   [/^Kira-kira ([\d.,]+) karung isi 50 kg untuk setahun, dibagi 2 sampai 3 kali memupuk$/,"About $1 bags of 50 kg for the year, split into 2 to 3 applications"]
 );
+
+Object.assign(window.GK_EN,{
+"1 bulan":"1 month","Simpan":"Save","Tersimpan":"Saved","Hari ini":"Today","Kemarin":"Yesterday",
+"Panduan untuk kebun Anda":"Guides for your farm","Perawatan":"Farm care","Penjualan":"Selling","Kelompok tani":"Farmer groups",
+"Merawat kebun dari bibit sampai panen":"Farm care from seedling to harvest",
+"Menjual TBS dengan atau tanpa DO":"Selling FFB with or without a DO",
+"Belajar bersama kelompok tani":"Learning with a farmer group",
+"Bermitra dengan pabrik kelapa sawit":"Partnering with a palm oil mill"
+});
+window.GK_EN_RULES.push(
+  [/^(\d+) (?:hari|days) lalu$/,'$1 days ago'],
+  [/^(\d+) menit baca$/,'$1 min read'],
+  [/^Tersimpan \((\d+)\)$/,'Saved ($1)'],
+  [/^Berita tersimpan \((\d+)\)$/,'Saved news ($1)']
+);
