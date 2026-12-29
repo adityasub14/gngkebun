@@ -22,5 +22,6 @@ const CPO_HARIAN=[
  {tanggal:"2026-12-21",kpbn:null,kpbn_status:"",kpbn_lokasi:"",fcpo:4676,rotterdam:null,sumber:"",sumber_fcpo:"https://www.hydrocarbonprocessing.com/news/2026/12/palm-oil-closes-at-seven-week-high-on-stronger-rival-oils-crude/"},
  {tanggal:"2026-12-22",kpbn:null,kpbn_status:"",kpbn_lokasi:"",fcpo:4727,rotterdam:null,sumber:"",sumber_fcpo:"https://www.brecorder.com/news/40454813/palm-oil-closes-higher-as-rival-oils-gain-inventories-seen-falling"},
  {tanggal:"2026-12-23",kpbn:null,kpbn_status:"",kpbn_lokasi:"",fcpo:4678,rotterdam:null,sumber:"",sumber_fcpo:"https://www.brecorder.com/news/40454992/palm-oil-drops-as-investors-book-profits-after-two-day-jump"},
- {tanggal:"2026-12-24",kpbn:null,kpbn_status:"",kpbn_lokasi:"",fcpo:4733,rotterdam:null,sumber:"",sumber_fcpo:"https://www.brecorder.com/news/40455179/palm-oil-posts-nearly-4-weekly-gains-highest-close-in-nine-weeks"}
+ {tanggal:"2026-12-24",kpbn:null,kpbn_status:"",kpbn_lokasi:"",fcpo:4733,rotterdam:null,sumber:"",sumber_fcpo:"https://www.brecorder.com/news/40455179/palm-oil-posts-nearly-4-weekly-gains-highest-close-in-nine-weeks"},
+ {tanggal:"2026-12-28",kpbn:null,kpbn_status:"",kpbn_lokasi:"",fcpo:4755,rotterdam:null,sumber:"",sumber_fcpo:"https://www.brecorder.com/news/40455728/palm-oil-rises-for-third-session-on-festive-demand-lower-stock-outlook"}
 ];

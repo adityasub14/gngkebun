@@ -830,7 +830,7 @@ GUNUNG<em>KEBUN</em>
 </div>
 <div class="riwayat-chart" id="rChart"><div class="riwayat-satu">Memuat data</div></div>
 <div class="riwayat-info" id="rInfo"></div>
-<div class="src-note">Titik pada grafik adalah harga tiap periode penetapan yang tercatat di GunungKebun<span class="k"></span> Riwayat Riau diambil dari data mingguan halaman Tren Pasar<span class="k"></span> Provinsi lain makin panjang riwayatnya setiap kali periode baru ditambahkan</div>
+<div class="src-note">Titik pada grafik adalah harga tiap periode penetapan yang tercatat di GunungKebun<span class="k"></span> Riwayat Riau diambil dari data mingguan halaman Tren Pasar<span class="k"></span> Riwayat Kalimantan Barat dimulai Januari 2026, provinsi lain sebagian memakai rekap mingguan APKASINDO sejak akhir September 2026</div>
 </section>
 
 <section class="panel" id="rincian">
@@ -1133,7 +1133,7 @@ function gambarRiwayat(){
   const langkah=Math.max(1,Math.ceil(seri.length/(W<520?4:7)));
   let xl='';seri.forEach((r,i)=>{const akhirI=seri.length-1;if(i!==akhirI&&x(akhirI)-x(i)<58)return;if(i%langkah===0||i===akhirI)xl+='<text class="ax" x="'+x(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':i===seri.length-1?'end':'middle')+'">'+esc(tglPendek(r.tanggal_akhir))+'</text>';});
   const pts=seri.map((r,i)=>'<circle class="pt'+(i===seri.length-1?' last':'')+'" cx="'+x(i).toFixed(1)+'" cy="'+y(r.harga).toFixed(1)+'" r="'+(seri.length>30?2.5:3.5)+'"><title>'+esc((r.periode||tglPendek(r.tanggal_akhir))+": "+rp(r.harga)+"/kg")+'</title></circle>').join('');
-  const lx=x(seri.length-1),ly=y(akhir.harga),py=y(seri[seri.length-2].harga),ty=py<ly?Math.min(H-PB-6,ly+18):Math.max(PT-6,ly-10);
+  const lx=x(seri.length-1),ly=y(akhir.harga),dekat=seri.map((r,i)=>[x(i),y(r.harga)]).filter(p=>p[0]>lx-80).map(p=>p[1]),ty=Math.max(PT-8,Math.min(...dekat)-10);
   box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik riwayat harga TBS '+esc(k.replace("|"," "))+'">'+g+
     '<path class="area" d="'+d+' L'+x(seri.length-1).toFixed(1)+','+(H-PB)+' L'+PL+','+(H-PB)+' Z"/><path class="ln" d="'+d+'"/>'+pts+
     '<text class="lbl" x="'+(lx-6).toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="end">'+angka(akhir.harga)+'</text>'+xl+'</svg>';
