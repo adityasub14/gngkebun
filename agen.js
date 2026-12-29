@@ -325,6 +325,7 @@
   });
 
   function tanpaTitik(s){
+    if(!EN())s=s.replace(/(\d)\.(\d{1,2})(?=\*{0,2}\s*(?:kg|kilogram|ton|ha|hektare?|liter|gram|persen|%))/g,'$1,$2');
     return String(s).replace(/\r/g,'').replace(/^#+\s*/gm,'').replace(/^(\s*\d+)[.)]\s+/gm,'$1 ').replace(/\.{2,}|…/g,'')
       .replace(/\.(\*{0,2}["')\]]*)(?=\s|$)/g,'$1\u2002');
   }
@@ -468,7 +469,7 @@
           });
       }
       coba();
-      cadangan=setTimeout(coba,9000);
+      cadangan=setTimeout(function(){coba();cadangan=setTimeout(coba,9000);},6000);
       waktu=setTimeout(function(){if(usai)return;tutupi();stop();gagal(new Error('sibuk'));},40000);
     });
   }
