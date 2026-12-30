@@ -831,8 +831,8 @@ Object.assign(window.GK_EN,{
 "Harga sawit":"Palm prices","Pasar dan berita":"Market and news","Untuk petani":"For farmers","Tentang kami":"About us"
 });
 Object.assign(window.GK_EN,{
-"Tandan Buah Segar siap panen":"Fresh fruit bunches ready to harvest",
-"Tandan Buah Segar atau TBS adalah hasil panen kebun kelapa sawit yang harganya disajikan di situs ini":"Fresh fruit bunches, or FFB, are the oil palm harvest whose prices are presented on this site",
+"Tandan Buah Segar (TBS)":"Fresh fruit bunches (FFB)",
+"Hasil panen kelapa sawit yang dijual petani per kilogram, dengan harga yang mengikuti umur tanaman dan provinsi":"The oil palm harvest that farmers sell by the kilogram, at prices that depend on tree age and province",
 "Buah per tandan":"Fruits per bunch",
 "600 sampai 2.000":"600 to 2,000",
 "Ciri kematangan":"Sign of ripeness",
