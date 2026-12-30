@@ -136,7 +136,7 @@
     'HITUNGAN: jangan menghitung sendiri di kepala. Tulis setiap hasil hitungan sebagai [[nama = rumus | satuan]], nanti sistem yang mengisi angkanya. Contoh: Berat dibayar [[berat = 2000 * (1 - 5%) | kg]], hasil jual [[jual = berat * 3763.5 | rp]]. Nama dipakai lagi di rumus berikutnya, angka ditulis polos tanpa titik ribuan dengan titik untuk desimal, satuan uang selalu rp. Jangan menulis ulang rumusnya di luar tanda itu dan jangan memakai nama yang belum dibuat. Tanda ini boleh dipakai di dalam tabel',
     'Kalau pengunjung menyebut angkanya sendiri, misalnya harga, hasil panen, atau potongan, bandingkan dengan data dan sebut selisihnya dalam rupiah atau kg dan persen lewat rumus, lalu nilai wajar atau tidak',
     'Angka dari ingatan tanpa sumber jangan disajikan sebagai fakta. Kalau tidak ada di data atau fakta terverifikasi, bilang belum ada angkanya dan sebut di mana mencarinya. Harga dari pertanyaan umum tanpa provinsi pakai rata-rata semua provinsi',
-    'Sebab naik turunnya harga hanya boleh disebut kalau ada di data atau berita yang dilampirkan, kalau tidak ada bilang sebabnya belum tercatat',
+    'Sebab naik turunnya harga hanya dari angka harga CPO penetapan dan indeks K di kalimat Dibanding sekitar, atau dari berita yang dilampirkan. Kalau keduanya tidak ada untuk provinsi itu, tulis sebabnya tidak tercatat di data situs, jangan menebak permintaan, ekspor, musim, atau lelang',
     'Perbandingan harga antarwaktu ambil dari kalimat Dibanding sekitar di RIWAYAT, tulis periodenya persis',
     'Daftar nama seperti pabrik atau kelompok ditulis satu nama satu baris. Jangan menulis kata rumus, sistem, atau alat kepada pengunjung',
     'Pertanyaan tentang situs, pemilik, dan kontak termasuk cakupan, jangan ditolak, dan jangan panggil usulkan_halaman untuk itu',
@@ -154,9 +154,9 @@
     'PERTANYAAN INI BUTUH JAWABAN MENDALAM. Batas panjang sebelumnya tidak berlaku, tulis sekitar 200 sampai 400 kata',
     'Mulai dengan menalar di antara tanda <kerja> dan </kerja>, paling banyak 120 kata dan tidak akan dilihat pengunjung: apa yang sebenarnya ditanya, data mana yang dipakai, asumsi, urutan hitungan, dan hal yang bisa salah',
     'Setelah </kerja> tulis jawabannya. Baris pertama kesimpulan langsung dalam satu atau dua kalimat, lalu uraian per bagian dengan judul pendek diawali ##',
-    'Isi uraian sesuai kebutuhan: angka dari data dengan periodenya, sebab dan akibat, hitungan, perbandingan, risiko, dan langkah yang bisa dikerjakan. Pakai tabel markdown bila membandingkan dua hal atau lebih, paling banyak 4 kolom',
+    'Isi uraian sesuai kebutuhan: angka dari data dengan periodenya, sebab yang tercatat di data, hitungan, perbandingan, risiko, dan langkah yang bisa dikerjakan. Pakai tabel markdown bila membandingkan dua hal atau lebih, paling banyak 4 kolom',
     'Tulis asumsi yang dipakai bila data pengunjung kurang, lalu tetap jawab. Jangan bertanya balik kecuali benar-benar tidak bisa dihitung',
-    'Bedakan yang berasal dari data situs dan yang Secara umum. Jangan memastikan harga di masa depan, beri kemungkinan naik dan turun beserta alasannya',
+    'Bedakan yang berasal dari data situs dan yang Secara umum. Jangan memastikan harga di masa depan, cukup satu kalimat bahwa arahnya bergantung pada harga CPO dan indeks K periode berikutnya',
     'Kalau membandingkan, langsung sebut selisihnya dalam rupiah dan persen lewat rumus, cukup sekali di tabel tanpa mengulang angka yang sama di daftar. Kalau soal keputusan sekarang atau nanti, hitung akibat uangnya untuk beberapa tahun dari patokan hasil menurut umur, termasuk tahun tanpa panen. Bila ada baris HASIL JUAL KOTOR atau SIMULASI, pakai angkanya apa adanya dan jangan menghitung ulang per umur,  lalu beri pilihan yang tegas beserta syarat yang bisa mengubahnya',
     'Tutup dengan langkah nyata yang bisa dikerjakan, bukan kalimat basa-basi',
     'Jangan mengulang hal yang sama dan jangan mengisi dengan kalimat umum yang tidak membantu'
@@ -198,7 +198,7 @@
     if(bl){var nb=+bl[1]||{satu:1,se:1,dua:2,tiga:3,empat:4,enam:6}[bl[1].toLowerCase()];if(nb>0&&nb<13)jarak=[nb*30];}
     tambah(wil.then(function(w){return w.length&&data().then(function(d){
       return 'RIWAYAT HARGA TBS RESMI rupiah per kg, terbaru lebih dulu\n'+w.map(function(p){
-        var h=d.riwayat.filter(function(r){return r.harga&&r.provinsi===p&&(r.jenis==='plasma'||r.jenis==='mitra');}).map(function(r){return {w:r.wilayah||'',p:r.periode,a:r.tanggal_akhir,h:r.harga};});
+        var h=d.riwayat.filter(function(r){return r.harga&&r.provinsi===p&&(r.jenis==='plasma'||r.jenis==='mitra');}).map(function(r){return {w:r.wilayah||'',p:r.periode,a:r.tanggal_akhir,h:r.harga,c:r.cpo,k:r.indeks_k};});
         if(p==='Riau')d.tren.forEach(function(r){var a=new Date(r.tanggal+'T00:00:00Z');a.setUTCDate(a.getUTCDate()+6);a=a.toISOString().slice(0,10);if(!h.some(function(x){return x.p===r.periode||Math.abs(new Date(x.a)-new Date(a))<4*864e5;}))h.push({w:'',p:r.periode,a:a,h:r.tbs_10_20});});
         var kiniTgl=new Date().toISOString().slice(0,10);h.forEach(function(x){if(x.a>kiniTgl)x.a=kiniTgl;});
         h.sort(function(a,b){return a.a<b.a?1:-1;});
@@ -207,7 +207,7 @@
         if(!h[0].w)jarak.forEach(function(n){
           var cari=new Date(h[0].a)-n*864e5,x=h.slice(1).sort(function(a,b){return Math.abs(new Date(a.a)-cari)-Math.abs(new Date(b.a)-cari);})[0];
           if(!x||Math.abs(new Date(x.a)-cari)>12*864e5)return;
-          var s=h[0].h-x.h;banding+='. Dibanding sekitar '+n/30+' bulan sebelumnya ('+x.p+', '+rp(x.h)+') '+(s<0?'turun ':'naik ')+rp(Math.abs(s))+' atau '+Math.abs(s/x.h*100).toFixed(1).replace('.',',')+' persen';
+          var s=h[0].h-x.h;banding+='. Dibanding sekitar '+n/30+' bulan sebelumnya ('+x.p+', '+rp(x.h)+') '+(s<0?'turun ':'naik ')+rp(Math.abs(s))+' atau '+Math.abs(s/x.h*100).toFixed(1).replace('.',',')+' persen'+(h[0].c&&x.c?', harga CPO penetapan dari '+rp(x.c)+' ke '+rp(h[0].c):'')+(h[0].k&&x.k?', indeks K dari '+x.k+' ke '+h[0].k+' persen':'');
         });
         return p+': '+h.slice(0,Math.max(12,Math.min(30,Math.ceil(jarak[jarak.length-1]/7)+1))).map(function(r){return (r.w?r.w+' ':'')+r.p+' '+r.h;}).join('; ')+banding;
       }).join('\n');
@@ -471,7 +471,7 @@
   function bersihkan(s){
     s=s.replace(/<kerja>[\s\S]*?<\/kerja>/gi,'');
     if(/<kerja>/i.test(s))throw new Error('kosong');
-    return hitungan(s.replace(/<\/?kerja>/gi,'')).replace(/\bRp ?(\d{4,})(?![\d.,]*\d)/g,function(x,n){return rp(+n);}).trim();
+    return hitungan(s.replace(/<\/?kerja>/gi,'')).replace(/^\|.*\|$/gm,function(b){return EN()?b:b.replace(/(^|[^\d.,])(\d+)\.(\d{1,2})(?![\d.])/g,'$1$2,$3').replace(/(\|\s*(?:Rp ?)?[+-]?)(\d{4,})(?=(?:,\d+)?\s*\|)/g,function(x,p,n){return +n>1899&&+n<2100?x:p+rp(+n).slice(2);});}).replace(/([^\d.,]\d{3})\.(\d\d)(?![\d.])/g,EN()?'$1.$2':'$1,$2').replace(/\bRp ?(\d{4,})(?![\d.,]*\d)/g,function(x,n){return rp(+n);}).trim();
   }
   function polos(s){return tanpaTitik(s).replace(/\*\*/g,'').replace(/^#+\s*/gm,'');}
   function jawaban(s,gerak){
