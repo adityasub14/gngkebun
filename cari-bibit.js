@@ -45,7 +45,7 @@ var BIBIT=[
   ['PPKS 540',PPKS,{kering:s(PRED,IKLIM)}],
   ['Simalungun',PPKS,{kering:s(PRED,IKLIM)}]
 ];
-var AWAL=6;
+var AWAL=4;
 var tombol=akar.querySelector('.cb-tombol'), lipat=akar.querySelector('.cb-lipat'), daftar=akar.querySelector('.cb-daftar'), hasil=akar.querySelector('.cb-hasil');
 var dipilih=[], semua=false, lama={};
 function en(){ return !!(window.GK_LANG&&GK_LANG.get()==='en'); }
@@ -95,7 +95,7 @@ function urut(){
 
 function susunHasil(){
   hasil.textContent='';
-  if(!dipilih.length){ hasil.appendChild(buat('div','cb-kosong')); return; }
+  if(!dipilih.length) return;
   var u=urut(), n=u.isi.length;
   hasil.appendChild(buat('p','cb-jumlah',u.penuh?n+t(' varietas sesuai',n>1?' matching varieties':' matching variety'):t('Belum ada yang memenuhi semuanya, ini yang paling mendekati','None meets every choice, these come closest')));
   var ul=buat('ul','cb-varietas');
