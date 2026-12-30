@@ -12,9 +12,15 @@ if(kebun){
   var TOTAL=16013.04;
   var DATA=[['Riau','Riau',3371.42],['Kalimantan Barat','West Kalimantan',2209.64],['Kalimantan Tengah','Central Kalimantan',2147.08],['Kalimantan Timur','East Kalimantan',1441.49],['Sumatera Utara','North Sumatra',1351.37]];
   DATA.push(['Provinsi lain','Other provinces',TOTAL-DATA.reduce(function(a,d){ return a+d[2]; },0)]);
-  var NS='http://www.w3.org/2000/svg', CX=190, CY=118, R=150, r=98, K=.64, T=34;
+  var NS='http://www.w3.org/2000/svg', CX=190, CY=118, R=150, r=96, K=.64, T=28;
   var cincin=kebun.querySelector('.cincin'), svg=cincin.querySelector('svg'), ket=kebun.querySelector('.cincin-ket');
   var besar=cincin.querySelector('b'), satuan=cincin.querySelector('.sat'), dipilih=-1, tetap=-1, bagian=[], tombol=[];
+
+  var buat=function(n,o,w){ var e=document.createElementNS(NS,n); Object.keys(o).forEach(function(k){ e.setAttribute(k,o[k]); }); w.appendChild(e); return e; };
+  var gradasi=function(id,o,s,w){ o.id=id; o.gradientUnits='userSpaceOnUse'; var g=buat('linearGradient',o,w); s.forEach(function(x){ buat('stop',{offset:x[0],'class':x[1]},g); }); };
+  var teduh=buat('radialGradient',{id:'kbTeduh'},svg);
+  buat('stop',{offset:.5,'class':'kb-teduh','stop-opacity':0},teduh); buat('stop',{offset:.72,'class':'kb-teduh'},teduh); buat('stop',{offset:1,'class':'kb-teduh','stop-opacity':0},teduh);
+  buat('ellipse',{'class':'alas',cx:CX,cy:CY+T+16,rx:R+22,ry:R*K+12,fill:'url(#kbTeduh)'},svg);
 
   var titik=function(j,s){ return [CX+j*Math.cos(s),CY+j*K*Math.sin(s)]; };
   var garis=function(p){ return 'M'+p.map(function(q){ return q[0].toFixed(1)+' '+q[1].toFixed(1); }).join('L')+'Z'; };
@@ -31,9 +37,12 @@ if(kebun){
     muka.forEach(function(q,m){ var o=(m+1)%muka.length; sisi+=garis(searah([q,muka[o],bawah[o],bawah[m]])); });
     var g=document.createElementNS(NS,'g'), tengah=(a+b)/2;
     g.style.setProperty('--w','var(--g-'+(i+1)+')');
-    [['sisi',sisi],['atas',garis(muka)]].forEach(function(x){ var p=document.createElementNS(NS,'path'); p.setAttribute('class',x[0]); p.setAttribute('d',x[1]); g.appendChild(p); });
+    g.style.setProperty('--n',i);
+    gradasi('kbAtas'+i,{x1:CX-R,y1:CY-R*K,x2:CX+R*.6,y2:CY+R*K},[[0,'kb-terang'],[.75,'kb-warna']],g);
+    gradasi('kbSisi'+i,{x1:CX-R,y1:0,x2:CX+R,y2:0},[[0,'kb-sisi-1'],[.38,'kb-sisi-2'],[1,'kb-sisi-3']],g);
+    [['sisi',sisi],['atas',garis(muka)]].forEach(function(x){ var p=document.createElementNS(NS,'path'); p.setAttribute('class',x[0]); p.setAttribute('d',x[1]); p.style.fill=p.style.stroke='url(#kb'+(x[0]==='sisi'?'Sisi':'Atas')+i+')'; g.appendChild(p); });
     bagian.push({g:g,x:Math.cos(tengah)*14,y:Math.sin(tengah)*14*K-5,z:Math.sin(tengah)});
-    var t=document.createElement('button'); t.type='button'; t.style.setProperty('--w','var(--g-'+(i+1)+')');
+    var t=document.createElement('button'); t.type='button'; t.style.setProperty('--w','var(--g-'+(i+1)+')'); t.style.setProperty('--p',d[2]/TOTAL*100+'%');
     var li=document.createElement('li'); li.appendChild(t); ket.appendChild(li); tombol.push(t);
     [g,t].forEach(function(e){
       e.addEventListener('pointerenter',function(v){ if(v.pointerType==='mouse') pilih(i); });
@@ -66,6 +75,11 @@ if(kebun){
     besar.removeAttribute('data-v'); pilih(dipilih);
   };
   tulis(); document.addEventListener('gk:lang',tulis);
+  if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    kebun.classList.add('tunggu');
+    var lihat=new IntersectionObserver(function(r){ if(r[r.length-1].isIntersecting){ lihat.disconnect(); kebun.classList.remove('tunggu'); kebun.classList.add('masuk'); } },{threshold:.3});
+    lihat.observe(cincin);
+  }
 }
 
 if(tukar){
