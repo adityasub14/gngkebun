@@ -79,11 +79,11 @@ main.page-main .panel.buka .info{padding:12px 16px 18px}
 
 .pt-isi{padding-top:36px;padding-bottom:36px}
 .pt-ruang{height:320px}
-main.page-main .pf-slider{--sw:clamp(180px,17vw,220px);padding:34px 0 30px!important}
+main.page-main .pf-slider{--sw:clamp(135px,11.5vw,160px);padding:26px 0 22px!important}
 .pf-hero .pf-photo{width:140px}
 .pf-hero .pf-photo figcaption.pf-credit{font-size:13px}
 .pf-hero .pf-photo figcaption.pf-credit *{font-size:12px}
-.pf-slide .pf-cap b{font-size:18px}
+.pf-slide .pf-cap b{font-size:16px}
 
 @media(max-width:1000px){
 main.page-main .panel.sorot{grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px}
@@ -151,7 +151,7 @@ main .berfoto>div,.main .kenal>div{padding:12px 8px 10px}
 .main .utuh .duo>.utama{min-height:0;padding:18px;gap:0}
 .main .utuh .utama .utama-label{margin-top:18px}
 .pt-ruang{height:220px}
-main.page-main .pf-slider{--sw:min(44vw,180px);padding:24px 0 22px!important}
+main.page-main .pf-slider{--sw:min(33vw,140px);padding:20px 0 18px!important}
 .pf-hero .pf-photo{width:112px}
 .pf-hero .pf-bio{font-size:15px}
 }
