@@ -56,4 +56,38 @@ main.page-main .panel.peta-tbs,.peta-tbs{background:var(--pt-latar);color:var(--
 .pt-atas:has(.zona){flex-direction:column}
 .pt-atas:has(.zona) .pt-harga{text-align:left}
 }
+main.page-main .panel.peta-tbs{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px 26px;align-items:center;padding:20px 24px}
+.peta-tbs .pt-kepala,.peta-tbs .pt-pilihan{grid-column:1/-1}
+.peta-tbs .pt-kepala p{margin-top:3px;font-size:14px;line-height:1.5}
+.peta-tbs .pt-bidang{grid-column:1;grid-row:2;margin:0;min-width:0}
+.peta-tbs .pt-kartu{display:block;grid-column:2;grid-row:2;min-width:0;padding:12px;border-radius:12px;min-height:260px;box-sizing:border-box}
+.peta-tbs .pt-kartu>img{float:left;width:72px;height:72px;margin:0 12px 0 0;border-radius:8px}
+.peta-tbs .pt-isi{display:block;padding:0;min-height:0}
+.peta-tbs .pt-atas{flex-direction:column;gap:3px;min-height:72px}
+.peta-tbs .pt-atas b{font-size:16px}
+.peta-tbs .pt-atas small{margin-top:0;font-size:13px;line-height:1.4}
+.peta-tbs .pt-harga{text-align:left}
+.peta-tbs .pt-harga strong{font-size:17px}
+.peta-tbs .pt-harga strong i{font-size:13px}
+.peta-tbs .pt-harga strong.zona{font-size:15px;white-space:normal}
+.peta-tbs .pt-harga strong.zona small{margin-right:6px}
+.peta-tbs .pt-harga strong.kosong{font-size:14px}
+.peta-tbs .pt-baris{clear:both;padding-top:8px;font-size:13px;line-height:1.5}
+.peta-tbs .pt-pilihan{gap:2px;margin:0 -9px}
+.peta-tbs .pt-pilihan button{padding:6px 9px;font-size:13px}
+.peta-tbs .pt-catatan{margin:0!important;font-size:12px;line-height:1.5;align-self:start}
+.peta-tbs .pt-titik{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-width:2px}
+@media(max-width:1000px){
+main.page-main .panel.peta-tbs{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px 18px;padding:18px 20px}
+.peta-tbs .pt-kartu{min-height:280px}
+.peta-tbs .pt-titik{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-width:1.5px;box-shadow:0 0 0 1px var(--pt-latar)}
+}
+@media(max-width:620px){
+main.page-main .panel.peta-tbs{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px}
+.peta-tbs .pt-bidang,.peta-tbs .pt-kartu{grid-column:1;grid-row:auto}
+.peta-tbs .pt-bidang{margin:0 -6px}
+.peta-tbs .pt-kepala p{font-size:13px}
+.peta-tbs .pt-pilihan{margin:0 -16px;padding:0 7px}
+.peta-tbs .pt-pilihan button{padding:10px 9px}
+}
 @media(prefers-reduced-motion:reduce){.pt-titik.aktif::after{animation:none;opacity:0}.pt-info,.pt-titik{transition:none}}
