@@ -157,3 +157,64 @@ main.page-main .pf-slider{--sw:min(33vw,140px);padding:20px 0 18px!important}
 }
 main.page-main .stat-row .stat-value#sPeriode{font-size:17px!important;line-height:1.35!important}
 span.k{display:block!important;width:auto!important;height:.5em!important;margin:0!important;padding:0!important}
+
+.main #hasil{padding:20px 24px}
+.main #hasil .panel-head{margin-bottom:12px}
+.main :is(#hasil,#hariIni) h2{font-size:17px!important}
+.main :is(#hasil,#hariIni) .panel-head p{margin-top:2px;font-size:14px}
+.main :is(#hasil,#hariIni) h3{font-size:15px}
+.main :is(#hasil,#hariIni) :is(.utama-label,.utama-ket,.utama-ket .arah){font-size:14px}
+.main #hasil .utama-harga{font-size:30px;margin:2px 0 4px!important}
+.main #hasil .utama-harga small,.main #hariIni .utama-harga small{font-size:14px}
+.main #hasil .tabel-umur{margin-bottom:6px}
+.main #hasil .tabel-umur th{padding-bottom:4px;font-size:13px}
+.main #hasil .tabel-umur td{padding:4px 0;font-size:14px}
+.main #hasil .kecil{font-size:13px;line-height:1.5}
+.main #hasil .ket{margin-top:14px;gap:10px 36px}
+.main #hasil .ket :is(dt,dd){font-size:14px;line-height:1.5}
+.main #hasil .ket dd{margin-top:2px}
+.main #hasil .asal-harga{color:var(--green-deep);font-weight:600}
+.main :is(#hasil,#hariIni) .taut{margin-top:10px;font-size:14px}
+.main #hariIni{padding:14px 14px 18px}
+.main #hariIni .duo{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px}
+.main #hariIni .duo>.utama{padding:18px 20px;border-radius:14px}
+.main #hariIni .panel-head{margin-bottom:14px}
+.main #hariIni .utama .utama-harga{font-size:30px;margin:2px 0 6px!important}
+.main #hariIni .peringkat{padding:6px 10px 0 0}
+.main #hariIni .peringkat h3{margin-bottom:2px}
+.main #hariIni .baris{padding:6px 0}
+.main #hariIni .nama{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;font-size:14px}
+.main #hariIni .nama small{font-size:13px}
+.main #hariIni .nilai{display:flex;flex-direction:row-reverse;align-items:baseline;gap:12px}
+.main #hariIni .nilai b{min-width:66px;font-size:14px}
+.main #hariIni .nilai .arah{font-size:13px}
+.main #hariIni .kode-kota{margin:16px 10px 0}
+.main #hariIni .kode-kota h3{margin-bottom:0}
+.main #hariIni .kode-kota>p{margin-bottom:10px;font-size:13px}
+.main #hariIni .kode-kartu{padding:8px 12px;border-radius:10px}
+.main #hariIni .kode-kartu b{font-size:14px}
+.main #hariIni .kode-kartu span{margin-top:0;font-size:13px}
+.main #hariIni .kode-lagi{margin-top:10px;padding:6px 12px;font-size:13px}
+@media(min-width:961px){
+.main #hasil:not([hidden]){display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr) minmax(0,1.1fr);gap:0 40px}
+.main #hasil .panel-head{grid-column:1/-1}
+.main #hasil .duo{grid-column:1/3;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:40px}
+.main #hasil .ket{grid-column:3;grid-template-columns:minmax(0,1fr);align-content:start;margin:0}
+.main #hasil .taut{grid-column:1/-1;justify-self:start}
+}
+@media(min-width:561px) and (max-width:960px){
+.main #hasil .duo,.main #hasil .ket{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px}
+.main #hariIni .duo>.utama{min-height:0}
+}
+@media(max-width:560px){
+.main #hasil{padding:16px}
+.main #hasil .duo{gap:12px}
+.main #hariIni{padding:10px 10px 14px}
+.main #hariIni .duo{grid-template-columns:minmax(0,1fr);gap:12px}
+.main #hariIni .duo>.utama{padding:14px 16px}
+.main #hariIni .panel-head{margin-bottom:0}
+.main #hariIni .utama .utama-label{margin-top:10px}
+.main :is(#hasil,#hariIni) .utama .utama-harga{font-size:28px}
+.main #hariIni .peringkat{padding:0 6px}
+.main #hariIni .kode-kota{margin:14px 6px 0}
+}
