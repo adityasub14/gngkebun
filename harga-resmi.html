@@ -165,15 +165,6 @@ td a{color:var(--green-deep);font:600 11px var(--font-mono)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .filters .btn{height:30px;padding:0 11px;font-size:9.5px}
 .filter-gap{width:1px;height:22px;background:var(--line);margin:0 4px}
-.rank{display:grid;gap:10px;margin-top:6px}
-.rank-row{display:grid;grid-template-columns:190px 1fr 120px;gap:14px;align-items:center}
-.rank-name{font-size:13px;font-weight:700;line-height:1.3}
-.rank-name small{display:block;font:500 10px var(--font-mono);color:var(--muted);letter-spacing:.03em;font-weight:500;margin-top:2px}
-.rank-track{height:14px;background:var(--soft,#F3F0E3);border-radius:999px;overflow:hidden;border:1px solid var(--line-soft)}
-.rank-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--green-deep));transition:width .5s}
-.rank-row.top .rank-fill{background:linear-gradient(90deg,var(--lime-deep),var(--green))}
-.rank-val{font:700 15px var(--font-grot);text-align:right;letter-spacing:-.02em}
-.rank-val small{font:500 9.5px var(--font-mono);color:var(--muted);margin-left:2px}
 .tag-jenis{display:inline-block;padding:2px 8px;border-radius:999px;font:600 9.5px var(--font-mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);background:var(--soft,#F3F0E3);color:var(--muted)}
 .tag-jenis.plasma{color:var(--green-deep);background:var(--green-bg);border-color:rgba(20,153,69,.2)}
 .tag-jenis.swadaya{color:#7A5B00;background:var(--note-bg,#FFF6D6);border-color:rgba(122,91,0,.2)}
@@ -186,7 +177,7 @@ td a{color:var(--green-deep);font:600 11px var(--font-mono)}
 .info b{display:block;color:var(--forest);font:600 15px var(--font-display);margin-bottom:4px}
 .search{max-width:260px}
 td .sub{display:block;font:500 10px var(--font-mono);color:var(--muted);margin-top:2px;font-weight:500}
-@media (max-width:800px){.rank-row{grid-template-columns:120px 1fr 92px;gap:10px}.rank-val{font-size:13px}.info-grid{grid-template-columns:1fr}}
+@media (max-width:800px){.info-grid{grid-template-columns:1fr}}
 .doc-head{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
 .doc-head .field{flex:1;min-width:220px;max-width:360px}
 .doc-list{display:grid;gap:10px;margin-top:16px}
@@ -579,14 +570,6 @@ main.page-main .pulau-n,main.page-main .pulau-range,main.page-main .pulau-avg sm
 main.page-main .pulau-avg{font:800 24px/1.3 var(--font-display);color:var(--green-deep)}
 .chip{font:600 14px/1.5 var(--font-sans)!important;letter-spacing:0!important}
 .filter-gap{display:none}
-main.page-main .rank{gap:16px}
-main.page-main .rank-name{font-size:16px;font-weight:600}
-main.page-main .rank-name small{font:500 14px/1.45 var(--font-sans);letter-spacing:0;color:var(--text-2,#3A443B)}
-main.page-main .rank-row{grid-template-columns:250px minmax(0,1fr) 130px}
-main.page-main .rank-track{height:10px;border:0;background:var(--soft-2,#EEEAD8)}
-main.page-main .rank-fill,main.page-main .rank-row.top .rank-fill{background:#0F8A3C}
-main.page-main .rank-val{font:700 17px/1.4 var(--font-display);white-space:nowrap}
-main.page-main .rank-val small{font:500 14px var(--font-sans);color:var(--text-2,#3A443B)}
 main.page-main .missing span{font:600 15px/1.6 var(--font-sans)!important;color:var(--ink)}
 .riwayat-chart .ax{font:500 13px var(--font-sans);fill:var(--text-2,#3A443B)}
 .riwayat-chart .lbl{font:700 14px var(--font-sans)}
@@ -661,7 +644,6 @@ main.page-main .pf-slider-head h2{margin-top:4px;font:700 26px/1.25 var(--font-d
 .pf-stage{height:calc(var(--sw)*1.25 + 116px)}
 @media(max-width:960px){
 main.page-main .finding-grid,main.page-main .info-grid,main.page-main .sum-row{grid-template-columns:1fr 1fr}
-main.page-main .rank-row{grid-template-columns:200px minmax(0,1fr) 120px}
 }
 @media(max-width:640px){
 .page-hero,.pf-hero{padding:104px 20px 32px;margin-top:-67px}
@@ -675,8 +657,6 @@ main.page-main .panel,main.page-main .dark-card{padding:24px 20px}
 main.page-main .stat-row .stat-value{font-size:28px!important}
 main.page-main .finding-grid,main.page-main .info-grid,main.page-main .sum-row,main.page-main .steps,main.page-main .faktor{grid-template-columns:minmax(0,1fr);gap:22px}
 main.page-main .sum-row{grid-template-columns:1fr 1fr}
-main.page-main .rank-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
-main.page-main .rank-track{grid-column:1/-1;grid-row:2}
 main.page-main .search{max-width:none}
 .pf-hero .pf-bio{font-size:16px}
 .pf-cap{display:block}
@@ -740,6 +720,29 @@ footer .footer-text{color:#DCE4DA}
   .menu-list{width:300px;padding:16px 10px}
   .menu-list.open{grid-template-columns:1fr;gap:0}
   .menu-grup+.menu-grup{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
+}
+</style>
+<style id="peringkat-ringkas">
+main.page-main #peringkat{padding:22px 24px}
+#peringkat .filters .btn{height:36px;padding:0 12px}
+#peringkat .rank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:12px}
+#peringkat .rank .empty{grid-column:1/-1}
+#peringkat .rank-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+#peringkat .rank-no{font:600 14px var(--font-sans);color:var(--text-2,#3A443B)}
+#peringkat .rank-name b{display:block;font:600 15px/1.35 var(--font-sans)}
+#peringkat .rank-name small{display:block;font:500 13px/1.4 var(--font-sans);color:var(--text-2,#3A443B)}
+#peringkat .rank-val{font:700 16px/1.4 var(--font-display);white-space:nowrap}
+#peringkat #rankLagi{height:38px;margin-top:14px;padding:0 14px;font-size:14px;font-weight:600}
+#peringkat #rankLagi[hidden]{display:none}
+@media(max-width:960px){#peringkat .rank{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+main.page-main #peringkat{padding:18px 16px}
+#peringkat .rank{grid-template-columns:minmax(0,1fr);margin-top:8px}
+#peringkat .rank-row{padding:7px 0}
+#peringkat .chart-head>div{min-width:0;max-width:100%}
+#peringkat .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#peringkat .filters::-webkit-scrollbar{display:none}
+#peringkat .filters .btn{flex:none}
 }
 </style>
 <link rel="stylesheet" href="peta-tbs.css">
@@ -806,7 +809,7 @@ GUNUNG<em>KEBUN</em>
 <div class="heat-legend"><span>Terendah <b id="heatMin">-</b>, tertinggi <b id="heatMax">-</b></span><span style="margin-left:auto">Klik kartu pulau untuk menyaring peringkat dan tabel</span></div>
 </section>
 
-<section class="panel">
+<section class="panel" id="peringkat">
 <div class="chart-head">
 <div><h3 class="panel-title" style="margin:0">Peringkat harga TBS resmi</h3><div class="panel-sub" style="margin:4px 0 0">Rupiah per kg, umur 10–20 tahun, penetapan terbaru</div></div>
 <div class="filters" id="filters">
@@ -818,7 +821,8 @@ GUNUNG<em>KEBUN</em>
 <button class="btn btn-ghost" data-pulau="Jawa" type="button">Jawa</button>
 </div>
 </div>
-<div class="rank" id="rank" style="margin-top:16px"><div class="empty">Memuat data</div></div>
+<div class="rank" id="rank"><div class="empty">Memuat data</div></div>
+<button class="btn btn-ghost" id="rankLagi" type="button" aria-controls="rank" aria-expanded="false" hidden>Lihat semua provinsi</button>
 </section>
 
 <section class="panel" id="riwayat">
@@ -950,12 +954,20 @@ function renderStat(){
   $('sGap').innerHTML=rp(top.harga-low.harga)+'<small>/kg</small>';
   $('sGapSub').innerHTML='<b>'+esc(top.provinsi)+' dan '+esc(low.provinsi)+'</b>Tertinggi dikurangi terendah';
 }
+const RANK_AWAL=6;
+let rankSemua=false;
 function renderRank(){
-  const list=tampil().slice().sort((a,b)=>b.harga-a.harga);
+  const list=tampil().slice().sort((a,b)=>b.harga-a.harga),lagi=$('rankLagi');
+  lagi.hidden=list.length<=RANK_AWAL;
+  lagi.textContent=rankSemua?'Tampilkan sedikit':'Lihat semua provinsi';
+  lagi.setAttribute('aria-expanded',rankSemua);
   if(!list.length){$('rank').innerHTML='<div class="empty">Belum ada data untuk pilihan ini</div>';return;}
-  const max=Math.max(...rows.map(r=>r.harga)),min=Math.min(...rows.map(r=>r.harga))*0.92;
-  $('rank').innerHTML=list.map((r,i)=>'<div class="rank-row'+(i===0?' top':'')+'"><div class="rank-name">'+esc(nama(r))+'<small>'+esc(r.jenis.charAt(0).toUpperCase()+r.jenis.slice(1))+', '+esc(r.periode)+'</small></div><div class="rank-track"><div class="rank-fill" style="width:'+Math.max(4,(r.harga-min)/(max-min)*100).toFixed(1)+'%"></div></div><div class="rank-val">'+angka(r.harga)+'<small>/kg</small></div></div>').join('');
+  $('rank').innerHTML=(rankSemua?list:list.slice(0,RANK_AWAL)).map((r,i)=>'<div class="rank-row"><span class="rank-no">'+(i+1)+'</span><div class="rank-name"><b>'+esc(nama(r))+'</b><small>'+esc(r.periode)+'</small></div><div class="rank-val">'+angka(r.harga)+'</div></div>').join('');
 }
+$('rankLagi').addEventListener('click',()=>{
+  rankSemua=!rankSemua;renderRank();
+  if(!rankSemua)$('peringkat').scrollIntoView({block:'nearest'});
+});
 function renderTable(){
   const list=tampil().slice().sort((a,b)=>b.harga-a.harga);
   if(!list.length){$('tBody').innerHTML='<tr><td colspan="6" class="empty">Provinsi tidak ditemukan</td></tr>';return;}
@@ -983,7 +995,7 @@ function mulai(data){
   if(h){$('cari').value=h;kata=h.toLowerCase();renderTable();setTimeout(()=>$('rincian').scrollIntoView({behavior:'smooth'}),300);}
 }
 function pilihPulau(p){
-  pulau=p;
+  pulau=p;rankSemua=false;
   document.querySelectorAll('#filters .btn').forEach(x=>x.classList.toggle('active',x.dataset.pulau===p));
   document.querySelectorAll('#pulauGrid .pulau').forEach(x=>x.classList.toggle('on',x.dataset.pulau===p));
   renderRank();renderTable();
