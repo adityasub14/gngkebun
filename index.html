@@ -121,7 +121,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 <script defer src="lang-en.js?v=6"></script>
 <script defer src="lang.js"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script>try{if(innerHeight>=640||(innerWidth<=640&&innerHeight>=500)){document.documentElement.classList.add('gerak');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&!sessionStorage.getItem('gk_masuk')){document.documentElement.classList.add('masuk');sessionStorage.setItem('gk_masuk','1')}}}catch(e){}</script>
+<script>try{if(innerHeight>=640||(innerWidth<=640&&innerHeight>=500)){document.documentElement.classList.add('gerak');}}catch(e){}</script>
 <style id="gk-tema">
 :root{--gk-foto:url("bg-sawit.jpg");--solid:#0E2117;--on-solid:#FFFEF8;--on-lime:#0E2117;color-scheme:light}
 html[data-theme="dark"]{
@@ -279,7 +279,7 @@ html[data-theme="dark"] .tag-kat.k-petani{color:#FF9C73!important}
 .kamera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% 50%;max-width:none}
 .layar::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,24,14,.72) 0%,rgba(6,24,14,.1) 26%,rgba(6,24,14,.25) 48%,rgba(6,24,14,.92) 100%),linear-gradient(90deg,rgba(6,24,14,.5),rgba(6,24,14,0) 70%)}
 .babak{position:relative;z-index:2}
-.babak.satu,.gerbang,.laju{display:none}
+.babak.satu,.laju{display:none}
 .hero-in{max-width:1200px;margin:auto;padding:140px 28px 48px}
 .hero h1{max-width:900px;margin:0;font:700 clamp(32px,4.6vw,60px)/1.1 var(--font-display);letter-spacing:-.025em!important;text-wrap:balance}
 .hero-copy{max-width:640px;margin:14px 0 26px;font-size:18px;line-height:1.6;color:#EDF3EA;text-shadow:none!important}
@@ -307,15 +307,6 @@ header.di-hero .scroll-progress{display:none}
 .gerak .hero-in{padding-top:0;padding-bottom:88px;position:relative}
 .gerak .babak.dua::before{content:"";position:absolute;inset:-160px 0 0;bottom:calc(100svh - 100lvh);background:linear-gradient(180deg,rgba(6,24,14,0),rgba(6,24,14,.66) 38%,rgba(6,24,14,.9))}
 .gerak .laju{display:block;position:absolute;z-index:3;left:0;bottom:0;width:100%;height:3px;background:#fff;transform:scaleX(0);transform-origin:0 0}
-.masuk .gerbang{display:block;position:absolute;inset:0;z-index:4;animation:usai 0s 2.5s forwards}
-.gerbang i{position:absolute;top:0;bottom:0;width:50.1%;background:repeating-linear-gradient(90deg,#0B2C1A 0 78px,#071F12 78px 80px)}
-.gerbang i:nth-child(1){left:0;border-right:2px solid #3E6B4E;animation:kiri 1.5s .8s cubic-bezier(.7,0,.2,1) forwards}
-.gerbang i:nth-child(2){right:0;border-left:2px solid #3E6B4E;animation:kanan 1.5s .8s cubic-bezier(.7,0,.2,1) forwards}
-.gerbang p{position:absolute;inset:0;margin:0;display:grid;place-items:center;font:700 clamp(36px,6vw,84px)/1 var(--font-display);letter-spacing:-.03em;animation:pudar .5s .7s forwards}
-@keyframes kiri{to{transform:translateX(-101%)}}
-@keyframes kanan{to{transform:translateX(101%)}}
-@keyframes pudar{to{opacity:0}}
-@keyframes usai{to{visibility:hidden}}
 .search-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:16px;align-items:end}
 .field{display:grid;gap:8px;min-width:0}
 .field label{font-size:15px;font-weight:600;color:#fff}
@@ -569,7 +560,6 @@ footer .footer-text{color:#DCE4DA}
 <span class="jangkar" id="harga"></span>
 <div class="layar">
 <img class="kamera" id="kamera" src="bg-sawit.jpg" alt="" width="1600" height="595" fetchpriority="high">
-<div class="gerbang" aria-hidden="true"><i></i><i></i><p>Selamat datang</p></div>
 <div class="babak satu" id="babakSatu"><div class="hero-in">
 <p class="hero-label">Harga TBS hari ini</p>
 <p class="hero-harga"><span id="heroHarga">-</span><small>/kg</small></p>
