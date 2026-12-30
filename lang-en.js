@@ -599,7 +599,6 @@ Object.assign(window.GK_EN,{
 "Isi produktivitas kebun":"Enter the plantation yield",
 "Isi harga TBS per kg":"Enter the FFB price per kg",
 "Profil":"Profile",
-"© Dokumentasi pribadi":"© Personal archive",
 "Bagi saya, harga TBS bukan sekadar angka, karena penghidupan banyak keluarga petani bergantung padanya Pemahaman itu saya dalami di perkuliahan melalui penelitian tentang cara memprediksi harga TBS, dengan membandingkan algoritma dan gejolak pasar":"To me, the FFB price is more than a number, because many farming families depend on it for their livelihood\nI explore this further in my university studies through research on how to predict FFB prices, comparing algorithms and market volatility",
 "Lihat Semua Provinsi":"See All Provinces",
 "Buka Harga CPO Global":"Open Global CPO Prices",
