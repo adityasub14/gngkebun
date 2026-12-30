@@ -136,6 +136,8 @@
     'HITUNGAN: jangan menghitung sendiri di kepala. Tulis setiap hasil hitungan sebagai [[nama = rumus | satuan]], nanti sistem yang mengisi angkanya. Contoh: Berat dibayar [[berat = 2000 * (1 - 5%) | kg]], hasil jual [[jual = berat * 3763.5 | rp]]. Nama dipakai lagi di rumus berikutnya, angka ditulis polos tanpa titik ribuan dengan titik untuk desimal, satuan uang selalu rp. Jangan menulis ulang rumusnya di luar tanda itu dan jangan memakai nama yang belum dibuat. Tanda ini boleh dipakai di dalam tabel',
     'Kalau pengunjung menyebut angkanya sendiri, misalnya harga, hasil panen, atau potongan, bandingkan dengan data dan sebut selisihnya dalam rupiah atau kg dan persen lewat rumus, lalu nilai wajar atau tidak',
     'Angka dari ingatan tanpa sumber jangan disajikan sebagai fakta. Kalau tidak ada di data atau fakta terverifikasi, bilang belum ada angkanya dan sebut di mana mencarinya. Harga dari pertanyaan umum tanpa provinsi pakai rata-rata semua provinsi',
+    'Sebab naik turunnya harga hanya boleh disebut kalau ada di data atau berita yang dilampirkan, kalau tidak ada bilang sebabnya belum tercatat',
+    'Perbandingan harga antarwaktu ambil dari kalimat Dibanding sekitar di RIWAYAT, tulis periodenya persis',
     'Daftar nama seperti pabrik atau kelompok ditulis satu nama satu baris. Jangan menulis kata rumus, sistem, atau alat kepada pengunjung',
     'Pertanyaan tentang situs, pemilik, dan kontak termasuk cakupan, jangan ditolak, dan jangan panggil usulkan_halaman untuk itu',
     'Tiga pilihan, sebab, atau langkah ke atas wajib ditulis sebagai daftar, satu baris satu butir diawali "- ", bukan Pertama Kedua Ketiga dalam satu paragraf. Selain itu tulis kalimat biasa tanpa daftar, dan jawaban utama selalu kalimat biasa di atas daftar',
@@ -192,20 +194,22 @@
       var x=p.filter(function(y){return y.kunci.test(s);}).map(function(y){return y.isi;});
       return x.length&&'FAKTA TERVERIFIKASI, wajib dipakai dan mengalahkan ingatanmu, sebut sumbernya singkat\n'+x.join('\n');
     }));
+    var bl=/(\d+|satu|dua|tiga|empat|enam|se)\s*(?:bulan|months?)/i.exec(s),jarak=[30,60];
+    if(bl){var nb=+bl[1]||{satu:1,se:1,dua:2,tiga:3,empat:4,enam:6}[bl[1].toLowerCase()];if(nb>0&&nb<13)jarak=[nb*30];}
     tambah(wil.then(function(w){return w.length&&data().then(function(d){
       return 'RIWAYAT HARGA TBS RESMI rupiah per kg, terbaru lebih dulu\n'+w.map(function(p){
-        var h=d.riwayat.filter(function(r){return r.harga&&r.provinsi===p&&r.jenis==='plasma';}).map(function(r){return {w:r.wilayah||'',p:r.periode,a:r.tanggal_akhir,h:r.harga};});
+        var h=d.riwayat.filter(function(r){return r.harga&&r.provinsi===p&&(r.jenis==='plasma'||r.jenis==='mitra');}).map(function(r){return {w:r.wilayah||'',p:r.periode,a:r.tanggal_akhir,h:r.harga};});
         if(p==='Riau')d.tren.forEach(function(r){var a=new Date(r.tanggal+'T00:00:00Z');a.setUTCDate(a.getUTCDate()+6);a=a.toISOString().slice(0,10);if(!h.some(function(x){return x.p===r.periode||Math.abs(new Date(x.a)-new Date(a))<4*864e5;}))h.push({w:'',p:r.periode,a:a,h:r.tbs_10_20});});
         var kiniTgl=new Date().toISOString().slice(0,10);h.forEach(function(x){if(x.a>kiniTgl)x.a=kiniTgl;});
         h.sort(function(a,b){return a.a<b.a?1:-1;});
         if(!h.length)return p+': tidak ada riwayat';
         var banding='';
-        if(!h[0].w)[30,60].forEach(function(n){
+        if(!h[0].w)jarak.forEach(function(n){
           var cari=new Date(h[0].a)-n*864e5,x=h.slice(1).sort(function(a,b){return Math.abs(new Date(a.a)-cari)-Math.abs(new Date(b.a)-cari);})[0];
           if(!x||Math.abs(new Date(x.a)-cari)>12*864e5)return;
-          var s=h[0].h-x.h;banding+='. Dibanding sekitar '+n/30+' bulan sebelumnya ('+x.p+', '+x.h+') '+(s<0?'turun ':'naik ')+Math.abs(s).toFixed(2)+' atau '+Math.abs(s/x.h*100).toFixed(1)+' persen';
+          var s=h[0].h-x.h;banding+='. Dibanding sekitar '+n/30+' bulan sebelumnya ('+x.p+', '+rp(x.h)+') '+(s<0?'turun ':'naik ')+rp(Math.abs(s))+' atau '+Math.abs(s/x.h*100).toFixed(1).replace('.',',')+' persen';
         });
-        return p+': '+h.slice(0,12).map(function(r){return (r.w?r.w+' ':'')+r.p+' '+r.h;}).join('; ')+banding;
+        return p+': '+h.slice(0,Math.max(12,Math.min(30,Math.ceil(jarak[jarak.length-1]/7)+1))).map(function(r){return (r.w?r.w+' ':'')+r.p+' '+r.h;}).join('; ')+banding;
       }).join('\n');
     });}));
     if(ada(/pabrik|\bpks\b|mitra|kemitraan|mill|partner/i)||rumit&&ada(/jual|sell/i))tambah(wil.then(function(w){return w.length&&Promise.all([dataLain('pks-data.js','PKS_DATA'),dataLain('kemitraan-data.js','KEMITRAAN')]).then(function(x){
@@ -467,7 +471,7 @@
   function bersihkan(s){
     s=s.replace(/<kerja>[\s\S]*?<\/kerja>/gi,'');
     if(/<kerja>/i.test(s))throw new Error('kosong');
-    return hitungan(s.replace(/<\/?kerja>/gi,'')).trim();
+    return hitungan(s.replace(/<\/?kerja>/gi,'')).replace(/\bRp ?(\d{4,})(?![\d.,]*\d)/g,function(x,n){return rp(+n);}).trim();
   }
   function polos(s){return tanpaTitik(s).replace(/\*\*/g,'').replace(/^#+\s*/gm,'');}
   function jawaban(s,gerak){
