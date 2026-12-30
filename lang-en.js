@@ -607,7 +607,7 @@ Object.assign(window.GK_EN,{
 "INVESTING.COM":"INVESTING.COM",
 "Creator Lab":"Creator Lab",
 "GunungKebun - Creator Lab":"GunungKebun - Creator Lab",
-"Aditya Subarna berjaket merah di kebun sawit":"Aditya Subarna in a red jacket at an oil palm plantation",
+"Potret Aditya Subarna berkaus polo hitam":"Portrait of Aditya Subarna in a black polo shirt",
 "Foto kegiatan di kebun":"Photos from the plantation",
 "Tandan buah segar":"Fresh fruit bunches",
 "Aditya berfoto di depan truk saat tandan sawit dimuat":"Aditya in front of a truck as palm bunches are loaded",
