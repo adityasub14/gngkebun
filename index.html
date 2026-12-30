@@ -355,7 +355,6 @@ html[data-theme="dark"] .arah.turun{color:#FF9C73}
 .pasar{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px}
 .cpo-harga{font:700 40px/1.15 var(--font-display);letter-spacing:-.02em;white-space:nowrap}
 .cpo-harga small{font-size:17px}
-.cpo-spark{display:block;width:100%;height:120px;margin:18px 0 8px}
 .banding{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
 .banding span{font-size:15px;color:var(--text-2,#3A443B)}
 .banding b{display:block;font-size:18px}
@@ -498,7 +497,7 @@ footer .footer-text{color:#DCE4DA}
 }
 </style>
 <script type="module" src="tandan3d.js?v=3"></script>
-<link href="desain.css?v=4" rel="stylesheet">
+<link href="desain.css?v=5" rel="stylesheet">
 <style id="kenal-sawit">
 .main .kenal{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:center;padding:18px}
 .kenal>img{display:block;width:100%;height:100%;min-height:270px;object-fit:cover;border-radius:16px}
@@ -515,6 +514,7 @@ footer .footer-text{color:#DCE4DA}
 <link href="komponen.css?v=2" rel="stylesheet">
 <link href="kartu-gerak.css?v=2" rel="stylesheet">
 <script defer src="kartu-gerak.js?v=3"></script>
+<link href="kartu-cpo.css?v=1" rel="stylesheet">
 <link href="cari-bibit.css?v=3" rel="stylesheet">
 <script defer src="cari-bibit.js?v=2"></script>
 <link href="agen.css?v=5" rel="stylesheet">
@@ -661,17 +661,23 @@ footer .footer-text{color:#DCE4DA}
 </section>
 </div>
 <div class="pasar" id="pasar">
-<section class="panel gelap" id="kartuCpo">
+<section class="panel" id="kartuCpo">
+<div class="cpo-kepala">
 <div class="panel-head"><h2>Acuan Pasar CPO</h2><p id="cpoLbl"></p></div>
 <p class="cpo-harga"><span id="cpoNum">-</span><small>/kg</small></p>
 <p class="arah" id="cpoChg"></p>
-<svg class="cpo-spark" id="cpoSpark" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+</div>
+<div class="cpo-gambar">
 <p class="kecil" id="cpoSub"></p>
+<div class="cpo-grafik" id="cpoGrafik"></div>
+</div>
+<div class="cpo-bawah">
 <div class="banding">
 <p><span>Bursa Malaysia</span><b id="cpoFcpo">-</b><small id="cpoFcpoTgl"></small></p>
 <p><span>Rotterdam</span><b id="cpoRtd">-</b><small id="cpoRtdTgl"></small></p>
 </div>
 <a class="taut" href="cpo.html">Buka Harga CPO Global</a>
+</div>
 </section>
 <section class="panel buka" id="kartuBerita">
 <div class="panel-head"><h2>Pilihan Redaksi</h2><p>Kabar sawit terbaru dari berbagai media</p></div>
@@ -1076,6 +1082,7 @@ cek();
 <script src="data-sheet.js"></script>
 <script src="harga-resmi-data.js"></script>
 <script src="cpo-data.js"></script>
+<script src="kartu-cpo.js?v=1"></script>
 <script src="kartu-artikel.js?v=7"></script>
 <script src="berita-data.js"></script>
 <script src="data-otomatis.js"></script>
@@ -1121,10 +1128,8 @@ function gkRenderPasar(){
       g('cpoNum').textContent='Rp '+fmt(last.kpbn);
       g('cpoLbl').textContent="KPBN "+(last.kpbn_lokasi||"")+", "+tgl(last.tanggal)+(String(last.kpbn_status).toUpperCase()==="WD"?", penawaran tertinggi":"");
       if(prev){const d=last.kpbn-prev.kpbn;g('cpoChg').innerHTML=arah(d,fmt(Math.abs(d))+' ('+fmt(Math.abs(d/prev.kpbn*100),2)+'%)')+' <span>dari '+tgl(prev.tanggal)+'</span>';}
-      const v=k.slice(-14).map(r=>r.kpbn),mn=Math.min(...v),mx=Math.max(...v),W=300,H=64,P=5;
-      const pts=v.map((y,i)=>[(v.length>1?i/(v.length-1):1)*W,H-P-(mx>mn?(y-mn)/(mx-mn):.5)*(H-2*P)]);
-      const line=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
-      g('cpoSpark').innerHTML='<path d="'+line+' L'+W+','+H+' L0,'+H+' Z" fill="var(--green)" fill-opacity=".1"/><path d="'+line+'" fill="none" stroke="var(--green)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>';
+      const v=k.slice(-14).map(r=>({x:r.tanggal,y:r.kpbn}));
+      gkKartuCpo(g('cpoGrafik'),v);
       g('cpoSub').textContent="Tender KPBN Inacom, "+v.length+" hari bursa terakhir";
     }
     const f=cpo.filter(r=>r.fcpo).pop(),rt=cpo.filter(r=>r.rotterdam).pop();

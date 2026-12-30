@@ -157,11 +157,6 @@ main.page-main .faq summary{padding:16px 0}
 .main .utuh .baris{padding:10px 0;border-bottom:1px solid var(--k-garis)}
 .main .utuh .baris:last-child{border-bottom:0}
 .main .pasar{grid-template-columns:minmax(0,1fr);gap:36px}
-.main #kartuCpo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:48px;grid-template-rows:auto auto auto auto 1fr}
-.main #kartuCpo>*{grid-column:1}
-.main #kartuCpo>.cpo-spark{grid-column:2;grid-row:1/6;height:100%;min-height:230px;margin:0}
-.main #kartuCpo>#cpoSub{grid-column:2;grid-row:6;margin-top:8px}
-.main #kartuCpo>.taut{grid-row:6;align-self:end;justify-self:start;margin-top:14px}
 .topik-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
 .topik-grid a{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:250px;padding:20px 18px;border-radius:20px;background:#0B2C1A center/cover;color:#fff;box-shadow:var(--k-bayang)}
 .topik-grid a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,30,17,.08),rgba(6,30,17,.62) 48%,rgba(6,30,17,.94));transition:background-color .25s}
@@ -220,8 +215,5 @@ main.page-main .mitra-panel .pks{padding:20px}
 .main .panel.utuh{padding:12px 12px 22px}
 .main .utuh .duo>.utama{padding:22px 20px;min-height:300px}
 .main .utuh .kode-kota{margin:22px 8px 0}
-.main #kartuCpo{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
-.main #kartuCpo>*,.main #kartuCpo>.cpo-spark,.main #kartuCpo>#cpoSub,.main #kartuCpo>.taut{grid-column:1;grid-row:auto}
-.main #kartuCpo>.cpo-spark{height:130px;min-height:0;margin:18px 0 6px}
 }
 @media(prefers-reduced-motion:reduce){.artikel,.artikel-foto img{transition:none}.artikel:hover,.artikel:hover img{transform:none}}
