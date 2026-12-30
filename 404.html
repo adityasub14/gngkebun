@@ -163,8 +163,8 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=5"></script>
-<script defer src="lang.js"></script>
+<script defer src="lang-en.js?v=7"></script>
+<script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
 :root{--gk-foto:url("bg-sawit.jpg");--solid:#0E2117;--on-solid:#FFFEF8;--on-lime:#0E2117;color-scheme:light}
@@ -545,6 +545,12 @@ html::before{bottom:auto;height:100vh;height:100lvh}
 @media (max-width:1000px){.pf-hero .pf-photo{width:160px}}
 @media (max-width:560px){.pf-hero .pf-photo{width:112px}}
 </style>
+<style id="latar-404">
+html,html[data-theme="dark"]{background:#0A2818}
+html:root:root:root::before{background:linear-gradient(rgba(6,24,14,.7),rgba(6,24,14,.74)),url("bg-sawit.jpg") 60% 42%/cover no-repeat!important}
+html:root:root:root[data-theme="dark"]::before{background:linear-gradient(rgba(6,16,10,.76),rgba(6,16,10,.84)),url("bg-sawit.jpg") 60% 42%/cover no-repeat!important}
+.page-hero{background:none!important}
+</style>
 <style id="foto-footer">
 footer{background:linear-gradient(to bottom,rgba(7,34,21,0) 0,rgba(7,34,21,.4) 55px,rgba(7,34,21,.8) 125px,rgba(7,30,19,.92) 210px,rgba(7,26,17,.97) 100%)!important;border-top:0!important;box-shadow:none!important}
 footer::before,footer::after{content:none!important;display:none!important}
@@ -566,8 +572,8 @@ footer .footer-text{color:#DCE4DA}
   .menu-grup+.menu-grup{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
 }
 </style>
-<link href="desain.css?v=4" rel="stylesheet">
-<link href="ukuran.css?v=2" rel="stylesheet">
+<link href="desain.css?v=5" rel="stylesheet">
+<link href="ukuran.css?v=4" rel="stylesheet">
 <link href="agen.css?v=5" rel="stylesheet">
 <link href="tautan.css?v=2" rel="stylesheet">
 <script defer src="agen.js?v=21"></script>

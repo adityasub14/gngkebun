@@ -2,13 +2,13 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>GunungKebun - Lihat Harga Jual TBS</title>
-<meta content="Pantau harga TBS kelapa sawit terbaru hingga level kecamatan di Sumatera" name="description">
+<meta content="Pantau harga TBS kelapa sawit terbaru hingga level kecamatan di 20 provinsi" name="description">
 <link href="favicon.png" rel="icon" type="image/png">
 <link href="https://www.gunungkebun.com/" rel="canonical">
 <meta content="website" property="og:type">
 <meta content="GunungKebun" property="og:site_name">
 <meta content="GunungKebun - Lihat Harga Jual TBS" property="og:title">
-<meta content="Pantau harga TBS kelapa sawit terbaru hingga level kecamatan di Sumatera" property="og:description">
+<meta content="Pantau harga TBS kelapa sawit terbaru hingga level kecamatan di 20 provinsi" property="og:description">
 <meta content="https://www.gunungkebun.com/" property="og:url">
 <meta content="https://www.gunungkebun.com/og-image.jpg" property="og:image">
 <meta content="1200" property="og:image:width">
@@ -118,8 +118,8 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=6"></script>
-<script defer src="lang.js"></script>
+<script defer src="lang-en.js?v=7"></script>
+<script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script>try{if(innerHeight>=640||(innerWidth<=640&&innerHeight>=500)){document.documentElement.classList.add('gerak');}}catch(e){}</script>
 <style id="gk-tema">
@@ -786,7 +786,7 @@ function renderTicker(daftar){
   if(!list.length)return;
   const lalu=r=>{
     if(r.harga_lalu)return r.harga_lalu;
-    const s=riwayat.filter(x=>x&&x.harga&&kunci(x)===kunci(r)&&x.jenis===r.jenis&&String(x.tanggal_akhir)<String(r.tanggal_akhir)).sort((a,b)=>String(a.tanggal_akhir)<String(b.tanggal_akhir)?1:-1)[0];
+    const s=riwayat.filter(x=>x&&x.harga&&kunci(x)===kunci(r)&&x.jenis===r.jenis&&!x.rekap===!r.rekap&&String(x.tanggal_akhir)<String(r.tanggal_akhir)).sort((a,b)=>String(a.tanggal_akhir)<String(b.tanggal_akhir)?1:-1)[0];
     return s?s.harga:null;
   };
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -979,7 +979,7 @@ function parseCSV(text){
 }
 function updateJarak(){
   if(!jarakValue)return;
-  if(!regency.value){jarakValue.textContent="Dikabupaten/kota";return;}
+  if(!regency.value){jarakValue.textContent="Pilih kabupaten/kota dulu";return;}
   if(kategoriStatus==="memuat"){jarakValue.textContent="Memuat data kondisi jarak";return;}
   if(kategoriStatus==="gagal"){jarakValue.textContent="Data kondisi jarak belum bisa dimuat, coba muat ulang halaman";return;}
   const kp=normKey(province.value);
@@ -1081,7 +1081,7 @@ kam.addEventListener('load',cek);
 cek();
 })();
 </script>
-<script src="data-sheet.js"></script>
+<script src="data-sheet.js?v=2"></script>
 <script src="harga-resmi-data.js"></script>
 <script src="cpo-data.js"></script>
 <script src="kartu-cpo.js?v=1"></script>

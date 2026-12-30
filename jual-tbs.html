@@ -165,8 +165,8 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=5"></script>
-<script defer src="lang.js"></script>
+<script defer src="lang-en.js?v=7"></script>
+<script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
 :root{--gk-foto:url("bg-sawit.jpg");--solid:#0E2117;--on-solid:#FFFEF8;--on-lime:#0E2117;color-scheme:light}
@@ -574,7 +574,7 @@ footer .footer-text{color:#DCE4DA}
   .menu-grup+.menu-grup{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
 }
 </style>
-<link href="desain.css?v=4" rel="stylesheet">
+<link href="desain.css?v=5" rel="stylesheet">
 <style id="jual-tbs">
 .langkah{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;margin:24px 0 0;padding:0;list-style:none;counter-reset:l}
 .langkah.empat{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
@@ -592,6 +592,7 @@ footer .footer-text{color:#DCE4DA}
 .banding :is(th,td):first-child{padding-left:0;text-align:left;font-weight:400;color:var(--k-teks)}
 .banding thead th{font-weight:700;color:var(--green-deep)}
 .banding tr:last-child :is(th,td){border-bottom:0;font-weight:700;color:var(--ink)}
+@media(max-width:480px){.dua .banding{font-size:14px}.dua .banding td,.dua .banding thead th{padding-left:6px;padding-right:0;font-size:14px}.dua .banding td{white-space:nowrap}main.page-main .dua .banding :is(th,td){padding-right:0}}
 .dua{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px}
 .nota{margin:14px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.55;color:var(--k-teks)}
 .nota li{padding:9px 0;border-bottom:1px solid var(--k-garis)}
@@ -617,7 +618,7 @@ footer .footer-text{color:#DCE4DA}
 .jalan{gap:12px}
 }
 </style>
-<link href="ukuran.css?v=2" rel="stylesheet">
+<link href="ukuran.css?v=4" rel="stylesheet">
 <link href="daftar-isi.css?v=1" rel="stylesheet">
 <script defer src="daftar-isi.js?v=1"></script>
 <link href="agen.css?v=5" rel="stylesheet">

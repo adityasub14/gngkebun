@@ -161,6 +161,8 @@
   }
 
   function init(){
+    var th=document.querySelector('.copyright span'),kini=new Date().getFullYear();
+    if(th&&kini>2026) th.textContent=th.textContent.replace(/© \d{4}/,'© '+kini);
     addNews(); addSwitch(); apply(); observe();
     root.classList.remove('gk-lang-wait');
   }

@@ -266,8 +266,8 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=6"></script>
-<script defer src="lang.js"></script>
+<script defer src="lang-en.js?v=7"></script>
+<script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
 :root{--gk-foto:url("bg-sawit.jpg");--solid:#0E2117;--on-solid:#FFFEF8;--on-lime:#0E2117;color-scheme:light}
@@ -636,6 +636,8 @@ td .chg{white-space:nowrap}
 @media(max-width:640px){
 .page-hero,.pf-hero{background:linear-gradient(rgba(6,24,14,.66),rgba(6,24,14,.7)),url("bg-sawit.jpg") 60% 42%/cover no-repeat #0A2818}
 .share-bar span{font-size:13px}
+.share-bar .s-cpo{min-width:0}
+.share-bar .s-pk{flex:none;min-width:84px}
 }
 .highlight,.pf-hero h1 .highlight{background:none!important;box-shadow:none!important;text-decoration:none!important}
 main.page-main .chart-head+.chart-block{margin-top:20px}
@@ -676,8 +678,8 @@ footer .footer-text{color:#DCE4DA}
   .menu-grup+.menu-grup{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
 }
 </style>
-<link href="desain.css?v=4" rel="stylesheet">
-<link href="ukuran.css?v=2" rel="stylesheet">
+<link href="desain.css?v=5" rel="stylesheet">
+<link href="ukuran.css?v=4" rel="stylesheet">
 <link href="komponen.css?v=2" rel="stylesheet">
 <link href="agen.css?v=5" rel="stylesheet">
 <link href="tautan.css?v=2" rel="stylesheet">
@@ -852,7 +854,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 <script src="cpo-data.js"></script>
 <script src="fcpo-data.js"></script>
 <script src="data-otomatis.js"></script>
-<script src="data-sheet.js"></script>
+<script src="data-sheet.js?v=2"></script>
 <script>
 const DATA_BAWAAN=typeof CPO_HARIAN!=="undefined"?CPO_HARIAN:[];
 const RENDEMEN=[

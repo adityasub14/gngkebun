@@ -14,11 +14,15 @@
     else s=s.replace(/,/g,"");
     var n=parseFloat(s);return isFinite(n)?n:null;
   }
+  function teks(v){
+    var s=String(v==null?"":v).replace(/[<>]/g,"").replace(/"/g,"”").trim();
+    return /^(javascript|data|vbscript)\s*:/i.test(s)?"":s;
+  }
   function tanggal(v){
     var s=String(v==null?"":v).trim();
     var m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2);
     m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);if(m)return m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2);
-    var d=new Date(s);return isNaN(d)?s:d.toISOString().slice(0,10);
+    var d=new Date(s);return isNaN(d)?s:d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
   }
   function keObjek(rows){
     if(!Array.isArray(rows)||!rows.length)return [];
@@ -34,7 +38,7 @@
         if(ANGKA.indexOf(key)>=0)b[key]=angka(v);
         else if(YA.indexOf(key)>=0)b[key]=/^(true|ya|yes|1|benar)$/i.test(String(v).trim());
         else if(key==="tanggal"||key==="tanggal_akhir")b[key]=tanggal(v);
-        else b[key]=v==null?"":String(v).trim();
+        else b[key]=teks(v);
       });
       return b;
     });

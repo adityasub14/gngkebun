@@ -291,8 +291,8 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=6"></script>
-<script defer src="lang.js"></script>
+<script defer src="lang-en.js?v=7"></script>
+<script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
 :root{--gk-foto:url("bg-sawit.jpg");--solid:#0E2117;--on-solid:#FFFEF8;--on-lime:#0E2117;color-scheme:light}
@@ -718,8 +718,8 @@ footer .footer-text{color:#DCE4DA}
   .menu-grup+.menu-grup{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
 }
 </style>
-<link href="desain.css?v=4" rel="stylesheet">
-<link href="ukuran.css?v=2" rel="stylesheet">
+<link href="desain.css?v=5" rel="stylesheet">
+<link href="ukuran.css?v=4" rel="stylesheet">
 <link href="komponen.css?v=2" rel="stylesheet">
 <link href="agen.css?v=5" rel="stylesheet">
 <link href="tautan.css?v=2" rel="stylesheet">
@@ -775,7 +775,7 @@ GUNUNG<em>KEBUN</em>
 
 <section class="panel buka">
 <div class="chart-head">
-<div><h3 class="panel-title" style="margin:0">Semua berita</h3><div class="panel-sub" style="margin:4px 0 0">Urut dari yang terbaru</div></div>
+<div><h3 class="panel-title" style="margin:0">Semua berita</h3><div class="panel-sub" style="margin:4px 0 0">Media nasional di atas, lalu media sawit, masing-masing dari yang terbaru</div></div>
 <div class="field search"><input id="cari" placeholder="Cari berita, provinsi, atau topik" type="search" aria-label="Cari berita"></div>
 </div>
 <div class="filters" id="filters" style="margin-top:14px"></div>
@@ -818,7 +818,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 <script src="kartu-artikel.js?v=7"></script>
 <script src="berita-data.js"></script>
 <script src="data-otomatis.js"></script>
-<script src="data-sheet.js"></script>
+<script src="data-sheet.js?v=2"></script>
 <script>
 const KATEGORI=[
  {nama:"Harga TBS",kelas:"k-tbs",halaman:"harga-resmi.html",label:"Harga resmi"},
@@ -834,11 +834,12 @@ const aman=u=>/^https?:\/\//i.test(String(u||""))?u:"#";
 function tgl(s){const d=new Date(String(s).slice(0,10)+"T00:00:00");return isNaN(d)?"":d.getDate()+" "+BULAN[d.getMonth()]+" "+d.getFullYear();}
 function kat(n){return KATEGORI.find(k=>k.nama===n)||{nama:n||"Lainnya",kelas:"",halaman:"",label:""};}
 const SIMPAN="*simpan";
-let semua=[],pilihKat="",kata="",tampil=12;
+let semua=[],utamaUrl="",pilihKat="",kata="",tampil=12;
 
 function sorotan(){
   const utama=semua.find(b=>b.sorotan===true||String(b.sorotan).toLowerCase()==="true")||semua[0];
   if(!utama){$('sorotan').innerHTML='<div class="empty">Belum ada berita</div>';return;}
+  utamaUrl=utama.url;
   const k=kat(utama.kategori);
   $('sorotan').innerHTML='<a class="sorot-foto" style="display:block;min-width:0" href="'+esc(aman(utama.url))+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">'+gkFotoArtikel(utama)+'</a><div class="sorot-isi"><h2><a href="'+esc(aman(utama.url))+'" target="_blank" rel="noopener">'+esc(utama.judul)+'</a></h2>'+
    '<p>'+esc(utama.ringkasan).replace(/\n/g,'<span class="k"></span> ')+'</p><div class="sorot-kaki">'+gkMedia(utama)+'<div class="sorot-aksi">'+(k.halaman?'<a class="btn btn-ghost" href="'+k.halaman+'">'+k.label+'</a>':'')+gkTombolSimpan(utama)+'</div></div></div>';
@@ -859,7 +860,7 @@ function filterBtn(){
 function daftar(){
   const q=kata.trim().toLowerCase();
   const asal=pilihKat===SIMPAN?gkBeritaTersimpan():semua;
-  const list=asal.filter(b=>(!pilihKat||pilihKat===SIMPAN||b.kategori===pilihKat)&&(!q||[b.judul,b.ringkasan,b.wilayah,b.sumber,b.kategori].join(" ").toLowerCase().includes(q)));
+  const list=asal.filter(b=>(pilihKat||q||b.url!==utamaUrl)&&(!pilihKat||pilihKat===SIMPAN||b.kategori===pilihKat)&&(!q||[b.judul,b.ringkasan,b.wilayah,b.sumber,b.kategori].join(" ").toLowerCase().includes(q)));
   $('grid').innerHTML=list.length?list.slice(0,tampil).map(gkArtikel).join(''):'<div class="empty" style="grid-column:1/-1">Tidak ada berita yang cocok, coba kata lain atau pilih Semua</div>';
   $('moreWrap').hidden=list.length<=tampil;
 }
@@ -874,7 +875,7 @@ function mulai(rows){
   $('sSumber').textContent=new Set(semua.map(b=>b.sumber)).size;
   sorotan();filterBtn();
   if(window.__gkHashSudah){daftar();return;}window.__gkHashSudah=true;
-  const hk=location.hash==="#tersimpan"?SIMPAN:decodeURIComponent((location.hash.match(/kat=([^&]+)/)||[])[1]||"");
+  let hk="";try{hk=location.hash==="#tersimpan"?SIMPAN:decodeURIComponent((location.hash.match(/kat=([^&]+)/)||[])[1]||"");}catch(e){}
   if(hk){const t=[...$('filters').querySelectorAll('button')].find(x=>x.dataset.kat===hk);if(t){t.click();setTimeout(()=>$('filters').scrollIntoView({behavior:'smooth',block:'start'}),300);return;}}
   daftar();
 }
