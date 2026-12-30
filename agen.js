@@ -185,6 +185,7 @@
       return ketemu.slice(0,4);
     }).catch(function(){return [];});
   }
+  var inggris=false;
   function dataTerkait(s,rumit){
     var hasil=[],kerja=[];
     function ada(re){return re.test(s);}
@@ -605,7 +606,7 @@
     }
   }
   function panggil(kini,sinyal,rumit,kabar){
-    var batas=new AbortController(),stop=function(){batas.abort();},badan=JSON.stringify({isi:kini,model:model,bahasa:EN()?'en':'id'});
+    var batas=new AbortController(),stop=function(){batas.abort();},badan=JSON.stringify({isi:kini,model:model,bahasa:inggris?'en':'id'});
     sinyal.addEventListener('abort',stop);
     return new Promise(function(ok,gagal){
       var jalan=0,cadangan,waktu,usai=false,ulangi=0,kali=0,antre=false;
@@ -698,10 +699,11 @@
     }).then(function(k){
       if(!hidup())throw new Error('batal');
       var sls=rumit?pk.langkah(t('Mengumpulkan data terkait','Gathering related data')):null;
+      inggris=/\b(what|how|why|when|where|which|who|is|are|can|should|does|the)\b/i.test(tanya)&&!/\b(apa|berapa|bagaimana|gimana|kenapa|kapan|yang|di|dan|saya|ini|untuk|harga|cara)\b/i.test(tanya)||EN()&&!/\b(apa|berapa|bagaimana|gimana|kenapa|kapan|yang|saya)\b/i.test(tanya);
       return dataTerkait(lengkap,rumit).then(function(x){if(sls)sls(x.length?x.length+t(' sumber',' sources'):'');return k+x.join('')+(rumit?'\n'+MENDALAM:'');});
     }).then(function(k){
       if(!hidup())throw new Error('batal');
-      kini=isi.concat({role:'user',parts:[{text:k},{text:'Pertanyaan pengunjung: '+tanya}]});
+      kini=isi.concat({role:'user',parts:[{text:k},{text:'Pertanyaan pengunjung: '+tanya+(inggris?'\nTulis seluruh jawaban dalam bahasa Inggris':'')}]});
       return putaran(1);
     }).then(function(s){
       if(!hidup())return;
