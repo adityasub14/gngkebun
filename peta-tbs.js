@@ -23,7 +23,7 @@ var rapat=buka(PETA_INDONESIA.rapat),renggang=buka(PETA_INDONESIA.renggang);
 wadah.innerHTML='<div class="pt-kepala"><div><h3>Peta harga TBS Indonesia</h3></div><p class="pt-jumlah"></p></div>'+
 '<div class="pt-bidang"><canvas aria-hidden="true"></canvas><div class="pt-info"><b></b><span></span><strong></strong></div></div>'+
 '<div class="pt-pilihan" role="tablist" aria-label="Pilih provinsi pada peta"></div>'+
-'<div class="pt-kartu" role="tabpanel" id="ptKartu"><img src="bg-sawit.jpg" alt="Tandan sawit di kebun" loading="lazy"><div class="pt-isi"></div></div>'+
+'<div class="pt-kartu" role="tabpanel" id="ptKartu"><img src="foto-buah-pohon.jpg" alt="Tandan sawit di kebun" loading="lazy"><div class="pt-isi"></div></div>'+
 '<p class="pt-catatan">Harga resmi ditetapkan per provinsi, jadi kabupaten dalam satu provinsi memakai harga yang sama<span class="k"></span> Khusus Aceh, harga dibagi menjadi wilayah timur dan barat</p>'+
 '<p class="pt-catatan" style="margin-top:4px">Batas wilayah: BPS (2020) via HDX, CC BY 3.0 IGO<span class="k"></span> Peta ini ilustrasi, bukan batas hukum</p>';
 var bidang=wadah.querySelector('.pt-bidang'),kanvas=wadah.querySelector('canvas'),info=wadah.querySelector('.pt-info'),pilihan=wadah.querySelector('.pt-pilihan'),isi=wadah.querySelector('.pt-isi');

@@ -1,6 +1,6 @@
 (function(){
   const BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
-  const KEBUN=["tandan-kanan.jpg","foto-lahan.jpg","foto-lereng.jpg","foto-tandan.jpg","foto-panen.jpg","tandan-kiri.jpg","foto-hamparan.jpg","foto-persemaian.jpg","foto-pupuk.jpg","foto-malam.jpg","foto-bunga.jpg","foto-bibit.jpg","foto-pohon-muda.jpg","foto-biji.jpg","foto-muat.jpg","foto-jalan.jpg"];
+  const KEBUN=document.getElementById("sorotan")?["artikel-berita-1.jpg","artikel-berita-2.jpg","artikel-berita-3.jpg","artikel-berita-5.jpg","artikel-berita-6.jpg","artikel-berita-7.jpg","artikel-berita-8.jpg","artikel-berita-9.jpg","artikel-berita-4.jpg"]:document.getElementById("beritaList")?["artikel-beranda-1.jpg","artikel-beranda-2.jpg","artikel-beranda-3.jpg","artikel-beranda-4.jpg"]:["artikel-tren-1.jpg","artikel-tren-2.jpg","artikel-tren-3.jpg","artikel-tren-4.jpg"];
   const terpakai={},pemilik={};
   const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const web=u=>/^https?:\/\//i.test(String(u||""));

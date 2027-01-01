@@ -369,3 +369,9 @@ html body main.page-main .model-ket{margin-top:10px}
 html body main.page-main .model-layar{height:200px}
 html body main.page-main .alat-kartu .tiga{height:132px}
 }
+main>.sumber-foto{margin:14px 0 0;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.78)}
+main>.sumber-foto a{color:inherit}
+main>.sumber-foto summary{display:inline-block;padding:6px 0;cursor:pointer;list-style:none}
+main>.sumber-foto summary::-webkit-details-marker{display:none}
+main>.sumber-foto ul{margin:4px 0 0;padding:0;list-style:none}
+main>.sumber-foto li{margin:0 0 4px}
