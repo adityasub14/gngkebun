@@ -188,3 +188,36 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   [].slice.call(document.querySelectorAll('.bingkai')).forEach(function(x){x.classList.add('siap');io.observe(x);});
 }
 })();
+(function(){
+'use strict';
+var layar=document.getElementById('videoLayar');
+if(!layar)return;
+var kotak=layar.querySelector('.video-bingkai'),judul=document.getElementById('videoJudul'),asli=document.getElementById('videoAsli'),kini=null;
+function en(){return !!(window.GK_LANG&&GK_LANG.get()==='en');}
+function tulis(){if(kini)judul.textContent=kini.querySelector('b').textContent;}
+function tandai(k){if(kini)kini.removeAttribute('aria-current');kini=k;if(k)k.setAttribute('aria-current','true');}
+document.querySelector('.video-grid').addEventListener('click',function(e){
+  var k=e.target.closest('[data-video]');
+  if(!k||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();
+  tandai(k);tulis();
+  asli.href=k.href;
+  var f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+k.getAttribute('data-video')+'?autoplay=1&rel=0&playsinline=1&hl='+(en()?'en':'id');
+  f.title=judul.textContent;
+  f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
+  f.allowFullscreen=true;
+  f.referrerPolicy='strict-origin-when-cross-origin';
+  kotak.replaceChildren(f);
+  layar.hidden=false;
+  judul.focus({preventScroll:true});
+  layar.scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('videoTutup').addEventListener('click',function(){
+  var k=kini;
+  kotak.replaceChildren();layar.hidden=true;tandai(null);
+  if(k){k.focus({preventScroll:true});k.scrollIntoView({behavior:'smooth',block:'center'});}
+});
+document.addEventListener('gk:lang',function(){setTimeout(tulis,60);});
+window.addEventListener('gk:lang',function(){setTimeout(tulis,60);});
+})();

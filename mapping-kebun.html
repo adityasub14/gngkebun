@@ -165,7 +165,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=11"></script>
+<script defer src="lang-en.js?v=12"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -655,7 +655,7 @@ footer .footer-text{color:#DCE4DA}
 .jalan{gap:12px}
 }
 </style>
-<link href="mapping-kebun.css?v=2" rel="stylesheet">
+<link href="mapping-kebun.css?v=3" rel="stylesheet">
 <link href="ukuran.css?v=4" rel="stylesheet">
 <link href="daftar-isi.css?v=1" rel="stylesheet">
 <script defer src="daftar-isi.js?v=1"></script>
@@ -960,6 +960,21 @@ GUNUNG<em>KEBUN</em>
 <div class="form-actions"><a class="btn" href="rawat-kebun.html">Lanjut ke cara merawat kebun</a><a class="btn btn-ghost" href="kalkulator.html">Hitung hasil panen</a></div>
 </section>
 
+<section class="panel" id="video">
+<h3 class="panel-title" data-isi="Video instansi resmi|Official videos">Video dari instansi pemerintah</h3>
+<p class="panel-sub">Tekan salah satu kartu untuk memutar videonya di halaman ini</p>
+<div class="video-layar" id="videoLayar" hidden><div class="video-bingkai"></div><div class="video-bawah"><b id="videoJudul" tabindex="-1" data-no-tr></b><div class="video-tombol"><a class="btn btn-ghost" id="videoAsli" target="_blank" rel="noopener">Buka di YouTube</a><button class="btn btn-ghost" id="videoTutup" type="button">Tutup video</button></div></div></div>
+<div class="video-grid">
+<a class="video-kartu" href="https://www.youtube.com/watch?v=UHyxJN_aQxo" data-video="UHyxJN_aQxo" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/UHyxJN_aQxo/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Yuk, Mengenal Peta</b><span>Judul, legenda, skala, dan cara peta dibuat</span><small>Badan Informasi Geospasial 2021<span class="k"></span> Video 5 menit</small></a>
+<a class="video-kartu" href="https://www.youtube.com/watch?v=AN1SK0PCqjA" data-video="AN1SK0PCqjA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/AN1SK0PCqjA/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Kupas Tuntas di Balik Pengukuran Tanah</b><span>Petugas menjelaskan tanda batas dan cara tanah diukur</span><small>Kementerian ATR/BPN 2025<span class="k"></span> Video 18 menit</small></a>
+<a class="video-kartu" href="https://www.youtube.com/watch?v=O5U-rmDWMdc" data-video="O5U-rmDWMdc" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/O5U-rmDWMdc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Persiapan Sebelum Pemetaan Drone</b><span>Memasang tanda di tanah dan mengambil koordinatnya</span><small>Badan Informasi Geospasial 2026<span class="k"></span> Video 1 menit</small></a>
+<a class="video-kartu" href="https://www.youtube.com/watch?v=EQA5xWPzGFc" data-video="EQA5xWPzGFc" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/EQA5xWPzGFc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Pesawat Tanpa Awak, Sinkronisasi Data Lahan Sawit</b><span>Pemetaan kebun sawit di Riau dari udara</span><small>TV Tani, Kementerian Pertanian 2019<span class="k"></span> Video 4 menit</small></a>
+<a class="video-kartu" href="https://www.youtube.com/watch?v=aKRxOdr7gsw" data-video="aKRxOdr7gsw" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/aKRxOdr7gsw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Regulasi Drone di Indonesia</b><span>Pendaftaran drone, sertifikat pilot, dan persetujuan terbang</span><small>Ditjen Perhubungan Udara 2024<span class="k"></span> Video 1 menit</small></a>
+<a class="video-kartu" href="https://www.youtube.com/watch?v=r1bBh27yHqk" data-video="r1bBh27yHqk" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/r1bBh27yHqk/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><b>eSTDB dan SINERGI</b><span>Pengenalan pendaftaran STDB, tampilannya bisa berbeda sekarang</span><small>Ditjen Perkebunan 2019<span class="k"></span> Video 5 menit</small></a>
+</div>
+<p class="catatan">Video diputar langsung dari kanal YouTube instansi pemiliknya dan tidak diunggah ulang di situs ini<span class="k"></span> Hak cipta tetap pada pemilik video, dan isinya berbahasa Indonesia</p>
+</section>
+
 <section class="panel faq" id="tanya-jawab">
 <h3 class="panel-title" data-isi="Tanya jawab|Questions">Yang sering ditanyakan</h3>
 <details><summary>Apakah peta dari HP bisa dipakai untuk sertifikat tanah?</summary><p>Tidak, pendaftaran tanah memerlukan GPS geodetik yang jauh lebih teliti<span class="k"></span> Peta HP tetap berguna untuk sketsa awal dan membahas batas dengan tetangga</p></details>
@@ -998,5 +1013,5 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   window.addEventListener('scroll',()=>h.classList.toggle('scrolled',window.scrollY>10),{passive:true});
 })();
 </script>
-<script src="mapping-kebun.js?v=2"></script>
+<script src="mapping-kebun.js?v=3"></script>
 </body></html>
