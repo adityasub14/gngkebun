@@ -358,3 +358,14 @@ html body :is(.pf-hero,main) .pf-bio,html body .pf-hero .pf-bio *{font-size:14px
 html body main[class][class] .pf-cap b,html body main .pf-slider :is(b,.pf-cap b){font-size:14px!important}
 html body main[class][class] .pf-cap span,html body main .pf-slider p{font-size:13px!important}
 @media(min-width:1001px){html body main.page-main .mitra-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body main.page-main .model-layar{height:270px;margin-top:12px}
+html body main.page-main .model-layar img{height:100%;aspect-ratio:auto;object-fit:contain}
+html body main.page-main .alat-kartu .tiga{height:150px;overflow:hidden}
+html body main.page-main .alat-kartu .tiga svg{width:100%;height:100%;aspect-ratio:auto}
+html body main.page-main .model-pilih{margin-top:10px}
+html body main.page-main .model-pilih button{min-height:34px;font-size:13px}
+html body main.page-main .model-ket{margin-top:10px}
+@media(max-width:640px){
+html body main.page-main .model-layar{height:200px}
+html body main.page-main .alat-kartu .tiga{height:132px}
+}
