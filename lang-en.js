@@ -1648,3 +1648,28 @@ Object.assign(window.GK_EN,{
 "Melindungi kebun dari ninja sawit":"Protecting the farm from fruit thieves",
 "Tujuh halaman ini paling berguna untuk pemula":"These seven pages are the most useful for beginners"
 });
+
+Object.assign(window.GK_EN,{
+"Model 3D kebun":"3D farm model",
+"Model tiga dimensi kebun sawit dengan sungai, jalan, blok, dan bukit":"Three-dimensional model of an oil palm farm with a river, roads, blocks and hills",
+"Jenis peta":"Map type",
+"Ketinggian":"Elevation",
+"Kemiringan":"Slope",
+"Sungai, jalan, dan bukit menentukan letak blok dan barisan pohon":"River, roads and hills decide where blocks and palm rows go",
+"Tempat kumpul buah":"Fruit collection point",
+"Garis kontur menghubungkan tempat yang sama tinggi Garis yang rapat menandakan lahan curam":"Contour lines join places of equal height\nLines close together mean steep land",
+"Rendah":"Low",
+"Tinggi":"High",
+"Jarak tinggi antar garis 10 meter":"10 metres of height between lines",
+"Kelas kemiringan menentukan bagian yang perlu teras":"Slope classes show which parts need terraces",
+"Di bawah 8%":"Below 8%",
+"8 sampai 15%":"8 to 15%",
+"15 sampai 30%":"15 to 30%",
+"Di atas 30%":"Above 30%",
+"Batas blok mengikuti jalan supaya mudah dikenali di lapangan":"Block boundaries follow roads so they are easy to recognise in the field",
+"A01 berarti baris A, blok ke-1":"A01 means row A, block 1",
+"Model ini contoh, bukan kebun sungguhan":"This model is a sample, not a real farm",
+"Kebun":"Farm",
+"Jalan":"Road",
+"Blok":"Blocks"
+});

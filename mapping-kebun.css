@@ -173,7 +173,33 @@ html[data-theme="dark"] .l-angka{fill:#15211B}
 .video-bawah{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:12px}
 .video-bawah>b{font:700 15px/1.45 var(--font-display);color:var(--ink);outline:0}
 .video-tombol{display:flex;gap:10px;flex:none}
+.tiga{position:relative}
+.tiga-kanvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+.tiga.hidup .tiga-kanvas{opacity:1}
+.tiga.hidup>:is(svg,img){opacity:0}
+.tiga>:is(svg,img){transition:opacity .5s}
+.tiga-kanvas.bisa-putar{cursor:grab;touch-action:pan-y}
+.tiga-kanvas.bisa-putar:active{cursor:grabbing}
+.alat-kartu .tiga,.lereng-grid .tiga,.bingkai.tiga,.model-layar{background:radial-gradient(120% 90% at 50% 18%,var(--t-terang),var(--t-gelap))}
+.page-main{--t-terang:#F7FAF5;--t-gelap:#DCE8DA}
+html[data-theme="dark"] .page-main{--t-terang:#25402F;--t-gelap:#14251B}
+.alat-kartu .tiga svg{aspect-ratio:26/13}
+.lereng-grid .tiga{border-radius:14px;overflow:hidden}
+.model-layar{margin-top:18px;border-radius:16px;overflow:hidden}
+.model-layar img{display:block;width:100%;height:auto;aspect-ratio:19/10;object-fit:cover}
+.model-pilih{display:flex;gap:4px;margin-top:14px;padding:4px;border-radius:12px;background:var(--k-lembut)}
+.model-pilih[hidden]{display:none}
+.model-pilih button{flex:1 1 0;min-width:0;min-height:38px;padding:6px 8px;border:0;border-radius:9px;background:none;color:var(--k-teks);font:600 14px/1.3 var(--font-sans);transition:background .2s,color .2s}
+.model-pilih button[aria-pressed="true"]{background:var(--k-latar);color:var(--ink);box-shadow:0 1px 4px rgba(10,35,20,.14)}
+.model-pilih button:focus-visible{outline:2px solid #12853F;outline-offset:1px}
+.model-ket{margin-top:16px}
+.model-ket p{margin:0;font-size:15px;line-height:1.6;color:var(--k-teks)}
+.model-ket .kunci{margin-top:12px}
+.kunci .k-tinggi{width:120px;background:linear-gradient(90deg,#7FBF86,#D3DD94,#DFB473,#A86F45)}
 @media(max-width:700px){
+.model-layar img{aspect-ratio:5/4}
+.model-pilih button{padding:6px 2px;font-size:13px}
+.alat-kartu .tiga svg{height:auto;aspect-ratio:26/13}
 .video-grid{grid-template-columns:1fr 1fr;gap:20px 12px}
 .video-kartu b{font-size:14px}
 .video-kartu>span{display:none}
