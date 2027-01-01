@@ -12,7 +12,8 @@ html[data-theme="dark"] .bentuk .ok{fill:rgba(126,217,150,.18);stroke:#7ED996}
 .ukur-kotak>div{min-width:0}
 .ukur-tombol{display:flex;flex-wrap:wrap;gap:10px}
 .ukur-tombol [hidden],.ukur-tombol[hidden]{display:none}
-.hitung #uStatus{min-height:3.3em;margin-top:14px}
+.hitung #uStatus{margin-top:14px}
+.hitung #uStatus:empty{display:none}
 .ukur-ketik{margin-top:14px}
 .ukur-ketik label{display:block;margin-bottom:8px;font-size:14px;line-height:1.5;color:var(--k-teks)}
 .ukur-ketik textarea{min-height:120px;background:var(--k-latar);border-color:var(--k-garis);font-size:16px}

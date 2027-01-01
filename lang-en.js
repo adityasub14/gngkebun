@@ -54,7 +54,7 @@ window.GK_EN={
 "GunungKebun - Halaman Tidak Ditemukan":"GunungKebun - Page Not Found",
 "GunungKebun - Mengenal Sawit dari Nol":"GunungKebun - Palm Oil Basics from Zero",
 "Unduh data harga TBS":"Download FFB price data",
-"Pilih satu provinsi atau langsung unduh semuanya Berisi harga, periode, harga CPO, indeks K, dan sumbernya, bisa dibuka di Excel":"Choose one province or download them all\nIncludes the price, period, CPO price, K index and source, and opens in Excel",
+"Berisi harga, periode, harga CPO, indeks K, dan sumbernya, bisa dibuka di Excel":"Includes the price, period, CPO price, K index and source, and opens in Excel",
 "Pilih kabupaten/kota dulu":"Choose a regency or city first",
 "Media nasional di atas, lalu media sawit, masing-masing dari yang terbaru":"National outlets first, then palm oil outlets, each newest first",
 "GunungKebun - Kalkulator Hasil Panen":"GunungKebun - Harvest Calculator",
@@ -237,7 +237,6 @@ window.GK_EN={
 
 "Punya pertanyaan soal harga TBS, setor harga, atau kebun sawit Anda, tim GunungKebun siap membantu lewat WhatsApp":"Questions about FFB prices, submitting prices or your oil palm plantation? The GunungKebun team is ready to help on WhatsApp",
 "Kirim pertanyaan":"Send a question",
-"Pilih topik, tulis pertanyaan, lalu pesan dibuka di WhatsApp":"Pick a topic, write your question, and the message opens in WhatsApp",
 "Setor harga":"Submit a price",
 "Kalkulator hasil panen":"Harvest calculator",
 "Kemitraan PKS":"Mill partnerships",
@@ -331,7 +330,6 @@ window.GK_EN={
 "Tertinggi dikurangi terendah":"Highest minus lowest",
 "Sebaran harga per pulau":"Price spread by island",
 "RATA-RATA PROVINSI, ANGKA DALAM RIBU RUPIAH PER KG":"PROVINCIAL AVERAGE, FIGURES IN THOUSAND RUPIAH PER KG",
-"Klik kartu pulau untuk menyaring peringkat dan tabel":"Click an island card to filter the ranking and table",
 "Peringkat harga TBS resmi":"Official FFB price ranking",
 "RUPIAH PER KG, UMUR 10–20 TAHUN, PENETAPAN TERBARU":"RUPIAH PER KG, AGE 10–20 YEARS, LATEST PRICING",
 "Rincian penetapan":"Pricing details",
@@ -369,7 +367,7 @@ window.GK_EN={
 "Isi berat panen dalam ton":"Enter the harvest weight in tonnes",
 "Pilih provinsi dulu":"Select a province first",
 "Dokumen penetapan harga TBS akan tampil di sini":"FFB pricing documents will appear here",
-"Kami sedang mengumpulkan dokumen penetapan untuk provinsi ini, ringkasan harganya tetap bisa diunduh dengan tombol CSV di atas bila sudah tercatat":"We are still collecting pricing documents for this province, its price summary can still be downloaded with the CSV button above once recorded",
+"Kami sedang mengumpulkan dokumen penetapan untuk provinsi ini, ringkasan harganya tetap bisa diunduh bila sudah tercatat":"We are still collecting pricing documents for this province, its price summary can still be downloaded once recorded",
 "Ringkasan harga diunduh":"Price summary downloaded",
 "belum tercatat":"not recorded yet",
 "plasma":"plasma",
@@ -381,7 +379,7 @@ window.GK_EN={
 "Penetapan resmi":"Official pricing",
 "Berita media":"Media report",
 
-"Ringkasan berita harga TBS, pasar CPO, kebijakan, dan kemitraan petani dari berbagai media Setiap kartu menautkan ke artikel aslinya":"News summaries on FFB prices, the CPO market, policy and farmer partnerships from various media\nEvery card links to the original article",
+"Ringkasan berita harga TBS, pasar CPO, kebijakan, dan kemitraan petani dari berbagai media":"News summaries on FFB prices, the CPO market, policy and farmer partnerships from various media",
 "Jumlah berita":"Number of articles",
 "Terakhir diperbarui":"Last updated",
 "Sumber media":"Media sources",
@@ -501,9 +499,6 @@ window.GK_EN_HTML={
     [/^Berita utama,/,'Top story,'],
     [/^SEMUA \(/,'ALL ('],
     [/^Menampilkan harga Kecamatan\b/,'Showing prices for'],
-    [/\bdipilih — lanjut pilih kabupaten\/kota$/,'selected — now choose a regency/city'],
-    [/\bdipilih — lanjut pilih kecamatan$/,'selected — now choose a sub-district'],
-    [/\bdipilih — silakan klik CEK$/,'selected — click CHECK'],
     [/^Di ?kabupaten\/kota\b/,'In regency/city'],
     [/^Gagal memuat\b/,'Could not load'],
     [/^Harga (.+) belum tercatat$/,'$1 price not recorded yet'],
@@ -701,7 +696,7 @@ Object.assign(window.GK_EN,{
 "Halaman yang Anda cari tidak ada di GunungKebun":"The page you are looking for does not exist on GunungKebun",
 "HALAMAN":"PAGE",
 "TIDAK DITEMUKAN":"NOT FOUND",
-"Alamat yang Anda buka tidak ada atau sudah dipindah Silakan pilih halaman di bawah ini":"The address you opened does not exist or has moved\nPlease choose a page below",
+"Alamat yang Anda buka tidak ada atau sudah dipindah":"The address you opened does not exist or has moved",
 "Halaman yang sering dibuka":"Popular pages",
 "Semua informasi harga sawit GunungKebun ada di sini":"All of GunungKebun's palm price information is here",
 "BERANDA":"HOME",
@@ -722,7 +717,7 @@ if(window.GK_EN_RULES&&window.GK_EN_RULES.push){
 
 Object.assign(window.GK_EN,{
 "Acuan harga TBS bagi petani kelapa sawit Indonesia":"FFB price reference for Indonesia's oil palm farmers",
-"Tentukan provinsi, kabupaten, dan kecamatan kebun Anda untuk memperoleh perkiraan harga jual Tandan Buah Segar di tingkat pengepul":"Select the province, regency and sub-district of your plantation to see the estimated Fresh Fruit Bunch price paid by local collectors",
+"Perkiraan harga jual Tandan Buah Segar di tingkat pengepul":"Estimated Fresh Fruit Bunch price paid by local collectors",
 "Selamat datang":"Welcome",
 "penetapan resmi Dinas Perkebunan":"official Plantation Office pricing",
 "Cek harga wilayah Anda":"Check the price in your area",
@@ -748,7 +743,6 @@ window.GK_EN_RULES.push(
   [/^naik Rp /,'up Rp '],
   [/^turun Rp /,'down Rp '],
   [/^dari (?=\d)/,'from '],
-  [/\bdipilih — silakan klik Cek harga$/,'selected — click Check price']
 );
 Object.assign(window.GK_EN,{
 "1 tahun":"1 year","3 tahun":"3 years","7 hari bursa":"7 trading days","Semua":"All","8 minggu":"8 weeks","6 bulan":"6 months",
@@ -762,9 +756,9 @@ Object.assign(window.GK_EN,{
 "Provinsi yang belum tercatat":"Provinces not yet recorded","Perkiraan nilai panen kotor":"Estimated gross harvest value","/kg rata-rata":"/kg average",
 "Unduh ringkasan harga (CSV)":"Download price summary (CSV)","Unduh ringkasan semua provinsi (CSV)":"Download summary for all provinces (CSV)","Unduh":"Download",
 "Harga resmi":"Official prices","Kemitraan":"Partnerships","Baca di sumber":"Read at source","Media berbeda":"Different outlets","Urut dari yang terbaru":"Sorted newest first",
-"Tampilkan lebih banyak":"Show more","Tidak ada berita yang cocok, coba kata lain atau pilih Semua":"No matching news, try another word or choose All","artikel":"articles",
+"Tampilkan lebih banyak":"Show more","Tidak ada berita yang cocok":"No matching news","artikel":"articles",
 "Perkiraan dari kebun":"Estimate from plantation","Dari berat timbangan":"From weighed harvest","Hitung":"Calculate",
-"Isi berat timbangan lalu klik Hitung":"Enter the weighed weight, then click Calculate","Isi luas dan umur kebun lalu klik Hitung":"Enter plantation size and tree age, then click Calculate",
+"Isi luas dan umur kebun lalu klik Hitung":"Enter plantation size and tree age, then click Calculate",
 "Pilih provinsi dan isi berat timbangan lalu klik Hitung":"Choose a province and enter the weighed weight, then click Calculate",
 "Kirim lewat WhatsApp":"Send via WhatsApp","Chat WhatsApp":"Chat on WhatsApp","Buka WhatsApp":"Open WhatsApp",
 "Jeda":"Pause","Putar":"Play","Sebelumnya":"Previous","Berikutnya":"Next","Beranda":"Home","Berita":"News","Harga TBS resmi":"Official FFB prices","Kalkulator":"Calculator","Kontak":"Contact"
@@ -845,7 +839,6 @@ Object.assign(window.GK_EN,{
 });
 Object.assign(window.GK_EN,{
 "Peta harga TBS Indonesia":"Indonesia FFB price map",
-"Arahkan kursor atau sentuh peta untuk melihat provinsi, kabupaten, dan harganya":"Hover over or touch the map to see the province, regency and price",
 "Pilih provinsi pada peta":"Choose a province on the map",
 "Tandan sawit di kebun":"Palm bunches on the plantation",
 "Semua kabupaten dan kota":"All regencies and cities",
@@ -864,7 +857,7 @@ window.GK_EN_RULES.push(
 [/^(?:dan|and) (\d+) lainnya$/,'and $1 more']
 );
 Object.assign(window.GK_EN,{
-"Ringkasan di setiap kartu kami tulis sendiri dari artikel aslinya Klik kartunya untuk membuka artikel lengkap di situs media Artikel yang tidak punya foto memakai foto kebun sebagai ilustrasi":"We write the summary on each card ourselves from the original article\nClick a card to open the full article on the media site\nArticles without a photo use plantation photos as illustration",
+"Ringkasan di setiap kartu kami tulis sendiri dari artikel aslinya Artikel yang tidak punya foto memakai foto kebun sebagai ilustrasi":"We write the summary on each card ourselves from the original article\nArticles without a photo use plantation photos as illustration",
 "Ringkasan ditulis tim GunungKebun Artikel tanpa foto memakai foto kebun sebagai ilustrasi":"Summaries are written by the GunungKebun team\nArticles without a photo use plantation photos as illustration",
 "Harga CPO dan harga inti berpengaruh positif dan signifikan pada harga TBS, dengan R² 0,94 Pada 2023 harga TBS domestik turun 14,34% ketika harga CPO dunia turun 30,53%":"CPO and kernel prices have a positive and significant effect on FFB prices, with an R² of 0.94\nIn 2023 domestic FFB prices fell 14.34% when world CPO prices fell 30.53%",
 "Penurunan harga pada 2023":"Price drop in 2023","CPO dunia":"World CPO","TBS domestik":"Domestic FFB",
@@ -880,7 +873,7 @@ window.GK_EN_RULES.push(
 [/^turun (?=[\d.,]+ \()/,'down ']
 );
 window.GK_EN_HTML=window.GK_EN_HTML||{};
-window.GK_EN_HTML["Ringkasan, bukan salinanRingkasan di setiap kartu kami tulis sendiri dari artikel aslinya Klik kartunya untuk membuka artikel lengkap di situs media Artikel yang tidak punya foto memakai foto kebun sebagai ilustrasi"]='<b>Summaries, not copies</b>We write the summary on each card ourselves from the original article<span class="k"></span> Click a card to open the full article on the media site<span class="k"></span> Articles without a photo use plantation photos as illustration';
+window.GK_EN_HTML["Ringkasan, bukan salinanRingkasan di setiap kartu kami tulis sendiri dari artikel aslinya Artikel yang tidak punya foto memakai foto kebun sebagai ilustrasi"]='<b>Summaries, not copies</b>We write the summary on each card ourselves from the original article<span class="k"></span> Articles without a photo use plantation photos as illustration';
 
 Object.assign(window.GK_EN,{
 "Belajar dan bertani":"Learn and farm","Mengenal Sawit dari Nol":"Oil Palm from Scratch","Mengenal Sawit":"Learn Oil Palm","Mengenal sawit":"Learn oil palm","Kelompok Tani Sumatera":"Sumatra Farmer Groups","Kelompok tani":"Farmer groups",
@@ -1240,7 +1233,6 @@ Object.assign(window.GK_EN,{
 "Kenapa buah mentah sebaiknya tidak dipanen?":"Why should unripe fruit not be harvested?",
 "Minyaknya belum terbentuk penuh dan pabrik bisa memotong atau menolaknya Pedoman Kementerian Pertanian mencatat rendemen minyak tandan mentah 16%, sedangkan tandan matang sekitar 22%":"Its oil has not fully formed and mills may deduct or reject it\nMinistry of Agriculture guidelines record an oil yield of 16% for unripe bunches and about 22% for ripe ones",
 "Seluruhnya":"Total",
-"Isi jumlah pohon untuk melihat kebutuhan kebun":"Enter the number of palms to see what the farm needs",
 "Lima halaman ini paling berguna untuk pemula":"These five pages are the most useful for beginners"
 });
 window.GK_EN_RULES.push(
@@ -1343,7 +1335,7 @@ Object.assign(window.GK_EN,{
 "Dua kebun yang berbatasan tidak saling bertemu":"Two adjoining farms do not meet",
 "Petunjuk teknis e-STDB 2025 tidak menerima batas yang bersilangan, bertumpuk, atau bercelah dengan kebun lain":"The 2025 e-STDB technical guide does not accept boundaries that cross, overlap or leave gaps with other farms",
 "Ukur luas kebun dari HP":"Measure your farm by phone",
-"Berdiri di sudut kebun, tekan tombol, lalu pindah ke sudut berikutnya Titik hanya tersimpan di HP Anda dan tidak dikirim ke mana pun":"Stand at a corner, press the button, then move to the next corner\nPoints are stored only on your phone and are not sent anywhere",
+"Titik hanya tersimpan di HP Anda dan tidak dikirim ke mana pun":"Points are stored only on your phone and are not sent anywhere",
 "Ambil titik di sini":"Record this point",
 "Lihat contoh":"Show an example",
 "Hapus titik terakhir":"Remove last point",
@@ -1358,7 +1350,6 @@ Object.assign(window.GK_EN,{
 "Menata blok, jalan, dan tempat kumpul buah":"Laying out blocks, roads and collection points",
 "Blok membagi kebun menjadi bagian yang mudah dihitung dan diawasi":"Blocks divide a farm into parts that are easy to count and supervise",
 "Skema empat blok kebun dengan jalan, tempat kumpul buah, dan sungai":"Diagram of four farm blocks with roads, collection points and a river",
-"Ketuk nama di daftar untuk menyorotnya di gambar":"Tap a name in the list to highlight it in the picture",
 "Jalan utama":"Main road",
 "Lebar 6 meter, jalur truk keluar kebun":"6 metres wide, the truck route out of the farm",
 "Jalan produksi":"Collection road",
@@ -1456,7 +1447,6 @@ Object.assign(window.GK_EN,{
 "Lanjut ke cara merawat kebun":"Continue to farm care",
 "Hitung hasil panen":"Calculate your harvest",
 "Video dari instansi pemerintah":"Videos from government agencies",
-"Tekan salah satu kartu untuk memutar videonya di halaman ini":"Tap a card to play its video on this page",
 "Buka di YouTube":"Open on YouTube",
 "Tutup video":"Close video",
 "Yuk, Mengenal Peta":"Get to Know Maps",

@@ -291,7 +291,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=12"></script>
+<script defer src="lang-en.js?v=13"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -763,7 +763,7 @@ GUNUNG<em>KEBUN</em>
 <section class="page-hero">
 <div class="eyebrow">Berita Sawit</div>
 <h1>Kabar terbaru <span class="highlight">sawit &amp; CPO</span> untuk petani</h1>
-<p>Ringkasan berita harga TBS, pasar CPO, kebijakan, dan kemitraan petani dari berbagai media<span class="k"></span> Setiap kartu menautkan ke artikel aslinya</p>
+<p>Ringkasan berita harga TBS, pasar CPO, kebijakan, dan kemitraan petani dari berbagai media</p>
 </section>
 <main class="page-main" style="--foto-angka:url(foto-hamparan.jpg)">
 <div class="stat-row">
@@ -787,7 +787,7 @@ GUNUNG<em>KEBUN</em>
 <section class="panel buka">
 <h3 class="panel-title">Tentang halaman berita</h3>
 <div class="info-grid">
-<div class="info"><img src="foto-kebun.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Ringkasan, bukan salinan</b>Ringkasan di setiap kartu kami tulis sendiri dari artikel aslinya<span class="k"></span> Klik kartunya untuk membuka artikel lengkap di situs media<span class="k"></span> Artikel yang tidak punya foto memakai foto kebun sebagai ilustrasi</div></div>
+<div class="info"><img src="foto-kebun.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Ringkasan, bukan salinan</b>Ringkasan di setiap kartu kami tulis sendiri dari artikel aslinya<span class="k"></span> Artikel yang tidak punya foto memakai foto kebun sebagai ilustrasi</div></div>
 <div class="info"><img src="foto-persemaian.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Harga bisa berubah tiap periode</b>Berita harga TBS berlaku untuk periode yang disebut di judulnya<span class="k"></span> Harga resmi terbaru setiap provinsi ada di halaman <a href="harga-resmi.html" style="color:var(--green-deep);font-weight:700">Harga TBS Resmi</a>, dan harga di kecamatan Anda di <a href="index.html#harga" style="color:var(--green-deep);font-weight:700">Harga TBS</a></div></div>
 <div class="info"><img src="foto-pohon-muda.jpg" alt="" loading="lazy" width="880" height="495"><div><b>Punya kabar sawit?</b>Petani, KUD, atau pabrik yang punya informasi harga dan kegiatan di daerahnya bisa mengirimkannya lewat <a href="bantuan.html" style="color:var(--green-deep);font-weight:700">Kontak</a><span class="k"></span> Kami cek dulu sebelum dimuat</div></div>
 </div>
@@ -862,7 +862,7 @@ function daftar(){
   const q=kata.trim().toLowerCase();
   const asal=pilihKat===SIMPAN?gkBeritaTersimpan():semua;
   const list=asal.filter(b=>(pilihKat||q||b.url!==utamaUrl)&&(!pilihKat||pilihKat===SIMPAN||b.kategori===pilihKat)&&(!q||[b.judul,b.ringkasan,b.wilayah,b.sumber,b.kategori].join(" ").toLowerCase().includes(q)));
-  $('grid').innerHTML=list.length?list.slice(0,tampil).map(gkArtikel).join(''):'<div class="empty" style="grid-column:1/-1">Tidak ada berita yang cocok, coba kata lain atau pilih Semua</div>';
+  $('grid').innerHTML=list.length?list.slice(0,tampil).map(gkArtikel).join(''):'<div class="empty" style="grid-column:1/-1">Tidak ada berita yang cocok</div>';
   $('moreWrap').hidden=list.length<=tampil;
 }
 function mulai(rows){

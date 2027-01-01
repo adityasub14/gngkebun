@@ -20,7 +20,7 @@ function buka(g){
 }
 var rapat=buka(PETA_INDONESIA.rapat),renggang=buka(PETA_INDONESIA.renggang);
 
-wadah.innerHTML='<div class="pt-kepala"><div><h3>Peta harga TBS Indonesia</h3><p>Arahkan kursor atau sentuh peta untuk melihat provinsi, kabupaten, dan harganya</p></div><p class="pt-jumlah"></p></div>'+
+wadah.innerHTML='<div class="pt-kepala"><div><h3>Peta harga TBS Indonesia</h3></div><p class="pt-jumlah"></p></div>'+
 '<div class="pt-bidang"><canvas aria-hidden="true"></canvas><div class="pt-info"><b></b><span></span><strong></strong></div></div>'+
 '<div class="pt-pilihan" role="tablist" aria-label="Pilih provinsi pada peta"></div>'+
 '<div class="pt-kartu" role="tabpanel" id="ptKartu"><img src="bg-sawit.jpg" alt="Tandan sawit di kebun" loading="lazy"><div class="pt-isi"></div></div>'+

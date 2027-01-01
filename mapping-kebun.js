@@ -64,11 +64,11 @@ function tampil(){
   el('uBatal').hidden=!titik.length||contoh;
   el('uContoh').hidden=!!titik.length;
   var p=pesan?t(pesan[0],pesan[1]):
-    contoh?t('Ini contoh, tekan Ambil titik di sini untuk mulai dengan kebun Anda','This is an example, press Record this point to start with your own farm'):
+    contoh?t('Ini hanya contoh','This is only an example'):
     silang?t('Garis batas bersilangan, periksa urutan titik atau hapus titik terakhir','The boundary crosses itself, check the order of points or remove the last one'):
-    !titik.length?t('Belum ada titik, mulai dari satu sudut kebun','No points yet, start from one corner of the farm'):
-    !cukup?t('Lanjut ke sudut berikutnya, perlu paling sedikit 3 titik','Go to the next corner, at least 3 points are needed'):
-    t('Tambah titik bila masih ada sudut yang belum dicatat','Add points if any corner is still missing');
+    !titik.length?t('Belum ada titik','No points yet'):
+    !cukup?t('Perlu paling sedikit 3 titik','At least 3 points are needed'):
+    '';
   if(pesan&&silang&&!sibuk)p=t('Garis batas bersilangan, periksa urutan titik atau hapus titik terakhir','The boundary crosses itself, check the order of points or remove the last one');
   el('uStatus').textContent=p;
 }
@@ -92,7 +92,7 @@ function ambil(){
     baca.forEach(function(c){var w=1/Math.pow(Math.max(c.accuracy,1),2);j+=w;a+=c.latitude*w;b+=c.longitude*w;te=Math.min(te,c.accuracy);});
     titik.push([+(a/j).toFixed(7),+(b/j).toFixed(7)]);simpan();
     var n=titik.length,r=Math.max(1,Math.round(te));
-    pesan=te>15?['Titik '+n+' tersimpan, tetapi sinyal lemah dengan ketelitian sekitar '+r+' meter, sebaiknya hapus dan ulangi di tempat terbuka','Point '+n+' saved, but the signal is weak at about '+r+' metres, better remove it and try again in the open']:['Titik '+n+' tersimpan dengan ketelitian sekitar '+r+' meter, lanjut ke sudut berikutnya','Point '+n+' saved with a precision of about '+r+' metres, go to the next corner'];
+    pesan=te>15?['Titik '+n+' tersimpan, tetapi sinyal lemah dengan ketelitian sekitar '+r+' meter, sebaiknya hapus dan ulangi di tempat terbuka','Point '+n+' saved, but the signal is weak at about '+r+' metres, better remove it and try again in the open']:['Titik '+n+' tersimpan dengan ketelitian sekitar '+r+' meter','Point '+n+' saved with a precision of about '+r+' metres'];
     tampil();
   }
   var w1=setTimeout(function(){if(baca.length)usai();},10000),w2=setTimeout(usai,30000);

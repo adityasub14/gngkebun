@@ -165,7 +165,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=12"></script>
+<script defer src="lang-en.js?v=13"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -918,7 +918,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
     const n=parseInt(p.value.replace(/\D/g,''),10)||0,d=D[t.value][u.value],s=d.reduce((a,b)=>a+b,0);
     el('pHasil').innerHTML=d.map((x,i)=>'<tr><th scope="row">'+N[i]+'</th><td>'+f(x)+' kg</td><td>'+f(x*n)+' kg</td></tr>').join('')+'<tr><th scope="row">Seluruhnya</th><td>'+f(s)+' kg</td><td>'+f(s*n)+' kg</td></tr>';
     const k=d.reduce((a,x)=>a+Math.ceil(x*n/50),0);
-    el('pKarung').textContent=n?'Kira-kira '+f(k)+' karung isi 50 kg untuk setahun, dibagi 2 sampai 3 kali memupuk':'Isi jumlah pohon untuk melihat kebutuhan kebun';
+    el('pKarung').textContent=n?'Kira-kira '+f(k)+' karung isi 50 kg untuk setahun, dibagi 2 sampai 3 kali memupuk':'';
   }
   [u,t].forEach(x=>x.addEventListener('change',hitung));
   p.addEventListener('input',()=>{const v=p.value.replace(/\D/g,'').slice(0,6);p.value=v?f(+v):'';hitung();});
