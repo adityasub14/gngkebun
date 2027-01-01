@@ -183,7 +183,7 @@ tb.forEach(function(b){b.addEventListener('click',function(){
   tb.forEach(function(x){x.setAttribute('aria-pressed',x===b&&nyala?'true':'false');});
   if(nyala)dn.setAttribute('data-sorot',b.getAttribute('data-lapis'));else dn.removeAttribute('data-sorot');
 });});
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('jalan-gambar');io.unobserve(x.target);}});},{threshold:.45});
   [].slice.call(document.querySelectorAll('.bingkai')).forEach(function(x){x.classList.add('siap');io.observe(x);});
 }

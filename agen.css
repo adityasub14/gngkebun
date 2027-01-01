@@ -128,6 +128,5 @@ html[data-theme="dark"] #agen{--ag-biru-2:#9CC8F2;--ag-redup:#A3B19C;--ag-latar:
 #agen .ag-bawah{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 }
 @keyframes ag-naik{from{transform:translateY(40%);opacity:0}}
-@media(prefers-reduced-motion:reduce){#agen *,#agen .ag-panel{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}#agen .ag-kilau{color:var(--ag-redup);background:none}}
 @media print{#agen{display:none}}
 .report-fab,.report-fab.compact{right:auto;left:16px}

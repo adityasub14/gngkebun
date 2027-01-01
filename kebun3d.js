@@ -252,8 +252,8 @@ function kebun(){
   return Object.assign(P,{bebas:true,sudut:-.52,tunduk:.62,
     bidik:(k,q)=>bidik(k,q,{lebar:q<1.5?18.6:17.4,tinggi:q<1.5?10.9:11.9,y:-.55,tunduk:.6,dalam:1}),
     ragam(n){if(n===kini)return;kini=n;tanah.material.map=ambil(n);tuju=n==='kebun'?1:0;if(hutan)hutan.visible=tuju>0;return true;},
-    gerak(dt,w,diam){
-      if(besar!==tuju){besar=diam?tuju:tuju>besar?Math.min(1,besar+dt*3.4):Math.max(0,besar-dt*3.4);pohon.atur(besar*besar*(3-2*besar));pohon.visible=besar>0;P.matahari.shadow.needsUpdate=true;}
+    gerak(dt,w){
+      if(besar!==tuju){besar=tuju>besar?Math.min(1,besar+dt*3.4):Math.max(0,besar-dt*3.4);pohon.atur(besar*besar*(3-2*besar));pohon.visible=besar>0;P.matahari.shadow.needsUpdate=true;}
       const a=w*.22+1;drone.position.set(1.6+Math.cos(a)*3.4,3.35+Math.sin(w*1.1)*.05,Math.sin(a)*2.5);drone.rotation.y=-a;drone.userData.putar(w);
       return besar!==tuju;
     }});
@@ -363,9 +363,8 @@ function terbang(){
 
 const BUAT={kebun,drone:terbang,'alat-hp':()=>alat('hp'),'alat-genggam':()=>alat('genggam'),'alat-drone':()=>alat('drone'),'alat-geodetik':()=>alat('geodetik'),'lereng-datar':()=>lereng('datar'),'lereng-gelombang':()=>lereng('gelombang'),'lereng-bukit':()=>lereng('bukit'),'lereng-curam':()=>lereng('curam')};
 
-const tenang=matchMedia('(prefers-reduced-motion: reduce)');
 const wadah=[...document.querySelectorAll('[data-tiga]')];
-let mesin,kamera,rasio=Math.min(devicePixelRatio||1,2),jalan=false,akhir=0,beku=false,berat=0,hitung=0,mati=false;
+let mesin,kamera,rasio=Math.min(devicePixelRatio||1,2),jalan=false,akhir=0,giliran=false,lewati=0,berat=0,hitung=0,mati=false,hilang=false,ulang=0;
 
 function nyalakan(){
   const k=document.createElement('canvas');
@@ -373,11 +372,16 @@ function nyalakan(){
   mesin.setPixelRatio(1);mesin.setSize(64,64,false);mesin.setClearColor(0,0);mesin.autoClear=true;
   mesin.outputColorSpace=T.SRGBColorSpace;mesin.toneMapping=T.NeutralToneMapping;mesin.toneMappingExposure=1;
   mesin.shadowMap.enabled=true;mesin.setScissorTest(true);
-  k.addEventListener('webglcontextlost',()=>{mati=true;wadah.forEach(w=>w.classList.remove('hidup'));});
+  k.addEventListener('webglcontextlost',()=>{hilang=true;wadah.forEach(w=>w.classList.remove('hidup'));setTimeout(bangun,500);});
   kamera=new T.PerspectiveCamera(26,1,.2,80);
 }
+function pulihkan(){
+  if(++ulang>6){mati=true;return;}
+  try{mesin.dispose();nyalakan();}catch(e){mati=true;return;}
+  hilang=false;daftar.forEach(s=>{s.kotor=true;if(s.a)s.a.adegan.traverse(o=>{if(o.isLight&&o.shadow)o.shadow.needsUpdate=true;});});
+}
 const daftar=wadah.map((el,i)=>{
-  const k=document.createElement('canvas'),s={el,k,c:null,a:null,w:i*3,kotor:true,pacu:0,tekan:false,tampak:false};
+  const k=document.createElement('canvas'),s={el,k,c:null,a:null,w:i*3,kotor:true,pacu:0,tekan:false,tampak:false,lalu:0,gagal:false};
   k.className='tiga-kanvas';k.setAttribute('aria-hidden','true');el.append(k);return s;
 });
 function rakit(s){
@@ -393,41 +397,45 @@ function lukis(s,dt){
   const w=Math.round(s.k.clientWidth*rasio),h=Math.round(s.k.clientHeight*rasio);if(!w||!h)return;
   if(s.k.width!==w||s.k.height!==h){s.k.width=w;s.k.height=h;}
   const e=mesin.domElement;if(e.width<w||e.height<h)mesin.setSize(Math.max(w,e.width),Math.max(h,e.height),false);
-  const a=s.a,diam=tenang.matches||beku;
-  if(!diam)s.w+=dt;
+  const a=s.a;
+  s.w+=dt;
   if(!s.tekan){
     s.sudut+=s.pacu*dt;s.pacu*=Math.pow(.05,dt);if(Math.abs(s.pacu)<.01)s.pacu=0;
-    if(a.bebas&&!diam)s.sudut+=dt*(a.lambat||1)*.11;
+    if(a.bebas)s.sudut+=dt*(a.lambat||1)*.11;
   }
-  a.isi.rotation.y=a.bebas?s.sudut:a.sudut+(diam?0:Math.sin(s.w*.42)*a.ayun);
-  const lagi=a.gerak&&a.gerak(dt,s.w,diam);
+  a.isi.rotation.y=a.bebas?s.sudut:a.sudut+Math.sin(s.w*.42)*a.ayun;
+  const lagi=a.gerak&&a.gerak(dt,s.w);
   a.bidik(kamera,w/h);
   mesin.setViewport(0,0,w,h);mesin.setScissor(0,0,w,h);mesin.render(a.adegan,kamera);
   s.c.clearRect(0,0,w,h);s.c.drawImage(e,0,e.height-h,w,h,0,0,w,h);
   s.el.classList.add('hidup');s.kotor=!!lagi||s.pacu!==0;
 }
 function putaran(t){
-  if(mati||document.hidden){jalan=false;return;}
-  if(akhir&&t-akhir<30){requestAnimationFrame(putaran);return;}
+  if(mati||hilang||document.hidden){jalan=false;return;}
+  if(akhir&&t-akhir<26){requestAnimationFrame(putaran);return;}
   const ms=akhir?t-akhir:33;akhir=t;
-  const aktif=daftar.filter(s=>s.tampak&&(s.kotor||!(tenang.matches||beku)));
+  const aktif=daftar.filter(s=>s.tampak&&!s.gagal);
   if(!aktif.length){jalan=false;akhir=0;return;}
   let baru=false;
-  for(const s of aktif){
-    if(!s.a){if(baru)continue;baru=true;try{rakit(s);}catch(e){mati=true;jalan=false;return;}}
-    lukis(s,Math.min(.06,ms/1000));
+  const pilih=giliran?[aktif.reduce((a,b)=>b.lalu<a.lalu?b:a)]:aktif;
+  for(const s of pilih){
+    if(!s.a){if(baru)continue;baru=true;try{rakit(s);}catch(e){s.gagal=true;continue;}}
+    const dt=s.lalu?Math.min(.12,(t-s.lalu)/1000):.033;s.lalu=t;
+    lukis(s,dt);
   }
-  if(!baru&&ms<1500){berat+=ms;if(++hitung>=20){const r=berat/hitung;berat=hitung=0;if(r>52){if(rasio>1)rasio=Math.max(1,rasio*.75);else if(r>90)beku=true;}}}
+  if(baru)lewati=4;
+  if(lewati>0)lewati--;
+  else if(ms<1500){berat+=ms;if(++hitung>=20){const r=berat/hitung;berat=hitung=0;if(r>52){if(rasio>1)rasio=Math.max(1,rasio*.75);else giliran=true;}}}
   requestAnimationFrame(putaran);
 }
-function bangun(){if(!jalan&&!mati&&daftar.some(s=>s.tampak)){jalan=true;akhir=0;requestAnimationFrame(putaran);}}
+function bangun(){if(hilang&&!mati&&!document.hidden)pulihkan();if(!jalan&&!mati&&!hilang&&daftar.some(s=>s.tampak)){jalan=true;akhir=0;requestAnimationFrame(putaran);}}
 
 try{nyalakan();}catch(e){mati=true;}
 if(!mati){
   const o=new IntersectionObserver(d=>{d.forEach(x=>{const s=daftar.find(q=>q.el===x.target);s.tampak=x.isIntersecting;if(s.tampak)s.kotor=true;});bangun();},{rootMargin:'120px 0px'});
   wadah.forEach(w=>o.observe(w));
   addEventListener('resize',()=>{daftar.forEach(s=>{s.kotor=true;});bangun();});
-  document.addEventListener('visibilitychange',bangun);
+  document.addEventListener('visibilitychange',bangun);addEventListener('pageshow',bangun);
 }else daftar.forEach(s=>s.k.remove());
 
 const model=document.getElementById('model');
