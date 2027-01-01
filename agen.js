@@ -149,7 +149,7 @@
     'Istilah teknis dan singkatan dijelaskan sekali dalam kurung saat pertama muncul, misalnya rendemen (banyaknya minyak dibanding berat buah). Jangan menjelaskan TBS',
     'Kalau pengunjung ingin belajar dari nol, susun jalur belajar pendek berurutan yang tiap langkahnya berisi satu pengetahuan nyata, bukan hanya judul',
     'Contoh yang angkanya misalan wajib disebut misalan',
-    'PENUTUP WAJIB, dua baris terakhir setelah jawaban selesai. Baris pertama: SUMBER: kode fakta yang benar-benar dipakai, dipisah koma, tambahkan nama halaman rawat-kebun, jual-tbs, mengenal-sawit, harga-resmi, cpo, berita, atau kalkulator bila isinya dipakai, atau tulis tidak. Baris kedua: LANJUT: dua pertanyaan lanjutan yang paling berguna untuk mendalami topik ini, ditulis seperti pengunjung yang bertanya, masing-masing paling panjang 60 huruf, dipisah tanda |, jangan mengulang yang sudah dijawab, dan pilih yang bisa dijawab dari data situs atau pengetahuan budidaya, bukan angka terkini yang tidak ada datanya. Di dalam jawaban jangan menulis kodenya'
+    'PENUTUP WAJIB, dua baris terakhir setelah jawaban selesai. Baris pertama: SUMBER: kode fakta yang benar-benar dipakai, dipisah koma, tambahkan nama halaman rawat-kebun, jual-tbs, mengenal-sawit, harga-resmi, cpo, berita, atau kalkulator bila isinya dipakai, atau tulis tidak. Kode fakta ditulis lebih dulu daripada nama halaman. Baris kedua: LANJUT: dua pertanyaan lanjutan yang paling berguna untuk mendalami topik ini, ditulis seperti pengunjung yang bertanya, masing-masing paling panjang 60 huruf, dipisah tanda |, jangan mengulang yang sudah dijawab, dan pilih yang bisa dijawab dari data situs atau pengetahuan budidaya, bukan angka terkini yang tidak ada datanya. Di dalam jawaban jangan menulis kodenya'
   ].join('\n');
   var TOPIK=[
     ['rawat-kebun',/pupuk|dosis|urea|kiserit|mop\b|kcl|dolomit|boron|gambut|bibit|dura|tenera|tanam|rawat|pangkas|pelepah|daun|gulma|piring|panen|matang|mentah|brondol|hama|penyakit|ulat|kumbang|tikus|ganoderma|busuk|fertili|seed|harvest|ripe|leaf|leaves|pest|disease|prun/i],
@@ -755,7 +755,7 @@
         var ak=aksi(s,tanya);if(sibuk)ak.querySelector('.ag-ulangi').remove();
         w.after(ak);
         if(ph.lanjut.length&&!sibuk)log.appendChild(lanjutan(ph.lanjut));
-        if(ph.sumber.length)rujukan(ph.sumber).then(function(r){if(r&&w.isConnected)w.after(r);});
+        if(ph.sumber.length)rujukan(ph.sumber.filter(function(x){return !/^(harga-resmi|cpo)$/.test(x)||/Rp ?\d|RM/.test(s);})).then(function(r){if(r&&w.isConnected)w.after(r);});
         keJawab();
       },+w.dataset.lama);
     }).catch(function(e){
