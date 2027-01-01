@@ -1,4 +1,4 @@
-#agen{--ag-biru:#8FBCE9;--ag-biru-2:#2F6EA8;--ag-latar:var(--card,#fff);--ag-isi:var(--soft,#F1F4EA);--ag-teks:var(--ink,#14201A);--ag-redup:#5E6B61;--ag-garis:var(--line-soft,#E3E7DA);font-family:var(--font-sans,Manrope,sans-serif);color:var(--ag-teks);font-size:14.5px;line-height:1.6;letter-spacing:0}
+#agen{--ag-biru:#8FBCE9;--ag-biru-2:#2F6EA8;--ag-latar:var(--card,#fff);--ag-isi:var(--soft,#F1F4EA);--ag-teks:var(--ink,#14201A);--ag-redup:#5E6B61;--ag-garis:var(--line-soft,#E3E7DA);font-family:var(--font-sans,Barlow,sans-serif);color:var(--ag-teks);font-size:14.5px;line-height:1.6;letter-spacing:0}
 html[data-theme="dark"] #agen{--ag-biru-2:#9CC8F2;--ag-redup:#A3B19C;--ag-latar:#121B15;--ag-isi:#1B2820;--ag-garis:#27362C}
 #agen *{box-sizing:border-box}
 #agen button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;letter-spacing:0;text-transform:none;box-shadow:none;border-radius:0;width:auto;min-width:0;min-height:0}
