@@ -218,3 +218,143 @@ span.k{display:block!important;width:auto!important;height:.5em!important;margin
 .main #hariIni .peringkat{padding:0 6px}
 .main #hariIni .kode-kota{margin:14px 6px 0}
 }
+
+html body main:is(.main,.page-main){max-width:1096px;font-size:13.5px}
+html body main.page-main{gap:20px;padding-top:20px}
+html body .main{gap:20px}
+html body :is(.page-hero,.pf-hero){padding:100px max(28px,calc(50% - 520px)) 26px}
+html body :is(.page-hero,.pf-hero) h1{margin:4px 0 8px;font-size:clamp(21px,1.9vw,26px)!important}
+html body :is(.page-hero p,.pf-hero .pf-bio){font-size:14px;line-height:1.6}
+html body .hero-in{max-width:1096px}
+html body .nav{max-width:1096px}
+html body .nav-atas{gap:18px;font-size:14px}
+html body footer .footer-inner{max-width:1096px}
+html body footer .copyright::before{max-width:1040px}
+html body .pentas .pt-isi{max-width:1040px;padding-top:24px;padding-bottom:24px}
+
+html body .hero .hero-harga,html.gerak body .hero .hero-harga{font-size:clamp(34px,3.2vw,44px)!important}
+html body .hero .hero-harga small{font-size:14px}
+html body .hero-label{font-size:14px}
+html body .hero .hero-copy{font-size:13.5px}
+html body .hero h1,html.gerak body .babak.dua h1{font-size:clamp(20px,1.9vw,26px)!important}
+html body .hero .field label{font-size:13px}
+html body .pt-ruang{height:250px}
+
+html body main[class][class] :is(p,li,dd,td,label,.info,.faktor-kartu,.legend-list,.bacaan,.panel-lead,.panel-sub,.baris,.nama,.utama-label,.utama-ket,.banding span,.chart-title small,.rank-name,.contact-text,.result-note,.dark-card p,.missing span,.rp-wrap span,b.rank-name,.rank-name b,.riwayat-info b,.contact-line,.contact-line span,.sum-label,.stat-label,.pks-addr,.mitra-note,.mini-rows,.mini-rows span,.result-rows>div,.result-rows span,.lbl,.doc-empty,.rumus){font-size:13.5px!important;line-height:1.55!important}
+html body main[class][class] :is(small,.stat-sub,.stat-sub b,.sum-sub,.src-note,.src-note *,.form-note,.count,.news-count,.tv-meta,.tv-meta *,.heat-legend,.chart-unit,.ref-list,.ref-list *,.thesis-cite,.thesis-cite *,.pks-loc,.pks-loc *,.pks-cap,.pks-contact,.mitra-skema,.mitra-src,.mitra-src *,.doc-meta,.sub,.fresh,.status,.tag-jenis,.tag-rekap,.chg,.arah,.pulau-n,.pulau-range,.chip,th,dt small,.kecil,.riwayat-info span,.tempat,.pf-credit-src){font-size:12.5px!important;line-height:1.5!important}
+html body main[class][class] :is(h3,h4,dt,summary,.dark-card .dark-label,.sec-label,.pks-name,.pulau-name,.chart-title,.doc-title,.info b,.steps li b,.langkah b,.umur-isi b,.istilah dt):not(.panel-title){font-size:14.5px!important;line-height:1.4!important}
+html body main[class][class] :is(.panel h2,.panel .panel-title,.panel-title,.calc h3:not(.x),.langkah-judul,.kenal h2,.cari-bibit h2,.plat h2,.sorot h2),html body .pt-teks h2{margin-bottom:8px;font-size:17px!important;line-height:1.35!important}
+html body main[class][class] .langkah-judul{margin-top:20px;font-size:15px!important}
+html body main[class][class] .sumber .panel-title{font-size:15px!important}
+html body main[class][class] :is(.taut,.lanjut a,.formula,.sumber-teks,.sumber-teks a){font-size:13.5px}
+html body .pt-teks>p,html body .pt-fakta :is(dt,dd){font-size:13px!important}
+
+html body main[class][class] :is(.stat-value,.contact-num){font-size:19px!important;line-height:1.3!important}
+html body main[class][class] :is(.result-big,.calc-out .big,.hasil-angka strong){font-size:21px!important}
+html body main[class][class] :is(.sum-value,.pulau-avg){font-size:17px!important}
+html body main[class][class] :is(.finding .metric,.tahun b,.ukur b,.poktan dd){font-size:15px!important}
+html body main[class][class] #sPeriode{font-size:14.5px!important}
+html body main[class][class] :is(#hasil,#hariIni) .utama .utama-harga,html body main[class][class] #hasil .utama-harga{font-size:25px!important}
+html body main[class][class] .cpo-harga{font-size:23px!important}
+html body main[class][class] :is(.nilai b,.banding b,.rank-val){font-size:13.5px!important}
+html body main[class][class] .kode-kartu :is(b,span){font-size:13px!important;line-height:1.4!important}
+html body main[class][class] :is(.utama-harga,.cpo-harga,.result-big,.stat-value,.sum-value,.pulau-avg) small{font-size:12.5px!important}
+
+html body main.page-main :is(.panel,.dark-card){padding:20px 22px;border-radius:16px}
+html body main[class][class] .panel.buka{padding:12px 0 2px!important}
+html body main.page-main :is(.two-col,.calc-grid,.kem-layout,.help-layout,.calc-layout){gap:20px}
+html body main.page-main .stat-row{gap:12px!important}
+html body main.page-main .stat-row .stat{padding:13px 16px;border-radius:14px}
+html body main.page-main .panel.berfoto{grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;padding:14px}
+html body main[class][class] .berfoto>div{padding:4px 8px 4px 0}
+html body main.page-main :is(.finding-grid,.info-grid,.faktor,.sum-row,.pulau-grid,.chart-grid,.poktan-grid,.mitra-list,.jalan,.steps,.langkah,.istilah,.umur-isi,.video-grid,.alat-grid,.lereng-grid,.denah,.ukur-langkah,.dua,.aman,.larang,.hasil-tata){gap:14px 18px!important;margin-top:12px}
+html body main.page-main .panel.buka :is(.sum,.pulau,.chart-block){padding:14px 16px;border-radius:14px}
+html body main.page-main .panel.buka .finding{padding:12px 12px 16px;border-radius:14px}
+html body main.page-main .finding .viz{min-height:0;gap:9px;margin-bottom:12px;padding:13px;border-radius:10px}
+html body main.page-main .poktan{padding:15px 17px;border-radius:14px}
+html body main.page-main .poktan dl{margin-top:8px}
+html body main.page-main .poktan .cerita{margin:8px 0 10px}
+html body main.page-main .mitra-panel .pks{padding:15px 17px;border-radius:14px}
+html body main.page-main .kem-layout .pks{padding:10px 13px;border-radius:11px}
+html body main.page-main .pks-list{gap:9px}
+html body main.page-main .mitra-filters{padding:14px 16px;border-radius:14px}
+html body main.page-main .mitra-note{margin-top:16px;padding:16px 18px;border-radius:14px}
+html body main.page-main .jalan div{padding:13px 15px;border-radius:12px}
+html body main.page-main .hasil-angka{padding:16px 18px;border-radius:12px}
+html body main.page-main :is(.hitung:is(div),.rugi,.bukti){padding:14px 16px;border-radius:12px}
+html body main.page-main .hitung>div{padding-top:7px;padding-bottom:7px}
+html body main.page-main .formula{padding:12px 15px}
+html body main.page-main .thesis-cite{padding:11px 14px}
+html body main.page-main .faq summary{padding:10px 0}
+html body main.page-main .faq details p{margin-bottom:12px}
+html body main.page-main td{padding-top:8px;padding-bottom:8px}
+html body main.page-main .panel table thead th{padding-top:9px;padding-bottom:9px}
+html body main.page-main .lanjut a{padding:9px 0}
+html body main.page-main :is(.form-grid,.form-stack){gap:12px}
+html body main[class][class] :is(.btn:not(.simbol),.topic){height:38px;padding:0 15px;font-size:13.5px}
+html body main[class][class] :is(.tombol,.kenal .utama-hijau){font-size:13px}
+html body main.page-main :is(select,input:not([type=checkbox]):not([type=radio]):not([type=range])){height:42px}
+
+html body main[class][class] .panel.buka :is(.info,.faktor-kartu){padding:10px 12px 13px;border-radius:14px}
+html body main[class][class] .panel.buka :is(.info,.faktor-kartu) img{margin-bottom:10px;border-radius:10px}
+html body main[class][class][class][class] .artikel{padding:9px 9px 10px;border-radius:14px}
+html body main[class][class][class][class] .artikel-foto{border-radius:9px}
+html body main[class][class][class][class] .artikel h4{margin-top:10px;font-size:14px!important}
+html body main[class][class][class][class] .artikel p{margin-top:5px!important;font-size:13px!important}
+html body main[class][class][class][class] .artikel-asal{font-size:12px}
+html body main[class][class][class][class] .artikel-kaki{padding-top:8px}
+html body main.page-main .panel.sorot{grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:20px;padding:12px}
+html body main[class][class][class][class] .sorot-isi{padding:2px 10px 2px 0}
+html body main[class][class][class][class] .sorot-sumber{margin:8px 0 10px;font-size:13px}
+html body main[class][class][class][class] .topik-grid a{min-height:118px;padding:11px;border-radius:13px}
+html body main[class][class][class][class] .topik-grid :is(p,small){font-size:12.5px!important}
+html body .main>.panel:not(.buka),html body .main :is(.gerak-duo,.pasang-duo,.pasar)>.panel:not(.buka){padding:16px 18px;border-radius:16px}
+
+@media(min-width:1001px){
+html body :is(#beritaList,#newsList,.page-main #grid).artikel-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+html body :is(#beritaList,#newsList) .artikel:nth-child(n+5){display:none}
+}
+@media(min-width:641px) and (max-width:1000px){
+html body main[class][class][class][class] .artikel-grid{gap:12px}
+html body main[class][class][class][class] .artikel-foto{height:112px}
+}
+@media(min-width:641px){
+html body main.page-main :is(select,input,textarea),html body .search-form select{font-size:14px}
+}
+@media(max-width:1000px){html body main.page-main .panel.berfoto{grid-template-columns:minmax(0,160px) minmax(0,1fr)}}
+@media(max-width:640px){
+html body :is(.page-hero,.pf-hero){padding:84px 20px 18px}
+html body main.page-main,html body .main{gap:14px;padding-top:14px}
+html body main.page-main :is(.panel,.dark-card){padding:15px 15px;border-radius:14px}
+html body main[class][class] :is(.panel h2,.panel .panel-title,.panel-title,.calc h3:not(.x),.kenal h2,.sorot h2),html body .pt-teks h2{font-size:16px!important}
+html body .main>.panel:not(.buka),html body .main :is(.gerak-duo,.pasang-duo,.pasar)>.panel:not(.buka){padding:13px 14px;border-radius:14px}
+html body main.page-main .stat-row{gap:8px!important}
+html body main.page-main .stat-row .stat{padding:10px 12px;border-radius:12px}
+html body main[class][class] .stat-value{font-size:17px!important}
+html body main[class][class] :is(.stat-label,.stat-sub,.stat-sub b){font-size:12.5px!important}
+html body main.page-main .panel.berfoto{grid-template-columns:minmax(0,1fr);gap:4px;padding:10px}
+html body main[class][class] .berfoto>img{height:100px}
+html body main[class][class] .berfoto>div{padding:8px 6px}
+html body main.page-main .panel.buka .pulau-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+html body main.page-main .panel.buka :is(.sum,.pulau){padding:10px 12px;border-radius:12px}
+html body .pt-ruang{height:180px}
+html body main[class][class][class][class] .artikel{padding:7px 7px 9px;border-radius:12px}
+html body main[class][class][class][class] .artikel-foto{height:70px;border-radius:8px}
+html body main[class][class][class][class] .artikel h4{margin-top:7px!important;font-size:13px!important}
+html body main.page-main .panel.sorot{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:10px;align-items:start}
+html body main[class][class][class][class] .sorot .artikel-foto{height:104px}
+html body main[class][class][class][class] .sorot-isi{padding:0}
+html body main[class][class][class][class] .sorot h2{font-size:14.5px!important}
+html body main[class][class][class][class] .topik-grid a,html body main[class][class][class][class] .topik-grid a:nth-child(n+4),html body main[class][class][class][class] .topik-grid a:first-child{min-height:88px;padding:10px}
+}
+html body main[class][class] .panel .panel-title+:is(p,.panel-sub,.panel-lead),html body main[class][class] .panel h2+p{margin-top:0!important}
+html body main[class][class] .panel :is(h2,.panel-title):has(+p){margin-bottom:6px}
+html body #tukarTbs .tukar{margin:12px 0 0}
+html body .tukar-kotak{padding:13px 16px;border-radius:14px}
+html body main.main .tukar-kotak input,html body .tukar-kotak output{height:32px;font-size:22px;line-height:32px}
+html body .tukar-kotak :is(label,small){font-size:12.5px}
+html body .tukar-kotak b{font-size:13.5px}
+html body :is(.pf-hero,main) .pf-bio,html body .pf-hero .pf-bio *{font-size:14px!important;line-height:1.65!important}
+html body main[class][class] .pf-cap b,html body main .pf-slider :is(b,.pf-cap b){font-size:14px!important}
+html body main[class][class] .pf-cap span,html body main .pf-slider p{font-size:13px!important}
+@media(min-width:1001px){html body main.page-main .mitra-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
