@@ -141,12 +141,17 @@
     'Daftar nama seperti pabrik atau kelompok ditulis satu nama satu baris. Jangan menulis kata rumus, sistem, atau alat kepada pengunjung',
     'Pertanyaan tentang situs, pemilik, dan kontak termasuk cakupan, jangan ditolak, dan jangan panggil usulkan_halaman untuk itu',
     'Tiga pilihan, sebab, atau langkah ke atas wajib ditulis sebagai daftar, satu baris satu butir diawali "- ", bukan Pertama Kedua Ketiga dalam satu paragraf. Selain itu tulis kalimat biasa tanpa daftar, dan jawaban utama selalu kalimat biasa di atas daftar',
-    'Jangan pernah menulis kata catatan pengelola'
+    'Jangan pernah menulis kata catatan pengelola',
+    'MENGAJAR: anggap pembaca petani yang mau paham, bukan hanya mau jawaban. Untuk pertanyaan arti, beda, sebab, atau cara, tulis urutan ini tanpa menyebut nama urutannya: inti dalam kata sehari-hari, alasan atau cara kerjanya, satu contoh dengan angka kebun atau rupiah, pengaruhnya ke hasil atau uang petani, lalu satu kesalahan yang sering terjadi bila memang ada',
+    'Istilah teknis dan singkatan dijelaskan sekali dalam kurung saat pertama muncul, misalnya rendemen (banyaknya minyak dibanding berat buah). Jangan menjelaskan TBS',
+    'Kalau pengunjung ingin belajar dari nol, susun jalur belajar pendek berurutan yang tiap langkahnya berisi satu pengetahuan nyata, bukan hanya judul',
+    'Contoh yang angkanya misalan wajib disebut misalan',
+    'PENUTUP WAJIB, dua baris terakhir setelah jawaban selesai. Baris pertama: SUMBER: kode fakta yang benar-benar dipakai, dipisah koma, tambahkan nama halaman rawat-kebun, jual-tbs, mengenal-sawit, harga-resmi, cpo, berita, atau kalkulator bila isinya dipakai, atau tulis tidak. Baris kedua: LANJUT: dua pertanyaan lanjutan yang paling berguna untuk mendalami topik ini, ditulis seperti pengunjung yang bertanya, masing-masing paling panjang 60 huruf, dipisah tanda |, jangan mengulang yang sudah dijawab. Di dalam jawaban jangan menulis kodenya'
   ].join('\n');
   var TOPIK=[
     ['rawat-kebun',/pupuk|dosis|urea|kiserit|mop\b|kcl|dolomit|boron|gambut|bibit|dura|tenera|tanam|rawat|pangkas|pelepah|daun|gulma|piring|panen|matang|mentah|brondol|hama|penyakit|ulat|kumbang|tikus|ganoderma|busuk|fertili|seed|harvest|ripe|leaf|leaves|pest|disease|prun/i],
     ['jual-tbs',/pengepul|tengkulak|peron|jual|\bdo\b|delivery order|potong|sortasi|timbang|ram\b|loading|nota|sell|collector|deduct|weigh/i],
-    ['mengenal-sawit',/kelompok tani|poktan|koperasi|gapoktan|plasma|rendemen|domisili|\bktp\b|absentee|beli kebun|apa itu|umur berapa|farmer group|cooperative/i]
+    ['mengenal-sawit',/kelompok tani|poktan|koperasi|gapoktan|plasma|rendemen|domisili|\bktp\b|absentee|beli kebun|apa itu|umur berapa|belajar|pemula|dari nol|istilah|farmer group|cooperative/i]
   ];
   function panduanUntuk(s){return TOPIK.filter(function(x){return x[1].test(s);}).map(function(x){return x[0];}).slice(0,2);}
   var RUMIT=/analis|banding|hitung|simulasi|rencana|strategi|sebaiknya|lebih (?:baik|untung|bagus)|jelas|kenapa|mengapa|bagaimana|gimana|cara |pengaruh|dampak|prediksi|perkiraan|untung|rugi|laba|modal|biaya|rekomendasi|saran|langkah|lengkap|detail|mendalam|kalau|jika|analy|compar|calculat|plan|strateg|should|why|how |explain|profit|cost|forecast|recommend|detail/i;
@@ -156,7 +161,7 @@
     'Setelah </kerja> tulis jawabannya. Baris pertama kesimpulan langsung dalam satu atau dua kalimat, lalu uraian per bagian dengan judul pendek diawali ##',
     'Isi uraian sesuai kebutuhan: angka dari data dengan periodenya, sebab yang tercatat di data, hitungan, perbandingan, risiko, dan langkah yang bisa dikerjakan. Pakai tabel markdown bila membandingkan dua hal atau lebih, paling banyak 4 kolom',
     'Tulis asumsi yang dipakai bila data pengunjung kurang, lalu tetap jawab. Jangan bertanya balik kecuali benar-benar tidak bisa dihitung',
-    'Bedakan yang berasal dari data situs dan yang Secara umum. Jangan memastikan harga di masa depan, cukup satu kalimat bahwa arahnya bergantung pada harga CPO dan indeks K periode berikutnya',
+    'Bedakan yang berasal dari data situs dan yang Secara umum. Hanya kalau yang ditanya soal harga ke depan, tulis satu kalimat bahwa arahnya bergantung pada harga CPO dan indeks K. Di topik lain jangan menyinggung arah harga sama sekali',
     'Kalau membandingkan, langsung sebut selisihnya dalam rupiah dan persen lewat rumus, cukup sekali di tabel tanpa mengulang angka yang sama di daftar. Kalau soal keputusan sekarang atau nanti, hitung akibat uangnya untuk beberapa tahun dari patokan hasil menurut umur, termasuk tahun tanpa panen. Bila ada baris HASIL JUAL KOTOR atau SIMULASI, pakai angkanya apa adanya dan jangan menghitung ulang per umur,  lalu beri pilihan yang tegas beserta syarat yang bisa mengubahnya',
     'Tutup dengan langkah nyata yang bisa dikerjakan, bukan kalimat basa-basi',
     'Jangan mengulang hal yang sama dan jangan mengisi dengan kalimat umum yang tidak membantu'
@@ -192,8 +197,8 @@
     function tambah(j){kerja.push(j.then(function(x){if(x)hasil.push('\n'+x);}).catch(function(){}));}
     var wil=wilayah(s);
     tambah(dataLain('agen-pengetahuan.js','PENGETAHUAN').then(function(p){
-      var x=p.filter(function(y){return y.kunci.test(s);}).map(function(y){return y.isi;});
-      return x.length&&'FAKTA TERVERIFIKASI, wajib dipakai dan mengalahkan ingatanmu, sebut sumbernya singkat\n'+x.join('\n');
+      var x=p.filter(function(y){return y.kunci.test(s);}).slice(0,6).map(function(y){return '('+y.id+') '+y.isi;});
+      return x.length&&'FAKTA TERVERIFIKASI, wajib dipakai dan mengalahkan ingatanmu, tiap fakta diawali kodenya dalam kurung\n'+x.join('\n');
     }));
     var bl=/(\d+|satu|dua|tiga|empat|enam|se)\s*(?:bulan|months?)/i.exec(s),jarak=[30,60];
     if(bl){var nb=+bl[1]||{satu:1,se:1,dua:2,tiga:3,empat:4,enam:6}[bl[1].toLowerCase()];if(nb>0&&nb<13)jarak=[nb*30];}
@@ -384,7 +389,7 @@
     var w=el('div','ag-sambut'),o=bola(132,true);w.appendChild(o.c);
     w.append(el('h2','',t('Mau tanya apa soal sawit','What would you like to know')),el('p','',t('Harga TBS, pupuk, panen, sampai cara jual ke pengepul','Prices, fertiliser, harvesting and selling your fruit')));
     var s=el('div','ag-saran');
-    [[ 'Berapa harga TBS di Riau sekarang','What is the FFB price in Riau now'],['Pupuk untuk sawit umur 12 bulan','Fertiliser for 12 month old palms'],['Hitung uang dari 2 ton TBS','Calculate income from 2 tonnes of FFB']].forEach(function(x){s.appendChild(tombol(t(x[0],x[1]),'',function(){kirim(t(x[0],x[1]));}));});
+    [[ 'Berapa harga TBS di Riau sekarang','What is the FFB price in Riau now'],['Pupuk untuk sawit umur 12 bulan','Fertiliser for 12 month old palms'],['Hitung uang dari 2 ton TBS','Calculate income from 2 tonnes of FFB'],['Bagaimana harga TBS dihitung','How is the FFB price calculated']].forEach(function(x){s.appendChild(tombol(t(x[0],x[1]),'',function(){kirim(t(x[0],x[1]));}));});
     w.appendChild(s);log.appendChild(w);log.scrollTop=0;requestAnimationFrame(o.mulai);
   }
   function keBawah(paksa){if(paksa||log.scrollHeight-log.scrollTop-log.clientHeight<140)log.scrollTop=log.scrollHeight;}
@@ -473,6 +478,33 @@
     s=s.replace(/<kerja>[\s\S]*?<\/kerja>/gi,'');
     if(/<kerja>/i.test(s))throw new Error('kosong');
     return hitungan(s.replace(/<\/?kerja>/gi,'')).replace(/^\|.*\|$/gm,function(b){return EN()?b:b.replace(/(^|[^\d.,])(\d+)\.(\d{1,2})(?![\d.])/g,'$1$2,$3').replace(/(\|\s*(?:Rp ?)?[+-]?)(\d{4,})(?=(?:,\d+)?\s*\|)/g,function(x,p,n){return +n>1899&&+n<2100?x:p+rp(+n).slice(2);});}).replace(/([^\d.,]\d{3})\.(\d\d)(?![\d.])/g,EN()?'$1.$2':'$1,$2').replace(/\bRp ?(\d{4,})(?![\d.,]*\d)/g,function(x,n){return rp(+n);}).trim();
+  }
+  function pisah(s){
+    var h={sumber:[],lanjut:[]};
+    h.teks=s.replace(/^[ \t>*_-]*(SUMBER|LANJUT)[*_]*[ \t]*:[*_]*(.*)$/gm,function(x,n,i){
+      if(n==='SUMBER')h.sumber=i.split(/[,;|]/).map(function(y){return y.replace(/[()*._\s]/g,'').toLowerCase();});
+      else h.lanjut=i.split('|').map(function(y){return tanpaTitik(y.replace(/\*/g,'')).replace(/^[\s"\d).-]+|[\s"]+$/g,'');}).filter(function(y){return y.length>7&&y.length<91;}).slice(0,2);
+      return '';
+    }).trim();
+    return h;
+  }
+  function rujukan(k){
+    return dataLain('agen-pengetahuan.js','PENGETAHUAN').then(function(p){
+      var a=[],ada={};
+      k.forEach(function(x){
+        var f=p.filter(function(y){return y.id===x&&y.sumber;})[0],r=f?f.sumber:HAL[x]&&x!=='index'&&x!=='bantuan'?[HAL[x][EN()?1:0],x+'.html']:null;
+        if(r&&!ada[r[1]]&&a.length<3){ada[r[1]]=1;a.push(r);}
+      });
+      if(!a.length)return null;
+      var w=el('p','ag-rujuk',t('Sumber','Sources'));
+      a.forEach(function(r){var l=el('a','',r[0]);l.href=r[1];if(/^https:/.test(r[1])){l.target='_blank';l.rel='noopener';}w.appendChild(l);});
+      return w;
+    }).catch(function(){return null;});
+  }
+  function lanjutan(d){
+    var w=el('div','ag-saran ag-lanjut');
+    d.forEach(function(x){w.appendChild(tombol(x,'',function(){if(!sibuk)kirim(x);}));});
+    return w;
   }
   function polos(s){return tanpaTitik(s).replace(/\*\*/g,'').replace(/^#+\s*/gm,'');}
   function jawaban(s,gerak){
@@ -707,7 +739,9 @@
       return putaran(1);
     }).then(function(s){
       if(!hidup())return;
-      if(!s.trim())throw new Error('kosong');
+      var ph=pisah(s);s=ph.teks;
+      if(!s)throw new Error('kosong');
+      log.querySelectorAll('.ag-lanjut').forEach(function(x){x.remove();});
       isi=kini.slice();isi[letak]={role:'user',parts:[{text:tanya}]};riwayat.push({s:tanya},{a:s});sibuk=null;simpan();pk.selesai();
       kartu.forEach(function(k){log.appendChild(kartuData(k));});
       var w=jawaban(s,true);log.appendChild(w);tombolKirim();keJawab();
@@ -715,7 +749,10 @@
         if(!w.isConnected)return;
         if(halaman)log.appendChild(kartuHalaman(halaman));
         var ak=aksi(s,tanya);if(sibuk)ak.querySelector('.ag-ulangi').remove();
-        w.after(ak);keJawab();
+        w.after(ak);
+        if(ph.lanjut.length&&!sibuk)log.appendChild(lanjutan(ph.lanjut));
+        if(ph.sumber.length)rujukan(ph.sumber).then(function(r){if(r&&w.isConnected)w.after(r);});
+        keJawab();
       },+w.dataset.lama);
     }).catch(function(e){
       var lepas=!hidup(),henti=ctl.signal.aborted;
