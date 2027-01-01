@@ -663,6 +663,7 @@ footer .footer-text{color:#DCE4DA}
 <link href="agen.css?v=7" rel="stylesheet">
 <link href="tautan.css?v=2" rel="stylesheet">
 <link href="footer.css?v=1" rel="stylesheet">
+<link href="simbol.css?v=1" rel="stylesheet">
 <script defer src="agen.js?v=27"></script>
 </head><body>
 <header id="siteHeader">
@@ -770,18 +771,18 @@ GUNUNG<em>KEBUN</em>
 <p class="panel-sub">Titik hanya tersimpan di HP Anda dan tidak dikirim ke mana pun</p>
 <div class="hitung ukur-kotak">
 <div>
-<div class="ukur-tombol"><button class="btn" type="button" id="uAmbil">Ambil titik di sini</button><button class="btn btn-ghost" type="button" id="uContoh">Lihat contoh</button><button class="btn btn-ghost" type="button" id="uBatal" hidden>Hapus titik terakhir</button><button class="btn btn-ghost" type="button" id="uUlang" hidden>Mulai ulang</button></div>
+<div class="ukur-tombol"><button class="btn simbol" type="button" id="uAmbil" aria-label="Ambil titik di sini" title="Ambil titik di sini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="M12 6.8v5.4M9.3 9.5h5.4"/></svg></button><button class="btn btn-ghost simbol" type="button" id="uContoh" aria-label="Lihat contoh" title="Lihat contoh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn btn-ghost simbol" type="button" id="uBatal" hidden aria-label="Hapus titik terakhir" title="Hapus titik terakhir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="btn btn-ghost simbol" type="button" id="uUlang" hidden aria-label="Mulai ulang" title="Mulai ulang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/></svg></button></div>
 <p class="catatan" id="uStatus" role="status" data-no-tr></p>
 <details class="buka-daftar ukur-ketik"><summary>Punya koordinat sendiri</summary>
 <label for="uTeks">Satu titik per baris, misalnya 0.512345, 101.447812</label>
 <textarea id="uTeks" rows="5" spellcheck="false" autocomplete="off"></textarea>
-<button class="btn btn-ghost" type="button" id="uPakai">Pakai koordinat ini</button>
+<button class="btn btn-ghost simbol" type="button" id="uPakai" aria-label="Pakai koordinat ini" title="Pakai koordinat ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
 </details>
 </div>
 <div>
 <svg id="uGambar" class="ukur-gambar" viewBox="0 0 400 260" role="img" aria-label="Gambar batas kebun" data-no-tr></svg>
 <dl class="ukur-hasil" aria-live="polite" data-no-tr id="uHasil"></dl>
-<div class="ukur-tombol" id="uSimpan" hidden><button class="btn" type="button" id="uKml">Unduh peta KML</button><button class="btn btn-ghost" type="button" id="uSalin">Salin koordinat</button></div>
+<div class="ukur-tombol" id="uSimpan" hidden><button class="btn simbol" type="button" id="uKml" aria-label="Unduh peta KML" title="Unduh peta KML"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15"/></svg></button><button class="btn btn-ghost simbol" type="button" id="uSalin" aria-label="Salin koordinat" title="Salin koordinat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5.5 15H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v.5"/></svg></button></div>
 </div>
 </div>
 <p class="catatan">Hasilnya perkiraan dan tidak menggantikan pengukuran resmi<span class="k"></span> Berkas KML bisa dibuka di Google Earth atau QGIS, dan QGIS dapat menyimpannya sebagai SHP yang diminta e-STDB</p>
@@ -964,7 +965,7 @@ GUNUNG<em>KEBUN</em>
 
 <section class="panel" id="video">
 <h3 class="panel-title" data-isi="Video instansi resmi|Official videos">Video dari instansi pemerintah</h3>
-<div class="video-layar" id="videoLayar" hidden><div class="video-bingkai"></div><div class="video-bawah"><b id="videoJudul" tabindex="-1" data-no-tr></b><div class="video-tombol"><a class="btn btn-ghost" id="videoAsli" target="_blank" rel="noopener">Buka di YouTube</a><button class="btn btn-ghost" id="videoTutup" type="button">Tutup video</button></div></div></div>
+<div class="video-layar" id="videoLayar" hidden><div class="video-bingkai"></div><div class="video-bawah"><b id="videoJudul" tabindex="-1" data-no-tr></b><div class="video-tombol"><a class="btn btn-ghost simbol" id="videoAsli" target="_blank" rel="noopener" aria-label="Buka di YouTube" title="Buka di YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg></a><button class="btn btn-ghost simbol" id="videoTutup" type="button" aria-label="Tutup video" title="Tutup video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div></div>
 <div class="video-grid">
 <a class="video-kartu" href="https://www.youtube.com/watch?v=UHyxJN_aQxo" data-video="UHyxJN_aQxo" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/UHyxJN_aQxo/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Yuk, Mengenal Peta</b><span>Judul, legenda, skala, dan cara peta dibuat</span><small>Badan Informasi Geospasial 2021<span class="k"></span> Video 5 menit</small></a>
 <a class="video-kartu" href="https://www.youtube.com/watch?v=AN1SK0PCqjA" data-video="AN1SK0PCqjA" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/AN1SK0PCqjA/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><b>Kupas Tuntas di Balik Pengukuran Tanah</b><span>Petugas menjelaskan tanda batas dan cara tanah diukur</span><small>Kementerian ATR/BPN 2025<span class="k"></span> Video 18 menit</small></a>

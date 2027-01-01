@@ -523,6 +523,7 @@ footer .footer-text{color:#DCE4DA}
 <link href="agen.css?v=7" rel="stylesheet">
 <link href="tautan.css?v=2" rel="stylesheet">
 <link href="footer.css?v=1" rel="stylesheet">
+<link href="simbol.css?v=1" rel="stylesheet">
 <script defer src="agen.js?v=27"></script>
 </head><body><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
 
@@ -578,7 +579,7 @@ footer .footer-text{color:#DCE4DA}
 <div class="field"><label for="province">Provinsi</label><div class="select-wrap"><select aria-label="Pilih provinsi" id="province"><option value="">Pilih provinsi</option><option value="Aceh">Aceh</option><option value="Sumatera Utara">Sumatera Utara</option><option value="Sumatera Barat">Sumatera Barat</option><option value="Riau">Riau</option><option value="Jambi">Jambi</option><option value="Sumatera Selatan">Sumatera Selatan</option><option value="Kepulauan Bangka Belitung">Kepulauan Bangka Belitung</option><option value="Bengkulu">Bengkulu</option><option value="Lampung">Lampung</option><option value="Kalimantan Barat">Kalimantan Barat</option><option value="Kalimantan Tengah">Kalimantan Tengah</option><option value="Kalimantan Timur">Kalimantan Timur</option><option value="Kalimantan Selatan">Kalimantan Selatan</option><option value="Kalimantan Utara">Kalimantan Utara</option><option value="Sulawesi Barat">Sulawesi Barat</option><option value="Sulawesi Tengah">Sulawesi Tengah</option><option value="Sulawesi Selatan">Sulawesi Selatan</option><option value="Sulawesi Tenggara">Sulawesi Tenggara</option><option value="Gorontalo">Gorontalo</option><option value="Papua Barat">Papua Barat</option></select></div></div>
 <div class="field"><label for="regency">Kabupaten/kota</label><div class="select-wrap"><select disabled="" id="regency"><option value="">Pilih kabupaten/kota</option></select></div></div>
 <div class="field"><label for="district">Kecamatan</label><div class="select-wrap"><select disabled="" id="district"><option value="">Pilih kecamatan</option></select></div></div>
-<button class="search-btn" type="submit">Cek harga</button>
+<button class="search-btn simbol" type="submit" aria-label="Cek harga" title="Cek harga"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 </form>
 
 </div></div>
@@ -646,7 +647,7 @@ footer .footer-text{color:#DCE4DA}
 <h3>Kode kota tiap provinsi</h3>
 <p>Harga TBS resmi terbaru, rupiah per kg</p>
 <div class="kode-grid ringkas" id="kodeGrid"></div>
-<button class="kode-lagi" id="kodeLagi" type="button" aria-controls="kodeGrid" aria-expanded="false">Lihat lainnya</button>
+<button class="kode-lagi simbol" id="kodeLagi" type="button" aria-controls="kodeGrid" aria-expanded="false" aria-label="Lihat lainnya" title="Lihat lainnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 </div>
 </section>
 <div class="gerak-duo" data-no-tr>
@@ -808,7 +809,7 @@ const siteHeader=document.getElementById('siteHeader');
 
 const KODE_KOTA={"Aceh":"BTJ","Sumatera Utara":"KNO","Sumatera Barat":"PDG","Riau":"PKU","Jambi":"DJB","Sumatera Selatan":"PLM","Bengkulu":"BKS","Lampung":"TKG","Bangka Belitung":"PGK","Kepulauan Bangka Belitung":"PGK","Banten":"CGK","Kalimantan Barat":"PNK","Kalimantan Tengah":"PKY","Kalimantan Timur":"BPN","Kalimantan Selatan":"BDJ","Kalimantan Utara":"TRK","Sulawesi Barat":"MJU","Sulawesi Tengah":"PLW","Sulawesi Selatan":"UPG","Sulawesi Tenggara":"KDI","Gorontalo":"GTO","Papua Barat":"MKW","Papua":"DJJ"};
 const KODE_UTAMA=["DJB","PKU","KNO","PKY"];
-document.getElementById('kodeLagi').addEventListener('click',function(){const ringkas=document.getElementById('kodeGrid').classList.toggle('ringkas');this.textContent=ringkas?'Lihat lainnya':'Tampilkan sedikit';this.setAttribute('aria-expanded',String(!ringkas));if(ringkas)document.querySelector('.kode-kota').scrollIntoView({block:'nearest'});});
+document.getElementById('kodeLagi').addEventListener('click',function(){const ringkas=document.getElementById('kodeGrid').classList.toggle('ringkas');this.title=ringkas?'Lihat lainnya':'Tampilkan sedikit';this.setAttribute('aria-label',this.title);this.setAttribute('aria-expanded',String(!ringkas));if(ringkas)document.querySelector('.kode-kota').scrollIntoView({block:'nearest'});});
 function renderTicker(daftar){
   const track=document.getElementById('tickerTrack');
   const sumber=daftar||(typeof HARGA_RESMI!=="undefined"?HARGA_RESMI:null);
@@ -1116,7 +1117,7 @@ cek();
 <script src="harga-resmi-data.js"></script>
 <script src="cpo-data.js"></script>
 <script src="kartu-cpo.js?v=1"></script>
-<script src="kartu-artikel.js?v=7"></script>
+<script src="kartu-artikel.js?v=8"></script>
 <script src="berita-data.js"></script>
 <script src="data-otomatis.js"></script>
 <script>

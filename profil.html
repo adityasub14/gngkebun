@@ -683,6 +683,7 @@ main.page-main .pf-slider{--sw:min(58vw,260px);padding:32px 0 28px!important}
 <link href="agen.css?v=7" rel="stylesheet">
 <link href="tautan.css?v=2" rel="stylesheet">
 <link href="footer.css?v=1" rel="stylesheet">
+<link href="simbol.css?v=1" rel="stylesheet">
 <script defer src="agen.js?v=27"></script>
 </head><body>
 <header id="siteHeader">
@@ -751,12 +752,12 @@ GUNUNG<em>KEBUN</em>
 </div>
 <div class="pf-controls">
 <div class="pf-left">
-<button class="pf-ctl" id="pfPlay" type="button" aria-label="Jeda slide otomatis">Jeda</button>
+<button class="pf-ctl simbol" id="pfPlay" type="button" aria-label="Jeda slide otomatis" title="Jeda slide otomatis"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="jeda" d="M9 6v12M15 6v12"/><path class="putar" d="M8 5.5v13l10.5-6.5z"/></svg></button>
 <div class="pf-dots" id="pfDots"></div>
 </div>
 <div class="pf-nav">
-<button class="pf-ctl" id="pfPrev" type="button">Sebelumnya</button>
-<button class="pf-ctl" id="pfNext" type="button">Berikutnya</button>
+<button class="pf-ctl simbol" id="pfPrev" type="button" aria-label="Sebelumnya" title="Sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button class="pf-ctl simbol" id="pfNext" type="button" aria-label="Berikutnya" title="Berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 </div>
 </section>
@@ -889,7 +890,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   }
   function go(i,user){ cur=((i%n)+n)%n; layout(); if(user) restart(); }
   function restart(){ clearInterval(timer); timer=null; dotsWrap.classList.remove('jalan'); void dotsWrap.offsetWidth; dotsWrap.classList.toggle('jalan',playing); if(playing) timer=setInterval(function(){ go(cur+1); },3000); }
-  function setPlay(p){ playing=p; play.textContent=p?'Jeda':'Putar'; play.setAttribute('aria-label',p?'Jeda slide otomatis':'Putar slide otomatis'); restart(); }
+  function setPlay(p){ playing=p; play.classList.toggle('henti',!p); play.title=p?'Jeda slide otomatis':'Putar slide otomatis'; play.setAttribute('aria-label',play.title); restart(); }
   play.addEventListener('click',function(){ setPlay(!playing); });
   document.getElementById('pfPrev').addEventListener('click',function(){ go(cur-1,true); });
   document.getElementById('pfNext').addEventListener('click',function(){ go(cur+1,true); });

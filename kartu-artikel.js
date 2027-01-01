@@ -42,17 +42,18 @@
   function baca(){try{const v=JSON.parse(localStorage.getItem(KUNCI)||"[]");return Array.isArray(v)?v.filter(b=>b&&b.judul&&web(b.url)):[];}catch(e){return [];}}
   simpanan=baca();
   const ada=u=>simpanan.some(b=>b.url===u);
-  const isi=on=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4.2L6 21z"/></svg><span>'+(on?"Tersimpan":"Simpan")+'</span>';
+  const nama=on=>on?"Tersimpan":"Simpan";
+  const isi='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4.2L6 21z"/></svg>';
   window.gkTombolSimpan=function(b){
     if(!web(b.url))return "";
     kenal[b.url]=b;const on=ada(b.url);
-    return '<button type="button" class="simpan" data-simpan="'+esc(b.url)+'" aria-pressed="'+on+'">'+isi(on)+'</button>';
+    return '<button type="button" class="simpan" data-simpan="'+esc(b.url)+'" aria-pressed="'+on+'" aria-label="'+nama(on)+'" title="'+nama(on)+'">'+isi+'</button>';
   };
   window.gkBeritaTersimpan=()=>simpanan.slice();
   function segarkan(){
     document.querySelectorAll('[data-simpan]').forEach(t=>{
       const on=ada(t.dataset.simpan);
-      if(t.getAttribute('aria-pressed')!==String(on)){t.setAttribute('aria-pressed',on);t.innerHTML=isi(on);}
+      if(t.getAttribute('aria-pressed')!==String(on)){t.setAttribute('aria-pressed',on);t.title=nama(on);t.setAttribute('aria-label',t.title);}
     });
     document.querySelectorAll('[data-tersimpan]').forEach(t=>{t.hidden=!simpanan.length;t.textContent="Berita tersimpan ("+simpanan.length+")";});
     document.dispatchEvent(new CustomEvent('gk:simpan'));

@@ -752,6 +752,7 @@ main.page-main #peringkat{padding:18px 16px}
 <link href="agen.css?v=7" rel="stylesheet">
 <link href="tautan.css?v=2" rel="stylesheet">
 <link href="footer.css?v=1" rel="stylesheet">
+<link href="simbol.css?v=1" rel="stylesheet">
 <script defer src="agen.js?v=27"></script>
 </head><body>
 <header id="siteHeader">
@@ -825,7 +826,7 @@ GUNUNG<em>KEBUN</em>
 </div>
 </div>
 <div class="rank" id="rank"><div class="empty">Memuat data</div></div>
-<button class="btn btn-ghost" id="rankLagi" type="button" aria-controls="rank" aria-expanded="false" hidden>Lihat semua provinsi</button>
+<button class="btn btn-ghost simbol" id="rankLagi" type="button" aria-controls="rank" aria-expanded="false" hidden aria-label="Lihat semua provinsi" title="Lihat semua provinsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 </section>
 
 <section class="panel" id="riwayat">
@@ -874,7 +875,7 @@ GUNUNG<em>KEBUN</em>
 <p class="src-note" style="margin:-6px 0 16px;max-width:760px">Berisi harga, periode, harga CPO, indeks K, dan sumbernya, bisa dibuka di Excel</p>
 <div class="doc-head">
 <div class="field"><label for="pilihProv">Provinsi</label><div class="select-wrap"><select id="pilihProv"></select></div></div>
-<button class="btn btn-ghost" id="unduhCsv" type="button">Unduh ringkasan harga (CSV)</button>
+<button class="btn btn-ghost simbol" id="unduhCsv" type="button" aria-label="Unduh ringkasan harga (CSV)" title="Unduh ringkasan harga (CSV)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15"/></svg></button>
 </div>
 <div id="docList"></div>
 </section>
@@ -984,7 +985,7 @@ let rankSemua=false;
 function renderRank(){
   const list=tampil().slice().sort((a,b)=>b.harga-a.harga),lagi=$('rankLagi');
   lagi.hidden=list.length<=RANK_AWAL;
-  lagi.textContent=rankSemua?'Tampilkan sedikit':'Lihat semua provinsi';
+  lagi.title=rankSemua?'Tampilkan sedikit':'Lihat semua provinsi';lagi.setAttribute('aria-label',lagi.title);
   lagi.setAttribute('aria-expanded',rankSemua);
   if(!list.length){$('rank').innerHTML='<div class="empty">Belum ada data untuk pilihan ini</div>';return;}
   $('rank').innerHTML=(rankSemua?list:list.slice(0,RANK_AWAL)).map((r,i)=>'<div class="rank-row"><span class="rank-no">'+(i+1)+'</span><div class="rank-name"><b>'+esc(nama(r))+'</b><small>'+esc(r.periode)+'</small></div><div class="rank-val">'+angka(r.harga)+'</div></div>').join('');
@@ -1091,14 +1092,14 @@ function siapkanUnduh(){
 }
 function tampilDok(){
   const p=$('pilihProv').value,box=$('docList');
-  $('unduhCsv').textContent=p?"Unduh ringkasan harga "+p+" (CSV)":"Unduh ringkasan semua provinsi (CSV)";
+  $('unduhCsv').title=p?"Unduh ringkasan harga "+p+" (CSV)":"Unduh ringkasan semua provinsi (CSV)";$('unduhCsv').setAttribute('aria-label',$('unduhCsv').title);
   box.hidden=!DOKUMEN.length||!p;
   if(box.hidden)return;
   const list=DOKUMEN.filter(d=>d.provinsi===p).sort((a,b)=>String(b.tanggal||"")<String(a.tanggal||"")?-1:1);
   if(!list.length){box.innerHTML='<div class="doc-empty"><b>Dokumen '+esc(p)+' belum tersedia</b>Kami sedang mengumpulkan dokumen penetapan untuk provinsi ini, ringkasan harganya tetap bisa diunduh bila sudah tercatat</div>';return;}
   box.innerHTML='<div class="doc-list">'+list.map(d=>{
     const meta=[d.periode?"Periode "+esc(d.periode):"",tglDok(d.tanggal),d.jenis?esc(d.jenis):"",d.sumber?esc(d.sumber):""].filter(Boolean).join(", ");
-    return '<div class="doc"><div class="doc-ico">'+esc(formatDok(d))+'</div><div><div class="doc-title">'+esc(d.judul||"Dokumen harga TBS "+d.provinsi)+'</div><div class="doc-meta">'+meta+'</div></div><div class="doc-actions"><a class="btn" href="'+esc(d.file)+'" download rel="noopener" target="_blank">Unduh</a>'+(d.sumber_url?'<a class="btn btn-ghost" href="'+esc(d.sumber_url)+'" rel="noopener" target="_blank">Sumber</a>':'')+'</div></div>';
+    return '<div class="doc"><div class="doc-ico">'+esc(formatDok(d))+'</div><div><div class="doc-title">'+esc(d.judul||"Dokumen harga TBS "+d.provinsi)+'</div><div class="doc-meta">'+meta+'</div></div><div class="doc-actions"><a class="btn simbol" href="'+esc(d.file)+'" download rel="noopener" target="_blank" aria-label="Unduh" title="Unduh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15"/></svg></a>'+(d.sumber_url?'<a class="btn btn-ghost simbol" href="'+esc(d.sumber_url)+'" rel="noopener" target="_blank" aria-label="Sumber" title="Sumber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>':'')+'</div></div>';
   }).join('')+'</div>';
 }
 function unduhCsv(){
