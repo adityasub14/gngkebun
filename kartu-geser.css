@@ -1,0 +1,12 @@
+.geser{position:absolute;inset:0;z-index:-2;overflow:hidden;border-radius:inherit;transition:transform .5s}
+.geser img,.panduan-foto .geser img{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;transform:translateX(100%);transition:none}
+.geser img.tampil,.panduan-foto .geser img.tampil,.panduan-foto a:hover .geser img.tampil{transform:none}
+.panduan-foto a:hover .geser img:not(.tampil){transform:translateX(100%)}
+@media(hover:hover){.panduan-foto a:hover .geser{transform:scale(1.04)}}
+.sumber-foto{margin-top:16px;font-size:13px;line-height:1.6;color:var(--k-teks)}
+.panel.buka .sumber-foto,.panel.buka .sumber-foto a{color:inherit}
+.sumber-foto summary{display:inline-block;padding:6px 0;cursor:pointer;list-style:none}
+.sumber-foto summary::-webkit-details-marker{display:none}
+.sumber-foto ul{margin:4px 0 0;padding:0;list-style:none}
+.sumber-foto li{margin:0 0 4px}
+.topik-grid a::before{background:linear-gradient(180deg,rgba(6,30,17,.44),rgba(6,30,17,.66) 48%,rgba(6,30,17,.94))}

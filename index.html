@@ -118,7 +118,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=8"></script>
+<script defer src="lang-en.js?v=9"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script>try{if(innerHeight>=640||(innerWidth<=640&&innerHeight>=500)){document.documentElement.classList.add('gerak');}}catch(e){}</script>
@@ -517,6 +517,8 @@ footer .footer-text{color:#DCE4DA}
 <link href="kartu-cpo.css?v=1" rel="stylesheet">
 <link href="cari-bibit.css?v=4" rel="stylesheet">
 <script defer src="cari-bibit.js?v=3"></script>
+<link href="kartu-geser.css?v=1" rel="stylesheet">
+<script defer src="kartu-geser.js?v=1"></script>
 <link href="agen.css?v=5" rel="stylesheet">
 <link href="tautan.css?v=2" rel="stylesheet">
 <script defer src="agen.js?v=21"></script>
@@ -716,11 +718,23 @@ footer .footer-text{color:#DCE4DA}
 <section class="panel buka" id="panduan">
 <div class="panel-head"><h2>Panduan untuk kebun Anda</h2></div>
 <div class="panduan-foto">
-<a href="rawat-kebun.html"><img src="foto-pohon-muda.jpg" alt="" loading="lazy" width="880" height="495"><span>Perawatan</span><h3>Merawat kebun dari bibit sampai panen</h3><small>7 menit baca</small></a>
-<a href="jual-tbs.html"><img src="foto-muat.jpg" alt="" loading="lazy" width="880" height="495"><span>Penjualan</span><h3>Menjual TBS dengan atau tanpa DO</h3><small>5 menit baca</small></a>
-<a href="mengenal-sawit.html#kelompok-tani"><img src="foto-panen.jpg" alt="" loading="lazy" width="880" height="495"><span>Kelompok tani</span><h3>Belajar bersama kelompok tani</h3><small>3 menit baca</small></a>
-<a href="kemitraan.html"><img src="foto-hamparan.jpg" alt="" loading="lazy" width="880" height="495"><span>Kemitraan</span><h3>Bermitra dengan pabrik kelapa sawit</h3><small>7 menit baca</small></a>
+<a href="rawat-kebun.html"><div class="geser"><img class="tampil" src="foto-pohon-muda.jpg" alt="" loading="lazy" width="880" height="495"><img data-src="geser-rawat-2.jpg" alt="" width="880" height="540"><img data-src="geser-rawat-3.jpg" alt="" width="880" height="540"></div><span>Perawatan</span><h3>Merawat kebun dari bibit sampai panen</h3><small>7 menit baca</small></a>
+<a href="jual-tbs.html"><div class="geser"><img class="tampil" src="foto-muat.jpg" alt="" loading="lazy" width="880" height="495"><img data-src="geser-jual-2.jpg" alt="" width="880" height="540"><img data-src="geser-jual-3.jpg" alt="" width="880" height="540"></div><span>Penjualan</span><h3>Menjual TBS dengan atau tanpa DO</h3><small>5 menit baca</small></a>
+<a href="mengenal-sawit.html#kelompok-tani"><div class="geser"><img class="tampil" src="foto-panen.jpg" alt="" loading="lazy" width="880" height="495"><img data-src="geser-kelompok-2.jpg" alt="" width="880" height="540"><img data-src="geser-kelompok-3.jpg" alt="" width="880" height="540"></div><span>Kelompok tani</span><h3>Belajar bersama kelompok tani</h3><small>3 menit baca</small></a>
+<a href="kemitraan.html"><div class="geser"><img class="tampil" src="foto-hamparan.jpg" alt="" loading="lazy" width="880" height="495"><img data-src="geser-mitra-2.jpg" alt="" width="880" height="540"><img data-src="geser-mitra-3.jpg" alt="" width="880" height="540"></div><span>Kemitraan</span><h3>Bermitra dengan pabrik kelapa sawit</h3><small>7 menit baca</small></a>
 </div>
+<details class="sumber-foto"><summary>Sumber foto</summary>
+<ul>
+<li>Sebagian foto berasal dari sumber berlisensi bebas dan sudah dipotong agar pas dengan kartu</li>
+<li data-no-tr><a href="https://commons.wikimedia.org/wiki/File:Panen_Sawit.jpg" target="_blank" rel="noopener">Herusutimbul</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+<li data-no-tr><a href="https://commons.wikimedia.org/wiki/File:Buah_Sawit.jpg" target="_blank" rel="noopener">ARODI108</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+<li data-no-tr><a href="https://commons.wikimedia.org/wiki/File:Balung_Tawau_Sabah_Apas-Balung-Mill-07.jpg" target="_blank" rel="noopener">CEphoto, Uwe Aranas</a>, <a href="https://commons.wikimedia.org/wiki/File:Langkon_Sabah_Kilang-Kelapa-Sawit-Langkon-05.jpg" target="_blank" rel="noopener">2</a>, <a href="https://commons.wikimedia.org/wiki/File:District-Kunak_Sabah_IOI-Baturong-Palm-Oil-Mill-02.jpg" target="_blank" rel="noopener">3</a>, <a href="https://commons.wikimedia.org/wiki/File:Felda-Sahabat_Cenderawasih_Sabah_Kilang-Sawit-Fajar-Harapan-02.jpg" target="_blank" rel="noopener">4</a>, <a href="https://commons.wikimedia.org/wiki/File:Balung_Tawau_Sabah_Apas-Balung-Mill-05.jpg" target="_blank" rel="noopener">5</a>, <a href="https://commons.wikimedia.org/wiki/File:Kimanis_Sabah_Palm-oil-fruits-of-Kimanis-Estate-02.jpg" target="_blank" rel="noopener">6</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
+<li data-no-tr><a href="https://commons.wikimedia.org/wiki/File:Kultivar_kelapa_sawit.JPG" target="_blank" rel="noopener">Ma Hzi Wong</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
+<li data-no-tr><a href="https://commons.wikimedia.org/wiki/File:Tawau_Oil_Palm_Nursery.jpg" target="_blank" rel="noopener">Oscark</a>, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></li>
+<li data-no-tr><a href="https://www.pexels.com/photo/scenic-palm-plantation-road-in-bright-daylight-33529812/" target="_blank" rel="noopener">jhonni-sinaga</a>, <a href="https://www.pexels.com/photo/aerial-view-of-palm-plantation-in-johor-malaysia-38127105/" target="_blank" rel="noopener">abdulaziz-hasan</a>, <a href="https://www.pexels.com/photo/indonesian-palm-oil-harvest-on-riverboat-36334594/" target="_blank" rel="noopener">jirolupat-malioboro</a>, <a href="https://www.pexels.com/photo/young-oil-palm-tree-in-tome-acu-plantation-38118040/" target="_blank" rel="noopener">kawerodriguess</a>, <a href="https://www.pexels.com/photo/coconut-trees-3246159/" target="_blank" rel="noopener">pok-rie</a>, Pexels</li>
+<li data-no-tr><a href="https://unsplash.com/photos/tractor-and-trailer-on-dirt-road-through-a-palm-plantation-oO_tENIjiKU" target="_blank" rel="noopener">Kawê Rodrigues</a>, <a href="https://unsplash.com/photos/person-walking-through-oil-palm-grove-ZdV4zBOk4Yo" target="_blank" rel="noopener">Tanvir Hasan</a>, Unsplash</li>
+</ul>
+</details>
 </section>
 </main>
 <footer id="tentang">
@@ -1145,12 +1159,12 @@ function gkRenderPasar(){
     const pilih=b.filter(x=>x.sorotan).concat(b.filter(x=>!x.sorotan)).slice(0,6);
     g('beritaList').innerHTML=pilih.map(gkArtikel).join('')||'<p>Belum ada berita</p>';
     const TOPIK=[
-      {nama:"Harga TBS",ket:"Penetapan Disbun & harga petani",foto:"foto-biji.jpg"},
-      {nama:"Pasar CPO",ket:"KPBN, Bursa Malaysia, Rotterdam",foto:"foto-malam.jpg"},
-      {nama:"Kebijakan",ket:"Ekspor, pungutan, biodiesel",foto:"foto-persemaian.jpg"},
-      {nama:"Petani & Kemitraan",ket:"Plasma, koperasi, peremajaan",foto:"foto-pupuk.jpg"},
-      {nama:"Industri & Riset",ket:"Produksi, teknologi, riset",foto:"foto-bunga.jpg"}];
-    g('topikGrid').innerHTML=TOPIK.map(t=>{const n=b.filter(x=>x.kategori===t.nama).length;return '<a href="berita.html#kat='+encodeURIComponent(t.nama)+'" style="background-image:url('+t.foto+')"><h3>'+esc(t.nama)+'</h3><p>'+esc(t.ket)+'</p><small>'+n+' berita</small></a>';}).join('');
+      {nama:"Harga TBS",ket:"Penetapan Disbun & harga petani",foto:["foto-biji.jpg","geser-harga-2.jpg","geser-harga-3.jpg"]},
+      {nama:"Pasar CPO",ket:"KPBN, Bursa Malaysia, Rotterdam",foto:["foto-malam.jpg","geser-cpo-2.jpg","geser-cpo-3.jpg"]},
+      {nama:"Kebijakan",ket:"Ekspor, pungutan, biodiesel",foto:["foto-persemaian.jpg","geser-kebijakan-2.jpg","geser-kebijakan-3.jpg"]},
+      {nama:"Petani & Kemitraan",ket:"Plasma, koperasi, peremajaan",foto:["foto-pupuk.jpg","geser-petani-2.jpg","geser-petani-3.jpg"]},
+      {nama:"Industri & Riset",ket:"Produksi, teknologi, riset",foto:["foto-bunga.jpg","geser-riset-2.jpg","geser-riset-3.jpg"]}];
+    g('topikGrid').innerHTML=TOPIK.map(t=>{const n=b.filter(x=>x.kategori===t.nama).length;return '<a href="berita.html#kat='+encodeURIComponent(t.nama)+'"><div class="geser"><img class="tampil" src="'+t.foto[0]+'" alt="" loading="lazy">'+t.foto.slice(1).map(f=>'<img data-src="'+f+'" alt="">').join('')+'</div><h3>'+esc(t.nama)+'</h3><p>'+esc(t.ket)+'</p><small>'+n+' berita</small></a>';}).join('');
   }catch(e){console.error("Kartu berita:",e);}
 }
 gkRenderPasar();

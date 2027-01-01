@@ -1,4 +1,6 @@
 window.GK_EN={
+  "Sumber foto":"Photo credits",
+  "Sebagian foto berasal dari sumber berlisensi bebas dan sudah dipotong agar pas dengan kartu":"Some photos come from free-licence sources and were cropped to fit the cards",
 "Harga TBS Hari Ini":"Today's FFB Prices",
 "Kalkulator Hasil Panen":"Harvest Calculator",
 "Tren Pasar Sawit":"Palm Market Trends",
