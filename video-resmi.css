@@ -1,0 +1,32 @@
+.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;margin-top:20px}
+.video-kartu{display:block;min-width:0;color:var(--k-teks);text-decoration:none}
+.video-kartu img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--k-lembut);transition:opacity .2s}
+.video-kartu:hover img{opacity:.88}
+.video-kartu:focus-visible{outline:2px solid #12853F;outline-offset:4px;border-radius:14px}
+.video-kartu b{display:block;margin-top:11px;font:700 15px/1.45 var(--font-display);color:var(--ink)}
+.video-kartu>span{display:block;margin-top:5px;font-size:14px;line-height:1.5}
+.video-kartu small{display:block;margin-top:6px;font-size:13px;line-height:1.5}
+.video-kartu[aria-current] b{color:var(--green-deep)}
+.video-layar{max-width:760px;margin:20px auto 30px;scroll-margin-top:90px}
+.video-layar[hidden]{display:none}
+.video-bingkai{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0B140E}
+.video-bingkai iframe{display:block;width:100%;height:100%;border:0}
+.video-bawah{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:12px}
+.video-bawah>b{font:700 15px/1.45 var(--font-display);color:var(--ink);outline:0}
+.video-tombol{display:flex;gap:10px;flex:none}
+.video-kartu[hidden]{display:none}
+#videoMinggu[hidden]{display:none}
+@media(max-width:700px){
+.video-grid{grid-template-columns:1fr 1fr;gap:20px 12px}
+.video-kartu b{font-size:14px}
+.video-kartu>span{display:none}
+.video-kartu small{margin-top:4px}
+.video-bawah{display:block}
+.video-tombol{margin-top:12px}
+.video-tombol .btn{flex:1 1 0;min-width:0;padding-inline:8px}
+.video-grid[data-mingguan="3"]{grid-template-columns:minmax(0,1fr);gap:16px}
+.video-grid[data-mingguan="3"] .video-kartu:not([hidden]){display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:14px;align-content:start}
+.video-grid[data-mingguan="3"] .video-kartu img{grid-row:1/3;align-self:start}
+.video-grid[data-mingguan="3"] .video-kartu b{margin-top:0}
+.video-grid[data-mingguan="3"] .video-kartu small{grid-column:2}
+}
