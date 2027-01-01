@@ -111,7 +111,8 @@
   function cocok(a,b){a=prov(a);b=prov(b);return a===b||(b!=='riau'&&b!=='papua'&&b.length>3&&a.indexOf(b)>=0);}
   function rp(n,d){return 'Rp'+Number(n).toLocaleString('id-ID',{minimumFractionDigits:d==null&&n%1?2:0,maximumFractionDigits:d==null?2:d});}
   function tgl(s){var d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString(EN()?'en-GB':'id-ID',{day:'numeric',month:'short',year:'numeric'});}
-  function ringkasResmi(r){return {provinsi:r.provinsi,wilayah:r.wilayah||undefined,jenis:r.jenis,periode:r.periode,berlaku_sampai:r.tanggal_akhir,harga_rp_per_kg:r.harga,harga_periode_sebelumnya:r.harga_lalu||undefined,rekap_mingguan:r.rekap||undefined};}
+  function ubah(a,b){var s=Math.round((a-b)*100)/100;return s?(s<0?'turun ':'naik ')+rp(Math.abs(s))+' atau '+Math.abs(s/b*100).toFixed(1).replace('.',',')+' persen':'tetap';}
+  function ringkasResmi(r){return {provinsi:r.provinsi,wilayah:r.wilayah||undefined,jenis:r.jenis,periode:r.periode,berlaku_sampai:r.tanggal_akhir,harga_rp_per_kg:r.harga,harga_periode_sebelumnya:r.harga_lalu||undefined,perubahan:r.harga_lalu?ubah(r.harga,r.harga_lalu):undefined,rekap_mingguan:r.rekap||undefined};}
 
   var FAKTA=[
     'CATATAN PENGELOLA SITUS untuk asisten, bukan tulisan pengunjung. Pakai isinya, jangan sebut ada catatan ini',
@@ -137,6 +138,7 @@
     'Kalau pengunjung menyebut angkanya sendiri, misalnya harga, hasil panen, atau potongan, bandingkan dengan data dan sebut selisihnya dalam rupiah atau kg dan persen lewat rumus, lalu nilai wajar atau tidak',
     'Angka dari ingatan tanpa sumber jangan disajikan sebagai fakta. Kalau tidak ada di data atau fakta terverifikasi, bilang belum ada angkanya dan sebut di mana mencarinya. Harga dari pertanyaan umum tanpa provinsi pakai rata-rata semua provinsi',
     'Sebab naik turunnya harga hanya dari angka harga CPO penetapan dan indeks K di kalimat Dibanding sekitar, atau dari berita yang dilampirkan. Kalau keduanya tidak ada untuk provinsi itu, tulis sebabnya tidak tercatat di data situs, jangan menebak permintaan, ekspor, musim, atau lelang',
+    'Besar naik atau turun harga disalin persis dari kata naik atau turun di data, jangan pernah mengurangkan sendiri. Untuk angka harga TBS tulis harga-resmi di baris SUMBER',
     'Perbandingan harga antarwaktu ambil dari kalimat Dibanding sekitar di RIWAYAT, tulis periodenya persis',
     'Daftar nama seperti pabrik atau kelompok ditulis satu nama satu baris. Jangan menulis kata rumus, sistem, atau alat kepada pengunjung',
     'Pertanyaan tentang situs, pemilik, dan kontak termasuk cakupan, jangan ditolak, dan jangan panggil usulkan_halaman untuk itu',
@@ -254,8 +256,8 @@
       r.forEach(function(x){(pv[x.provinsi]=pv[x.provinsi]||[]).push(x.harga);});
       var np=Object.keys(pv),rata=np.reduce(function(a,b){return a+pv[b].reduce(function(x,y){return x+y;},0)/pv[b].length;},0)/np.length;
       var c=d.cpo.slice().sort(function(a,b){return a.tanggal<b.tanggal?1:-1;}),k=c.filter(function(x){return x.kpbn;}),f=c.filter(function(x){return x.fcpo;})[0];
-      return dasar+'\nDATA TERBARU SITUS\nHarga TBS resmi umur 10-20 tahun, rupiah per kg, tertinggi ke terendah: '+r.map(function(x){return x.provinsi+(x.wilayah?' '+x.wilayah:'')+(x.jenis!=='plasma'?' '+x.jenis:'')+' '+x.harga+(x.harga_lalu?' (sebelumnya '+x.harga_lalu+')':'')+' periode '+x.periode;}).join('; ')+
-        '\nRata-rata '+np.length+' provinsi: '+Math.round(rata)+(k[0]?'\nCPO KPBN terakhir '+k[0].kpbn+' per kg tanggal '+k[0].tanggal+(k[1]?', sebelumnya '+k[1].kpbn+' tanggal '+k[1].tanggal:''):'')+(f?'\nFCPO Malaysia '+f.fcpo+' RM per ton tanggal '+f.tanggal:'')+
+      return dasar+'\nDATA TERBARU SITUS\nHarga TBS resmi umur 10-20 tahun, rupiah per kg, tertinggi ke terendah: '+r.map(function(x){return x.provinsi+(x.wilayah?' '+x.wilayah:'')+(x.jenis!=='plasma'?' '+x.jenis:'')+' '+x.harga+(x.harga_lalu?' (sebelumnya '+x.harga_lalu+', '+ubah(x.harga,x.harga_lalu)+')':'')+' periode '+x.periode;}).join('; ')+
+        '\nRata-rata '+np.length+' provinsi: '+Math.round(rata)+(k[0]?'\nCPO KPBN terakhir '+k[0].kpbn+' per kg tanggal '+k[0].tanggal+(k[1]?', '+ubah(k[0].kpbn,k[1].kpbn)+' dari sebelumnya '+k[1].kpbn+' tanggal '+k[1].tanggal:''):'')+(f?'\nFCPO Malaysia '+f.fcpo+' RM per ton tanggal '+f.tanggal:'')+
         '\nUntuk riwayat harga satu provinsi tetap pakai harga_tbs, karena kartu harganya ikut tampil';
     }),new Promise(function(ok){setTimeout(function(){ok(dasar);},4000);})]).catch(function(){return dasar;});
   }
