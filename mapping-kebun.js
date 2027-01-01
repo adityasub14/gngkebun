@@ -176,4 +176,15 @@ document.addEventListener('gk:lang',function(){
   if(/,/.test(v)||/\./.test(v)){if(n>0)s.value=f(n,2);}
   semua();
 });
+
+var dn=el('denahBlok'),tb=[].slice.call(dn.querySelectorAll('button'));
+tb.forEach(function(b){b.addEventListener('click',function(){
+  var nyala=b.getAttribute('aria-pressed')!=='true';
+  tb.forEach(function(x){x.setAttribute('aria-pressed',x===b&&nyala?'true':'false');});
+  if(nyala)dn.setAttribute('data-sorot',b.getAttribute('data-lapis'));else dn.removeAttribute('data-sorot');
+});});
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('jalan-gambar');io.unobserve(x.target);}});},{threshold:.45});
+  [].slice.call(document.querySelectorAll('.bingkai')).forEach(function(x){x.classList.add('siap');io.observe(x);});
+}
 })();

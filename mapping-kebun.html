@@ -165,7 +165,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=10"></script>
+<script defer src="lang-en.js?v=11"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -655,7 +655,7 @@ footer .footer-text{color:#DCE4DA}
 .jalan{gap:12px}
 }
 </style>
-<link href="mapping-kebun.css?v=1" rel="stylesheet">
+<link href="mapping-kebun.css?v=2" rel="stylesheet">
 <link href="ukuran.css?v=4" rel="stylesheet">
 <link href="daftar-isi.css?v=1" rel="stylesheet">
 <script defer src="daftar-isi.js?v=1"></script>
@@ -685,7 +685,7 @@ GUNUNG<em>KEBUN</em>
 <a href="mengenal-sawit.html">Mengenal Sawit dari Nol</a>
 <a href="mengenal-sawit.html#kelompok-tani">Kelompok Tani Sumatera</a>
 <a href="rawat-kebun.html">Cara Merawat Kebun Sawit</a>
-<a href="mapping-kebun.html" class="active" aria-current="page">Teknik Mapping Kebun Sawit</a>
+<a href="mapping-kebun.html">Teknik Mapping Kebun Sawit</a>
 <a href="jual-tbs.html">Cara Jual TBS dan Solusi DO</a>
 <a href="kalkulator.html">Kalkulator Hasil Panen</a>
 <a href="kemitraan.html">Kemitraan Pabrik Kelapa Sawit</a>
@@ -703,7 +703,14 @@ GUNUNG<em>KEBUN</em>
 <h1>Teknik mapping kebun sawit dari batas lahan sampai peta blok</h1>
 <p>Memilih alat, mengukur batas, menata blok dan pohon, lalu menyiapkan peta untuk surat kebun</p>
 </section>
-<main class="page-main">
+<main class="page-main" style="--foto-angka:url(foto-lereng.jpg)">
+<div class="stat-row angka-mapping">
+<div class="stat"><span class="stat-label">Tunggu sinyal GPS</span><div class="stat-value">3 menit</div><div class="stat-sub">Paling lama, sebelum titik pertama</div></div>
+<div class="stat"><span class="stat-label">Jarak titik</span><div class="stat-value">50 meter</div><div class="stat-sub">Paling jauh di sisi yang panjang</div></div>
+<div class="stat"><span class="stat-label">Batas terbang drone</span><div class="stat-value">120 meter</div><div class="stat-sub">Dihitung dari permukaan tanah</div></div>
+<div class="stat"><span class="stat-label">Blok di lahan datar</span><div class="stat-value">25 hektare</div><div class="stat-sub">16 hektare bila lahannya berbukit</div></div>
+</div>
+
 <section class="panel berfoto" id="manfaat">
 <img src="foto-jalan.jpg" alt="Jalan kebun membelah hamparan sawit dilihat dari atas" loading="lazy">
 <div>
@@ -721,21 +728,21 @@ GUNUNG<em>KEBUN</em>
 <section class="panel" id="alat">
 <h3 class="panel-title" data-isi="Pilih alat ukur|Choose a tool">Pilih alat menurut keperluan</h3>
 <p class="panel-sub">Mulailah dari alat yang sudah ada, lalu naik ke alat yang lebih teliti bila surat atau pekerjaan memintanya</p>
-<div class="geser"><table class="banding teks alat">
-<thead><tr><th scope="col">Alat</th><th scope="col">Ketelitian</th><th scope="col">Cocok untuk</th><th scope="col">Perhatikan</th></tr></thead>
-<tbody>
-<tr><th scope="row">GPS HP</th><td>Sekitar 5 sampai 8 meter di tempat terbuka</td><td>Peta awal dan perkiraan luas</td><td>Meleset lebih jauh di bawah tajuk rapat</td></tr>
-<tr><th scope="row">GPS genggam</th><td>Sekitar 10 meter tiap titik</td><td>Kebun 2 sampai 10 hektare dan pendataan kelompok tani</td><td>Kurang cocok untuk lahan yang panjangnya di bawah 100 meter</td></tr>
-<tr><th scope="row">Drone</th><td>Sekitar 25 cm bila memakai titik kontrol tanah</td><td>Hitung pohon, peta blok, parit, dan jalan</td><td>Ada aturan terbang dan perlu komputer untuk mengolah foto</td></tr>
-<tr><th scope="row">GPS geodetik</th><td>Paling teliti di antara keempatnya</td><td>Sertifikat tanah dan batas yang dipersoalkan</td><td>Dikerjakan juru ukur, biasanya lewat kantor pertanahan</td></tr>
-</tbody>
-</table></div>
-<p class="catatan">Angka HP berasal dari uji lapangan di tempat terbuka tahun 2022, rata-rata seluruh titik uji termasuk di bawah pohon sekitar 9 sampai 10 meter<span class="k"></span> Angka drone berasal dari satu penelitian kebun sawit tahun 2025, hasil di kebun lain bisa berbeda</p>
+<div class="alat-grid">
+<article class="alat-kartu"><svg viewBox="0 0 260 120" aria-hidden="true"><path class="g-daun" d="M-1.3 24.0L11.7 24.0M0.6 19.4L9.8 28.6M5.2 17.5L5.2 30.5M9.8 19.4L0.6 28.6"/><path class="g-daun" d="M-1.3 60.0L11.7 60.0M0.6 55.4L9.8 64.6M5.2 53.5L5.2 66.5M9.8 55.4L0.6 64.6"/><path class="g-daun" d="M-1.3 96.0L11.7 96.0M0.6 91.4L9.8 100.6M5.2 89.5L5.2 102.5M9.8 91.4L0.6 100.6"/><path class="g-daun" d="M29.9 6.0L42.9 6.0M31.8 1.4L41.0 10.6M36.4 -0.5L36.4 12.5M41.0 1.4L31.8 10.6"/><path class="g-daun" d="M29.9 42.0L42.9 42.0M31.8 37.4L41.0 46.6M36.4 35.5L36.4 48.5M41.0 37.4L31.8 46.6"/><path class="g-daun" d="M29.9 78.0L42.9 78.0M31.8 73.4L41.0 82.6M36.4 71.5L36.4 84.5M41.0 73.4L31.8 82.6"/><path class="g-daun" d="M29.9 114.0L42.9 114.0M31.8 109.4L41.0 118.6M36.4 107.5L36.4 120.5M41.0 109.4L31.8 118.6"/><path class="g-daun" d="M61.1 24.0L74.1 24.0M63.0 19.4L72.2 28.6M67.6 17.5L67.6 30.5M72.2 19.4L63.0 28.6"/><path class="g-daun" d="M61.1 60.0L74.1 60.0M63.0 55.4L72.2 64.6M67.6 53.5L67.6 66.5M72.2 55.4L63.0 64.6"/><path class="g-daun" d="M61.1 96.0L74.1 96.0M63.0 91.4L72.2 100.6M67.6 89.5L67.6 102.5M72.2 91.4L63.0 100.6"/><path class="g-daun" d="M92.3 6.0L105.3 6.0M94.2 1.4L103.4 10.6M98.8 -0.5L98.8 12.5M103.4 1.4L94.2 10.6"/><path class="g-daun" d="M92.3 42.0L105.3 42.0M94.2 37.4L103.4 46.6M98.8 35.5L98.8 48.5M103.4 37.4L94.2 46.6"/><path class="g-daun" d="M92.3 78.0L105.3 78.0M94.2 73.4L103.4 82.6M98.8 71.5L98.8 84.5M103.4 73.4L94.2 82.6"/><path class="g-daun" d="M92.3 114.0L105.3 114.0M94.2 109.4L103.4 118.6M98.8 107.5L98.8 120.5M103.4 109.4L94.2 118.6"/><path class="g-daun" d="M123.5 24.0L136.5 24.0M125.4 19.4L134.6 28.6M130.0 17.5L130.0 30.5M134.6 19.4L125.4 28.6"/><path class="g-daun" d="M123.5 96.0L136.5 96.0M125.4 91.4L134.6 100.6M130.0 89.5L130.0 102.5M134.6 91.4L125.4 100.6"/><path class="g-daun" d="M154.7 6.0L167.7 6.0M156.6 1.4L165.8 10.6M161.2 -0.5L161.2 12.5M165.8 1.4L156.6 10.6"/><path class="g-daun" d="M154.7 42.0L167.7 42.0M156.6 37.4L165.8 46.6M161.2 35.5L161.2 48.5M165.8 37.4L156.6 46.6"/><path class="g-daun" d="M154.7 78.0L167.7 78.0M156.6 73.4L165.8 82.6M161.2 71.5L161.2 84.5M165.8 73.4L156.6 82.6"/><path class="g-daun" d="M154.7 114.0L167.7 114.0M156.6 109.4L165.8 118.6M161.2 107.5L161.2 120.5M165.8 109.4L156.6 118.6"/><path class="g-daun" d="M185.9 24.0L198.9 24.0M187.8 19.4L197.0 28.6M192.4 17.5L192.4 30.5M197.0 19.4L187.8 28.6"/><path class="g-daun" d="M185.9 60.0L198.9 60.0M187.8 55.4L197.0 64.6M192.4 53.5L192.4 66.5M197.0 55.4L187.8 64.6"/><path class="g-daun" d="M185.9 96.0L198.9 96.0M187.8 91.4L197.0 100.6M192.4 89.5L192.4 102.5M197.0 91.4L187.8 100.6"/><path class="g-daun" d="M217.1 6.0L230.1 6.0M219.0 1.4L228.2 10.6M223.6 -0.5L223.6 12.5M228.2 1.4L219.0 10.6"/><path class="g-daun" d="M217.1 42.0L230.1 42.0M219.0 37.4L228.2 46.6M223.6 35.5L223.6 48.5M228.2 37.4L219.0 46.6"/><path class="g-daun" d="M217.1 78.0L230.1 78.0M219.0 73.4L228.2 82.6M223.6 71.5L223.6 84.5M228.2 73.4L219.0 82.6"/><path class="g-daun" d="M217.1 114.0L230.1 114.0M219.0 109.4L228.2 118.6M223.6 107.5L223.6 120.5M228.2 109.4L219.0 118.6"/><path class="g-daun" d="M248.3 24.0L261.3 24.0M250.2 19.4L259.4 28.6M254.8 17.5L254.8 30.5M259.4 19.4L250.2 28.6"/><path class="g-daun" d="M248.3 60.0L261.3 60.0M250.2 55.4L259.4 64.6M254.8 53.5L254.8 66.5M259.4 55.4L250.2 64.6"/><path class="g-daun" d="M248.3 96.0L261.3 96.0M250.2 91.4L259.4 100.6M254.8 89.5L254.8 102.5M259.4 91.4L250.2 100.6"/><circle class="g-leset" cx="130" cy="60" r="32"/><path class="g-tepat" d="M122 60h16M130 52v16"/></svg><h4>GPS HP</h4><dl><div><dt>Ketelitian</dt><dd>Sekitar 5 sampai 8 meter di tempat terbuka</dd></div><div><dt>Cocok untuk</dt><dd>Peta awal dan perkiraan luas</dd></div><div><dt>Perhatikan</dt><dd>Meleset lebih jauh di bawah tajuk rapat</dd></div></dl></article>
+<article class="alat-kartu"><svg viewBox="0 0 260 120" aria-hidden="true"><path class="g-daun" d="M-1.3 24.0L11.7 24.0M0.6 19.4L9.8 28.6M5.2 17.5L5.2 30.5M9.8 19.4L0.6 28.6"/><path class="g-daun" d="M-1.3 60.0L11.7 60.0M0.6 55.4L9.8 64.6M5.2 53.5L5.2 66.5M9.8 55.4L0.6 64.6"/><path class="g-daun" d="M-1.3 96.0L11.7 96.0M0.6 91.4L9.8 100.6M5.2 89.5L5.2 102.5M9.8 91.4L0.6 100.6"/><path class="g-daun" d="M29.9 6.0L42.9 6.0M31.8 1.4L41.0 10.6M36.4 -0.5L36.4 12.5M41.0 1.4L31.8 10.6"/><path class="g-daun" d="M29.9 42.0L42.9 42.0M31.8 37.4L41.0 46.6M36.4 35.5L36.4 48.5M41.0 37.4L31.8 46.6"/><path class="g-daun" d="M29.9 78.0L42.9 78.0M31.8 73.4L41.0 82.6M36.4 71.5L36.4 84.5M41.0 73.4L31.8 82.6"/><path class="g-daun" d="M29.9 114.0L42.9 114.0M31.8 109.4L41.0 118.6M36.4 107.5L36.4 120.5M41.0 109.4L31.8 118.6"/><path class="g-daun" d="M61.1 24.0L74.1 24.0M63.0 19.4L72.2 28.6M67.6 17.5L67.6 30.5M72.2 19.4L63.0 28.6"/><path class="g-daun" d="M61.1 60.0L74.1 60.0M63.0 55.4L72.2 64.6M67.6 53.5L67.6 66.5M72.2 55.4L63.0 64.6"/><path class="g-daun" d="M61.1 96.0L74.1 96.0M63.0 91.4L72.2 100.6M67.6 89.5L67.6 102.5M72.2 91.4L63.0 100.6"/><path class="g-daun" d="M92.3 6.0L105.3 6.0M94.2 1.4L103.4 10.6M98.8 -0.5L98.8 12.5M103.4 1.4L94.2 10.6"/><path class="g-daun" d="M92.3 42.0L105.3 42.0M94.2 37.4L103.4 46.6M98.8 35.5L98.8 48.5M103.4 37.4L94.2 46.6"/><path class="g-daun" d="M92.3 78.0L105.3 78.0M94.2 73.4L103.4 82.6M98.8 71.5L98.8 84.5M103.4 73.4L94.2 82.6"/><path class="g-daun" d="M92.3 114.0L105.3 114.0M94.2 109.4L103.4 118.6M98.8 107.5L98.8 120.5M103.4 109.4L94.2 118.6"/><path class="g-daun" d="M123.5 24.0L136.5 24.0M125.4 19.4L134.6 28.6M130.0 17.5L130.0 30.5M134.6 19.4L125.4 28.6"/><path class="g-daun" d="M123.5 96.0L136.5 96.0M125.4 91.4L134.6 100.6M130.0 89.5L130.0 102.5M134.6 91.4L125.4 100.6"/><path class="g-daun" d="M154.7 6.0L167.7 6.0M156.6 1.4L165.8 10.6M161.2 -0.5L161.2 12.5M165.8 1.4L156.6 10.6"/><path class="g-daun" d="M154.7 42.0L167.7 42.0M156.6 37.4L165.8 46.6M161.2 35.5L161.2 48.5M165.8 37.4L156.6 46.6"/><path class="g-daun" d="M154.7 78.0L167.7 78.0M156.6 73.4L165.8 82.6M161.2 71.5L161.2 84.5M165.8 73.4L156.6 82.6"/><path class="g-daun" d="M154.7 114.0L167.7 114.0M156.6 109.4L165.8 118.6M161.2 107.5L161.2 120.5M165.8 109.4L156.6 118.6"/><path class="g-daun" d="M185.9 24.0L198.9 24.0M187.8 19.4L197.0 28.6M192.4 17.5L192.4 30.5M197.0 19.4L187.8 28.6"/><path class="g-daun" d="M185.9 60.0L198.9 60.0M187.8 55.4L197.0 64.6M192.4 53.5L192.4 66.5M197.0 55.4L187.8 64.6"/><path class="g-daun" d="M185.9 96.0L198.9 96.0M187.8 91.4L197.0 100.6M192.4 89.5L192.4 102.5M197.0 91.4L187.8 100.6"/><path class="g-daun" d="M217.1 6.0L230.1 6.0M219.0 1.4L228.2 10.6M223.6 -0.5L223.6 12.5M228.2 1.4L219.0 10.6"/><path class="g-daun" d="M217.1 42.0L230.1 42.0M219.0 37.4L228.2 46.6M223.6 35.5L223.6 48.5M228.2 37.4L219.0 46.6"/><path class="g-daun" d="M217.1 78.0L230.1 78.0M219.0 73.4L228.2 82.6M223.6 71.5L223.6 84.5M228.2 73.4L219.0 82.6"/><path class="g-daun" d="M217.1 114.0L230.1 114.0M219.0 109.4L228.2 118.6M223.6 107.5L223.6 120.5M228.2 109.4L219.0 118.6"/><path class="g-daun" d="M248.3 24.0L261.3 24.0M250.2 19.4L259.4 28.6M254.8 17.5L254.8 30.5M259.4 19.4L250.2 28.6"/><path class="g-daun" d="M248.3 60.0L261.3 60.0M250.2 55.4L259.4 64.6M254.8 53.5L254.8 66.5M259.4 55.4L250.2 64.6"/><path class="g-daun" d="M248.3 96.0L261.3 96.0M250.2 91.4L259.4 100.6M254.8 89.5L254.8 102.5M259.4 91.4L250.2 100.6"/><circle class="g-leset" cx="130" cy="60" r="40"/><path class="g-tepat" d="M122 60h16M130 52v16"/></svg><h4>GPS genggam</h4><dl><div><dt>Ketelitian</dt><dd>Sekitar 10 meter tiap titik</dd></div><div><dt>Cocok untuk</dt><dd>Kebun 2 sampai 10 hektare dan pendataan kelompok tani</dd></div><div><dt>Perhatikan</dt><dd>Kurang cocok untuk lahan yang panjangnya di bawah 100 meter</dd></div></dl></article>
+<article class="alat-kartu"><svg viewBox="0 0 260 120" aria-hidden="true"><path class="g-daun" d="M-1.3 24.0L11.7 24.0M0.6 19.4L9.8 28.6M5.2 17.5L5.2 30.5M9.8 19.4L0.6 28.6"/><path class="g-daun" d="M-1.3 60.0L11.7 60.0M0.6 55.4L9.8 64.6M5.2 53.5L5.2 66.5M9.8 55.4L0.6 64.6"/><path class="g-daun" d="M-1.3 96.0L11.7 96.0M0.6 91.4L9.8 100.6M5.2 89.5L5.2 102.5M9.8 91.4L0.6 100.6"/><path class="g-daun" d="M29.9 6.0L42.9 6.0M31.8 1.4L41.0 10.6M36.4 -0.5L36.4 12.5M41.0 1.4L31.8 10.6"/><path class="g-daun" d="M29.9 42.0L42.9 42.0M31.8 37.4L41.0 46.6M36.4 35.5L36.4 48.5M41.0 37.4L31.8 46.6"/><path class="g-daun" d="M29.9 78.0L42.9 78.0M31.8 73.4L41.0 82.6M36.4 71.5L36.4 84.5M41.0 73.4L31.8 82.6"/><path class="g-daun" d="M29.9 114.0L42.9 114.0M31.8 109.4L41.0 118.6M36.4 107.5L36.4 120.5M41.0 109.4L31.8 118.6"/><path class="g-daun" d="M61.1 24.0L74.1 24.0M63.0 19.4L72.2 28.6M67.6 17.5L67.6 30.5M72.2 19.4L63.0 28.6"/><path class="g-daun" d="M61.1 60.0L74.1 60.0M63.0 55.4L72.2 64.6M67.6 53.5L67.6 66.5M72.2 55.4L63.0 64.6"/><path class="g-daun" d="M61.1 96.0L74.1 96.0M63.0 91.4L72.2 100.6M67.6 89.5L67.6 102.5M72.2 91.4L63.0 100.6"/><path class="g-daun" d="M92.3 6.0L105.3 6.0M94.2 1.4L103.4 10.6M98.8 -0.5L98.8 12.5M103.4 1.4L94.2 10.6"/><path class="g-daun" d="M92.3 42.0L105.3 42.0M94.2 37.4L103.4 46.6M98.8 35.5L98.8 48.5M103.4 37.4L94.2 46.6"/><path class="g-daun" d="M92.3 78.0L105.3 78.0M94.2 73.4L103.4 82.6M98.8 71.5L98.8 84.5M103.4 73.4L94.2 82.6"/><path class="g-daun" d="M92.3 114.0L105.3 114.0M94.2 109.4L103.4 118.6M98.8 107.5L98.8 120.5M103.4 109.4L94.2 118.6"/><path class="g-daun" d="M123.5 24.0L136.5 24.0M125.4 19.4L134.6 28.6M130.0 17.5L130.0 30.5M134.6 19.4L125.4 28.6"/><path class="g-daun" d="M123.5 96.0L136.5 96.0M125.4 91.4L134.6 100.6M130.0 89.5L130.0 102.5M134.6 91.4L125.4 100.6"/><path class="g-daun" d="M154.7 6.0L167.7 6.0M156.6 1.4L165.8 10.6M161.2 -0.5L161.2 12.5M165.8 1.4L156.6 10.6"/><path class="g-daun" d="M154.7 42.0L167.7 42.0M156.6 37.4L165.8 46.6M161.2 35.5L161.2 48.5M165.8 37.4L156.6 46.6"/><path class="g-daun" d="M154.7 78.0L167.7 78.0M156.6 73.4L165.8 82.6M161.2 71.5L161.2 84.5M165.8 73.4L156.6 82.6"/><path class="g-daun" d="M154.7 114.0L167.7 114.0M156.6 109.4L165.8 118.6M161.2 107.5L161.2 120.5M165.8 109.4L156.6 118.6"/><path class="g-daun" d="M185.9 24.0L198.9 24.0M187.8 19.4L197.0 28.6M192.4 17.5L192.4 30.5M197.0 19.4L187.8 28.6"/><path class="g-daun" d="M185.9 60.0L198.9 60.0M187.8 55.4L197.0 64.6M192.4 53.5L192.4 66.5M197.0 55.4L187.8 64.6"/><path class="g-daun" d="M185.9 96.0L198.9 96.0M187.8 91.4L197.0 100.6M192.4 89.5L192.4 102.5M197.0 91.4L187.8 100.6"/><path class="g-daun" d="M217.1 6.0L230.1 6.0M219.0 1.4L228.2 10.6M223.6 -0.5L223.6 12.5M228.2 1.4L219.0 10.6"/><path class="g-daun" d="M217.1 42.0L230.1 42.0M219.0 37.4L228.2 46.6M223.6 35.5L223.6 48.5M228.2 37.4L219.0 46.6"/><path class="g-daun" d="M217.1 78.0L230.1 78.0M219.0 73.4L228.2 82.6M223.6 71.5L223.6 84.5M228.2 73.4L219.0 82.6"/><path class="g-daun" d="M217.1 114.0L230.1 114.0M219.0 109.4L228.2 118.6M223.6 107.5L223.6 120.5M228.2 109.4L219.0 118.6"/><path class="g-daun" d="M248.3 24.0L261.3 24.0M250.2 19.4L259.4 28.6M254.8 17.5L254.8 30.5M259.4 19.4L250.2 28.6"/><path class="g-daun" d="M248.3 60.0L261.3 60.0M250.2 55.4L259.4 64.6M254.8 53.5L254.8 66.5M259.4 55.4L250.2 64.6"/><path class="g-daun" d="M248.3 96.0L261.3 96.0M250.2 91.4L259.4 100.6M254.8 89.5L254.8 102.5M259.4 91.4L250.2 100.6"/><circle class="g-leset" cx="130" cy="60" r="5"/><path class="g-tepat" d="M122 60h16M130 52v16"/></svg><h4>Drone</h4><dl><div><dt>Ketelitian</dt><dd>Sekitar 25 cm bila memakai titik kontrol tanah</dd></div><div><dt>Cocok untuk</dt><dd>Hitung pohon, peta blok, parit, dan jalan</dd></div><div><dt>Perhatikan</dt><dd>Ada aturan terbang dan perlu komputer untuk mengolah foto</dd></div></dl></article>
+<article class="alat-kartu"><svg viewBox="0 0 260 120" aria-hidden="true"><path class="g-daun" d="M-1.3 24.0L11.7 24.0M0.6 19.4L9.8 28.6M5.2 17.5L5.2 30.5M9.8 19.4L0.6 28.6"/><path class="g-daun" d="M-1.3 60.0L11.7 60.0M0.6 55.4L9.8 64.6M5.2 53.5L5.2 66.5M9.8 55.4L0.6 64.6"/><path class="g-daun" d="M-1.3 96.0L11.7 96.0M0.6 91.4L9.8 100.6M5.2 89.5L5.2 102.5M9.8 91.4L0.6 100.6"/><path class="g-daun" d="M29.9 6.0L42.9 6.0M31.8 1.4L41.0 10.6M36.4 -0.5L36.4 12.5M41.0 1.4L31.8 10.6"/><path class="g-daun" d="M29.9 42.0L42.9 42.0M31.8 37.4L41.0 46.6M36.4 35.5L36.4 48.5M41.0 37.4L31.8 46.6"/><path class="g-daun" d="M29.9 78.0L42.9 78.0M31.8 73.4L41.0 82.6M36.4 71.5L36.4 84.5M41.0 73.4L31.8 82.6"/><path class="g-daun" d="M29.9 114.0L42.9 114.0M31.8 109.4L41.0 118.6M36.4 107.5L36.4 120.5M41.0 109.4L31.8 118.6"/><path class="g-daun" d="M61.1 24.0L74.1 24.0M63.0 19.4L72.2 28.6M67.6 17.5L67.6 30.5M72.2 19.4L63.0 28.6"/><path class="g-daun" d="M61.1 60.0L74.1 60.0M63.0 55.4L72.2 64.6M67.6 53.5L67.6 66.5M72.2 55.4L63.0 64.6"/><path class="g-daun" d="M61.1 96.0L74.1 96.0M63.0 91.4L72.2 100.6M67.6 89.5L67.6 102.5M72.2 91.4L63.0 100.6"/><path class="g-daun" d="M92.3 6.0L105.3 6.0M94.2 1.4L103.4 10.6M98.8 -0.5L98.8 12.5M103.4 1.4L94.2 10.6"/><path class="g-daun" d="M92.3 42.0L105.3 42.0M94.2 37.4L103.4 46.6M98.8 35.5L98.8 48.5M103.4 37.4L94.2 46.6"/><path class="g-daun" d="M92.3 78.0L105.3 78.0M94.2 73.4L103.4 82.6M98.8 71.5L98.8 84.5M103.4 73.4L94.2 82.6"/><path class="g-daun" d="M92.3 114.0L105.3 114.0M94.2 109.4L103.4 118.6M98.8 107.5L98.8 120.5M103.4 109.4L94.2 118.6"/><path class="g-daun" d="M123.5 24.0L136.5 24.0M125.4 19.4L134.6 28.6M130.0 17.5L130.0 30.5M134.6 19.4L125.4 28.6"/><path class="g-daun" d="M123.5 96.0L136.5 96.0M125.4 91.4L134.6 100.6M130.0 89.5L130.0 102.5M134.6 91.4L125.4 100.6"/><path class="g-daun" d="M154.7 6.0L167.7 6.0M156.6 1.4L165.8 10.6M161.2 -0.5L161.2 12.5M165.8 1.4L156.6 10.6"/><path class="g-daun" d="M154.7 42.0L167.7 42.0M156.6 37.4L165.8 46.6M161.2 35.5L161.2 48.5M165.8 37.4L156.6 46.6"/><path class="g-daun" d="M154.7 78.0L167.7 78.0M156.6 73.4L165.8 82.6M161.2 71.5L161.2 84.5M165.8 73.4L156.6 82.6"/><path class="g-daun" d="M154.7 114.0L167.7 114.0M156.6 109.4L165.8 118.6M161.2 107.5L161.2 120.5M165.8 109.4L156.6 118.6"/><path class="g-daun" d="M185.9 24.0L198.9 24.0M187.8 19.4L197.0 28.6M192.4 17.5L192.4 30.5M197.0 19.4L187.8 28.6"/><path class="g-daun" d="M185.9 60.0L198.9 60.0M187.8 55.4L197.0 64.6M192.4 53.5L192.4 66.5M197.0 55.4L187.8 64.6"/><path class="g-daun" d="M185.9 96.0L198.9 96.0M187.8 91.4L197.0 100.6M192.4 89.5L192.4 102.5M197.0 91.4L187.8 100.6"/><path class="g-daun" d="M217.1 6.0L230.1 6.0M219.0 1.4L228.2 10.6M223.6 -0.5L223.6 12.5M228.2 1.4L219.0 10.6"/><path class="g-daun" d="M217.1 42.0L230.1 42.0M219.0 37.4L228.2 46.6M223.6 35.5L223.6 48.5M228.2 37.4L219.0 46.6"/><path class="g-daun" d="M217.1 78.0L230.1 78.0M219.0 73.4L228.2 82.6M223.6 71.5L223.6 84.5M228.2 73.4L219.0 82.6"/><path class="g-daun" d="M217.1 114.0L230.1 114.0M219.0 109.4L228.2 118.6M223.6 107.5L223.6 120.5M228.2 109.4L219.0 118.6"/><path class="g-daun" d="M248.3 24.0L261.3 24.0M250.2 19.4L259.4 28.6M254.8 17.5L254.8 30.5M259.4 19.4L250.2 28.6"/><path class="g-daun" d="M248.3 60.0L261.3 60.0M250.2 55.4L259.4 64.6M254.8 53.5L254.8 66.5M259.4 55.4L250.2 64.6"/><path class="g-daun" d="M248.3 96.0L261.3 96.0M250.2 91.4L259.4 100.6M254.8 89.5L254.8 102.5M259.4 91.4L250.2 100.6"/><path class="g-tepat" d="M122 60h16M130 52v16"/></svg><h4>GPS geodetik</h4><dl><div><dt>Ketelitian</dt><dd>Paling teliti di antara keempatnya</dd></div><div><dt>Cocok untuk</dt><dd>Sertifikat tanah dan batas yang dipersoalkan</dd></div><div><dt>Perhatikan</dt><dd>Dikerjakan juru ukur, biasanya lewat kantor pertanahan</dd></div></dl></article>
+</div>
+<p class="catatan">Lingkaran oranye menunjukkan kira-kira sejauh apa titik bisa meleset, dibandingkan dengan pohon berjarak 9 meter</p>
+<p class="catatan rapat">Angka HP berasal dari uji lapangan di tempat terbuka tahun 2022, rata-rata seluruh titik uji termasuk di bawah pohon sekitar 9 sampai 10 meter<span class="k"></span> Angka drone berasal dari satu penelitian kebun sawit tahun 2025, hasil di kebun lain bisa berbeda</p>
 </section>
 
 <section class="panel" id="batas">
 <h3 class="panel-title" data-isi="Mengukur batas|Measuring the boundary">Cara mengukur batas kebun</h3>
 <p class="panel-sub">Cara ini berlaku untuk HP maupun GPS genggam</p>
+<div class="ukur-langkah">
+<figure class="bingkai"><svg viewBox="0 0 420 290" role="img" aria-label="Batas kebun diukur berurutan dari titik 1 sampai 6, dengan titik tambahan di sisi yang panjang"><defs><pattern id="pBatas" width="34.64" height="20" patternUnits="userSpaceOnUse"><path class="g-daun" d="M3.5 5.0L13.9 5.0M6.1 0.5L11.3 9.5M11.3 0.5L6.1 9.5M20.8 15.0L31.2 15.0M23.4 10.5L28.6 19.5M28.6 10.5L23.4 19.5"/></pattern></defs><rect class="g-tanah" width="420" height="290"/><path class="g-sungai" d="M-10 20C60 70 20 130 50 180S40 260 60 300"/><path class="g-jalan" d="M150 300L366 236L430 240"/><path class="g-lahan" d="M104 62L246 40L338 106L322 214L202 252L92 196Z"/><path fill="url(#pBatas)" d="M104 62L246 40L338 106L322 214L202 252L92 196Z"/><path class="g-tetangga" d="M246 40L262 -6M338 106L430 78M104 62L86 -6"/><path class="g-jejak" pathLength="1" d="M104 62L246 40L338 106L322 214L202 252L92 196Z"/><rect class="g-antara" x="171.0" y="47.0" width="8" height="8" rx="2"/><rect class="g-antara" x="288.0" y="69.0" width="8" height="8" rx="2"/><rect class="g-antara" x="326.0" y="156.0" width="8" height="8" rx="2"/><rect class="g-antara" x="258.0" y="229.0" width="8" height="8" rx="2"/><rect class="g-antara" x="143.0" y="220.0" width="8" height="8" rx="2"/><rect class="g-antara" x="94.0" y="125.0" width="8" height="8" rx="2"/><g class="g-sudut" style="--i:0"><rect x="92" y="50" width="24" height="24" rx="7"/><text x="104" y="67" text-anchor="middle">1</text></g><g class="g-sudut" style="--i:1"><rect x="234" y="28" width="24" height="24" rx="7"/><text x="246" y="45" text-anchor="middle">2</text></g><g class="g-sudut" style="--i:2"><rect x="326" y="94" width="24" height="24" rx="7"/><text x="338" y="111" text-anchor="middle">3</text></g><g class="g-sudut" style="--i:3"><rect x="310" y="202" width="24" height="24" rx="7"/><text x="322" y="219" text-anchor="middle">4</text></g><g class="g-sudut" style="--i:4"><rect x="190" y="240" width="24" height="24" rx="7"/><text x="202" y="257" text-anchor="middle">5</text></g><g class="g-sudut" style="--i:5"><rect x="80" y="184" width="24" height="24" rx="7"/><text x="92" y="201" text-anchor="middle">6</text></g><text class="g-teks t-id" x="330" y="40" text-anchor="middle">Kebun sebelah</text><text class="g-teks t-en" x="330" y="40" text-anchor="middle">Next farm</text><text class="g-teks t-id" x="385" y="262" text-anchor="middle">Jalan</text><text class="g-teks t-en" x="385" y="262" text-anchor="middle">Road</text><text class="g-teks t-id" x="76" y="272" text-anchor="start">Sungai</text><text class="g-teks t-en" x="76" y="272" text-anchor="start">River</text></svg></figure>
 <ol class="langkah">
 <li><b>Sepakati batas</b><p>Ajak pemilik lahan di sebelah dan periksa patok bersama sebelum mengukur</p></li>
 <li><b>Buat sketsa</b><p>Gambar bentuk kebun di kertas, beri nomor tiap sudut, lalu tandai sungai dan jalan</p></li>
@@ -744,6 +751,8 @@ GUNUNG<em>KEBUN</em>
 <li><b>Ambil titik</b><p>Catat titik di setiap belokan, dan tiap 50 meter pada sisi yang panjang</p></li>
 <li><b>Periksa hasil</b><p>Cocokkan gambar dengan sketsa dan luasnya dengan surat tanah</p></li>
 </ol>
+</div>
+<div class="bekal"><h4>Bekal yang dibawa</h4><ul><li>HP dengan baterai penuh dan lokasi aktif</li><li>Sketsa kebun dan alat tulis</li><li>Fotokopi surat tanah</li><li>Patok atau cat untuk menandai sudut</li></ul></div>
 <h4 class="langkah-judul" data-isi="Kesalahan gambar|Drawing mistakes" data-tingkat="1">Gambar batas yang benar dan yang ditolak</h4>
 <div class="bentuk">
 <figure><svg viewBox="0 0 160 110" aria-hidden="true"><path class="ok" d="M24 26L88 14L140 40L126 92L40 96Z"/><path class="sudut" d="M21 23h6v6h-6zM85 11h6v6h-6zM137 37h6v6h-6zM123 89h6v6h-6zM37 93h6v6h-6z"/></svg><figcaption><b>Benar</b>Titik berurutan dan garis kembali ke titik awal</figcaption></figure>
@@ -779,78 +788,78 @@ GUNUNG<em>KEBUN</em>
 <section class="panel" id="blok">
 <h3 class="panel-title" data-isi="Peta blok|Block map">Menata blok, jalan, dan tempat kumpul buah</h3>
 <p class="panel-sub">Blok membagi kebun menjadi bagian yang mudah dihitung dan diawasi</p>
-<div class="denah">
+<div class="denah" id="denahBlok">
 <figure><svg viewBox="0 0 640 430" role="img" aria-label="Skema empat blok kebun dengan jalan, tempat kumpul buah, dan sungai">
 <defs><pattern id="pohon" width="17.32" height="30" patternUnits="userSpaceOnUse" x="52" y="34"><path class="d-daun" d="M8.66 1v10M4.3 3.5l8.7 5M4.3 8.5l8.7-5M0 16v10M-4.3 18.5l8.7 5M-4.3 23.5l8.7-5M17.32 16v10M13 18.5l8.7 5M13 23.5l8.7-5"/></pattern></defs>
 <rect class="d-tanah" width="640" height="430" rx="16"/>
-<path class="d-kontrol" d="M296 18V412"/>
-<path class="d-produksi" d="M34 18H552M34 214H552M34 412H552"/>
-<path class="d-utama" d="M30 0V430"/>
-<path class="d-sungai" d="M604 -10C570 70 636 130 602 214S586 350 612 440"/>
-<rect class="d-blok" x="50" y="34" width="236" height="164"/><rect fill="url(#pohon)" x="50" y="34" width="236" height="164"/>
-<path class="d-pikul" d="M69.7 34V198"/>
-<path class="d-pikul" d="M109.0 34V198"/>
-<path class="d-pikul" d="M148.3 34V198"/>
-<path class="d-pikul" d="M187.7 34V198"/>
-<path class="d-pikul" d="M227.0 34V198"/>
-<path class="d-pikul" d="M266.3 34V198"/>
-<rect class="d-tph" x="80.3" y="29" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="80.3" y="193" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="159.0" y="29" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="159.0" y="193" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="237.7" y="29" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="237.7" y="193" width="18" height="10" rx="2"/>
-<rect class="d-nama" x="141.0" y="101.0" width="54" height="30" rx="8"/><text class="d-teks" x="168.0" y="122.0">A01</text>
-<rect class="d-blok" x="306" y="34" width="236" height="164"/><rect fill="url(#pohon)" x="306" y="34" width="236" height="164"/>
-<path class="d-pikul" d="M325.7 34V198"/>
-<path class="d-pikul" d="M365.0 34V198"/>
-<path class="d-pikul" d="M404.3 34V198"/>
-<path class="d-pikul" d="M443.7 34V198"/>
-<path class="d-pikul" d="M483.0 34V198"/>
-<path class="d-pikul" d="M522.3 34V198"/>
-<rect class="d-tph" x="336.3" y="29" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="336.3" y="193" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="415.0" y="29" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="415.0" y="193" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="493.7" y="29" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="493.7" y="193" width="18" height="10" rx="2"/>
-<rect class="d-nama" x="397.0" y="101.0" width="54" height="30" rx="8"/><text class="d-teks" x="424.0" y="122.0">A02</text>
-<rect class="d-blok" x="50" y="232" width="236" height="164"/><rect fill="url(#pohon)" x="50" y="232" width="236" height="164"/>
-<path class="d-pikul" d="M69.7 232V396"/>
-<path class="d-pikul" d="M109.0 232V396"/>
-<path class="d-pikul" d="M148.3 232V396"/>
-<path class="d-pikul" d="M187.7 232V396"/>
-<path class="d-pikul" d="M227.0 232V396"/>
-<path class="d-pikul" d="M266.3 232V396"/>
-<rect class="d-tph" x="80.3" y="227" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="80.3" y="391" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="159.0" y="227" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="159.0" y="391" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="237.7" y="227" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="237.7" y="391" width="18" height="10" rx="2"/>
-<rect class="d-nama" x="141.0" y="299.0" width="54" height="30" rx="8"/><text class="d-teks" x="168.0" y="320.0">B01</text>
-<rect class="d-blok" x="306" y="232" width="236" height="164"/><rect fill="url(#pohon)" x="306" y="232" width="236" height="164"/>
-<path class="d-pikul" d="M325.7 232V396"/>
-<path class="d-pikul" d="M365.0 232V396"/>
-<path class="d-pikul" d="M404.3 232V396"/>
-<path class="d-pikul" d="M443.7 232V396"/>
-<path class="d-pikul" d="M483.0 232V396"/>
-<path class="d-pikul" d="M522.3 232V396"/>
-<rect class="d-tph" x="336.3" y="227" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="336.3" y="391" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="415.0" y="227" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="415.0" y="391" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="493.7" y="227" width="18" height="10" rx="2"/>
-<rect class="d-tph" x="493.7" y="391" width="18" height="10" rx="2"/>
-<rect class="d-nama" x="397.0" y="299.0" width="54" height="30" rx="8"/><text class="d-teks" x="424.0" y="320.0">B02</text>
-</svg></figure>
+<path class="d-kontrol lapis" d="M296 18V412"/>
+<path class="d-produksi lapis" d="M34 18H552M34 214H552M34 412H552"/>
+<path class="d-utama lapis" d="M30 0V430"/>
+<path class="d-sungai lapis" d="M604 -10C570 70 636 130 602 214S586 350 612 440"/>
+<rect class="d-blok lapis" x="50" y="34" width="236" height="164"/><rect class="lapis" fill="url(#pohon)" x="50" y="34" width="236" height="164"/>
+<path class="d-pikul lapis" d="M69.7 34V198"/>
+<path class="d-pikul lapis" d="M109.0 34V198"/>
+<path class="d-pikul lapis" d="M148.3 34V198"/>
+<path class="d-pikul lapis" d="M187.7 34V198"/>
+<path class="d-pikul lapis" d="M227.0 34V198"/>
+<path class="d-pikul lapis" d="M266.3 34V198"/>
+<rect class="d-tph lapis" x="80.3" y="29" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="80.3" y="193" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="159.0" y="29" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="159.0" y="193" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="237.7" y="29" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="237.7" y="193" width="18" height="10" rx="2"/>
+<rect class="d-nama lapis" x="141.0" y="101.0" width="54" height="30" rx="8"/><text class="d-teks lapis" x="168.0" y="122.0">A01</text>
+<rect class="d-blok lapis" x="306" y="34" width="236" height="164"/><rect class="lapis" fill="url(#pohon)" x="306" y="34" width="236" height="164"/>
+<path class="d-pikul lapis" d="M325.7 34V198"/>
+<path class="d-pikul lapis" d="M365.0 34V198"/>
+<path class="d-pikul lapis" d="M404.3 34V198"/>
+<path class="d-pikul lapis" d="M443.7 34V198"/>
+<path class="d-pikul lapis" d="M483.0 34V198"/>
+<path class="d-pikul lapis" d="M522.3 34V198"/>
+<rect class="d-tph lapis" x="336.3" y="29" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="336.3" y="193" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="415.0" y="29" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="415.0" y="193" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="493.7" y="29" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="493.7" y="193" width="18" height="10" rx="2"/>
+<rect class="d-nama lapis" x="397.0" y="101.0" width="54" height="30" rx="8"/><text class="d-teks lapis" x="424.0" y="122.0">A02</text>
+<rect class="d-blok lapis" x="50" y="232" width="236" height="164"/><rect class="lapis" fill="url(#pohon)" x="50" y="232" width="236" height="164"/>
+<path class="d-pikul lapis" d="M69.7 232V396"/>
+<path class="d-pikul lapis" d="M109.0 232V396"/>
+<path class="d-pikul lapis" d="M148.3 232V396"/>
+<path class="d-pikul lapis" d="M187.7 232V396"/>
+<path class="d-pikul lapis" d="M227.0 232V396"/>
+<path class="d-pikul lapis" d="M266.3 232V396"/>
+<rect class="d-tph lapis" x="80.3" y="227" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="80.3" y="391" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="159.0" y="227" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="159.0" y="391" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="237.7" y="227" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="237.7" y="391" width="18" height="10" rx="2"/>
+<rect class="d-nama lapis" x="141.0" y="299.0" width="54" height="30" rx="8"/><text class="d-teks lapis" x="168.0" y="320.0">B01</text>
+<rect class="d-blok lapis" x="306" y="232" width="236" height="164"/><rect class="lapis" fill="url(#pohon)" x="306" y="232" width="236" height="164"/>
+<path class="d-pikul lapis" d="M325.7 232V396"/>
+<path class="d-pikul lapis" d="M365.0 232V396"/>
+<path class="d-pikul lapis" d="M404.3 232V396"/>
+<path class="d-pikul lapis" d="M443.7 232V396"/>
+<path class="d-pikul lapis" d="M483.0 232V396"/>
+<path class="d-pikul lapis" d="M522.3 232V396"/>
+<rect class="d-tph lapis" x="336.3" y="227" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="336.3" y="391" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="415.0" y="227" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="415.0" y="391" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="493.7" y="227" width="18" height="10" rx="2"/>
+<rect class="d-tph lapis" x="493.7" y="391" width="18" height="10" rx="2"/>
+<rect class="d-nama lapis" x="397.0" y="299.0" width="54" height="30" rx="8"/><text class="d-teks lapis" x="424.0" y="320.0">B02</text>
+</svg><figcaption>Ketuk nama di daftar untuk menyorotnya di gambar</figcaption></figure>
 <ul class="denah-ket">
-<li><i class="d-utama"></i><div><b>Jalan utama</b>Lebar 6 meter, jalur truk keluar kebun</div></li>
-<li><i class="d-produksi"></i><div><b>Jalan produksi</b>Lebar 5 meter, tegak lurus barisan pohon</div></li>
-<li><i class="d-kontrol"></i><div><b>Jalan kontrol</b>Lebar 3 sampai 4 meter untuk pengawasan</div></li>
-<li><i class="d-pikul"></i><div><b>Jalan pikul</b>Lebar 1 meter, sejajar barisan pohon</div></li>
-<li><i class="d-tph"></i><div><b>Tempat pengumpulan hasil (TPH)</b>Ukuran 2 x 3 meter, satu untuk dua jalan pikul</div></li>
-<li><i class="d-sungai"></i><div><b>Sungai</b>Tepi sungai ditandai dan tidak ditanami</div></li>
+<li><button type="button" aria-pressed="false" data-lapis="utama"><i class="d-utama"></i><span><b>Jalan utama</b><span>Lebar 6 meter, jalur truk keluar kebun</span></span></button></li>
+<li><button type="button" aria-pressed="false" data-lapis="produksi"><i class="d-produksi"></i><span><b>Jalan produksi</b><span>Lebar 5 meter, tegak lurus barisan pohon</span></span></button></li>
+<li><button type="button" aria-pressed="false" data-lapis="kontrol"><i class="d-kontrol"></i><span><b>Jalan kontrol</b><span>Lebar 3 sampai 4 meter untuk pengawasan</span></span></button></li>
+<li><button type="button" aria-pressed="false" data-lapis="pikul"><i class="d-pikul"></i><span><b>Jalan pikul</b><span>Lebar 1 meter, sejajar barisan pohon</span></span></button></li>
+<li><button type="button" aria-pressed="false" data-lapis="tph"><i class="d-tph"></i><span><b>Tempat pengumpulan hasil (TPH)</b><span>Ukuran 2 x 3 meter, satu untuk dua jalan pikul</span></span></button></li>
+<li><button type="button" aria-pressed="false" data-lapis="sungai"><i class="d-sungai"></i><span><b>Sungai</b><span>Tepi sungai ditandai dan tidak ditanami</span></span></button></li>
 </ul>
 </div>
 <p class="catatan">Gambar ini skema, bukan skala<span class="k"></span> Ukuran jalan dan TPH mengikuti pedoman Kementerian Pertanian untuk kebun besar, kebun keluarga cukup meniru susunannya</p>
@@ -880,15 +889,12 @@ GUNUNG<em>KEBUN</em>
 <section class="panel" id="lereng">
 <h3 class="panel-title" data-isi="Mapping lereng|Slope mapping">Mapping kemiringan lahan</h3>
 <p class="panel-sub">Kemiringan 8% berarti naik 8 meter pada jarak datar 100 meter</p>
-<div class="geser"><table class="banding teks">
-<thead><tr><th scope="col">Kemiringan</th><th scope="col">Bentuk lahan</th><th scope="col">Yang digambar di peta</th></tr></thead>
-<tbody>
-<tr><th scope="row">Di bawah 8%</th><td>Datar sampai berombak</td><td>Parit di bagian yang tergenang</td></tr>
-<tr><th scope="row">8 sampai 15%</th><td>Berombak sampai bergelombang</td><td>Teras tapak kuda di tiap pohon, rorak penahan air</td></tr>
-<tr><th scope="row">15 sampai 30%</th><td>Bergelombang sampai berbukit</td><td>Teras kontur selebar 4 meter mengikuti garis tinggi yang sama, rorak penahan air</td></tr>
-<tr><th scope="row">Di atas 30%</th><td>Berbukit sampai bergunung</td><td>Hambatan berat untuk sawit menurut pedoman, tandai dan tanyakan ke penyuluh</td></tr>
-</tbody>
-</table></div>
+<div class="lereng-grid">
+<figure><svg viewBox="0 0 200 140" aria-hidden="true"><path class="g-batang" d="M30.0 82.0v-26"/><path class="g-pelepah" d="M30.0 56.0q-7.5 -9 -15 5"/><path class="g-pelepah" d="M30.0 56.0q7.5 -9 15 5"/><path class="g-pelepah" d="M30.0 56.0q-6.0 -9 -12 -5"/><path class="g-pelepah" d="M30.0 56.0q6.0 -9 12 -5"/><path class="g-pelepah" d="M30.0 56.0q-2.5 -6 -5 -11"/><path class="g-pelepah" d="M30.0 56.0q2.5 -6 5 -11"/><path class="g-batang" d="M62.0 82.0v-26"/><path class="g-pelepah" d="M62.0 56.0q-7.5 -9 -15 5"/><path class="g-pelepah" d="M62.0 56.0q7.5 -9 15 5"/><path class="g-pelepah" d="M62.0 56.0q-6.0 -9 -12 -5"/><path class="g-pelepah" d="M62.0 56.0q6.0 -9 12 -5"/><path class="g-pelepah" d="M62.0 56.0q-2.5 -6 -5 -11"/><path class="g-pelepah" d="M62.0 56.0q2.5 -6 5 -11"/><path class="g-batang" d="M138.0 82.0v-26"/><path class="g-pelepah" d="M138.0 56.0q-7.5 -9 -15 5"/><path class="g-pelepah" d="M138.0 56.0q7.5 -9 15 5"/><path class="g-pelepah" d="M138.0 56.0q-6.0 -9 -12 -5"/><path class="g-pelepah" d="M138.0 56.0q6.0 -9 12 -5"/><path class="g-pelepah" d="M138.0 56.0q-2.5 -6 -5 -11"/><path class="g-pelepah" d="M138.0 56.0q2.5 -6 5 -11"/><path class="g-batang" d="M170.0 82.0v-26"/><path class="g-pelepah" d="M170.0 56.0q-7.5 -9 -15 5"/><path class="g-pelepah" d="M170.0 56.0q7.5 -9 15 5"/><path class="g-pelepah" d="M170.0 56.0q-6.0 -9 -12 -5"/><path class="g-pelepah" d="M170.0 56.0q6.0 -9 12 -5"/><path class="g-pelepah" d="M170.0 56.0q-2.5 -6 -5 -11"/><path class="g-pelepah" d="M170.0 56.0q2.5 -6 5 -11"/><path class="g-air" d="M91 90.0H109L105 99.0H95Z"/><path class="g-tanah-isi" d="M0.0 82.0L88.0 82.0L95.0 99.0L105.0 99.0L112.0 82.0L200.0 82.0V150H0Z"/><path class="g-tanah-tepi" d="M0.0 82.0L88.0 82.0L95.0 99.0L105.0 99.0L112.0 82.0L200.0 82.0"/></svg><figcaption><b>Datar, di bawah 8%</b>Buat parit di bagian yang tergenang</figcaption></figure>
+<figure><svg viewBox="0 0 200 140" aria-hidden="true"><path class="g-batang" d="M36.0 89.7v-26"/><path class="g-pelepah" d="M36.0 63.7q-7.5 -9 -15 5"/><path class="g-pelepah" d="M36.0 63.7q7.5 -9 15 5"/><path class="g-pelepah" d="M36.0 63.7q-6.0 -9 -12 -5"/><path class="g-pelepah" d="M36.0 63.7q6.0 -9 12 -5"/><path class="g-pelepah" d="M36.0 63.7q-2.5 -6 -5 -11"/><path class="g-pelepah" d="M36.0 63.7q2.5 -6 5 -11"/><path class="g-batang" d="M100.0 82.0v-26"/><path class="g-pelepah" d="M100.0 56.0q-7.5 -9 -15 5"/><path class="g-pelepah" d="M100.0 56.0q7.5 -9 15 5"/><path class="g-pelepah" d="M100.0 56.0q-6.0 -9 -12 -5"/><path class="g-pelepah" d="M100.0 56.0q6.0 -9 12 -5"/><path class="g-pelepah" d="M100.0 56.0q-2.5 -6 -5 -11"/><path class="g-pelepah" d="M100.0 56.0q2.5 -6 5 -11"/><path class="g-batang" d="M164.0 74.3v-26"/><path class="g-pelepah" d="M164.0 48.3q-7.5 -9 -15 5"/><path class="g-pelepah" d="M164.0 48.3q7.5 -9 15 5"/><path class="g-pelepah" d="M164.0 48.3q-6.0 -9 -12 -5"/><path class="g-pelepah" d="M164.0 48.3q6.0 -9 12 -5"/><path class="g-pelepah" d="M164.0 48.3q-2.5 -6 -5 -11"/><path class="g-pelepah" d="M164.0 48.3q2.5 -6 5 -11"/><path class="g-tanah-isi" d="M0.0 94.0L23.0 91.2L23.0 89.7L49.0 89.7L49.0 88.1L87.0 83.6L87.0 82.0L113.0 82.0L113.0 80.4L151.0 75.9L151.0 74.3L177.0 74.3L177.0 72.8L200.0 70.0V150H0Z"/><path class="g-tanah-tepi" d="M0.0 94.0L23.0 91.2L23.0 89.7L49.0 89.7L49.0 88.1L87.0 83.6L87.0 82.0L113.0 82.0L113.0 80.4L151.0 75.9L151.0 74.3L177.0 74.3L177.0 72.8L200.0 70.0"/></svg><figcaption><b>Bergelombang, 8 sampai 15%</b>Buat teras tapak kuda di tiap pohon dan rorak penahan air</figcaption></figure>
+<figure><svg viewBox="0 0 200 140" aria-hidden="true"><path class="g-batang" d="M36.0 96.1v-26"/><path class="g-pelepah" d="M36.0 70.1q-7.5 -9 -15 5"/><path class="g-pelepah" d="M36.0 70.1q7.5 -9 15 5"/><path class="g-pelepah" d="M36.0 70.1q-6.0 -9 -12 -5"/><path class="g-pelepah" d="M36.0 70.1q6.0 -9 12 -5"/><path class="g-pelepah" d="M36.0 70.1q-2.5 -6 -5 -11"/><path class="g-pelepah" d="M36.0 70.1q2.5 -6 5 -11"/><path class="g-batang" d="M100.0 82.0v-26"/><path class="g-pelepah" d="M100.0 56.0q-7.5 -9 -15 5"/><path class="g-pelepah" d="M100.0 56.0q7.5 -9 15 5"/><path class="g-pelepah" d="M100.0 56.0q-6.0 -9 -12 -5"/><path class="g-pelepah" d="M100.0 56.0q6.0 -9 12 -5"/><path class="g-pelepah" d="M100.0 56.0q-2.5 -6 -5 -11"/><path class="g-pelepah" d="M100.0 56.0q2.5 -6 5 -11"/><path class="g-batang" d="M164.0 67.9v-26"/><path class="g-pelepah" d="M164.0 41.9q-7.5 -9 -15 5"/><path class="g-pelepah" d="M164.0 41.9q7.5 -9 15 5"/><path class="g-pelepah" d="M164.0 41.9q-6.0 -9 -12 -5"/><path class="g-pelepah" d="M164.0 41.9q6.0 -9 12 -5"/><path class="g-pelepah" d="M164.0 41.9q-2.5 -6 -5 -11"/><path class="g-pelepah" d="M164.0 41.9q2.5 -6 5 -11"/><path class="g-tanah-isi" d="M0.0 104.0L14.0 100.9L14.0 96.1L58.0 96.1L58.0 91.2L78.0 86.8L78.0 82.0L122.0 82.0L122.0 77.2L142.0 72.8L142.0 67.9L186.0 67.9L186.0 63.1L200.0 60.0V150H0Z"/><path class="g-tanah-tepi" d="M0.0 104.0L14.0 100.9L14.0 96.1L58.0 96.1L58.0 91.2L78.0 86.8L78.0 82.0L122.0 82.0L122.0 77.2L142.0 72.8L142.0 67.9L186.0 67.9L186.0 63.1L200.0 60.0"/></svg><figcaption><b>Berbukit, 15 sampai 30%</b>Buat teras kontur selebar 4 meter mengikuti garis tinggi yang sama, ditambah rorak</figcaption></figure>
+<figure><svg viewBox="0 0 200 140" aria-hidden="true"><path class="g-tanah-isi" d="M0.0 122.0L200.0 42.0V150H0Z"/><path class="g-tanah-tepi" d="M0.0 122.0L200.0 42.0"/></svg><figcaption><b>Curam, di atas 30%</b>Hambatan berat untuk sawit menurut pedoman, tandai dan tanyakan ke penyuluh</figcaption></figure>
+</div>
 <p class="catatan">Rorak adalah lubang penampung air, ukurannya sekitar 4 meter panjang, 50 cm lebar, dan 60 cm dalam, dibuat tiap 12 sampai 24 meter</p>
 </section>
 
@@ -904,6 +910,12 @@ GUNUNG<em>KEBUN</em>
 <div><dt>Batas kemampuan</dt><dd>Bayangan awan dan tajuk yang saling menutup membuat hitungan meleset, jadi periksa sebagian blok dengan berjalan kaki</dd></div>
 </dl>
 </div>
+<div class="jalur-drone">
+<figure class="bingkai"><svg viewBox="0 0 420 250" role="img" aria-label="Jalur terbang drone bolak-balik dengan foto yang saling tumpang dan lima titik kontrol tanah"><defs><pattern id="pDrone" width="31.18" height="18" patternUnits="userSpaceOnUse"><path class="g-daun" d="M3.2 4.5L12.4 4.5M5.5 0.5L10.1 8.5M10.1 0.5L5.5 8.5M18.8 13.5L28.0 13.5M21.1 9.5L25.7 17.5M25.7 9.5L21.1 17.5"/></pattern></defs><rect class="g-lahan-rata" width="420" height="250"/><rect fill="url(#pDrone)" width="420" height="250"/><path class="g-jejak lurus" pathLength="1" d="M40 40H380V83H40V126H380V169H40V212H380"/><rect class="g-foto" x="96" y="48" width="112" height="70" rx="3"/><rect class="g-foto" x="122" y="48" width="112" height="70" rx="3"/><rect class="g-foto" x="148" y="48" width="112" height="70" rx="3"/><rect class="g-kontrol" x="13" y="13" width="18" height="18" rx="2"/><path class="g-silang" d="M13 13l18 18M31 13l-18 18"/><rect class="g-kontrol" x="389" y="13" width="18" height="18" rx="2"/><path class="g-silang" d="M389 13l18 18M407 13l-18 18"/><rect class="g-kontrol" x="13" y="219" width="18" height="18" rx="2"/><path class="g-silang" d="M13 219l18 18M31 219l-18 18"/><rect class="g-kontrol" x="389" y="219" width="18" height="18" rx="2"/><path class="g-silang" d="M389 219l18 18M407 219l-18 18"/><rect class="g-kontrol" x="201" y="139" width="18" height="18" rx="2"/><path class="g-silang" d="M201 139l18 18M219 139l-18 18"/></svg></figure>
+<div><h4 class="langkah-judul" data-isi="Urutan kerja drone|Drone workflow" data-tingkat="1">Urutan kerja di lapangan</h4>
+<ol class="urut"><li>Pasang titik kontrol di tepi dan tengah kebun, lalu ukur koordinatnya</li><li>Terbangkan drone bolak-balik dengan foto yang saling tumpang</li><li>Gabungkan foto di komputer menjadi satu peta foto</li><li>Gambar blok dan hitung pohon di atas peta itu</li></ol>
+<ul class="kunci"><li><i class="k-jalur"></i>Jalur terbang</li><li><i class="k-foto"></i>Luas satu foto</li><li><i class="k-kontrol"></i>Titik kontrol tanah</li></ul></div>
+</div>
 </section>
 
 <section class="panel" id="aturan-drone">
@@ -914,6 +926,23 @@ GUNUNG<em>KEBUN</em>
 <div><h4>Pendaftaran</h4><p>Drone di atas 250 gram didaftarkan ke Kementerian Perhubungan, dan pilotnya memiliki sertifikat</p></div>
 <div><h4>Lokasi dan izin</h4><p>Dekat bandara perlu persetujuan, dan pemetaan memerlukan surat dari pemilik lahan atau instansi berwenang</p></div>
 </div>
+</section>
+
+<section class="panel" id="lembar">
+<h3 class="panel-title" data-isi="Contoh peta lengkap|A complete map">Contoh lembar peta yang lengkap</h3>
+<p class="panel-sub">Cocokkan peta Anda dengan enam bagian ini sebelum dicetak</p>
+<div class="denah lembar">
+<figure><svg viewBox="0 0 420 490" role="img" aria-label="Contoh lembar peta kebun dengan judul, arah utara, skala, legenda, koordinat, dan keterangan pengukuran"><defs><pattern id="pLembar" width="25.98" height="15" patternUnits="userSpaceOnUse"><path class="g-daun" d="M2.7 3.8L10.3 3.8M4.6 0.5L8.4 7.0M8.4 0.5L4.6 7.0M15.7 11.2L23.3 11.2M17.6 8.0L21.4 14.5M21.4 8.0L17.6 14.5"/></pattern></defs><rect class="l-kertas" width="420" height="490" rx="14"/><rect class="l-bingkai" x="16" y="16" width="388" height="290"/><rect class="l-bingkai" x="16" y="318" width="388" height="156"/><path class="l-kisi" d="M95 16V306"/><path class="l-kisi" d="M206 16V306"/><path class="l-kisi" d="M317 16V306"/><path class="l-kisi" d="M16 95H404"/><path class="l-kisi" d="M16 206H404"/><text class="l-kecil t-id" x="95" y="298" text-anchor="middle">101,447°</text><text class="l-kecil t-en" x="95" y="298" text-anchor="middle">101.447°</text><text class="l-kecil t-id" x="206" y="298" text-anchor="middle">101,448°</text><text class="l-kecil t-en" x="206" y="298" text-anchor="middle">101.448°</text><text class="l-kecil t-id" x="317" y="298" text-anchor="middle">101,449°</text><text class="l-kecil t-en" x="317" y="298" text-anchor="middle">101.449°</text><path class="g-sungai tipis" d="M24 16C62 90 14 160 46 226S34 290 44 306"/><path class="g-lahan" d="M86 64L232 38L352 92L330 224L196 262L72 200Z"/><path fill="url(#pLembar)" d="M86 64L232 38L352 92L330 224L196 262L72 200Z"/><path class="g-jalan tipis" d="M214 41L190 260"/><path class="g-jalan tipis" d="M79 132L342 152"/><path class="g-batas" d="M86 64L232 38L352 92L330 224L196 262L72 200Z"/><rect class="l-label" x="122" y="80" width="40" height="22" rx="6"/><text class="l-tebal" x="142" y="96" text-anchor="middle">A01</text><rect class="l-label" x="255" y="86" width="40" height="22" rx="6"/><text class="l-tebal" x="275" y="102" text-anchor="middle">A02</text><rect class="l-label" x="112" y="180" width="40" height="22" rx="6"/><text class="l-tebal" x="132" y="196" text-anchor="middle">B01</text><rect class="l-label" x="242" y="192" width="40" height="22" rx="6"/><text class="l-tebal" x="262" y="208" text-anchor="middle">B02</text><text class="l-judul t-id" x="30" y="344" text-anchor="start">Peta kebun sawit</text><text class="l-judul t-en" x="30" y="344" text-anchor="start">Oil palm farm map</text><text class="l-kecil t-id" x="30" y="364" text-anchor="start">Contoh Kelompok Tani</text><text class="l-kecil t-en" x="30" y="364" text-anchor="start">Sample Farmer Group</text><text class="l-kecil t-id" x="30" y="382" text-anchor="start">Luas 4,76 hektare</text><text class="l-kecil t-en" x="30" y="382" text-anchor="start">Area 4.76 hectares</text><text class="l-kecil t-id" x="30" y="420" text-anchor="start">Diukur 1 Januari 2027</text><text class="l-kecil t-en" x="30" y="420" text-anchor="start">Surveyed 1 January 2027</text><text class="l-kecil t-id" x="30" y="438" text-anchor="start">GPS HP, WGS 84</text><text class="l-kecil t-en" x="30" y="438" text-anchor="start">Phone GPS, WGS 84</text><text class="l-kecil t-id" x="30" y="458" text-anchor="start">Tanda tangan</text><text class="l-kecil t-en" x="30" y="458" text-anchor="start">Signature</text><path class="l-skala" d="M116 460h76"/><path class="l-utara" d="M236 330L247 364L236 357L225 364Z"/><text class="l-kecil t-id" x="236" y="382" text-anchor="middle">Utara</text><text class="l-kecil t-en" x="236" y="382" text-anchor="middle">North</text><path class="l-skala" d="M266 352v7h100v-7M316 352v7"/><text class="l-kecil t-id" x="266" y="346" text-anchor="middle">0</text><text class="l-kecil t-en" x="266" y="346" text-anchor="middle">0</text><text class="l-kecil t-id" x="316" y="346" text-anchor="middle">50</text><text class="l-kecil t-en" x="316" y="346" text-anchor="middle">50</text><text class="l-kecil t-id" x="366" y="346" text-anchor="middle">100 m</text><text class="l-kecil t-en" x="366" y="346" text-anchor="middle">100 m</text><text class="l-tebal t-id" x="266" y="402" text-anchor="start">Legenda</text><text class="l-tebal t-en" x="266" y="402" text-anchor="start">Legend</text><path class="g-batas" d="M266 420h24"/><text class="l-kecil t-id" x="300" y="424" text-anchor="start">Batas kebun</text><text class="l-kecil t-en" x="300" y="424" text-anchor="start">Boundary</text><path class="g-jalan tipis" d="M266 439h24"/><text class="l-kecil t-id" x="300" y="443" text-anchor="start">Jalan</text><text class="l-kecil t-en" x="300" y="443" text-anchor="start">Road</text><path class="g-sungai tipis" d="M266 458h24"/><text class="l-kecil t-id" x="300" y="462" text-anchor="start">Sungai</text><text class="l-kecil t-en" x="300" y="462" text-anchor="start">River</text><rect class="l-nomor" x="188" y="329" width="20" height="20" rx="6"/><text class="l-angka" x="198" y="343.5" text-anchor="middle">1</text><rect class="l-nomor" x="226" y="392" width="20" height="20" rx="6"/><text class="l-angka" x="236" y="406.5" text-anchor="middle">2</text><rect class="l-nomor" x="380" y="358" width="20" height="20" rx="6"/><text class="l-angka" x="390" y="372.5" text-anchor="middle">3</text><rect class="l-nomor" x="380" y="388" width="20" height="20" rx="6"/><text class="l-angka" x="390" y="402.5" text-anchor="middle">4</text><rect class="l-nomor" x="378" y="280" width="20" height="20" rx="6"/><text class="l-angka" x="388" y="294.5" text-anchor="middle">5</text><rect class="l-nomor" x="190" y="427" width="20" height="20" rx="6"/><text class="l-angka" x="200" y="441.5" text-anchor="middle">6</text></svg></figure>
+<ol class="bagian">
+<li><b>Judul dan luas</b>Nama pemilik atau kelompok, lokasi, dan luas kebun</li>
+<li><b>Arah utara</b>Supaya peta tidak terbaca terbalik</li>
+<li><b>Skala</b>Garis skala tetap benar walau peta diperbesar atau diperkecil</li>
+<li><b>Legenda</b>Arti setiap garis dan warna</li>
+<li><b>Koordinat</b>Angka di tepi peta atau daftar titik sudut</li>
+<li><b>Keterangan ukur</b>Tanggal, alat, pembuat, dan tanda tangan</li>
+</ol>
+</div>
+<p class="catatan">Peta di gambar ini hanya contoh, bukan kebun sungguhan</p>
 </section>
 
 <section class="panel" id="surat">
@@ -969,5 +998,5 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   window.addEventListener('scroll',()=>h.classList.toggle('scrolled',window.scrollY>10),{passive:true});
 })();
 </script>
-<script src="mapping-kebun.js?v=1"></script>
+<script src="mapping-kebun.js?v=2"></script>
 </body></html>
