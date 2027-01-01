@@ -166,7 +166,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=18"></script>
+<script defer src="lang-en.js?v=19"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -625,10 +625,9 @@ main.page-main .panel.buka .info p{margin:0}
 .jalan h4{margin:0 0 6px;font:700 18px/1.4 var(--font-display);line-height:1.4!important}
 .jalan p,.langkah p{margin:0;font-size:15px;line-height:1.65;color:var(--k-teks)}
 .langkah-judul{margin:34px 0 14px;font:700 20px/1.35 var(--font-display)}
-.langkah{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin:0;padding:0;list-style:none;counter-reset:l}
-.langkah li{counter-increment:l;padding-top:14px;border-top:2px solid #12853F}
+.langkah{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin:0;padding:0;list-style:none}
+.langkah li{padding-top:14px;border-top:2px solid #12853F}
 .langkah b{display:block;margin-bottom:4px;font:700 17px/1.4 var(--font-display)}
-.langkah b::before{content:counter(l) "  "}
 .lanjut{position:relative;display:grid}
 .lanjut a{padding:13px 0;border-top:1px solid rgba(255,255,255,.2);font-size:16px;font-weight:700}
 .lanjut-teks{margin-top:8px}
@@ -660,7 +659,7 @@ main.page-main #dekat .info b{align-self:end;margin:0 0 2px}
 <link href="tautan.css?v=2" rel="stylesheet">
 <link href="footer.css?v=1" rel="stylesheet">
 <link href="simbol.css?v=1" rel="stylesheet">
-<script defer src="agen.js?v=30"></script>
+<script defer src="agen.js?v=31"></script>
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -795,13 +794,13 @@ GUNUNG<em>KEBUN</em>
 <div><h4>Punya keluarga atau lahan di Sumatera</h4><p>Hubungi penyuluh pertanian di kecamatan letak lahan<span class="k"></span> Keluarga yang mengelola kebun di sana bisa menjadi anggota, dan Anda belajar bersama dari kebun sendiri</p></div>
 <div><h4>Siap pindah dan bertani</h4><p>Lahan pertanian pada dasarnya hanya boleh dibeli orang yang berdomisili di kecamatan letak lahan atau kecamatan yang berbatasan langsung<span class="k"></span> Ada pengecualian terbatas, jadi tanyakan ke Kantor Pertanahan sebelum membayar<span class="k"></span> Sebaiknya pindah dan belajar dulu, baru membeli lahan</p></div>
 </div>
-<h4 class="langkah-judul" data-isi="Langkah bergabung|Steps to join" data-tingkat="1">Langkah bergabung</h4>
-<ol class="langkah">
-<li><b>Temui penyuluh</b><p>Datangi Balai Penyuluhan Pertanian di kecamatan atau Dinas Perkebunan kabupaten, lalu tanyakan kelompok yang aktif</p></li>
-<li><b>Ikut pertemuannya</b><p>Kenali pengurus, aturan, iuran, dan cara kelompok menjual TBS sebelum memutuskan</p></li>
-<li><b>Periksa lahannya</b><p>Pastikan ke Kantor Pertanahan bahwa surat tanahnya sah dan lahannya di luar kawasan hutan</p></li>
-<li><b>Daftar dan urus STDB</b><p>Siapkan KTP, bukti lahan, dan peta kebun, lalu urus STDB lewat Dinas Perkebunan</p></li>
-</ol>
+<h4 class="langkah-judul" data-isi="Syarat bergabung|What you need to join" data-tingkat="1">Yang perlu disiapkan untuk bergabung</h4>
+<ul class="langkah">
+<li><b>Penyuluh pertanian</b><p>Balai Penyuluhan Pertanian di kecamatan dan Dinas Perkebunan kabupaten mengetahui kelompok yang aktif</p></li>
+<li><b>Pertemuan kelompok</b><p>Di sini Anda bisa mengenal pengurus, aturan, iuran, dan cara kelompok menjual TBS</p></li>
+<li><b>Status lahan</b><p>Kantor Pertanahan bisa memastikan surat tanahnya sah dan lahannya di luar kawasan hutan</p></li>
+<li><b>Keanggotaan dan STDB</b><p>Berkas yang diperlukan adalah KTP, bukti lahan, dan peta kebun, sedangkan STDB diurus lewat Dinas Perkebunan</p></li>
+</ul>
 </section>
 
 <section class="panel faq" id="tanya-jawab">

@@ -102,7 +102,6 @@ html[lang="en"] .t-en{display:inline}
 html[data-theme="dark"] .g-jejak{stroke:#7ED996}
 .g-antara{fill:var(--k-latar);stroke:#12853F;stroke-width:2}
 .g-sudut rect{fill:#12853F}
-.g-sudut text{font:700 14px var(--font-sans);fill:#fff}
 .siap .g-jejak{stroke-dasharray:1 1;stroke-dashoffset:1}
 .siap .g-sudut{opacity:0}
 .siap.jalan-gambar .g-jejak{stroke-dashoffset:0;transition:stroke-dashoffset 4.2s linear}
@@ -130,9 +129,8 @@ html[data-theme="dark"] .g-tanah-isi{fill:#6B5438}
 html[data-theme="dark"] .g-foto{fill:rgba(255,255,255,.12)}
 .g-kontrol{fill:#fff;stroke:#15211B;stroke-width:1.5}
 .g-silang{fill:none;stroke:#15211B;stroke-width:2}
-.urut,.bagian{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:u;font-size:14px;line-height:1.55;color:var(--k-teks)}
-.urut li,.bagian li{position:relative;padding-left:26px;counter-increment:u}
-.urut li::before,.bagian li::before{content:counter(u);position:absolute;left:0;top:0;font-weight:700;color:var(--green-deep)}
+.urut,.bagian{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:14px;line-height:1.55;color:var(--k-teks)}
+.urut li,.bagian li{padding-top:10px;border-top:1px solid var(--k-garis)}
 .bagian{gap:12px}
 .bagian b{display:block;font-size:15px;color:var(--ink)}
 .kunci{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;padding:0;list-style:none;font-size:13px;color:var(--k-teks)}
@@ -153,9 +151,6 @@ html[data-theme="dark"] .g-batas{stroke:#7ED996}
 .l-kecil{font:500 12.5px var(--font-sans);fill:var(--k-teks)}
 .l-utara{fill:var(--ink)}
 .l-skala{fill:none;stroke:var(--ink);stroke-width:2}
-.l-nomor{fill:var(--d-tph)}
-.l-angka{font:700 13px var(--font-sans);fill:#fff}
-html[data-theme="dark"] .l-angka{fill:#15211B}
 .denah.lembar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:20px}
 .tiga{position:relative}
 .tiga-kanvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}

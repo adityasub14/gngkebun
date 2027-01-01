@@ -532,7 +532,7 @@
       tb=null;
       if(m=b.match(/^#+\s*(.+)/)){ul=null;var j=el('h4');isiTeks(j,m[1].replace(/\*\*/g,''),g);w.appendChild(j);return;}
       n=b.match(/^(\d+)\u2003(.*)/);m=n?[0,n[2]]:b.match(/^[-*•]\s+(.*)/);
-      if(m){if(!ul||(ul.tagName==='OL')!==!!n){ul=el(n?'ol':'ul');if(n)ul.start=+n[1];w.appendChild(ul);}var li=el('li');isiTeks(li,m[1],g);ul.appendChild(li);}
+      if(m){if(!ul){ul=el('ul');w.appendChild(ul);}var li=el('li');isiTeks(li,m[1],g);ul.appendChild(li);}
       else{ul=null;var p=el('p');isiTeks(p,b,g);w.appendChild(p);}
     });
     w.dataset.lama=g?g.n*g.d+300:0;
