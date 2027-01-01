@@ -1467,7 +1467,6 @@ Object.assign(window.GK_EN,{
 "eSTDB dan SINERGI":"eSTDB and SINERGI",
 "Pengenalan pendaftaran STDB, tampilannya bisa berbeda sekarang":"An introduction to STDB registration, screens may look different now",
 "Ditjen Perkebunan 2019 Video 5 menit":"Directorate General of Estate Crops 2019\n5 min video",
-"Video diputar langsung dari kanal YouTube instansi pemiliknya dan tidak diunggah ulang di situs ini Hak cipta tetap pada pemilik video, dan isinya berbahasa Indonesia":"Videos play directly from each agency's own YouTube channel and are not uploaded again on this site\nCopyright stays with the video owners, and the videos are in Indonesian",
 "Yang sering ditanyakan":"Common questions",
 "Apakah peta dari HP bisa dipakai untuk sertifikat tanah?":"Can a phone map be used for a land certificate?",
 "Tidak, pendaftaran tanah memerlukan GPS geodetik yang jauh lebih teliti Peta HP tetap berguna untuk sketsa awal dan membahas batas dengan tetangga":"No, land registration needs a far more precise geodetic GPS\nA phone map is still useful as a first sketch and for discussing boundaries with neighbours",
