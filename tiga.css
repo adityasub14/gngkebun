@@ -1,0 +1,23 @@
+.adegan{position:relative;height:250px;margin:16px 0 20px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 50% 18%,var(--ad-terang),var(--ad-gelap));--ad-terang:#F7FAF5;--ad-gelap:#DCE8DA}
+html[data-theme="dark"] .adegan,.gelap .adegan{--ad-terang:#25402F;--ad-gelap:#14251B}
+.adegan.pendek{height:180px}
+.adegan.malam{--ad-terang:#24456B;--ad-gelap:#0C1A2C}
+html[data-theme="dark"] .adegan.malam{--ad-terang:#1F3C5E;--ad-gelap:#0A1625}
+.adegan .tiga-kanvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+.adegan.hidup .tiga-kanvas{opacity:1}
+.adegan .tiga-kanvas.bisa-putar{cursor:grab;touch-action:pan-y}
+.adegan .tiga-kanvas.bisa-putar:active{cursor:grabbing}
+.adegan>svg{transition:opacity .5s}
+.adegan.hidup>svg{opacity:0}
+.adegan.gagal:not(.cadangan){display:none}
+.adegan.cadangan{height:auto;margin:0}
+main.page-main .adegan.cadangan svg{max-height:300px}
+.adegan.umur{margin-bottom:10px}
+.adegan.gagal~.umur-bar{margin-top:8px}
+.page-main .jalan div.adegan{height:150px;margin:0 0 12px;padding:0;border-radius:12px;background:radial-gradient(120% 90% at 50% 18%,var(--ad-terang),var(--ad-gelap))}
+@media(max-width:640px){
+.adegan{height:200px;margin:12px 0 16px}
+.adegan.pendek,.adegan.rendah{height:150px}
+.adegan.cadangan{height:auto;margin:0}
+.page-main .jalan div.adegan{height:140px}
+}
