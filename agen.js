@@ -492,9 +492,16 @@
     }).trim();
     return h;
   }
-  function rujukan(k){
+  function angkaDari(s){return (s.replace(/(\d)\.(?=\d{3}(?!\d))/g,'$1').match(/\d+(?:[.,]\d+)?/g)||[]).map(function(x){return x.replace('.',',');}).filter(function(x,i,a){return a.indexOf(x)===i;});}
+  function rujukan(k,isiJawab,tanya,dibaca){
     return dataLain('agen-pengetahuan.js','PENGETAHUAN').then(function(p){
-      var a=[],ada={};
+      var a=[],ada={},aj=angkaDari(isiJawab),cocok=p.filter(function(y){return y.sumber&&y.kunci.test(tanya);}).map(function(y){
+        return {id:y.id,n:angkaDari(y.isi).filter(function(x){return aj.indexOf(x)>=0;}).length};
+      }).sort(function(x,y){return y.n-x.n;});
+      var fakta=cocok.filter(function(x){return x.n>2||x.n&&k.indexOf(x.id)>=0;}).map(function(x){return x.id;});
+      var hal=k.filter(function(x){return HAL[x]&&(!/^(rawat-kebun|jual-tbs|mengenal-sawit)$/.test(x)||dibaca.indexOf(x)>=0&&!(cocok[0]&&cocok[0].n>2));});
+      k=fakta.concat(hal);
+      if(!k.length&&cocok[0])k=[cocok[0].id];
       k.forEach(function(x){
         var f=p.filter(function(y){return y.id===x&&y.sumber;})[0],r=f?f.sumber:HAL[x]&&x!=='index'&&x!=='bantuan'?[HAL[x][EN()?1:0],x+'.html']:null;
         if(r&&!ada[r[1]]&&a.length<3){ada[r[1]]=1;a.push(r);}
@@ -693,6 +700,7 @@
     var beres=pk.langkah(t('Memahami pertanyaan','Understanding the question'));
     var hidup=function(){return sibuk===ctl;};
 
+    var dibaca=[];
     function putaran(ke){
       return panggil(kini,ctl.signal,rumit,pk.kabar).then(function(m){
         if(!hidup())throw new Error('batal');
@@ -707,6 +715,7 @@
         return minta.reduce(function(antre,f){return antre.then(function(hs){
           if(!hidup())throw new Error('batal');
           var a=f.args||{},al=Object.prototype.hasOwnProperty.call(ALAT,f.name)?ALAT[f.name]:null,kerja;
+          if(f.name==='baca_panduan')dibaca.push(a.halaman);
           var sls=pk.langkah(al?al.teks(a):t('Menyiapkan data','Preparing data'));
           if(!al)kerja=Promise.resolve({hasil:{galat:'alat tidak ada'},info:''});
           else if(f.name==='tanya_petani')kerja=tanyaPetani(a,pk,ctl);
@@ -729,7 +738,7 @@
       if(!hidup())throw new Error('batal');
       return panduanUntuk(lengkap).reduce(function(antre,h){return antre.then(function(k){
         if(!hidup())throw new Error('batal');
-        var a={halaman:h},sls=pk.langkah(ALAT.baca_panduan.teks(a));
+        dibaca.push(h);var a={halaman:h},sls=pk.langkah(ALAT.baca_panduan.teks(a));
         return ALAT.baca_panduan.jalan(a).then(function(r){sls(r.info);return k+'\nPANDUAN SITUS '+HAL[h][0]+'\n'+r.hasil.isi;},function(){sls(t('gagal','failed'));return k;});
       });},Promise.resolve(k));
     }).then(function(k){
@@ -755,7 +764,7 @@
         var ak=aksi(s,tanya);if(sibuk)ak.querySelector('.ag-ulangi').remove();
         w.after(ak);
         if(ph.lanjut.length&&!sibuk)log.appendChild(lanjutan(ph.lanjut));
-        if(ph.sumber.length)rujukan(ph.sumber.filter(function(x){return !/^(harga-resmi|cpo)$/.test(x)||/Rp ?\d|RM/.test(s);})).then(function(r){if(r&&w.isConnected)w.after(r);});
+        rujukan(ph.sumber.filter(function(x){return !/^(harga-resmi|cpo)$/.test(x)||/Rp ?\d|RM/.test(s);}),s,tanya,dibaca).then(function(r){if(r&&w.isConnected)w.after(r);});
         keJawab();
       },+w.dataset.lama);
     }).catch(function(e){
