@@ -12,3 +12,14 @@
 .simpan{width:38px;padding:0}
 .sorot-aksi .simpan{width:40px}
 @media(max-width:700px){.video-bawah{display:flex;align-items:flex-start}.video-bawah .video-tombol{margin-top:0}}
+:root{--gk-daun:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.500 3.500C10 3.500 3.500 8.500 3.500 15.800c0 1.600.3 3 .9 4.200C6.500 14.800 10.500 11.500 15.500 9.800 11.300 12.600 8.300 16 6.900 20.500c1.200.3 2.400.5 3.600.5 7 0 10-7.500 10-17.500Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.langkah b::before,.urut li::before,.bagian li::before,.rank-no::before,#agen .ag-jawab ul li::before{content:"";box-sizing:border-box;width:14px;height:14px;background:var(--green-deep,#12853F);-webkit-mask:var(--gk-daun);mask:var(--gk-daun)}
+.langkah b::before{display:inline-block;margin-right:7px;vertical-align:-1.5px}
+.urut li,.bagian li{position:relative;padding-left:24px!important}
+.urut li::before,.bagian li::before{position:absolute;left:0;top:14px}
+.rank-no::before{display:block}
+#agen .ag-jawab ul{list-style:none;padding-left:0}
+#agen .ag-jawab ul li{position:relative;padding-left:22px}
+#agen .ag-jawab ul li::before{position:absolute;left:0;top:4px;background:currentColor;opacity:.75}
+.foto-lain{display:inline-flex;vertical-align:-3px;margin-left:5px}
+.foto-lain svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

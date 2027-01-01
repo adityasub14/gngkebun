@@ -986,6 +986,7 @@ Object.assign(window.GK_EN,{
 "Mutu buah turun setelah dipanen, jadi jadwal jemput yang pasti membantu buah sampai di pabrik dalam 24 jam":"Fruit quality drops after harvest, so a fixed pickup schedule helps it reach the mill within 24 hours",
 "Timbangan yang jujur":"Honest scales",
 "Timbangan yang benar mulai dari nol dan tanda teranya masih berlaku Berat kotor, berat kendaraan kosong, dan berat bersih perlu tercatat":"A proper scale starts at zero and has a valid calibration mark\nThe gross weight, empty vehicle weight and net weight should all be recorded",
+"Foto lain":"Another photo",
 "Nota penjualan":"Sales receipt",
 "Nota menjadi bukti bahwa uang yang diterima sudah cocok Catatan penjualan juga berguna saat nanti bergabung ke koperasi atau kelompok tani":"The receipt is proof that the money received is correct\nSales records also help when you later join a cooperative or farmer group",
 "Tandan sawit matang di tanah kebun":"Ripe palm bunches on the farm ground",

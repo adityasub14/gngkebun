@@ -436,7 +436,7 @@
   function tanpaTitik(s){
     s=String(s);
     if(!EN())s=s.replace(/(^|[^\d.,])(\d{4,6})\.(\d{1,2})(?![\d.])/g,function(_,a,b,c){return a+Number(b).toLocaleString('id-ID')+','+c;}).replace(/(Rp ?\d{1,3}(?:\.\d{3})+)\.(\d{1,2})(?!\d)/g,'$1,$2').replace(/(^|[^\d.,])0\.(\d+)/g,'$10,$2').replace(/(\d)\.(\d{1,2})(?=\*{0,2}\s*(?:kg|kilogram|ton|ha|hektare?|liter|gram|persen|%))/g,'$1,$2');
-    return s.replace(/\r/g,'').replace(/^(\s*\d+)[.)]\s+/gm,'$1\u2003').replace(/\.{2,}|…/g,'')
+    return s.replace(/\r/g,'').replace(/^\s*\d+[.)]\s+/gm,'- ').replace(/\.{2,}|…/g,'')
       .replace(/\.(\*{0,2}["')\]]*)(?=\s|$)/g,'$1\u2002');
   }
   function isiTeks(induk,s,gerak){
@@ -523,7 +523,7 @@
     var w=el('div','ag-jawab'),ul=null,tb=null,bersih=tanpaTitik(s),g=gerak?{n:0,d:Math.min(28,2200/Math.max(1,bersih.split(/\s+/).length))}:null;
     bersih.split('\n').forEach(function(b){
       b=b.trim();if(!b){ul=null;tb=null;return;}
-      var m,n;
+      var m;
       if(/^\|.*\|$/.test(b)){
         ul=null;if(/^[|\s:-]+$/.test(b))return;
         var kepala=!tb;if(kepala){var bk=el('div','ag-tabel');tb=el('table');bk.appendChild(tb);w.appendChild(bk);}
@@ -531,7 +531,7 @@
       }
       tb=null;
       if(m=b.match(/^#+\s*(.+)/)){ul=null;var j=el('h4');isiTeks(j,m[1].replace(/\*\*/g,''),g);w.appendChild(j);return;}
-      n=b.match(/^(\d+)\u2003(.*)/);m=n?[0,n[2]]:b.match(/^[-*•]\s+(.*)/);
+      m=b.match(/^[-*•]\s+(.*)/);
       if(m){if(!ul){ul=el('ul');w.appendChild(ul);}var li=el('li');isiTeks(li,m[1],g);ul.appendChild(li);}
       else{ul=null;var p=el('p');isiTeks(p,b,g);w.appendChild(p);}
     });

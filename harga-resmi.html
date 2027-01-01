@@ -305,7 +305,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=19"></script>
+<script defer src="lang-en.js?v=20"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -752,8 +752,8 @@ main.page-main #peringkat{padding:18px 16px}
 <link href="agen.css?v=8" rel="stylesheet">
 <link href="tautan.css?v=2" rel="stylesheet">
 <link href="footer.css?v=1" rel="stylesheet">
-<link href="simbol.css?v=1" rel="stylesheet">
-<script defer src="agen.js?v=31"></script>
+<link href="simbol.css?v=2" rel="stylesheet">
+<script defer src="agen.js?v=32"></script>
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -1001,7 +1001,7 @@ function renderRank(){
   lagi.title=rankSemua?'Tampilkan sedikit':'Lihat semua provinsi';lagi.setAttribute('aria-label',lagi.title);
   lagi.setAttribute('aria-expanded',rankSemua);
   if(!list.length){$('rank').innerHTML='<div class="empty">Belum ada data untuk pilihan ini</div>';return;}
-  $('rank').innerHTML=(rankSemua?list:list.slice(0,RANK_AWAL)).map((r,i)=>'<div class="rank-row"><span class="rank-no">'+(i+1)+'</span><div class="rank-name"><b>'+esc(nama(r))+'</b><small>'+esc(r.periode)+'</small></div><div class="rank-val">'+angka(r.harga)+'</div></div>').join('');
+  $('rank').innerHTML=(rankSemua?list:list.slice(0,RANK_AWAL)).map(r=>'<div class="rank-row"><span class="rank-no"></span><div class="rank-name"><b>'+esc(nama(r))+'</b><small>'+esc(r.periode)+'</small></div><div class="rank-val">'+angka(r.harga)+'</div></div>').join('');
 }
 $('rankLagi').addEventListener('click',()=>{
   rankSemua=!rankSemua;renderRank();
