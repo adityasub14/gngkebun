@@ -166,7 +166,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=4e9a4c27"></script>
+<script defer src="lang-en.js?v=adfb3a58"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -703,7 +703,7 @@ GUNUNG<em>KEBUN</em>
 <section class="panel" id="arti">
 <h3 class="panel-title" data-isi="Apa itu barcode pohon|What a palm barcode is">Kartu identitas untuk satu pohon</h3>
 <p class="panel-lead">Kode yang dipakai biasanya kode QR, yaitu barcode berbentuk kotak yang bisa dibaca kamera HP<span class="k"></span> Kode itu hanya berisi nomor pohon, sedangkan catatannya tersimpan di buku, tabel, atau aplikasi</p>
-<div class="adegan" data-adegan="pindai" data-modul="perawatan3d.js?v=1"></div>
+<div class="adegan" data-adegan="pindai" data-modul="perawatan3d.js?v=2"></div>
 <dl class="istilah">
 <div><dt>Yang bisa dibantu</dt><dd>Mengetahui pohon mana yang jarang berbuah, sudah dipupuk, sakit, atau perlu disisip, tanpa mengira-ngira letaknya</dd></div>
 <div><dt>Yang tidak bisa dilakukan</dt><dd>Label tidak menghitung buah dan tidak mendeteksi penyakit sendiri<span class="k"></span> Semua data tetap dicatat oleh orang yang datang ke pohon</dd></div>
@@ -729,7 +729,7 @@ GUNUNG<em>KEBUN</em>
 <section class="panel" id="nomor">
 <h3 class="panel-title" data-isi="Cara memberi nomor|Numbering the palms">Nomor yang mudah dicari di lapangan</h3>
 <p class="panel-sub">Contoh A01-03-009 berarti blok A01, baris 03, pohon 009</p>
-<div class="adegan" data-adegan="kode" data-modul="perawatan3d.js?v=1"></div>
+<div class="adegan" data-adegan="kode" data-modul="perawatan3d.js?v=2"></div>
 <ul class="langkah empat">
 <li><b>Kode blok</b><p>Satu hamparan yang dibatasi jalan atau parit<span class="k"></span> Kebun kecil cukup satu blok</p></li>
 <li><b>Nomor baris</b><p>Dihitung dari sisi yang sama di semua blok, misalnya selalu dari barat</p></li>
@@ -742,9 +742,9 @@ GUNUNG<em>KEBUN</em>
 <section class="panel" id="pasang">
 <h3 class="panel-title" data-isi="Letak label|Where the label goes">Letak label sesuai umur pohon</h3>
 <div class="rupa n3">
-<div class="rupa-isi"><div class="adegan" data-adegan="label-batang" data-modul="perawatan3d.js?v=1"></div><div><h4>Terikat di batang</h4><p>Cocok untuk pohon yang batangnya sudah terlihat<span class="k"></span> Tali atau kawat dilonggarkan dan diperiksa saat sensus, karena pangkal pelepah akan lepas</p></div></div>
-<div class="rupa-isi"><div class="adegan" data-adegan="label-patok" data-modul="perawatan3d.js?v=1"></div><div><h4>Di patok dekat piringan</h4><p>Cocok untuk pohon muda yang batangnya masih tertutup pelepah<span class="k"></span> Patok diletakkan di luar jalur semprot dan angkong</p></div></div>
-<div class="rupa-isi"><div class="adegan" data-adegan="label-baris" data-modul="perawatan3d.js?v=1"></div><div><h4>Di ujung baris</h4><p>Satu label untuk satu baris, lalu pohonnya dihitung dari ujung<span class="k"></span> Jumlah label jauh lebih sedikit</p></div></div>
+<div class="rupa-isi"><div class="adegan" data-adegan="label-batang" data-modul="perawatan3d.js?v=2"></div><div><h4>Terikat di batang</h4><p>Cocok untuk pohon yang batangnya sudah terlihat<span class="k"></span> Tali atau kawat dilonggarkan dan diperiksa saat sensus, karena pangkal pelepah akan lepas</p></div></div>
+<div class="rupa-isi"><div class="adegan" data-adegan="label-patok" data-modul="perawatan3d.js?v=2"></div><div><h4>Di patok dekat piringan</h4><p>Cocok untuk pohon muda yang batangnya masih tertutup pelepah<span class="k"></span> Patok diletakkan di luar jalur semprot dan angkong</p></div></div>
+<div class="rupa-isi"><div class="adegan" data-adegan="label-baris" data-modul="perawatan3d.js?v=2"></div><div><h4>Di ujung baris</h4><p>Satu label untuk satu baris, lalu pohonnya dihitung dari ujung<span class="k"></span> Jumlah label jauh lebih sedikit</p></div></div>
 </div>
 <p class="catatan">Batang sawit tumbuh dari pucuknya, jadi label di batang tetap berada pada tinggi yang sama<span class="k"></span> Kami tidak menemukan penelitian tentang pengaruh paku pada batang sawit, sehingga ikatan atau patok kami anggap lebih aman</p>
 </section>
@@ -796,17 +796,82 @@ GUNUNG<em>KEBUN</em>
 <div><h4>Catatan digital di TPH</h4><p>Penelitian INSTIPER 2025 mencatat pengolahan data panen yang semula sampai 3 hari menjadi selesai di hari yang sama<span class="k"></span> Aplikasinya mencatat hasil di TPH dan tidak memakai label pohon</p></div>
 </div></section>
 
+<section class="panel" id="sensus">
+<h3 class="panel-title" data-isi="Sensus pohon|Palm census">Sensus pohon dalam satu blok</h3>
+<p class="panel-lead">Sensus berarti mendatangi setiap titik tanam dan menulis keadaan pohonnya<span class="k"></span> Hasilnya lebih tepat daripada menaksir dari jalan</p>
+<div class="sisi"><div class="adegan" data-adegan="sensus" data-modul="perawatan3d.js?v=2"></div>
+<dl class="istilah satu">
+<div><dt>Dua orang per baris</dt><dd>Satu orang melihat pohon dan satu orang menulis, sehingga tidak ada titik yang terlewat</dd></div>
+<div><dt>Tanda di ujung baris</dt><dd>Pohon pertama dan terakhir diberi tanda setelah barisnya selesai dihitung</dd></div>
+<div><dt>Pohon sakit ditandai</dt><dd>Cat atau label di batang memudahkan pohon itu ditemukan lagi</dd></div>
+<div><dt>Satu blok satu hari</dt><dd>Blok yang selesai di hari yang sama tidak mudah terhitung dua kali</dd></div>
+</dl>
+</div>
+<div class="tabel"><table class="banding k2">
+<thead><tr><th scope="col">Contoh kebun 10 hektare</th><th scope="col">Jumlah titik</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pohon normal</th><td>1.180</td></tr>
+<tr><th scope="row">Pohon sakit</th><td>35</td></tr>
+<tr><th scope="row">Pohon tumbuh tidak normal</th><td>40</td></tr>
+<tr><th scope="row">Pohon mati atau tumbang</th><td>45</td></tr>
+<tr><th scope="row">Titik kosong</th><td>60</td></tr>
+<tr><th scope="row">Semua titik tanam</th><td>1.360</td></tr>
+</tbody>
+</table></div>
+<p class="catatan">Pada contoh ini, 105 titik yang mati dan kosong adalah calon tempat sisipan, sedangkan pohon normalnya rata-rata 118 tiap hektare</p>
+</section>
+
+<section class="panel" id="guna-data">
+<h3 class="panel-title" data-isi="Memakai data|Using the data">Keputusan kebun dari data pohon</h3>
+<ul class="langkah empat">
+<li><b>Belanja pupuk</b><p>Pupuk dibeli untuk pohon yang hidup, bukan untuk semua titik<span class="k"></span> Pada contoh di atas, takaran 2 kg per pohon berarti 210 kg pupuk tidak perlu dibeli</p></li>
+<li><b>Hasil tiap pohon</b><p>Berat panen satu blok dibagi jumlah pohon normal<span class="k"></span> Blok dengan hasil 12.000 kg dari 1.180 pohon berarti sekitar 10 kg per pohon</p></li>
+<li><b>Pohon sisipan</b><p>Pedoman Kementerian Pertanian menganjurkan sisipan selama tiga tahun pertama, dengan cadangan bibit paling sedikit 5% dari jumlah pohon</p></li>
+<li><b>Pohon sakit berkelompok</b><p>Pohon sakit yang berdekatan bisa menandakan penyakit menular lewat akar, jadi pohon di sekelilingnya ikut diperiksa</p></li>
+</ul>
+<div class="lanjut-baca"><p>Tanda penyakit pada batang dan daun dijelaskan di halaman hama</p><a class="btn btn-ghost" href="hama-sawit.html#penyakit">Lihat penyakit sawit</a></div>
+</section>
+
+<section class="panel" id="taksasi">
+<h3 class="panel-title" data-isi="Perkiraan panen|Harvest estimate">Memperkirakan panen dari pohon contoh</h3>
+<p class="panel-lead">Tandan matang dihitung sehari sebelum panen pada sebagian pohon, lalu hasilnya dipakai untuk seluruh blok</p>
+<div class="tabel"><table class="banding k2">
+<thead><tr><th scope="col">Yang dihitung</th><th scope="col">Contoh</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pohon contoh yang dilihat</th><td>100 pohon</td></tr>
+<tr><th scope="row">Tandan matang di pohon contoh</th><td>25 tandan</td></tr>
+<tr><th scope="row">Perkiraan tandan dari 1.180 pohon</th><td>295 tandan</td></tr>
+<tr><th scope="row">Perkiraan berat bila satu tandan 15 kg</th><td>4.425 kg</td></tr>
+</tbody>
+</table></div>
+<p class="catatan">Penelitian IPB memakai contoh 10% dari jumlah pohon<span class="k"></span> Taksiran mandor tanpa menghitung contoh bisa berselisih sekitar 12 angka persen dari hasil sebenarnya</p>
+</section>
+
+<section class="panel" id="surat-kebun">
+<h3 class="panel-title" data-isi="STDB dan pasar|STDB and markets">Data kebun yang diminta untuk surat dan penjualan</h3>
+<p class="panel-lead">Nomor pohon berguna untuk pemilik kebun, sedangkan pemerintah dan pembeli lebih memerlukan data pemilik dan letak kebun</p>
+<dl class="istilah">
+<div><dt>STDB</dt><dd>Surat tanda daftar untuk pekebun dengan luas paling banyak 25 hektare<span class="k"></span> Satu orang satu surat, dengan data pemilik, kebun, kelompok tani, dan peta batas tiap kebun</dd></div>
+<div><dt>Aturan Uni Eropa</dt><dd>Produk sawit yang dijual ke sana harus bisa dilacak sampai kebunnya<span class="k"></span> Kebun di bawah 4 hektare cukup satu titik koordinat, yang lebih luas memerlukan batas kebun</dd></div>
+<div><dt>Waktu berlaku</dt><dd>Mulai 30 Desember 2026 untuk perusahaan besar dan menengah, lalu 30 Juni 2027 untuk usaha mikro dan kecil</dd></div>
+<div><dt>Pekebun yang sudah terdaftar</dt><dd>Sampai Desember 2024 baru sekitar 47 ribu pekebun memiliki STDB</dd></div>
+</dl>
+<div class="lanjut-baca"><p>Batas dan titik kebun bisa dicatat dengan HP</p><a class="btn btn-ghost" href="mapping-kebun.html">Lihat mapping kebun</a></div>
+</section>
+
 <section class="panel faq" id="tanya-jawab">
 <h3 class="panel-title" data-isi="Tanya jawab|Questions">Yang sering ditanyakan</h3>
 <details><summary>Apakah 1 hektare memerlukan banyak label?</summary><p>Satu hektare biasanya berisi 130 sampai 143 pohon, jadi jumlah labelnya sama bila setiap pohon diberi kode<span class="k"></span> Label di ujung baris jauh lebih hemat untuk tahap awal</p></details>
 <details><summary>Apakah memakai kode QR harus membayar izin?</summary><p>Tidak, kode QR yang mengikuti standar boleh dipakai bebas<span class="k"></span> Nama QR Code adalah merek dagang Denso Wave</p></details>
 <details><summary>Pohon yang sudah tinggi apakah masih bisa diberi label?</summary><p>Bisa, label dipasang setinggi dada pada batang yang sudah licin sehingga mudah dipindai tanpa menunduk</p></details>
 <details><summary>Apakah label bisa mencegah pencurian buah?</summary><p>Tidak secara langsung, tetapi catatan tandan per pohon membantu mengetahui baris mana yang buahnya berkurang</p></details>
+<details><summary>Apakah pohon mati dihapus dari catatan?</summary><p>Tidak, keadaannya saja yang diganti menjadi mati<span class="k"></span> Nomor titiknya dipakai lagi oleh pohon sisipan, lengkap dengan tahun tanam yang baru</p></details>
+<details><summary>Apakah STDB mensyaratkan barcode pohon?</summary><p>Panduan STDB meminta data pekebun dan peta kebun, tidak menyebut label pohon<span class="k"></span> Label tetap berguna untuk catatan kebun sendiri</p></details>
 </section>
 
 <section class="panel sumber" id="sumber">
 <h3 class="panel-title" data-isi="Sumber|Sources">Sumber</h3>
-<p class="sumber-teks"><a href="https://ejurnal.umri.ac.id/index.php/coscitech/article/view/4453" rel="noopener" target="_blank">Label QR pada pohon sawit, Politeknik Caltex Riau 2023</a><a href="https://repository.lib.pcr.ac.id/4379/1/BAB%201.pdf" rel="noopener" target="_blank">Kode QR dan dosis pupuk per pohon, Politeknik Caltex Riau</a><a href="https://jurnal.instiperjogja.ac.id/index.php/JOM/article/download/2025/1227/15680" rel="noopener" target="_blank">Catatan panen digital, INSTIPER Yogyakarta 2025</a><a href="https://kebunsawit.id/artikel/sensus-pokok-kebun-sawit/" rel="noopener" target="_blank">Sensus pokok sawit, KebunSawit.id</a><a href="https://www.keyence.com/ss/products/auto_id/barcode_lecture/basic_2d/qr/" rel="noopener" target="_blank">Tepi dan ketahanan kode QR, Keyence</a><a href="https://qr-code-generator.com/blog/qr-code-distance" rel="noopener" target="_blank">Ukuran dan jarak baca kode QR, QR Code Generator</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5006006" rel="noopener" target="_blank">Penandaan pohon dengan RFID, National Library of Medicine</a><a href="https://www.hort.purdue.edu/NEWCROP/hort_403/readings/Reading_24.pdf" rel="noopener" target="_blank">Pertumbuhan batang sawit, Purdue University</a><a href="https://en.wikipedia.org/wiki/QR_code" rel="noopener" target="_blank">Hak pakai dan keamanan kode QR, Wikipedia</a></p>
+<p class="sumber-teks"><a href="https://ejurnal.umri.ac.id/index.php/coscitech/article/view/4453" rel="noopener" target="_blank">Label QR pada pohon sawit, Politeknik Caltex Riau 2023</a><a href="https://repository.lib.pcr.ac.id/4379/1/BAB%201.pdf" rel="noopener" target="_blank">Kode QR dan dosis pupuk per pohon, Politeknik Caltex Riau</a><a href="https://jurnal.instiperjogja.ac.id/index.php/JOM/article/download/2025/1227/15680" rel="noopener" target="_blank">Catatan panen digital, INSTIPER Yogyakarta 2025</a><a href="https://kebunsawit.id/artikel/sensus-pokok-kebun-sawit/" rel="noopener" target="_blank">Sensus pokok sawit, KebunSawit.id</a><a href="https://www.keyence.com/ss/products/auto_id/barcode_lecture/basic_2d/qr/" rel="noopener" target="_blank">Tepi dan ketahanan kode QR, Keyence</a><a href="https://qr-code-generator.com/blog/qr-code-distance" rel="noopener" target="_blank">Ukuran dan jarak baca kode QR, QR Code Generator</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5006006" rel="noopener" target="_blank">Penandaan pohon dengan RFID, National Library of Medicine</a><a href="https://www.hort.purdue.edu/NEWCROP/hort_403/readings/Reading_24.pdf" rel="noopener" target="_blank">Pertumbuhan batang sawit, Purdue University</a><a href="https://en.wikipedia.org/wiki/QR_code" rel="noopener" target="_blank">Hak pakai dan keamanan kode QR, Wikipedia</a><a href="https://journal.ipb.ac.id/index.php/bulagron/article/download/14928/10992" rel="noopener" target="_blank">Memperkirakan panen dari pohon contoh, IPB 2012</a><a href="https://peraturan.bpk.go.id/Download/152995/Lamp.%20Permentan%20Nomor%20131%20Tahun%202013.pdf" rel="noopener" target="_blank">Pedoman budidaya kelapa sawit, Permentan 131 Tahun 2013</a><a href="https://dinpanpertan.bangka.go.id/sites/default/files/file/artikel/Petunjuk%20Teknis%20e-STDB%202025.pdf" rel="noopener" target="_blank">Petunjuk teknis STDB elektronik 2025</a><a href="https://efi.int/sites/default/files/files/flegtredd/KAMI/Resources/Smallholder_challenges_BI.pdf" rel="noopener" target="_blank">Pekebun kecil dan aturan Uni Eropa, EFI</a><a href="https://trade.ec.europa.eu/access-to-markets/en/news/delay-until-december-2026-and-other-developments-implementation-eudr-regulation" rel="noopener" target="_blank">Waktu berlaku aturan Uni Eropa, Komisi Eropa</a></p>
 </section>
 <details class="sumber-foto"><summary>Sumber foto</summary>
 <ul>

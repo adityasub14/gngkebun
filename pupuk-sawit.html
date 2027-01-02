@@ -166,7 +166,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=4e9a4c27"></script>
+<script defer src="lang-en.js?v=adfb3a58"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -702,7 +702,7 @@ GUNUNG<em>KEBUN</em>
 <main class="page-main">
 <section class="panel" id="jenis">
 <h3 class="panel-title" data-isi="Jenis pupuk|Fertiliser types">Pupuk yang umum dipakai di kebun sawit</h3>
-<div class="adegan" data-adegan="jenis" data-modul="perawatan3d.js?v=1"></div>
+<div class="adegan" data-adegan="jenis" data-modul="perawatan3d.js?v=2"></div>
 <div class="tabel"><table class="banding k4">
 <thead><tr><th scope="col">Nama pupuk</th><th scope="col">Hara utama</th><th scope="col">Kadar</th><th scope="col">Kegunaannya bagi sawit</th></tr></thead>
 <tbody>
@@ -725,7 +725,7 @@ GUNUNG<em>KEBUN</em>
 <section class="panel" id="isi-karung">
 <h3 class="panel-title" data-isi="Hara per karung|Nutrients per sack">Isi hara dalam satu karung 50 kg</h3>
 <p class="panel-sub">Dua karung dengan berat yang sama bisa berisi hara yang jauh berbeda</p>
-<div class="adegan" data-adegan="isi-hara" data-modul="perawatan3d.js?v=1"></div>
+<div class="adegan" data-adegan="isi-hara" data-modul="perawatan3d.js?v=2"></div>
 <p class="catatan">Sisa berat karung adalah bahan pembawa, bukan campuran palsu<span class="k"></span> Karena itu yang dibandingkan adalah harga per kilogram hara, bukan harga per karung</p>
 </section>
 
@@ -741,6 +741,69 @@ GUNUNG<em>KEBUN</em>
 <div class="field"><label for="hBerat">Berat karung (kg)</label><input id="hBerat" type="text" inputmode="decimal" value="50" maxlength="4" autocomplete="off"></div>
 <div class="field"><label for="hKadar">Jumlah kadar hara (%)</label><input id="hKadar" type="text" inputmode="decimal" value="46" maxlength="4" autocomplete="off"></div>
 </div><dl class="hasil" aria-live="polite"><div><dt>Isi hara</dt><dd id="hIsi" data-no-tr></dd></div><div><dt>Harga per kg hara</dt><dd id="hHasil" data-no-tr></dd></div></dl><p class="alat-ket">Contoh memakai urea nonsubsidi, Juni 2026</p></div></div><p class="catatan">Bandingkan pupuk dengan hara yang sama, misalnya urea dengan ZA atau SP-36 dengan TSP<span class="k"></span> Harga per kilogram nitrogen tidak bisa langsung dibandingkan dengan kalium</p>
+</section>
+
+<section class="panel" id="uji-daun">
+<h3 class="panel-title" data-isi="Uji daun|Leaf test">Uji daun sebelum menentukan pupuk</h3>
+<p class="panel-lead">Warna daun baru berubah setelah pohon cukup lama kekurangan hara<span class="k"></span> Uji daun di laboratorium bisa menemukannya lebih awal</p>
+<div class="sisi"><div class="adegan" data-adegan="pelepah-17" data-modul="perawatan3d.js?v=2"></div>
+<dl class="istilah satu">
+<div><dt>Pelepah ke-17</dt><dd>Pelepah yang dihitung dari daun paling muda yang sudah terbuka penuh<span class="k"></span> Pelepah ini dipakai sebagai contoh baku untuk pohon yang sudah menghasilkan</dd></div>
+<div><dt>Anak daun yang diambil</dt><dd>Enam helai dari bagian tengah pelepah, tiga di kiri dan tiga di kanan<span class="k"></span> Yang diuji hanya sepertiga bagian tengah tiap helai</dd></div>
+<div><dt>Luas satu contoh</dt><dd>Pedoman Kementerian Pertanian memakai satu contoh untuk 25 hektare di tanah datar dan 16 hektare di tanah berbukit</dd></div>
+</dl>
+</div>
+<div class="tabel"><table class="banding k3">
+<thead><tr><th scope="col">Hara dalam daun kering</th><th scope="col">Pohon di bawah 6 tahun</th><th scope="col">Pohon di atas 6 tahun</th></tr></thead>
+<tbody>
+<tr><th scope="row">Nitrogen</th><td><small class="kol">Pohon di bawah 6 tahun</small><span>Kurang bila di bawah 2,5%, cukup 2,6 sampai 2,9%</span></td><td><small class="kol">Pohon di atas 6 tahun</small><span>Kurang bila di bawah 2,3%, cukup 2,4 sampai 2,8%</span></td></tr>
+<tr><th scope="row">Fosfor</th><td><small class="kol">Pohon di bawah 6 tahun</small><span>Kurang bila di bawah 0,15%, cukup 0,16 sampai 0,19%</span></td><td><small class="kol">Pohon di atas 6 tahun</small><span>Kurang bila di bawah 0,14%, cukup 0,15 sampai 0,18%</span></td></tr>
+<tr><th scope="row">Kalium</th><td><small class="kol">Pohon di bawah 6 tahun</small><span>Kurang bila di bawah 1,00%, cukup 1,10 sampai 1,30%</span></td><td><small class="kol">Pohon di atas 6 tahun</small><span>Kurang bila di bawah 0,75%, cukup 0,90 sampai 1,20%</span></td></tr>
+<tr><th scope="row">Magnesium</th><td><small class="kol">Pohon di bawah 6 tahun</small><span>Kurang bila di bawah 0,20%, cukup 0,30 sampai 0,45%</span></td><td><small class="kol">Pohon di atas 6 tahun</small><span>Kurang bila di bawah 0,20%, cukup 0,25 sampai 0,40%</span></td></tr>
+</tbody>
+</table></div>
+<p class="catatan">Batas ini dipakai sebagai patokan umum, sedangkan takarannya tetap disesuaikan dengan tanah dan hasil kebun</p>
+</section>
+
+<section class="panel" id="terangkut">
+<h3 class="panel-title" data-isi="Hara yang keluar|Nutrients removed">Hara yang keluar bersama tandan</h3>
+<p class="panel-lead">Setiap tandan yang dijual membawa hara dari tanah, terutama kalium<span class="k"></span> Bila tidak diganti, persediaannya berkurang dari tahun ke tahun</p>
+<div class="tabel"><table class="banding k2">
+<thead><tr><th scope="col">Kebutuhan pohon umur 15 tahun</th><th scope="col">Per hektare setahun</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kalium (K)</th><td>279 kg</td></tr>
+<tr><th scope="row">Nitrogen (N)</th><td>162 kg</td></tr>
+<tr><th scope="row">Magnesium (Mg)</th><td>49 kg</td></tr>
+<tr><th scope="row">Fosfor (P)</th><td>21 kg</td></tr>
+</tbody>
+</table></div>
+<dl class="istilah">
+<div><dt>Kalium yang ikut terjual</dt><dd>Panen 30 ton per hektare membawa sekitar 160 kg kalium setahun, kira-kira sama dengan isi 320 kg pupuk KCl</dd></div>
+<div><dt>Kalium yang kembali</dt><dd>Pelepah potongan dan tandan kosong yang disusun di gawangan mengembalikan sebagian hara itu ke tanah</dd></div>
+</dl>
+<div class="lanjut-baca"><p>Jumlah hara dari pelepah ada di halaman pruning</p><a class="btn btn-ghost" href="pruning-gulma.html#hara-pelepah">Lihat hara dari pelepah</a></div>
+</section>
+
+<section class="panel" id="akar">
+<h3 class="panel-title" data-isi="Letak tabur|Where to spread">Tempat tabur mengikuti letak akar</h3>
+<div class="sisi"><div class="adegan" data-adegan="akar" data-modul="perawatan3d.js?v=2"></div>
+<dl class="istilah satu">
+<div><dt>Kedalaman akar</dt><dd>Akar yang menyerap hara sebagian besar ada di lapisan 50 cm teratas dan paling rapat di 30 cm teratas</dd></div>
+<div><dt>Ditabur, tidak dibenamkan</dt><dd>Menabur di permukaan sudah lazim untuk sawit, sedangkan mencangkul piringan bisa memutus akar</dd></div>
+<div><dt>Lebar taburan</dt><dd>Pada umur 1 bulan, pupuk nitrogen ditabur sampai 30 cm dari pangkal batang<span class="k"></span> Semakin besar pohonnya, taburan dilebarkan sampai ke ujung tajuk</dd></div>
+<div><dt>Dibagi beberapa kali</dt><dd>Pupuk setahun dibagi dua atau tiga kali supaya lebih sedikit yang hanyut oleh hujan</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="panel" id="tanah-masam">
+<h3 class="panel-title" data-isi="Tanah masam|Acid soil">Pupuk yang cocok untuk tanah masam</h3>
+<ul class="langkah empat">
+<li><b>Dolomit</b><p>Mengurangi racun aluminium di tanah masam dan melepas fosfor yang terikat<span class="k"></span> Pada satu uji pembibitan, pupuk kandang dan dolomit menaikkan pH tanah dari 5,1 menjadi 6,9 sampai 7,7</p></li>
+<li><b>Fosfat alam</b><p>Hanya larut dengan baik di tanah masam, jadi kurang tepat untuk tanah yang sudah netral</p></li>
+<li><b>Kiserit</b><p>Magnesiumnya masuk ke tanah lebih dalam daripada dolomit dan larutnya tidak bergantung pada keasaman tanah</p></li>
+<li><b>Borat</b><p>Boron mudah hanyut di tanah berpasir yang masam<span class="k"></span> Gejalanya daun keriput, ujung daun seperti kait, atau anak daun memendek</p></li>
+</ul>
 </section>
 
 <section class="panel" id="mutu">
@@ -765,7 +828,7 @@ GUNUNG<em>KEBUN</em>
 
 <section class="panel" id="organik">
 <h3 class="panel-title" data-isi="Pupuk dari kebun|Organic fertiliser">Tandan kosong dan pupuk organik</h3>
-<div class="sisi"><div class="adegan pendek" data-adegan="tankos" data-modul="perawatan3d.js?v=1"></div>
+<div class="sisi"><div class="adegan pendek" data-adegan="tankos" data-modul="perawatan3d.js?v=2"></div>
 <dl class="istilah">
 <div><dt>Isi hara tandan kosong</dt><dd>1 ton tandan kosong setara kira-kira 8 kg urea, 2,9 kg fosfat alam, 18,3 kg MOP, dan 5 kg kiserit</dd></div>
 <div><dt>Cara meletakkan</dt><dd>Disusun satu lapis di gawangan atau melingkari pohon<span class="k"></span> Tumpukan tebal mudah menjadi sarang kumbang tanduk</dd></div>
@@ -797,11 +860,13 @@ GUNUNG<em>KEBUN</em>
 <details><summary>Apakah dolomit bisa menggantikan kiserit?</summary><p>Keduanya menambah magnesium, tetapi dolomit larut lebih lambat dan mengurangi keasaman<span class="k"></span> Untuk daun yang sudah menguning, kiserit lebih cepat diserap</p></details>
 <details><summary>Bolehkah urea dicampur dolomit?</summary><p>Sebaiknya tidak, karena bahan kapur membuat sebagian nitrogen menguap menjadi gas<span class="k"></span> Beri jeda beberapa minggu di antara keduanya</p></details>
 <details><summary>Pupuk menggumpal apakah masih bisa dipakai?</summary><p>Umumnya bisa setelah dihancurkan, karena pupuk menyerap air dari udara<span class="k"></span> Periksa lagi bila warnanya berubah atau butirannya sudah mencair</p></details>
+<details><summary>Daun muda pucat dan kecil, kurang apa?</summary><p>Salah satu kemungkinannya sulfur, yang ada di dalam ZA dan kiserit<span class="k"></span> Gejala beberapa hara mirip, jadi uji daun lebih pasti</p></details>
+<details><summary>Apakah uji daun cocok untuk kebun 2 hektare?</summary><p>Biayanya lebih ringan bila ditanggung bersama kelompok tani<span class="k"></span> Contoh daunnya diambil dari kebun dengan umur, bibit, dan jenis tanah yang sama</p></details>
 </section>
 
 <section class="panel sumber" id="sumber">
 <h3 class="panel-title" data-isi="Sumber|Sources">Sumber</h3>
-<p class="sumber-teks"><a href="https://epublikasi.pertanian.go.id/index.php/pertanianpress/catalog/download/110/108/998?inline=1" rel="noopener" target="_blank">Syarat mutu pupuk menurut SNI, Pertanian Press 2024</a><a href="https://www.kpluss.com/.downloads/agriculture-brochures/en-int-oil-palm-A4.pdf" rel="noopener" target="_blank">Hara untuk kelapa sawit, K+S</a><a href="https://en.wikipedia.org/wiki/Superphosphate" rel="noopener" target="_blank">Kadar fosfat TSP, Wikipedia</a><a href="https://psp.pertanian.go.id/storage/59/PEDUM-PENGAWASAN-PUKPES-2021.pdf" rel="noopener" target="_blank">Pengawasan pupuk dan pestisida, Kementerian Pertanian 2021</a><a href="https://ekonomi.republika.co.id/berita/r877lr380/pkt-ungkap-cara-membedakan-pupuk-asli-dan-palsu" rel="noopener" target="_blank">Membedakan pupuk asli dan palsu, Pupuk Kaltim lewat Republika</a><a href="https://jurnal.instiperjogja.ac.id/index.php/JOM/article/download/1044/671/6706" rel="noopener" target="_blank">Hara tandan kosong, INSTIPER Yogyakarta</a><a href="https://jdih.pertanian.go.id/sources/files/Permentan_15-2025_TTE.pdf" rel="noopener" target="_blank">Penerima pupuk subsidi, Permentan 15 Tahun 2025</a><a href="https://albrita.com/harga-pupuk-subsidi-dan-non-subsidi-juni-2026-terbaru/" rel="noopener" target="_blank">Harga pupuk nonsubsidi, Albrita Juni 2026</a></p>
+<p class="sumber-teks"><a href="https://epublikasi.pertanian.go.id/index.php/pertanianpress/catalog/download/110/108/998?inline=1" rel="noopener" target="_blank">Syarat mutu pupuk menurut SNI, Pertanian Press 2024</a><a href="https://www.kpluss.com/.downloads/agriculture-brochures/en-int-oil-palm-A4.pdf" rel="noopener" target="_blank">Hara untuk kelapa sawit, K+S</a><a href="https://en.wikipedia.org/wiki/Superphosphate" rel="noopener" target="_blank">Kadar fosfat TSP, Wikipedia</a><a href="https://psp.pertanian.go.id/storage/59/PEDUM-PENGAWASAN-PUKPES-2021.pdf" rel="noopener" target="_blank">Pengawasan pupuk dan pestisida, Kementerian Pertanian 2021</a><a href="https://ekonomi.republika.co.id/berita/r877lr380/pkt-ungkap-cara-membedakan-pupuk-asli-dan-palsu" rel="noopener" target="_blank">Membedakan pupuk asli dan palsu, Pupuk Kaltim lewat Republika</a><a href="https://jurnal.instiperjogja.ac.id/index.php/JOM/article/download/1044/671/6706" rel="noopener" target="_blank">Hara tandan kosong, INSTIPER Yogyakarta</a><a href="https://jdih.pertanian.go.id/sources/files/Permentan_15-2025_TTE.pdf" rel="noopener" target="_blank">Penerima pupuk subsidi, Permentan 15 Tahun 2025</a><a href="https://albrita.com/harga-pupuk-subsidi-dan-non-subsidi-juni-2026-terbaru/" rel="noopener" target="_blank">Harga pupuk nonsubsidi, Albrita Juni 2026</a><a href="https://core.ac.uk/download/229024517.pdf" rel="noopener" target="_blank">Batas hara daun sawit, UIN Sultan Syarif Kasim Riau</a><a href="https://ejournal.uin-suska.ac.id/index.php/agroteknologi/article/download/38079/13683" rel="noopener" target="_blank">Pengambilan contoh daun, UIN Sultan Syarif Kasim Riau</a><a href="https://peraturan.bpk.go.id/Download/152995/Lamp.%20Permentan%20Nomor%20131%20Tahun%202013.pdf" rel="noopener" target="_blank">Pedoman budidaya kelapa sawit, Permentan 131 Tahun 2013</a><a href="https://repository.pertanian.go.id/bitstreams/b4c7f039-a86f-428b-9de0-9917092f3487/download" rel="noopener" target="_blank">Budi Daya Kelapa Sawit, Pertanian Press 2025</a><a href="https://jurnal.instiperjogja.ac.id/index.php/JOM/article/download/1488/926/11029" rel="noopener" target="_blank">Dolomit dan pupuk kandang di pembibitan, INSTIPER</a></p>
 </section>
 <details class="sumber-foto"><summary>Sumber foto</summary>
 <ul>
