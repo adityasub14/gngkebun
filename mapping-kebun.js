@@ -135,6 +135,7 @@ el('uPakai').addEventListener('click',function(){
   tampil();
 });
 el('uKml').addEventListener('click',function(){
+  if(titik.length<3)return;
   var k=titik.concat([titik[0]]).map(function(p){return p[1].toFixed(6)+','+p[0].toFixed(6)+',0';}).join(' ');
   var x='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Peta kebun</name><Placemark><name>Kebun sawit '+f(luas(datar(titik))/10000,2)+' ha</name><Style><LineStyle><color>ff3f8512</color><width>3</width></LineStyle><PolyStyle><color>553f8512</color></PolyStyle></Style><Polygon><outerBoundaryIs><LinearRing><coordinates>'+k+'</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark></Document></kml>';
   var u=URL.createObjectURL(new Blob([x],{type:'application/vnd.google-earth.kml+xml'})),a=document.createElement('a');
@@ -153,7 +154,7 @@ function pilihan(){var v=jp.value||'9.2';jp.innerHTML=JARAK.map(function(x){retu
 function angka(s){s=s.trim();if(en())s=s.replace(/,/g,'');else s=/,/.test(s)?s.replace(/\./g,'').replace(',','.'):s;var n=parseFloat(s);return n>0&&n<=100000?n:0;}
 function pohon(){
   var j=+jp.value,b=j*Math.sqrt(3)/2,h=Math.round(10000/(j*b)),l=angka(el('jLuas').value);
-  el('jHasil').innerHTML=baris([[t('Jarak antar baris','Distance between rows'),f(b,2)+' m'],[t('Pohon per hektare','Palms per hectare'),f(h)],[t('Seluruh kebun','Whole farm'),l?f(h*l)+' '+t('pohon','palms'):t('Isi luas tanam','Enter the area')]]);
+  el('jHasil').innerHTML=baris([[t('Jarak antarbaris','Distance between rows'),f(b,2)+' m'],[t('Pohon per hektare','Palms per hectare'),f(h)],[t('Seluruh kebun','Whole farm'),l?f(h*l)+' '+t('pohon','palms'):t('Isi luas tanam','Enter the area')]]);
   var k=86,r=k*Math.sqrt(3)/2,s='',p=[];
   for(var x=0;x<5;x++)for(var y=-1;y<4;y++)p.push([52+x*r,44+y*k+(x%2?k/2:0)]);
   p.forEach(function(c){

@@ -10,7 +10,7 @@ function angka(el,s){
 
 if(kebun){
   var TOTAL=16013.04;
-  var DATA=[['Riau','Riau',3371.42],['Kalimantan Barat','West Kalimantan',2209.64],['Kalimantan Tengah','Central Kalimantan',2147.08],['Kalimantan Timur','East Kalimantan',1441.49],['Sumatera Utara','North Sumatra',1351.37]];
+  var DATA=[['Riau','Riau',3371.42],['Kalimantan Barat','Kalimantan Barat',2209.64],['Kalimantan Tengah','Kalimantan Tengah',2147.08],['Kalimantan Timur','Kalimantan Timur',1441.49],['Sumatera Utara','Sumatera Utara',1351.37]];
   DATA.push(['Provinsi lain','Other provinces',TOTAL-DATA.reduce(function(a,d){ return a+d[2]; },0)]);
   var NS='http://www.w3.org/2000/svg', CX=190, CY=118, R=150, r=96, K=.64, T=28;
   var cincin=kebun.querySelector('.cincin'), svg=cincin.querySelector('svg'), ket=kebun.querySelector('.cincin-ket');

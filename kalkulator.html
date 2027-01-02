@@ -182,7 +182,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=f970fe37"></script>
+<script defer src="lang-en.js?v=4e9a4c27"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -993,7 +993,7 @@ function fmt(n){return "Rp "+Math.round(n).toLocaleString("id-ID");}
       const b=bersih/d;
       return "<tr><td>"+l+"</td><td class=\"num\">"+kg(jualKg/d)+"</td><td class=\"num\">"+rp(kotor/d)+"</td><td class=\"num\">"+rp(biaya/d)+"</td><td class=\"num"+(b<0?" neg":"")+"\">"+rp(b)+"</td></tr>";
     }).join("");
-    $('kNote').textContent=bersih<0?"Biaya lebih besar dari hasil, cek harga dan biaya":"Perkiraan per bulan, hasil naik turun mengikuti musim dan harga di pengepul biasanya di bawah harga resmi";
+    $('kNote').textContent=bersih<0?"Biaya lebih besar dari hasil, cek harga dan biaya":"Ini perkiraan per bulan, karena hasil naik turun mengikuti musim dan harga di pengepul biasanya di bawah harga resmi";
     K.sudah=true;
   }
   ['kLuas','kProd','kPotong','kUpah','kAngkut','kPupuk','kRawat'].forEach(id=>$(id).addEventListener('input',()=>K.ulang()));

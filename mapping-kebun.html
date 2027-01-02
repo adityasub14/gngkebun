@@ -166,7 +166,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=f970fe37"></script>
+<script defer src="lang-en.js?v=4e9a4c27"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -763,7 +763,7 @@ GUNUNG<em>KEBUN</em>
 <div class="model-pilih" role="group" aria-label="Jenis peta"><button type="button" data-ragam="kebun" aria-pressed="true">Kebun</button><button type="button" data-ragam="ketinggian" aria-pressed="false">Ketinggian</button><button type="button" data-ragam="kemiringan" aria-pressed="false">Kemiringan</button><button type="button" data-ragam="blok" aria-pressed="false">Blok</button></div>
 <div class="model-ket" aria-live="polite">
 <div data-ket="kebun"><p>Sungai, jalan, dan bukit menentukan letak blok dan barisan pohon</p><ul class="kunci"><li><i style="background:#D2B98B"></i>Jalan</li><li><i style="background:#C4481C"></i>Tempat kumpul buah</li><li><i style="background:#5AA6D2"></i>Sungai</li></ul></div>
-<div data-ket="ketinggian" hidden><p>Garis kontur menghubungkan tempat yang sama tinggi<span class="k"></span> Garis yang rapat menandakan lahan curam</p><ul class="kunci"><li>Rendah</li><li><i class="k-tinggi"></i></li><li>Tinggi</li><li>Jarak tinggi antar garis 10 meter</li></ul></div>
+<div data-ket="ketinggian" hidden><p>Garis kontur menghubungkan tempat yang sama tinggi<span class="k"></span> Garis yang rapat menandakan lahan curam</p><ul class="kunci"><li>Rendah</li><li><i class="k-tinggi"></i></li><li>Tinggi</li><li>Jarak tinggi antargaris 10 meter</li></ul></div>
 <div data-ket="kemiringan" hidden><p>Kelas kemiringan menentukan bagian yang perlu teras</p><ul class="kunci"><li><i style="background:#8CC98A"></i>Di bawah 8%</li><li><i style="background:#E5D87A"></i>8 sampai 15%</li><li><i style="background:#EDA354"></i>15 sampai 30%</li><li><i style="background:#CF5B38"></i>Di atas 30%</li></ul></div>
 <div data-ket="blok" hidden><p>Batas blok mengikuti jalan supaya mudah dikenali di lapangan</p><ul class="kunci"><li>A01 berarti baris A, blok ke-1</li></ul></div>
 </div>
@@ -907,10 +907,10 @@ GUNUNG<em>KEBUN</em>
 <li><button type="button" aria-pressed="false" data-lapis="sungai"><i class="d-sungai"></i><span><b>Sungai</b><span>Tepi sungai ditandai dan tidak ditanami</span></span></button></li>
 </ul>
 </div>
-<p class="catatan">Gambar ini skema, bukan skala<span class="k"></span> Ukuran jalan dan TPH mengikuti pedoman Kementerian Pertanian untuk kebun besar, kebun keluarga cukup meniru susunannya</p>
+<p class="catatan">Gambar ini skema, bukan skala<span class="k"></span> Ukuran jalan dan TPH mengikuti pedoman Kementerian Pertanian untuk kebun besar, sedangkan kebun keluarga cukup meniru susunannya</p>
 <div class="jalan">
 <div><h4>Ukuran blok</h4><p>Pedoman memakai 25 hektare di lahan datar, yaitu 500 x 500 meter<span class="k"></span> Di lahan bergelombang atau berbukit 16 hektare, yaitu 400 x 400 meter</p></div>
-<div><h4>Nomor pohon</h4><p>Beri kode blok, baris, lalu urutan pohon<span class="k"></span> A01-12-07 berarti blok A01, baris 12, pohon ke-7, sehingga pohon sakit mudah dicari lagi</p></div>
+<div><h4>Nomor pohon</h4><p>Beri kode blok, baris, lalu urutan pohon<span class="k"></span> A01-12-007 berarti blok A01, baris 12, pohon ke-7, sehingga pohon sakit mudah dicari lagi</p></div>
 </div>
 </section>
 
@@ -921,7 +921,7 @@ GUNUNG<em>KEBUN</em>
 <div>
 <h4 data-isi="Hitung jumlah pohon|Count the palms" data-tingkat="1">Hitung jumlah pohon</h4>
 <div class="form-grid">
-<div class="field"><label for="jJarak">Jarak antar pohon</label><div class="select-wrap"><select id="jJarak" data-no-tr></select></div></div>
+<div class="field"><label for="jJarak">Jarak antarpohon</label><div class="select-wrap"><select id="jJarak" data-no-tr></select></div></div>
 <div class="field"><label for="jLuas">Luas tanam (hektare)</label><input id="jLuas" inputmode="decimal" type="text" value="2" maxlength="8" autocomplete="off"></div>
 </div>
 <dl class="ukur-hasil" id="jHasil" aria-live="polite" data-no-tr></dl>
@@ -1116,7 +1116,7 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   window.addEventListener('scroll',()=>h.classList.toggle('scrolled',window.scrollY>10),{passive:true});
 })();
 </script>
-<script src="mapping-kebun.js?v=6"></script>
+<script src="mapping-kebun.js?v=7"></script>
 <script src="video-resmi.js?v=1"></script>
 <script type="module" src="kebun3d.js?v=3"></script>
 </body></html>

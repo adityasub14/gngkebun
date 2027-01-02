@@ -181,7 +181,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=f970fe37"></script>
+<script defer src="lang-en.js?v=4e9a4c27"></script>
 <script defer src="kemitraan-data.js"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -709,7 +709,7 @@ GUNUNG<em>KEBUN</em>
 <div class="count" id="mCount"></div>
 <div class="mitra-list" id="mitraList"><div class="empty">Memuat data</div></div>
 <div class="mitra-note">
-<p><strong>Cara bergabung</strong><span class="k"></span> Petani bisa menanyakan program ke kantor kebun atau PKS terdekat, ke koperasi atau KUD di desa, dan ke Dinas Perkebunan kabupaten<span class="k"></span> Bawa fotokopi KTP, bukti kepemilikan lahan, dan STD-B bila sudah ada</p>
+<p><strong>Cara bergabung</strong><span class="k"></span> Petani bisa menanyakan program ke kantor kebun atau PKS terdekat, ke koperasi atau KUD di desa, dan ke Dinas Perkebunan kabupaten<span class="k"></span> Bawa fotokopi KTP, bukti kepemilikan lahan, dan STDB bila sudah ada</p>
 <p>Daftar ini disusun dari berita dan rilis resmi, lengkap dengan sumbernya<span class="k"></span> GunungKebun tidak berafiliasi dengan perusahaan atau koperasi di atas, jadi pastikan langsung ke pihak terkait sebelum bertransaksi<span class="k"></span> Nomor pribadi pengepul tidak kami cantumkan</p>
 <p>Punya usaha pengepul, koperasi, atau PKS yang membuka kemitraan? <a href="#kerjasamaForm">Daftarkan lewat formulir kerja sama</a> agar kami cek dan tambahkan</p>
 </div>
@@ -844,7 +844,7 @@ $('fCari').addEventListener('input',saring);
     $('mCount').textContent=list.length+" program kemitraan"+(p?" di "+p:"");
     if(!list.length){$('mitraList').innerHTML='<div class="empty">Tidak ada program yang cocok</div>';return;}
     $('mitraList').innerHTML=list.map(r=>'<article class="pks"><div class="pks-name">'+esc(r.nama)+'</div>'+
-      '<div class="pks-loc"><span>'+esc(r.wilayah)+'</span>, <span>'+esc(r.provinsi)+'</span></div>'+
+      '<div class="pks-loc"><span>'+esc(r.wilayah)+'</span>'+(r.wilayah.includes(r.provinsi)?'':', <span>'+esc(r.provinsi)+'</span>')+'</div>'+
       '<div class="mitra-skema"><span>'+esc(JENIS[r.jenis]||"")+'</span>, <span>'+esc(r.skema)+'</span></div>'+
       '<div class="pks-addr">'+esc(r.ringkasan).replace(/\n/g,'<span class="k"></span> ')+'</div>'+
       '<div class="mitra-src"><span>Sumber:</span> <a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.sumber)+'</a>, <span>'+esc(tgl(r.tanggal))+'</span></div></article>').join('');

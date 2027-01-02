@@ -267,7 +267,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=f970fe37"></script>
+<script defer src="lang-en.js?v=4e9a4c27"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -832,12 +832,12 @@ GUNUNG<em>KEBUN</em>
 
 <section class="panel buka" id="riset">
 <h3 class="panel-title" style="margin-top:8px">Apa kata penelitian tentang meramal harga sawit</h3>
-<p class="panel-lead">Ringkasan dari studi literatur atas 19 penelitian nasional dan internasional tahun 2023 sampai 2026 tentang prediksi harga minyak sawit dan komoditas pertanian, serta pengaruh harga CPO pada harga TBS</p>
+<p class="panel-lead">Ringkasan studi literatur dari 19 penelitian nasional dan internasional tahun 2023 sampai 2026, tentang prediksi harga minyak sawit dan komoditas pertanian serta pengaruh harga CPO pada harga TBS</p>
 <div class="finding-grid">
 <div class="finding"><div class="viz"><p>Penurunan harga pada 2023</p><div class="ukur buah"><span>CPO dunia</span><b>30,53%</b><i style="width:100%"></i></div><div class="ukur"><span>TBS domestik</span><b>14,34%</b><i style="width:47%"></i></div></div><h4>Harga CPO menggerakkan harga TBS</h4><p>Harga CPO dan harga inti berpengaruh positif dan signifikan pada harga TBS, dengan R² 0,94<span class="k"></span> Pada 2023 harga TBS domestik turun 14,34% ketika harga CPO dunia turun 30,53%</p></div>
 <div class="finding"><div class="viz"><p>Masa data yang diteliti</p><div class="tahun"><b>2010–2021</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>12 tahun data bulanan</span></div></div><h4>Terhubung dalam jangka panjang</h4><p>Harga TBS petani swadaya Jambi bergerak bersama harga CPO internasional dalam jangka panjang, tetapi tidak dalam jangka pendek karena posisi tawar petani masih lemah</p></div>
-<div class="finding"><div class="viz"><p>Tingkat kesalahan MAPE, makin pendek makin baik</p><div class="ukur"><span>SVR</span><b>1,69%</b><i style="width:67%"></i></div><div class="ukur buah"><span>Random Forest</span><b>2,52%</b><i style="width:100%"></i></div></div><h4>SVR unggul pada harga sawit</h4><p>Pada harga CPO spot harian SVR lebih akurat dari Random Forest<span class="k"></span> Random Forest lebih sering unggul pada harga pangan, tetapi tidak bisa mengikuti harga yang melampaui rentang data latih</p></div>
-<div class="finding"><div class="viz"><p>Rata-rata kesalahan MAE, makin pendek makin baik</p><div class="ukur"><span>Regresi linier</span><b>114</b><i style="width:56%"></i></div><div class="ukur buah"><span>Random Forest</span><b>204</b><i style="width:100%"></i></div></div><h4>Regresi linier tetap perlu jadi pembanding</h4><p>Pada harga jual CPO regresi linier lebih akurat dari Random Forest, dan pada harga CPO Thailand model dasar yang paling sederhana justru mengalahkan Random Forest dan LSTM<span class="k"></span> Model rumit tidak selalu lebih baik</p></div>
+<div class="finding"><div class="viz"><p>Tingkat kesalahan MAPE, makin pendek makin baik</p><div class="ukur"><span>SVR</span><b>1,69%</b><i style="width:67%"></i></div><div class="ukur buah"><span>Random Forest</span><b>2,52%</b><i style="width:100%"></i></div></div><h4>SVR unggul pada harga sawit</h4><p>Pada harga CPO spot harian SVR lebih akurat daripada Random Forest<span class="k"></span> Random Forest lebih sering unggul pada harga pangan, tetapi tidak bisa mengikuti harga yang melampaui rentang data latih</p></div>
+<div class="finding"><div class="viz"><p>Rata-rata kesalahan MAE, makin pendek makin baik</p><div class="ukur"><span>Regresi linear</span><b>114</b><i style="width:56%"></i></div><div class="ukur buah"><span>Random Forest</span><b>204</b><i style="width:100%"></i></div></div><h4>Regresi linear tetap perlu jadi pembanding</h4><p>Pada harga jual CPO regresi linear lebih akurat daripada Random Forest, dan pada harga CPO Thailand model dasar yang paling sederhana justru mengalahkan Random Forest dan LSTM<span class="k"></span> Model rumit tidak selalu lebih baik</p></div>
 <div class="finding"><div class="viz"><p>Tingkat kesalahan MAPE pada SVR</p><div class="ukur buah"><span>Sebelum diatur</span><b>28,82%</b><i style="width:100%"></i></div><div class="ukur"><span>Sesudah diatur</span><b>2,10%</b><i style="width:7.3%"></i></div></div><h4>SVR sangat bergantung pada parameter</h4><p>Pada harga CPO berjangka Malaysia, kesalahan SVR turun tajam setelah parameternya diatur dengan simulated annealing</p></div>
 <div class="finding"><div class="viz"><p>Jumlah data yang tersedia</p><div class="ukur"><span>Penelitian LSTM, paling sedikit</span><b>384</b><i style="width:100%"></i></div><div class="ukur buah"><span>Harga TBS resmi per tahun</span><b>52</b><i style="width:13.5%"></i></div></div><h4>Deep learning butuh data panjang</h4><p>LSTM, GRU, dan CNN LSTM memberi MAPE sekitar 6 sampai 10% dengan 384 sampai lebih dari seribu data, sedangkan harga TBS resmi hanya sekitar 52 data per tahun</p></div>
 </div>
@@ -849,9 +849,9 @@ GUNUNG<em>KEBUN</em>
 <h3 class="panel-title">Menuju prediksi harga TBS mingguan</h3>
 <p class="panel-lead">Dari 19 penelitian yang dikaji, belum ada yang meramal harga TBS resmi hasil penetapan provinsi<span class="k"></span> Berdasarkan celah tersebut, fitur prediksi GunungKebun disiapkan dengan rancangan berikut</p>
 <ol class="steps">
-<li><b>Data</b>Harga TBS resmi mingguan umur 10–20 tahun, dengan masukan harga CPO minggu ini dan minggu lalu serta harga TBS minggu ini, 1, dan 2 minggu lalu</li>
+<li><b>Data</b>Harga TBS resmi mingguan umur 10–20 tahun, dengan masukan harga CPO minggu ini dan minggu lalu serta harga TBS minggu ini, minggu lalu, dan dua minggu lalu</li>
 <li><b>Sasaran</b>Meramal perubahan harga TBS 1, 2, dan 4 minggu ke depan, bukan harganya langsung, agar Random Forest tidak terhambat batas rentang data latih</li>
-<li><b>Model</b>Random Forest dan SVR kernel radial basis dengan grid search, dibandingkan dengan regresi linier</li>
+<li><b>Model</b>Random Forest dan SVR kernel radial basis dengan grid search, dibandingkan dengan regresi linear</li>
 <li><b>Pengujian</b>Walk forward validation, ukuran MAE, RMSE, dan MAPE, serta uji modified Diebold Mariano</li>
 </ol>
 <div class="thesis-cite"><b>Acuan:</b> Aditya Subarna dan Dwina Kuswardani, <i>Studi Literatur Random Forest dan Support Vector Regression untuk Prediksi Harga TBS Kelapa Sawit</i>, Program Studi Magister Ilmu Komputer, Institut Teknologi PLN</div>

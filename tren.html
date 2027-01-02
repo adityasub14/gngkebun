@@ -209,7 +209,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=f970fe37"></script>
+<script defer src="lang-en.js?v=4e9a4c27"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -745,7 +745,7 @@ GUNUNG<em>KEBUN</em>
 <div class="faktor">
 <div class="faktor-kartu"><img src="foto-tanker-hijau.jpg" alt="" loading="lazy" width="880" height="495"><h4>Harga CPO</h4><p>Penentu terbesar<span class="k"></span> Tim penetapan memakai rata-rata harga jual CPO perusahaan di Riau pada minggu sebelumnya, sehingga perubahan harga CPO biasanya terasa di harga TBS satu minggu kemudian</p></div>
 <div class="faktor-kartu"><img src="foto-inti.jpg" alt="" loading="lazy" width="880" height="495"><h4>Harga inti sawit (kernel)</h4><p>Ikut dihitung bersama CPO<span class="k"></span> Saat harga kernel jatuh, harga TBS bisa turun walaupun harga CPO naik tipis, seperti yang terjadi akhir November 2026</p></div>
-<div class="faktor-kartu"><img src="foto-pekerja.jpg" alt="" loading="lazy" width="880" height="495"><h4>Indeks K dan rendemen</h4><p>Indeks K adalah bagian harga yang diterima petani, sekitar 93 persen di Riau<span class="k"></span> Rendemen menurut umur tanaman membuat harga umur 9 tahun dan 10–20 tahun sedikit berbeda</p></div>
+<div class="faktor-kartu"><img src="foto-pekerja.jpg" alt="" loading="lazy" width="880" height="495"><h4>Indeks K dan rendemen</h4><p>Indeks K adalah bagian harga yang diterima petani, sekitar 93% di Riau<span class="k"></span> Rendemen menurut umur tanaman membuat harga umur 9 tahun dan 10–20 tahun sedikit berbeda</p></div>
 </div>
 </section>
 <section class="panel buka" id="berita">
@@ -923,7 +923,7 @@ function renderSum(view){
   if(Z&&P){
     const dd=Z[seriKey]-P[seriKey],flat=Math.abs(dd)<0.5,naik=dd>0;
     let n=0;for(let i=all.length-1;i>0;i--){const x=all[i][seriKey]-all[i-1][seriKey];if(Math.abs(x)>=0.5&&(x>0)===naik)n++;else break;}
-    s+=L("Periode <b>"+per(Z)+"</b> harga TBS "+(flat?"tetap":(naik?"naik ":"turun ")+fmt(Math.abs(dd))+" per kg")+(!flat&&n>1?", "+n+" minggu berturut-turut "+(naik?"naik":"turun"):"")+"<span class='k'></span> ",
+    s+=L("Periode <b>"+per(Z)+"</b> harga TBS "+(flat?"tetap":(naik?"naik ":"turun ")+fmt(Math.abs(dd))+" per kg")+(!flat&&n>1?", "+n+" minggu "+(naik?"naik":"turun")+" berturut-turut":"")+"<span class='k'></span> ",
          "For <b>"+per(Z)+"</b> the FFB price "+(flat?"held steady":(naik?"rose ":"fell ")+fmt(Math.abs(dd))+" per kg")+(!flat&&n>1?", "+(naik?"up":"down")+" "+n+" weeks in a row":"")+"<span class='k'></span> ");
     if(Z.cpo!=null&&P.cpo!=null){const dc=Z.cpo-P.cpo,fc=Math.abs(dc)<0.5;
       s+=L("Harga CPO acuan "+(fc?"tetap di ":(dc>0?"naik ":"turun ")+fmt(Math.abs(dc))+" menjadi ")+fmt(Z.cpo)+" per kg<span class='k'></span> ",

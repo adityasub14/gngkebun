@@ -49,7 +49,7 @@ const KEMITRAAN=[
 
 {nama:"PT Agrinas Palma Nusantara (Persero)",jenis:"perusahaan",provinsi:"Sumatera Utara",wilayah:"Sumatera Utara",
  skema:"Percontohan plasma berbasis koperasi",skema_en:"Cooperative-based plasma pilot",
- ringkasan:"Agrinas menyiapkan proyek percontohan kemitraan plasma dengan petani yang tergabung dalam koperasi, termasuk koperasi sebagai vendor, untuk dijadikan model di daerah lain\nMinimal 20 persen areal disiapkan untuk kebun rakyat",
+ ringkasan:"Agrinas menyiapkan proyek percontohan kemitraan plasma dengan petani yang tergabung dalam koperasi, termasuk koperasi sebagai vendor, untuk dijadikan model di daerah lain\nMinimal 20% areal disiapkan untuk kebun rakyat",
  ringkasan_en:"Agrinas is preparing a pilot plasma partnership with farmers organised in cooperatives, including cooperatives as vendors, to serve as a model for other regions\nAt least 20 percent of the area is set aside for smallholder plantations",
  tanggal:"2026-08-11",sumber:"ANTARA",url:"https://www.antaranews.com/berita/5689988/agrinas-siapkan-percontohan-plasma-sawit-berbasis-koperasi-di-sumut"},
 
@@ -61,7 +61,7 @@ const KEMITRAAN=[
 
 {nama:"KUD Jaya Indah Bersama",jenis:"koperasi",provinsi:"Jambi",wilayah:"Desa Renah, Limbur Lubuk Mengkuang, Bungo",
  skema:"Pengumpul TBS anggota ke PKS mitra",skema_en:"Collects members' FFB for a partner mill",
- ringkasan:"Koperasi dengan 317 anggota, 100 di antaranya bersertifikat ISPO\nDulu petani menjual ke tengkulak; kini panen disetor ke koperasi lalu dijual ke PKS mitra dengan harga acuan Dinas Perkebunan",
+ ringkasan:"Koperasi dengan 317 anggota, 100 di antaranya bersertifikat ISPO\nDulu petani menjual ke tengkulak, kini panen disetor ke koperasi lalu dijual ke PKS mitra dengan harga acuan Dinas Perkebunan",
  ringkasan_en:"A cooperative with 317 members, 100 of them ISPO certified\nFarmers used to sell to middlemen; now the harvest goes to the cooperative and is sold to a partner mill at the Plantation Office reference price",
  tanggal:"2025-08-05",sumber:"BioCF Provinsi Jambi",url:"https://biocf.jambiprov.go.id/id/post/kud-jaya-indah-bersama-panen-keberlanjutan-dari-sertifikasi-ispo"},
 
@@ -84,14 +84,14 @@ const KEMITRAAN=[
  tanggal:"2023-11-27",sumber:"Waspada",url:"https://www.waspada.id/aceh/pupl-aceh-tamiang-upayakan-sawit-petani-bisa-terjual-langsung-pabrik/"},
 
 {nama:"PT Rebinmas Jaya",jenis:"perusahaan",provinsi:"Kepulauan Bangka Belitung",wilayah:"Desa Pelepak Pute, Belitung",
- skema:"Fasilitasi kebun plasma 20 persen",skema_en:"20 percent plasma plantation facilitation",
+ skema:"Fasilitasi kebun plasma 20%",skema_en:"20 percent plasma plantation facilitation",
  ringkasan:"Perjanjian fasilitasi kebun plasma bagi masyarakat Desa Pelepak Pute melalui Koperasi Aik Kalak Makmur Sejahtera, ditandatangani 20 April 2026 di rumah dinas Gubernur Bangka Belitung",
  ringkasan_en:"A plasma plantation agreement for the people of Pelepak Pute village through the Aik Kalak Makmur Sejahtera cooperative, signed on 20 April 2026 at the Bangka Belitung governor's residence",
  tanggal:"2026-05-03",sumber:"Haisawit",url:"https://haisawit.co.id/news/detail/penuhi-amanat-uu-pt-rebinmas-jaya-fasilitasi-kebun-plasma-bagi-masyarakat-pelepak-pute"},
 
 {nama:"PT Sentosa Bumi Wijaya",jenis:"perusahaan",provinsi:"Kalimantan Barat",wilayah:"Kabupaten Bengkayang",
  skema:"PKS tanpa kebun, menampung TBS petani swadaya",skema_en:"Mill without its own estate, buys independent farmers' FFB",
- ringkasan:"Pabrik kelapa sawit berkapasitas 60 ton TBS per jam tanpa kebun inti yang bermitra jangka panjang dengan petani swadaya di lahan sekitar 12.000 hektare dan memberi penyuluhan agronomi\nSumber berita tahun 2016, cek ulang kondisi terkini ke pabrik",
+ ringkasan:"Pabrik kelapa sawit berkapasitas 60 ton TBS per jam tanpa kebun inti yang bermitra jangka panjang dengan petani swadaya di lahan sekitar 12.000 hektare dan memberi penyuluhan agronomi\nBeritanya dari tahun 2016, jadi tanyakan keadaan terkini ke pabriknya",
  ringkasan_en:"A palm oil mill with a capacity of 60 tonnes of FFB per hour and no estate of its own, in a long-term partnership with independent farmers on about 12,000 hectares, with agronomy extension\nThe source is from 2016, so check the current situation with the mill",
  tanggal:"2016-05-18",sumber:"JPNN",url:"https://www.jpnn.com/news/top-andalkan-produksi-petani-lokal"},
 
@@ -146,7 +146,7 @@ const KEMITRAAN=[
   });
   var H=window.GK_EN_HTML;
   if(H){
-    H["Cara bergabung Petani bisa menanyakan program ke kantor kebun atau PKS terdekat, ke koperasi atau KUD di desa, dan ke Dinas Perkebunan kabupaten Bawa fotokopi KTP, bukti kepemilikan lahan, dan STD-B bila sudah ada"]='<strong>How to join</strong><span class="k"></span> Farmers can ask about these programmes at the nearest estate office or mill, at the village cooperative (KUD), and at the regency Plantation Office<span class="k"></span> Bring a copy of your ID card, proof of land ownership, and your STD-B plantation registration if you have one';
+    H["Cara bergabung Petani bisa menanyakan program ke kantor kebun atau PKS terdekat, ke koperasi atau KUD di desa, dan ke Dinas Perkebunan kabupaten Bawa fotokopi KTP, bukti kepemilikan lahan, dan STDB bila sudah ada"]='<strong>How to join</strong><span class="k"></span> Farmers can ask about these programmes at the nearest estate office or mill, at the village cooperative (KUD), and at the regency Plantation Office<span class="k"></span> Bring a copy of your ID card, proof of land ownership, and your STD-B plantation registration if you have one';
     H["Punya usaha pengepul, koperasi, atau PKS yang membuka kemitraan? Daftarkan lewat formulir kerja sama agar kami cek dan tambahkan"]='Run a collecting business, cooperative or mill that offers partnerships? <a href="#kerjasamaForm">Register through the partnership form</a> so we can check and add it';
   }
   var R=window.GK_EN_RULES;
