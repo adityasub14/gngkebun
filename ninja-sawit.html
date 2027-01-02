@@ -166,7 +166,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=20"></script>
+<script defer src="lang-en.js?v=cf205587"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -562,17 +562,20 @@ footer .footer-text{color:#DCE4DA}
 @media (max-width:600px){footer .footer-inner{padding-top:120px}}
 </style>
 <style id="menu-kategori">
-.menu-list{display:none;position:absolute;right:0;top:54px;width:590px;max-width:calc(100vw - 28px);max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-lg);padding:20px 16px;z-index:100}
-.menu-list.open{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
-.menu-grup{display:flex;flex-direction:column;gap:2px;min-width:0}
-.menu-grup p{margin:0 12px 4px;font-family:var(--font-sans);font-size:13px;line-height:1.4;font-weight:700;letter-spacing:0;text-transform:none;color:var(--green-deep)}
-.menu-list a{display:block;padding:9px 12px;border-radius:8px;color:var(--forest);font-size:15px;line-height:1.4;font-weight:600;text-decoration:none;transition:background .2s}
+.menu-list{display:none;position:absolute;right:0;top:54px;width:min(980px,calc(100vw - 56px));max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh-lg);padding:20px 16px;z-index:100}
+.menu-list.open{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 8px}
+.menu-grup{display:flex;flex-direction:column;gap:1px;min-width:0}
+.menu-grup p{margin:0 10px 3px;font-family:var(--font-sans);font-size:13px;line-height:1.4;font-weight:700;letter-spacing:0;text-transform:none;color:var(--green-deep)}
+.menu-list a{display:block;padding:6px 10px;border-radius:8px;color:var(--forest);font-size:14px;line-height:1.4;font-weight:600;text-decoration:none;transition:background .2s}
 .menu-list a:hover,.menu-list a:focus-visible{background:var(--soft,#F3F0E3)}
 .menu-list a.active{background:var(--solid);color:var(--on-solid)}
-@media(max-width:640px){
-  .menu-list{width:300px;padding:16px 10px}
-  .menu-list.open{grid-template-columns:1fr;gap:0}
-  .menu-grup+.menu-grup{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){
+.menu-list{width:min(560px,calc(100vw - 28px));padding:16px 10px}
+.menu-list.open{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 4px}
+}
+@media(max-width:480px){
+.menu-grup p{margin:0 8px 3px}
+.menu-list a{padding:7px 8px;font-size:13.5px;line-height:1.35}
 }
 </style>
 <link href="desain.css?v=5" rel="stylesheet">
@@ -625,11 +628,11 @@ footer .footer-text{color:#DCE4DA}
 <script defer src="daftar-isi.js?v=1"></script>
 <link href="agen.css?v=8" rel="stylesheet">
 <link href="tautan.css?v=2" rel="stylesheet">
-<link href="footer.css?v=1" rel="stylesheet">
+<link href="footer.css?v=283d758c" rel="stylesheet">
 <link href="simbol.css?v=2" rel="stylesheet">
 <link href="tiga.css?v=1" rel="stylesheet">
 <script defer src="tiga-muat.js?v=1"></script>
-<script defer src="agen.js?v=32"></script>
+<script defer src="agen.js?v=93d08ff9"></script>
 </head><body>
 <header id="siteHeader">
 <nav class="nav">
@@ -640,24 +643,34 @@ GUNUNG<em>KEBUN</em>
 <div class="menu-wrap">
 <button aria-expanded="false" aria-label="Buka menu navigasi" class="menu-btn" id="menuBtn" type="button"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewBox="0 0 24 24" width="22"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg></button>
 <div class="menu-list" id="menuList">
-<div class="menu-grup"><p>Harga sawit</p>
+<div class="menu-grup"><p>Harga dan pasar</p>
 <a href="index.html">Harga TBS hari ini</a>
 <a href="harga-resmi.html">Harga TBS resmi per provinsi</a>
 <a href="cpo.html">Harga CPO global</a>
-</div>
-<div class="menu-grup"><p>Pasar dan berita</p>
 <a href="tren.html">Tren pasar sawit</a>
 <a href="berita.html">Berita sawit terbaru</a>
 </div>
-<div class="menu-grup"><p>Belajar dan bertani</p>
+<div class="menu-grup"><p>Belajar sawit</p>
 <a href="mengenal-sawit.html">Mengenal sawit dari nol</a>
+<a href="sejarah-sawit.html">Sejarah kelapa sawit Indonesia</a>
 <a href="mengenal-sawit.html#kelompok-tani">Kelompok tani Sumatera</a>
+</div>
+<div class="menu-grup"><p>Merawat kebun</p>
 <a href="rawat-kebun.html">Cara merawat kebun sawit</a>
 <a href="mapping-kebun.html">Teknik mapping kebun sawit</a>
-<a href="ninja-sawit.html" class="active" aria-current="page">Cara mencegah ninja sawit</a>
-<a href="jual-tbs.html">Cara jual TBS dan solusi DO</a>
+</div>
+<div class="menu-grup"><p>Panen</p>
+<a href="musim-panen.html">Musim panen raya dan musim trek</a>
+<a href="teknik-panen.html">Teknik panen sampai ke pabrik</a>
+<a href="panen-gambut.html">Panen sawit di lahan gambut</a>
 <a href="kalkulator.html">Kalkulator hasil panen</a>
+</div>
+<div class="menu-grup"><p>Menjual buah</p>
+<a href="jual-tbs.html">Cara jual TBS dan solusi DO</a>
 <a href="kemitraan.html">Kemitraan pabrik kelapa sawit</a>
+</div>
+<div class="menu-grup"><p>Keamanan kebun</p>
+<a href="ninja-sawit.html" class="active" aria-current="page">Cara mencegah ninja sawit</a>
 </div>
 <div class="menu-grup"><p>Tentang kami</p>
 <a href="bantuan.html">Kontak &amp; konsultasi</a>
@@ -872,24 +885,34 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
 </a>
 <p class="footer-text"><strong>GunungKebun</strong> menyajikan informasi harga TBS, perkembangan pasar CPO, dan pengetahuan budidaya kelapa sawit secara terbuka sebagai bahan pertimbangan bagi petani Indonesia</p>
 </div>
-<div class="footer-grup"><p>Harga sawit</p>
-<a href="index.html#harga">Harga TBS hari ini</a>
+<div class="footer-grup"><p>Harga dan pasar</p>
+<a href="index.html">Harga TBS hari ini</a>
 <a href="harga-resmi.html">Harga TBS resmi per provinsi</a>
 <a href="cpo.html">Harga CPO global</a>
-</div>
-<div class="footer-grup"><p>Pasar dan berita</p>
 <a href="tren.html">Tren pasar sawit</a>
 <a href="berita.html">Berita sawit terbaru</a>
 </div>
-<div class="footer-grup"><p>Belajar dan bertani</p>
+<div class="footer-grup"><p>Belajar sawit</p>
 <a href="mengenal-sawit.html">Mengenal sawit dari nol</a>
+<a href="sejarah-sawit.html">Sejarah kelapa sawit Indonesia</a>
 <a href="mengenal-sawit.html#kelompok-tani">Kelompok tani Sumatera</a>
+</div>
+<div class="footer-grup"><p>Merawat kebun</p>
 <a href="rawat-kebun.html">Cara merawat kebun sawit</a>
 <a href="mapping-kebun.html">Teknik mapping kebun sawit</a>
-<a href="ninja-sawit.html">Cara mencegah ninja sawit</a>
-<a href="jual-tbs.html">Cara jual TBS dan solusi DO</a>
+</div>
+<div class="footer-grup"><p>Panen</p>
+<a href="musim-panen.html">Musim panen raya dan musim trek</a>
+<a href="teknik-panen.html">Teknik panen sampai ke pabrik</a>
+<a href="panen-gambut.html">Panen sawit di lahan gambut</a>
 <a href="kalkulator.html">Kalkulator hasil panen</a>
+</div>
+<div class="footer-grup"><p>Menjual buah</p>
+<a href="jual-tbs.html">Cara jual TBS dan solusi DO</a>
 <a href="kemitraan.html">Kemitraan pabrik kelapa sawit</a>
+</div>
+<div class="footer-grup"><p>Keamanan kebun</p>
+<a href="ninja-sawit.html">Cara mencegah ninja sawit</a>
 </div>
 <div class="footer-grup"><p>Tentang kami</p>
 <a href="bantuan.html">Kontak &amp; konsultasi</a>

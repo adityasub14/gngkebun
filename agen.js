@@ -23,6 +23,10 @@
   IKON.tulis='<path d="M4 20l1-4.500L16.500 4a2 2 0 0 1 3 3L8 18.500z"/>';
   IKON.tidak='<g transform="rotate(180 12 12)">'+IKON.suka+'</g>';
   var HAL={
+    'panen-gambut':["Panen di lahan gambut", "Peat harvest guide"],
+    'teknik-panen':["Teknik panen sawit", "Harvesting guide"],
+    'musim-panen':["Musim panen dan trek", "Harvest seasons"],
+    'sejarah-sawit':["Sejarah sawit", "Oil palm history"],
     'index':['Harga jual TBS','TBS selling prices'],'harga-resmi':['Harga TBS resmi','Official FFB prices'],'cpo':['Harga CPO global','Global CPO prices'],
     'tren':['Tren pasar','Market trends'],'berita':['Berita sawit','Palm oil news'],'kalkulator':['Kalkulator panen','Harvest calculator'],
     'kemitraan':['Kemitraan pabrik','Mill partnerships'],'rawat-kebun':['Cara merawat kebun','Farm care guide'],'mapping-kebun':['Teknik mapping kebun','Farm mapping guide'],'ninja-sawit':['Cegah ninja sawit','Fruit theft guide'],'jual-tbs':['Cara jual TBS','Selling guide'],
@@ -148,9 +152,13 @@
     'Istilah teknis dan singkatan dijelaskan sekali dalam kurung saat pertama muncul, misalnya rendemen (banyaknya minyak dibanding berat buah). Jangan menjelaskan TBS',
     'Kalau pengunjung ingin belajar dari nol, susun jalur belajar pendek berurutan yang tiap langkahnya berisi satu pengetahuan nyata, bukan hanya judul',
     'Contoh yang angkanya misalan wajib disebut misalan',
-    'PENUTUP WAJIB, dua baris terakhir setelah jawaban selesai. Baris pertama: SUMBER: kode fakta yang benar-benar dipakai, dipisah koma, tambahkan nama halaman rawat-kebun, mapping-kebun, ninja-sawit, jual-tbs, mengenal-sawit, harga-resmi, cpo, berita, atau kalkulator bila isinya dipakai, atau tulis tidak. Kode fakta ditulis lebih dulu daripada nama halaman. Baris kedua: LANJUT: dua pertanyaan lanjutan yang paling berguna untuk mendalami topik ini, ditulis seperti pengunjung yang bertanya, masing-masing paling panjang 60 huruf, dipisah tanda |, jangan mengulang yang sudah dijawab, dan pilih yang bisa dijawab dari data situs atau pengetahuan budidaya, bukan angka terkini yang tidak ada datanya. Di dalam jawaban jangan menulis kodenya'
+    'PENUTUP WAJIB, dua baris terakhir setelah jawaban selesai. Baris pertama: SUMBER: kode fakta yang benar-benar dipakai, dipisah koma, tambahkan nama halaman panen-gambut, teknik-panen, musim-panen, sejarah-sawit, rawat-kebun, mapping-kebun, ninja-sawit, jual-tbs, mengenal-sawit, harga-resmi, cpo, berita, atau kalkulator bila isinya dipakai, atau tulis tidak. Kode fakta ditulis lebih dulu daripada nama halaman. Baris kedua: LANJUT: dua pertanyaan lanjutan yang paling berguna untuk mendalami topik ini, ditulis seperti pengunjung yang bertanya, masing-masing paling panjang 60 huruf, dipisah tanda |, jangan mengulang yang sudah dijawab, dan pilih yang bisa dijawab dari data situs atau pengetahuan budidaya, bukan angka terkini yang tidak ada datanya. Di dalam jawaban jangan menulis kodenya'
   ].join('\n');
   var TOPIK=[
+    ['panen-gambut',/gambut|parit|kanal|rawa|pasang surut|titi panen|tergenang|banjir|peat|canal|ditch|swamp|flood/i],
+    ['teknik-panen',/dodos|egrek|cara panen|teknik panen|memanen|potong buah|cangkem kodok|angkong|alat panen|harvest(?:ing)? (?:tool|technique)|how to harvest/i],
+    ['musim-panen',/\btrek\b|track buah|buah trek|musim (?:panen|buah|trek|puncak)|panen raya|banjir buah|panen puncak|low season|peak season|harvest season/i],
+    ['sejarah-sawit',/sejarah|asal[- ]usul|kebun raya|buitenzorg|bogor|1848|hallet|kolonial|deli dura|dura deli|history|origin of (?:oil )?palm/i],
     ['ninja-sawit',/ninja|\bmaling|pencuri|dicuri|mencuri|curian|kecurian|jarah|penadah|ronda|cctv|portal kebun|bakar sampah|asap|theft|thief|thieves|steal|stolen/i],
     ['mapping-kebun',/mapping|maping|pemetaan|memetakan|\bpeta (?:kebun|blok|lahan)|drone|\bgps\b|koordinat|poligon|polygon|\bstdb\b|jarak tanam|kerapatan|ukur(?:an)? (?:luas|lahan|kebun|batas|blok)|batas (?:kebun|lahan)|teras|lereng|kemiringan|\btph\b|qgis|eudr|palm spacing|boundary|survey/i],
     ['rawat-kebun',/pupuk|dosis|urea|kiserit|mop\b|kcl|dolomit|boron|gambut|bibit|dura|tenera|tanam|rawat|pangkas|pelepah|daun|gulma|piring|panen|matang|mentah|brondol|hama|penyakit|ulat|kumbang|tikus|ganoderma|busuk|fertili|seed|harvest|ripe|leaf|leaves|pest|disease|prun/i],
@@ -301,7 +309,7 @@
     baca_panduan:{
       teks:function(a){return t('Membaca panduan ','Reading the guide ')+((HAL[a.halaman]||[])[EN()?1:0]||'');},
       jalan:function(a){
-        if(['rawat-kebun','jual-tbs','mengenal-sawit','mapping-kebun','ninja-sawit'].indexOf(a.halaman)<0)return Promise.resolve({hasil:{galat:'halaman tidak ada'},info:''});
+        if(['sejarah-sawit','musim-panen','teknik-panen','panen-gambut','rawat-kebun','jual-tbs','mengenal-sawit','mapping-kebun','ninja-sawit'].indexOf(a.halaman)<0)return Promise.resolve({hasil:{galat:'halaman tidak ada'},info:''});
         return ambilTeks(a.halaman+'.html').then(function(h){
           var d=new DOMParser().parseFromString(h,'text/html'),m=d.querySelector('main');
           m.querySelectorAll('script,style,svg,button,select,input,#sumber').forEach(function(x){x.remove();});
@@ -500,7 +508,7 @@
         return {id:y.id,n:angkaDari(y.isi).filter(function(x){return aj.indexOf(x)>=0;}).length};
       }).sort(function(x,y){return y.n-x.n;});
       var fakta=cocok.filter(function(x){return x.n>2||x.n&&k.indexOf(x.id)>=0;}).map(function(x){return x.id;});
-      var hal=k.filter(function(x){return HAL[x]&&(!/^(rawat-kebun|jual-tbs|mengenal-sawit|mapping-kebun|ninja-sawit)$/.test(x)||dibaca.indexOf(x)>=0&&!(cocok[0]&&cocok[0].n>2));});
+      var hal=k.filter(function(x){return HAL[x]&&(!/^(sejarah-sawit|musim-panen|teknik-panen|panen-gambut|rawat-kebun|jual-tbs|mengenal-sawit|mapping-kebun|ninja-sawit)$/.test(x)||dibaca.indexOf(x)>=0&&!(cocok[0]&&cocok[0].n>2));});
       k=fakta.concat(hal);
       if(!k.length&&cocok[0])k=[cocok[0].id];
       k.forEach(function(x){
