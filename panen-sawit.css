@@ -17,3 +17,4 @@
 main.page-main .banding.rata tbody tr:last-child :is(th,td){font-weight:600}
 main.page-main .banding.rata tbody tr:last-child th{font-weight:400;color:var(--k-teks)}
 .dua .istilah{align-content:start}
+main.page-main .banding.kiri :is(th,td):not(:first-child){text-align:left}

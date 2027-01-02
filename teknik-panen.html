@@ -166,7 +166,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=adfb3a58"></script>
+<script defer src="lang-en.js?v=6532ad10"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -621,7 +621,7 @@ footer .footer-text{color:#DCE4DA}
 .jalan{gap:12px}
 }
 </style>
-<link href="panen-sawit.css?v=1" rel="stylesheet">
+<link href="panen-sawit.css?v=2" rel="stylesheet">
 <link href="ukuran.css?v=7" rel="stylesheet">
 <link href="daftar-isi.css?v=1" rel="stylesheet">
 <script defer src="daftar-isi.js?v=1"></script>
@@ -703,15 +703,28 @@ GUNUNG<em>KEBUN</em>
 <section class="panel" id="perjalanan">
 <h3 class="panel-title" data-isi="Perjalanan buah|The journey">Perjalanan buah dari pohon ke pabrik</h3>
 <p class="panel-lead">Buah yang sudah dipotong terus menurun mutunya, jadi semua pekerjaan disiapkan sebelum tandan pertama jatuh<span class="k"></span> Peraturan Menteri Pertanian meminta buah diterima pabrik paling lama 24 jam setelah panen</p>
-<div class="adegan lebar" data-adegan="alur" data-modul="panen3d.js?v=1" aria-hidden="true"></div>
+<div class="adegan lebar" data-adegan="alur" data-modul="panen3d.js?v=2" aria-hidden="true"></div>
 <p class="catatan">TPH adalah tempat pengumpulan hasil, yaitu titik di tepi jalan kebun tempat tandan menunggu truk</p>
+</section>
+
+<section class="panel" id="taksir">
+<h3 class="panel-title" data-isi="Menaksir hasil|Estimating">Menaksir hasil sehari sebelum panen</h3>
+<p class="panel-lead">Hitungan kecil sebelum panen membantu menentukan jumlah pemanen dan ukuran kendaraan<span class="k"></span> Kebun besar menyebutnya angka kerapatan panen atau AKP</p>
+<div class="adegan lebar" data-adegan="taksir" data-modul="panen3d.js?v=2" aria-hidden="true"></div>
+<dl class="istilah">
+<div><dt>Pohon contoh</dt><dd>Beberapa baris yang tersebar dihitung, di kebun yang diteliti sekitar 5% dari seluruh pohon</dd></div>
+<div><dt>Kerapatan panen</dt><dd>Tandan matang dibagi jumlah pohon contoh<span class="k"></span> Empat tandan matang di 20 pohon berarti 20%</dd></div>
+<div><dt>Perkiraan tandan</dt><dd>Kebun 260 pohon dengan kerapatan 20% menghasilkan sekitar 52 tandan</dd></div>
+<div><dt>Perkiraan berat</dt><dd>Bila rata-rata satu tandan 15 kg, hasilnya sekitar 780 kg</dd></div>
+</dl>
+<p class="catatan">Selisih taksiran dengan hasil timbang sebaiknya dicatat<span class="k"></span> Selisih yang besar bisa berarti ada tandan tertinggal, salah hitung, atau buah yang hilang</p>
 </section>
 
 <section class="panel" id="alat">
 <h3 class="panel-title" data-isi="Pilihan alat|Choosing a tool">Alat mengikuti tinggi pohon</h3>
 <div class="jalan">
-<div><div class="adegan" data-adegan="dodos" data-modul="panen3d.js?v=1" aria-hidden="true"></div><h4>Dodos</h4><p>Mata pisau lurus untuk pohon pendek, sekitar 2 sampai 5 meter<span class="k"></span> Gerakannya mendorong ke arah tangkai tandan</p></div>
-<div><div class="adegan" data-adegan="egrek" data-modul="panen3d.js?v=1" aria-hidden="true"></div><h4>Egrek</h4><p>Pisau melengkung di ujung galah untuk pohon tinggi<span class="k"></span> Gerakannya menarik ke bawah dari samping tandan</p></div>
+<div><div class="adegan" data-adegan="dodos" data-modul="panen3d.js?v=2" aria-hidden="true"></div><h4>Dodos</h4><p>Mata pisau lurus untuk pohon pendek, sekitar 2 sampai 5 meter<span class="k"></span> Gerakannya mendorong ke arah tangkai tandan</p></div>
+<div><div class="adegan" data-adegan="egrek" data-modul="panen3d.js?v=2" aria-hidden="true"></div><h4>Egrek</h4><p>Pisau melengkung di ujung galah untuk pohon tinggi<span class="k"></span> Gerakannya menarik ke bawah dari samping tandan</p></div>
 </div>
 <p class="catatan">Pedoman Departemen Pertanian juga menyebut kampak siam untuk pohon 5 sampai 10 meter dan egrek di atas 10 meter<span class="k"></span> Di lapangan banyak kebun sudah memakai egrek sejak tinggi sekitar 3 meter</p>
 </section>
@@ -719,8 +732,8 @@ GUNUNG<em>KEBUN</em>
 <section class="panel" id="memotong">
 <h3 class="panel-title" data-isi="Memotong tandan|Cutting">Memotong tandan dengan rapi</h3>
 <div class="jalan">
-<div><div class="adegan" data-adegan="tangkai" data-modul="panen3d.js?v=1" aria-hidden="true"></div><h4>Tangkai dipotong mepet</h4><p>Sisa tangkai paling panjang 2,5 cm, dengan potongan miring seperti huruf V<span class="k"></span> Tangkai panjang menambah berat tanpa minyak dan bisa dipotong pabrik</p></div>
-<div><div class="adegan" data-adegan="brondol" data-modul="panen3d.js?v=1" aria-hidden="true"></div><h4>Brondolan ikut dikumpulkan</h4><p>Brondolan dari piringan dan ketiak pelepah masuk karung bersih, tanpa tanah dan sampah</p></div>
+<div><div class="adegan" data-adegan="tangkai" data-modul="panen3d.js?v=2" aria-hidden="true"></div><h4>Tangkai dipotong mepet</h4><p>Sisa tangkai paling panjang 2,5 cm, dengan potongan miring seperti huruf V<span class="k"></span> Tangkai panjang menambah berat tanpa minyak dan bisa dipotong pabrik</p></div>
+<div><div class="adegan" data-adegan="brondol" data-modul="panen3d.js?v=2" aria-hidden="true"></div><h4>Brondolan ikut dikumpulkan</h4><p>Brondolan dari piringan dan ketiak pelepah masuk karung bersih, tanpa tanah dan sampah</p></div>
 </div>
 <ul class="langkah">
 <li><b>Buah yang matang</b><p>Tanda yang mudah dilihat adalah brondolan yang sudah jatuh di piringan</p></li>
@@ -728,6 +741,17 @@ GUNUNG<em>KEBUN</em>
 <li><b>Susunan pelepah</b><p>Pelepah dipotong dua atau tiga bagian lalu disusun di gawangan mati, tidak menutup jalan panen</p></li>
 </ul>
 <p class="sumber-teks baca"><a href="rawat-kebun.html#tingkat-matang">Tabel tingkat kematangan tandan</a></p>
+</section>
+
+<section class="panel" id="bagi-kerja">
+<h3 class="panel-title" data-isi="Membagi kerja|Sharing work">Membagi kerja saat panen</h3>
+<dl class="istilah">
+<div><dt>Bagian tetap</dt><dd>Setiap pemanen memegang baris yang sama di setiap putaran, atau disebut ancak tetap<span class="k"></span> Bila ada buah tertinggal, mudah diketahui di bagian siapa</dd></div>
+<div><dt>Bagian bergeser</dt><dd>Pemanen pindah bersama setelah satu bagian selesai, atau disebut ancak giring<span class="k"></span> Buah cepat terkumpul, tetapi kebersihan tiap bagian perlu diperiksa</dd></div>
+<div><dt>Jarak antarpanen</dt><dd>Tujuh hari saat buah banyak, dan paling lama sekitar 10 hari saat buah sedikit</dd></div>
+<div><dt>Pemeriksaan sesudahnya</dt><dd>Di satu kebun yang diteliti rata-rata masih tertinggal 1,88 butir brondolan di setiap pohon, lebih dari batas satu butir yang ditetapkan kebun itu</dd></div>
+</dl>
+<p class="sumber-teks baca"><a href="upah-panen.html">Tarif upah pemanen sawit</a></p>
 </section>
 
 <section class="panel" id="tph">
@@ -742,6 +766,44 @@ GUNUNG<em>KEBUN</em>
 </ul>
 <p class="catatan">Di satu kebun yang diteliti, angkong membawa 226 tandan sehari dan kendaraan kecil beroda rantai membawa 509 tandan sehari</p>
 <p class="sumber-teks baca"><a href="jual-tbs.html">Cara jual TBS dan solusi DO</a></p>
+</section>
+
+<section class="panel" id="mutu">
+<h3 class="panel-title" data-isi="Mutu buah|Fruit quality">Mengapa buah harus cepat dan tidak memar</h3>
+<p class="panel-lead">Asam lemak bebas atau ALB naik sejak buah dipotong<span class="k"></span> Semakin tinggi angkanya, semakin rendah mutu minyaknya</p>
+<div class="geser"><table class="banding rata">
+<thead><tr><th scope="col">Kondisi buah</th><th scope="col">Hari panen</th><th scope="col">Hari ke-1</th><th scope="col">Hari ke-3</th><th scope="col">Hari ke-5</th></tr></thead>
+<tbody>
+<tr><th scope="row">Utuh</th><td>1,25%</td><td>1,38%</td><td>1,79%</td><td>2,29%</td></tr>
+<tr><th scope="row">Rusak ringan</th><td>2,68%</td><td>4,12%</td><td>5,16%</td><td>6,73%</td></tr>
+<tr><th scope="row">Rusak sedang</th><td>3,34%</td><td>4,46%</td><td>6,64%</td><td>9,47%</td></tr>
+</tbody>
+</table></div>
+<p class="catatan">Pedoman Departemen Pertanian 2003 membatasi ALB minyak sawit paling tinggi 3% untuk mutu I dan 5% untuk mutu II<span class="k"></span> Pada percobaan ini, buah memar sehari sudah lebih asam daripada buah utuh setelah lima hari</p>
+</section>
+
+<section class="panel" id="dalam-pabrik">
+<h3 class="panel-title" data-isi="Di dalam pabrik|Inside the mill">Yang terjadi di dalam pabrik</h3>
+<p class="panel-sub">Mengenal prosesnya membantu memahami mengapa pabrik menyortir buah</p>
+<div class="adegan lebar" data-adegan="olah" data-modul="panen3d.js?v=2" aria-hidden="true"></div>
+<ul class="langkah empat">
+<li><b>Perebusan</b><p>Uap bertekanan selama sekitar 80 menit menghentikan kenaikan asam dan melunakkan buah</p></li>
+<li><b>Perontokan</b><p>Drum berputar memisahkan buah dari tandannya<span class="k"></span> Buah mentah sulit rontok dan ikut terbuang bersama tandan kosong</p></li>
+<li><b>Pengempaan</b><p>Buah dicacah lalu diperas sampai minyak keluar dari daging buah</p></li>
+<li><b>Pemurnian</b><p>Minyak dipisahkan dari air dan kotoran, dikeringkan, lalu disimpan di tangki</p></li>
+</ul>
+<div class="geser"><table class="banding rata">
+<thead><tr><th scope="col">Dari 1.000 kg TBS</th><th scope="col">Perkiraan</th><th scope="col">Dipakai untuk</th></tr></thead>
+<tbody>
+<tr><th scope="row">Minyak sawit mentah</th><td>200 kg</td><td>Minyak goreng dan bahan industri</td></tr>
+<tr><th scope="row">Inti sawit</th><td>25 kg</td><td>Minyak inti sawit</td></tr>
+<tr><th scope="row">Tandan kosong</th><td>230 kg</td><td>Mulsa dan kompos</td></tr>
+<tr><th scope="row">Serat</th><td>130 kg</td><td>Bahan bakar ketel pabrik</td></tr>
+<tr><th scope="row">Cangkang</th><td>65 kg</td><td>Bahan bakar</td></tr>
+</tbody>
+</table></div>
+<p class="catatan">Sisanya sebagian besar air dan limbah cair<span class="k"></span> Angka tiap pabrik berbeda, tergantung bibit, kematangan, dan mesinnya</p>
+<p class="sumber-teks baca"><a href="pupuk-sawit.html#organik">Memakai tandan kosong sebagai pupuk</a></p>
 </section>
 
 <section class="panel" id="selamat">
@@ -771,11 +833,13 @@ GUNUNG<em>KEBUN</em>
 <details><summary>Berapa hari sekali sebaiknya panen?</summary><p>Putaran tujuh hari banyak dipakai supaya buah tidak lewat matang<span class="k"></span> Saat trek jaraknya bisa lebih panjang karena tandan matang sedikit</p></details>
 <details><summary>Bagaimana bila truk baru datang besok?</summary><p>Sebaiknya tandan dipotong mendekati jadwal jemputan<span class="k"></span> Buah yang terpaksa menunggu diletakkan di tempat teduh dan dijaga</p></details>
 <details><summary>Bolehkah brondolan dijual terpisah?</summary><p>Boleh bila pembelinya menerima<span class="k"></span> Tanyakan harganya lebih dulu karena tiap pengepul berbeda</p></details>
+<details><summary>Apakah buah disiram air supaya lebih berat?</summary><p>Jangan, karena air menambah kotoran dan kadar air, dan pabrik bisa memotong berat atau menolak buahnya</p></details>
+<details><summary>Berapa pemanen yang dibutuhkan?</summary><p>Di kebun yang diteliti satu pemanen menurunkan sekitar 100 tandan sehari<span class="k"></span> Perkiraan 52 tandan berarti cukup satu orang, ditambah satu orang untuk brondolan dan angkut</p></details>
 </section>
 
 <section class="panel sumber" id="sumber">
 <h3 class="panel-title" data-isi="Sumber|Sources">Sumber</h3>
-<p class="sumber-teks"><a href="https://repository.pertanian.go.id/bitstreams/14b4aa6b-6939-4269-a065-4743ab6b8610/download" rel="noopener" target="_blank">Pedoman panen kelapa sawit, Departemen Pertanian 2003</a><a href="https://repository.pertanian.go.id/bitstreams/b4c7f039-a86f-428b-9de0-9917092f3487/download" rel="noopener" target="_blank">Budi Daya Kelapa Sawit, Pertanian Press 2025</a><a href="https://jdih.pertanian.go.id/sources/files/13-2024.pdf" rel="noopener" target="_blank">Peraturan Menteri Pertanian 13 Tahun 2024</a><a href="https://journal.ipb.ac.id/index.php/bulagron/article/download/15020/11054" rel="noopener" target="_blank">Manajemen panen, Buletin Agrohorti IPB</a><a href="https://jurnal.instiperjogja.ac.id/index.php/JOM/article/download/877/565/5582" rel="noopener" target="_blank">Panen dan pengangkutan, INSTIPER Yogyakarta</a><a href="https://jurnal.instiperjogja.ac.id/index.php/AEI/article/download/857/663/6533" rel="noopener" target="_blank">Bahaya kerja pemanen, INSTIPER Yogyakarta</a><a href="https://core.ac.uk/download/296286234.pdf" rel="noopener" target="_blank">Jarak aman memakai egrek</a><a href="https://proceedings.polije.ac.id/index.php/agropross/article/download/532/513/811" rel="noopener" target="_blank">Angkong dan pengangkut mesin, Politeknik Negeri Jember</a></p>
+<p class="sumber-teks"><a href="https://repository.pertanian.go.id/bitstreams/14b4aa6b-6939-4269-a065-4743ab6b8610/download" rel="noopener" target="_blank">Pedoman panen kelapa sawit, Departemen Pertanian 2003</a><a href="https://repository.pertanian.go.id/bitstreams/b4c7f039-a86f-428b-9de0-9917092f3487/download" rel="noopener" target="_blank">Budi Daya Kelapa Sawit, Pertanian Press 2025</a><a href="https://jdih.pertanian.go.id/sources/files/13-2024.pdf" rel="noopener" target="_blank">Peraturan Menteri Pertanian 13 Tahun 2024</a><a href="https://journal.ipb.ac.id/index.php/bulagron/article/download/15020/11054" rel="noopener" target="_blank">Manajemen panen, Buletin Agrohorti IPB</a><a href="https://jurnal.instiperjogja.ac.id/index.php/JOM/article/download/877/565/5582" rel="noopener" target="_blank">Panen dan pengangkutan, INSTIPER Yogyakarta</a><a href="https://jurnal.instiperjogja.ac.id/index.php/AEI/article/download/857/663/6533" rel="noopener" target="_blank">Bahaya kerja pemanen, INSTIPER Yogyakarta</a><a href="https://core.ac.uk/download/296286234.pdf" rel="noopener" target="_blank">Jarak aman memakai egrek</a><a href="https://proceedings.polije.ac.id/index.php/agropross/article/download/532/513/811" rel="noopener" target="_blank">Angkong dan pengangkut mesin, Politeknik Negeri Jember</a><a href="https://journal.ipb.ac.id/index.php/bulagron/article/download/46453/25180" rel="noopener" target="_blank">Ketepatan taksiran panen di Aek Nabara, Buletin Agrohorti IPB</a><a href="https://journal.ipb.ac.id/index.php/bulagron/article/download/59490/29231" rel="noopener" target="_blank">Kerapatan, putaran, dan brondolan tertinggal, Buletin Agrohorti IPB</a><a href="https://e-journal.politanisamarinda.ac.id/index.php/jurnalloupe/article/download/2140/599/8066" rel="noopener" target="_blank">Pembagian ancak panen, Politeknik Pertanian Negeri Samarinda</a><a href="https://journals.unpad.ac.id/teknotan/article/download/62442/pdf" rel="noopener" target="_blank">Kerusakan buah dan ALB, Jurnal Teknotan Unpad</a><a href="https://media.neliti.com/media/publications/154104-ID-perhitungan-potensi-limbah-padat-kelapa.pdf" rel="noopener" target="_blank">Sisa olahan dari satu ton TBS</a></p>
 </section>
 
 <details class="sumber-foto"><summary>Sumber foto</summary>

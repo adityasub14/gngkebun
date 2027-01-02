@@ -1,4 +1,5 @@
 import {T,TAU,batas,campur,halus,acak,rona,bahan,Rakit,geoSawit,tanam,lahan,pentas,bidik,tabung,kotak,kanvas,LAPIS,alas,datar,bulat,bayang,lepas,sebar,tandan,tumpukan,truk,orang,rumah,asap,pabrik,DEWASA,buahPohon,inggris,kata,papanKata,mulai} from './tiga-alat.js?v=1';
+import {LANJUT} from './panen-lanjut3d.js?v=1';
 
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 function papan(P,isi,tunduk,s){
@@ -262,4 +263,4 @@ function miring(){
   return Object.assign(P,{ayun:.18,sudut:-.05,bidik:(k2,q)=>bidik(k2,q,{lebar:7,tinggi:2.9,y:.8,tunduk:.24,dalam:.8}),gerak(dt,w){const s=Math.sin(w*2.6);t.rotation.z=.5+s*.35;o.userData.lengan.forEach((l,i)=>{l.rotation.z=.9+s*.3+i*.2;});}});
 }
 
-mulai({kapal,empat,rel,setahun,raya:()=>buahMusim(true),trek:()=>buahMusim(false),alur,dodos:()=>potong('dodos'),egrek:()=>potong('egrek'),tangkai,brondol,gambut,'air-tinggi':()=>air('tinggi'),'air-pas':()=>air('pas'),'air-rendah':()=>air('rendah'),miring});
+mulai({kapal,empat,rel,setahun,raya:()=>buahMusim(true),trek:()=>buahMusim(false),alur,dodos:()=>potong('dodos'),egrek:()=>potong('egrek'),tangkai,brondol,gambut,'air-tinggi':()=>air('tinggi'),'air-pas':()=>air('pas'),'air-rendah':()=>air('rendah'),miring,...LANJUT});
