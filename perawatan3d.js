@@ -428,7 +428,54 @@ function sapi(){
     gerak(dt,w){S.forEach(({g,x,i})=>{const d=g.userData,jl=i===0&&Math.sin(w*.3)>0;if(i===0){const u=(Math.cos(w*.3)+1)/2;g.position.x=campur(-.2,-1.9,u);g.rotation.y=0;}const mk=jl?-.35:-1.02+Math.sin(w*2.6+i)*.05;d.lh.rotation.z+=(mk-d.lh.rotation.z)*Math.min(1,dt*2||.03);d.kaki.forEach((c,n)=>{c.rotation.z=i===0?Math.sin(w*3+(n===0||n===3?0:Math.PI))*.22*Math.abs(Math.sin(w*.3)):0;});d.ek.rotation.x=Math.sin(w*1.8+i*2)*.45;});}});
 }
 
-const BUAT={pindai,kode,'label-batang':labelBatang,'label-patok':labelPatok,'label-baris':labelBaris,jebak,kumbang,tikus,ulat,tirathaba,hantu,jenis,'isi-hara':isiHara,tankos,songgo,potong,zona,semprot,sensus,ganoderma,penyerbuk,'pelepah-17':pelepah17,akar,kacangan,sapi};
+function monyetNya(w,panjang,muka){
+  const g=new T.Group(),b={roughness:.95},bd=bola(.3,w,b);bd.scale.set(.85,1.25,.85);taruh(g,bd,0,.4,0);const pr=bola(.24,muka,b);pr.scale.set(.6,1.15,.8);taruh(g,pr,.13,.38,0);
+  const kp=new T.Group();kp.position.set(.08,.86,0);g.add(kp);kp.add(bola(.2,w,b));const mk=bola(.14,'#c99b7d',b);mk.scale.set(.7,.95,1.05);taruh(kp,mk,.11,-.01,0);const mc=bola(.085,'#d8b096',b);mc.scale.set(1.2,.75,1);taruh(kp,mc,.2,-.07,0);
+  for(const s of [1,-1]){taruh(kp,bola(.022,'#120d0a',{roughness:.1}),.2,.03,s*.055);const t=bola(.06,'#c99b7d',b);t.scale.set(.4,1,1);taruh(kp,t,0,.02,s*.2);}
+  if(!panjang){const a=bola(.17,'#3a2618',b);a.scale.set(.95,.45,.9);taruh(kp,a,-.02,.15,0);}
+  for(const s of [1,-1]){g.add(lengkung([[-.05,.2,s*.18],[.26,.34,s*.24],[.24,.04,s*.22],[.36,.03,s*.22]],.065,w,{ruas:12,b}));}
+  const lengan=[1,-1].map(s=>{const k=new T.Group();k.position.set(.02,.62,s*.22);k.add(lengkung([[0,0,0],[.12,-.16,s*.05],[.34,-.1,-s*.06]],.05,w,{ruas:10,b}));taruh(k,bola(.055,'#a77a60',b),.37,-.09,-s*.07);g.add(k);return k;});
+  const ek=new T.Group();ek.position.set(-.22,.14,0);ek.add(panjang?lengkung([[0,0,0],[-.3,-.04,.05],[-.6,.14,.12],[-.72,.5,.1],[-.6,.78,.02]],.035,w,{ruas:20,b}):lengkung([[0,0,0],[-.12,.1,0],[-.1,.24,0]],.03,w,{ruas:8,b}));g.add(ek);
+  bayang(g);g.userData={kp,lengan,ek};return g;
+}
+function buahSatu(induk,x,y,z,s){const m=bola(s||.06,'#c8471f',{roughness:.4});m.scale.set(.85,1.2,.85);return taruh(induk,m,x,y,z);}
+function monyet(){
+  const W=7,D=4,P=pentas(W,D,2048),isi=P.isi;alas(isi,W,D,piringan([[-1.5,-.5],[1.75,.1]],1));
+  tanam(isi,[[-1.5,0,-.5]],true,2.1,DEWASA(21,{tinggi:.95,daun:.85}));tandan(isi,buahPohon(-1.5,-.5,.95,2.1,5));tanam(isi,[[-3.1,0,-1.5],[3,0,-1.5]],true,1.7,DEWASA(18,{tinggi:.8}));
+  tanam(isi,[[1.75,0,.1]],true,1.9,geoSawit(11,11,4,{tinggi:.1,tebal:.9,daun:.66,tegak:.42}));
+  const a=monyetNya('#8d8678',1,'#cfc6b2');a.scale.setScalar(.95);a.position.set(-.55,0,.75);a.rotation.y=-.75;isi.add(a);buahSatu(a.userData.lengan[0],.43,-.03,-.06,.075);
+  const c=monyetNya('#7a5230',0,'#b99468');c.scale.setScalar(1.12);c.position.set(.72,0,.62);c.rotation.y=.4;isi.add(c);c.userData.lengan.forEach(k=>{k.rotation.z=.75;});
+  const k=new Rakit(),w1=rona('#8fae4f'),w2=rona('#e6e3a6');for(let i=0;i<5;i++)bilah(k,0,0,i*1.25,.85+i*.05,.1,.045,w2,w1,5);const tb=new T.Group();tb.add(new T.Mesh(k.jadi(),gaunDaun()));isi.add(bayang(tb));
+  const d=monyetNya('#8d8678',1,'#cfc6b2');d.scale.setScalar(.72);isi.add(d);lepas(d);
+  const r=acak(7);for(let i=0;i<16;i++)buahSatu(isi,-1.1+r()*1.5,.05,.55+r()*1,.045+r()*.02).rotation.z=r()*3;
+  return Object.assign(P,{ayun:.16,sudut:0,bidik:(k2,q)=>bidik(k2,q,{lebar:q<2?5:6.6,tinggi:3.1,y:1.1,tunduk:.17,dalam:1.1}),
+    gerak(dt,w){const u=Math.max(0,Math.sin(w*1.2));a.userData.lengan[0].rotation.z=.15+u*.75;a.userData.kp.rotation.z=-.12*u;a.userData.ek.rotation.y=Math.sin(w*.9)*.2;
+      const t=halus(.5,3.4,w%5)*halus(5,4.7,w%5);c.userData.lengan.forEach((l,i)=>{l.rotation.z=.55+t*.55+Math.sin(w*9+i)*.03;});c.rotation.z=.12*t;c.userData.kp.rotation.y=Math.sin(w*.8)*.25;tb.position.set(1.34-t*.16,.38+t*.36,.42);tb.rotation.z=t*.3+Math.sin(w*9)*.015;
+      const f=(Math.sin(w*.45)+1)/2;d.position.set(-1.5+.28,campur(.15,1.05,f),-.18);d.rotation.set(0,Math.PI*.68,.25);d.userData.lengan.forEach((l,i)=>{l.rotation.z=.7+Math.sin(w*5+i*Math.PI)*.4*Math.abs(Math.cos(w*.45));});d.userData.ek.rotation.y=Math.sin(w*1.4)*.25;}});
+}
+function babiNya(w){
+  const g=new T.Group(),b={roughness:1},bd=bola(.5,w,b);bd.scale.set(1.35,.82,.68);taruh(g,bd,0,.74,0);const ph=bola(.42,w,b);ph.scale.set(1,1.02,.85);taruh(g,ph,.36,.82,0);
+  const k=new Rakit(),a=rona('#241b15'),c=rona('#4a3a2c'),r=acak(3);for(let i=0;i<60;i++){const x=-.55+i*.019,y=.74+.43*Math.sqrt(Math.max(.05,1-Math.pow(x/.75,2)))+(x>.1?.04:0);k.segi([x,y-.06,-.025],[x+.05,y-.06,.025],[x-.05,y+.1+r()*.06,(r()-.5)*.06],a,a,c);}g.add(new T.Mesh(k.jadi(),gaunDaun()));
+  const kp=new T.Group();kp.position.set(.66,.8,0);g.add(kp);const kk=new T.Mesh(new T.CylinderGeometry(.085,.27,.62,18),bahan(Object.assign({color:w},b)));kk.rotation.z=-Math.PI/2-.25;taruh(kp,kk,.22,-.06,0);const hd=tabung(.088,.088,.05,'#b98577',{sisi:16});hd.rotation.z=-Math.PI/2-.25;taruh(kp,hd,.53,-.14,0);
+  for(const s of [1,-1]){taruh(kp,bola(.024,'#0d0907',{roughness:.1}),.2,.07,s*.17);const t=new T.Mesh(Kerucut(.085,.22,8),bahan(Object.assign({color:w},b)));t.rotation.set(s*.35,0,.35);taruh(kp,t,-.03,.25,s*.15);kp.add(lengkung([[.38,-.14,s*.09],[.42,-.1,s*.16],[.4,0,s*.17]],.018,'#f2ead6',{ruas:6}));}
+  const kaki=[];for(const [x,s] of [[.42,1],[.42,-1],[-.42,1],[-.42,-1]]){const q=new T.Group(),t=tabung(.1,.05,.48,w,{sisi:10}),h=tabung(.052,.056,.08,'#15100c',{sisi:10});t.position.y=-.22;h.position.y=-.47;q.add(t,h);q.position.set(x,.51,s*.2);g.add(q);kaki.push(q);}
+  const ek=lengkung([[-.66,.82,0],[-.78,.7,.02],[-.76,.5,0]],.018,w,{ruas:8});g.add(ek);bayang(g);g.userData={kp,kaki};return g;
+}
+function babi(){
+  const W=7,D=4,P=pentas(W,D,2048),isi=P.isi,pt=[[-1.95,-.1],[1.65,-.3]];alas(isi,W,D,piringan(pt,.95));
+  tanam(isi,[[1.65,0,-.3]],true,1.7,geoSawit(11,11,4,{tinggi:.1,tebal:.9,daun:.66,tegak:.42}));tanam(isi,[[-3,0,-1.5],[0,0,-1.6],[3,0,-1.5]],true,1.3,geoSawit(13,11,4,{tinggi:.12,daun:.7,tegak:.35}));
+  const rb=new T.Group();isi.add(rb);tanam(rb,[[0,0,0]],true,1.6,geoSawit(10,11,4,{tinggi:.14,tebal:.9,daun:.66,tegak:.5}));for(let i=0;i<7;i++){const q=i/7*TAU;rb.add(lengkung([[Math.cos(q)*.05,.02,Math.sin(q)*.05],[Math.cos(q)*.16,-.1,Math.sin(q)*.16],[Math.cos(q)*.2,-.3,Math.sin(q)*.2]],.018,'#d8b384',{ruas:6}));}rb.position.set(-1.95,.16,-.1);
+  const r=acak(6),tn=[];for(let i=0;i<46;i++){const q=r()*TAU,R=.15+r()*.5;tn.push([-1.85+Math.cos(q)*R,.03+r()*.07,.05+Math.sin(q)*R*.8,.05+r()*.09,r()*6]);}sebar(isi,new T.SphereGeometry(1,5,4),bahan({color:'#6b4428',flatShading:true,roughness:1}),tn);
+  for(let i=0;i<4;i++){const q=i/4*TAU+.4;for(const o of [0,1]){const p=i=>{const a=i/4*TAU+.4;return [1.65+Math.cos(a)*.62,-.3+Math.sin(a)*.62];},A=p(i),B=p(i+1);isi.add(bayang(lengkung([[A[0],o?.08:.72,A[1]],[(A[0]+B[0])/2,.4,(A[1]+B[1])/2+(o?.03:0)],[B[0],o?.72:.08,B[1]]],.04,o?'#8f6a42':'#7a5a3a',{ruas:4})));}const t=tabung(.045,.05,.86,'#8f6a42',{sisi:10});t.position.set(1.65+Math.cos(q)*.62,.43,-.3+Math.sin(q)*.62);t.castShadow=true;isi.add(t);}
+  const a=babiNya('#4b3c30'),c=babiNya('#5d4a39');a.position.set(-.72,0,.35);a.rotation.y=Math.PI-.3;isi.add(a);c.scale.setScalar(.72);isi.add(c);lepas(c);
+  const bt=[...Array(14)].map(()=>{const m=bola(.03+r()*.03,'#6b4428',{roughness:1});isi.add(m);return {m,f:r(),x:(r()-.7)*.7,z:(r()-.5)*.6,y:.3+r()*.35};});
+  return Object.assign(P,{ayun:.16,sudut:.04,bidik:(k,q)=>bidik(k,q,{lebar:q<2?5.2:6.6,tinggi:2.5,y:.62,tunduk:.26,dalam:1.1}),
+    gerak(dt,w){const s=Math.sin(w*4.5);a.userData.kp.rotation.z=-.62+s*.14;a.position.y=Math.max(0,s)*.015;rb.rotation.set(.12,0,1.02+Math.sin(w*4.5-.5)*.05);
+      bt.forEach(t=>{const f=(w*.75+t.f)%1;t.m.position.set(-1.6+t.x*f,.06+t.y*4*f*(1-f),.2+t.z*f);});
+      const u=Math.cos(w*.3),jl=Math.abs(Math.sin(w*.3));c.position.set(1.3+u*1.5,0,1.25);c.rotation.y=Math.sin(w*.3)>0?Math.PI:0;c.userData.kp.rotation.z=-.3-(1-jl)*.35;c.userData.kaki.forEach((q,n)=>{q.rotation.z=Math.sin(w*7+(n===0||n===3?0:Math.PI))*.4*jl;});}});
+}
+
+const BUAT={pindai,kode,'label-batang':labelBatang,'label-patok':labelPatok,'label-baris':labelBaris,jebak,kumbang,tikus,ulat,tirathaba,hantu,jenis,'isi-hara':isiHara,tankos,songgo,potong,zona,semprot,sensus,ganoderma,penyerbuk,'pelepah-17':pelepah17,akar,kacangan,sapi,monyet,babi};
 for(const j of ['alang','rambat','asis','pakis'])BUAT['gulma-'+j]=()=>gulma(j);
 const {segar}=mulai(BUAT,'[data-adegan]');
 new MutationObserver(()=>{papanKata.forEach(f=>f());segar();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
