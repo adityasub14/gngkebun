@@ -1,0 +1,39 @@
+:root{--h-a:url("kontur-a.svg");--h-b:url("kontur-b.svg");--h-c:url("kontur-c.svg");--h-d:url("kontur-d.svg");--h-hangat:rgba(250,232,188,.5);--h-daun:rgba(206,231,208,.55);--h-dalam:linear-gradient(140deg,#FAF3DF,#EFF5EA 48%,#E3F0E2);--h-tepi:#DCE5D8}
+html[data-theme="dark"]{--h-a:url("kontur-a-gelap.svg");--h-b:url("kontur-b-gelap.svg");--h-c:url("kontur-c-gelap.svg");--h-d:url("kontur-d-gelap.svg");--h-hangat:rgba(214,170,80,.1);--h-daun:rgba(70,150,96,.16);--h-dalam:linear-gradient(140deg,#2C2F20,#1F3527 48%,#1A3324);--h-tepi:#2E4737}
+
+html body main[class][class] .panel:not(.buka):not(.gelap):not(.peta-tbs){background-image:var(--h-motif,var(--h-a)),linear-gradient(215deg,var(--h-hangat),transparent 210px),linear-gradient(35deg,var(--h-daun),transparent 190px)!important;background-position:right top,0 0,0 0!important;background-size:min(var(--h-lebar,340px),62%) auto,auto,auto!important;background-repeat:no-repeat!important}
+html body main[class][class]>.panel:nth-of-type(3n+2){--h-motif:var(--h-b)}
+html body main[class][class]>.panel:nth-of-type(3n){--h-motif:var(--h-c)}
+html body main[class][class] .panel .panel{--h-motif:var(--h-b)}
+
+html body main[class][class][class] :is(.stat-row .stat:not(:first-child),.panel.buka :is(.info,.faktor-kartu,.finding,.sum,.pulau,.chart-block,.mitra-filters,.mitra-note,.pks),.poktan,.artikel,.di-kotak){background-image:var(--h-motif,var(--h-b)),linear-gradient(215deg,var(--h-hangat),transparent 65%)!important;background-position:right top,0 0!important;background-size:min(230px,82%) auto,auto!important;background-repeat:no-repeat!important;border-color:var(--h-tepi)}
+html body main[class][class][class] :is(.stat-row>*,.info-grid>*,.faktor>*,.finding-grid>*,.sum-row>*,.pulau-grid>*,.chart-grid>*,.mitra-list>*,.poktan-grid>*):nth-child(3n){--h-motif:var(--h-c)}
+html body main[class][class][class] :is(.stat-row>*,.info-grid>*,.faktor>*,.finding-grid>*,.sum-row>*,.pulau-grid>*,.chart-grid>*,.mitra-list>*,.poktan-grid>*):nth-child(3n+1){--h-motif:var(--h-a)}
+html body main[class][class][class] .artikel{background-position:right bottom,0 0!important;--h-motif:var(--h-d)}
+html body main[class][class] .panel:is(:has(table,.chart,.peringkat,#peringkatIsi),.faq){--h-lebar:230px}
+
+html body main[class][class] :is(.panel .jalan:not(.alat)>div:not(.adegan),.finding .viz,.rugi,.alat-hitung,.hitung:is(div),.formula,.thesis-cite,.bekal,.bukti,.rugi-jalan,.surat,.tukar-kotak,.kode-kartu,#kartuCpo .banding p){background-image:var(--h-dalam)}
+
+html body main[class][class] .panel.gelap{position:relative}
+html body main[class][class] :is(.panel.gelap,.dark-card:not(.pf-slider)){isolation:isolate}
+html body main[class][class] :is(.panel.gelap,.dark-card:not(.pf-slider))::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url("kontur-b-gelap.svg") right top/min(380px,70%) auto no-repeat;pointer-events:none}
+
+html body .main #tukarTbs .tukar{flex:0 1 auto}
+html body .main #tukarTbs .tukar-kotak{min-height:112px}
+html body .main .gerak-duo #tukarTbs.panel:not(.buka):not(.gelap){--h-motif:var(--h-d);background-position:right bottom,0 0,0 0!important}
+html body .pentas .pt-isi{background-image:var(--h-c),linear-gradient(215deg,var(--h-hangat),transparent 260px),linear-gradient(35deg,var(--h-daun),transparent 220px);background-position:right top,0 0,0 0;background-size:min(340px,62%) auto,auto,auto;background-repeat:no-repeat}
+@media(min-width:1001px){
+html body main.page-main .panel.buka .pulau-grid:has(>.pulau:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+html body main.page-main .pulau-grid:has(>.pulau:nth-child(5):last-child)>.pulau{grid-column:span 2}
+html body main.page-main .pulau-grid:has(>.pulau:nth-child(5):last-child)>.pulau:nth-child(n+4){grid-column:span 3}
+}
+@media(max-width:1000px){html body main.page-main .pulau-grid>.pulau:last-child:nth-child(odd){grid-column:1/-1}}
+html body main[class] .sumber-foto summary{padding:6px 0;font:500 12.5px/1.6 var(--font-sans);letter-spacing:0;text-transform:none;color:inherit}
+@media(max-width:640px){html body main[class][class] .panel:not(.buka):not(.gelap):not(.peta-tbs){background-size:min(260px,72%) auto,auto,auto!important}}
+@media(min-width:721px) and (max-width:1000px){html body main.page-main .table-wrap table:has(#tBody){min-width:0!important}html body main.page-main #tBody td{padding-left:7px;padding-right:7px}html body main.page-main #tBody td:last-child a{white-space:normal;overflow-wrap:anywhere}}
+@media(min-width:641px){html body main.page-main .riwayat-info:has(>div:nth-child(5):last-child){grid-template-columns:1.5fr repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){
+html body .main #hariIni .nama{display:block}
+html body .main #hariIni .nama small{display:block}
+}
+@media print{html body main[class][class] .panel{background-image:none!important}}
