@@ -1,0 +1,48 @@
+main.page-main .jalan.alat{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+html body main.page-main .jalan.alat>div{padding:12px 14px 14px;background:none;border:1px solid var(--k-garis);border-radius:14px}
+html body main.page-main .jalan.alat div.adegan{height:140px;margin:0 0 10px;padding:0}
+html body main.page-main .jalan.alat div.adegan.malam{--ad-terang:#24456B;--ad-gelap:#0C1A2C}
+.alat dl{display:grid;gap:5px;margin:6px 0 0}
+html body main.page-main .jalan.alat dl div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:0;background:none;border-radius:0}
+html body main[class][class] .alat dt{font-weight:400;font-size:13px;line-height:1.5;color:var(--k-teks)}
+html body main[class][class] .alat dd{margin:0;font-weight:600;font-size:13px;line-height:1.5;color:var(--ink)}
+main.page-main .banding.rata tbody tr td{font-weight:500!important}
+main.page-main .banding.rata tbody :is(th,td){vertical-align:top}
+main.page-main .banding.rata tbody th{font-weight:600;color:var(--ink)}
+.banding.rata small{display:block;margin-top:1px;font-size:12.5px;font-weight:400;color:var(--k-teks)}
+main.page-main .banding.kiri :is(th,td):last-child{text-align:left;padding-left:20px}
+main.page-main .banding.kiri :is(th,td):first-child{width:42%}
+main.page-main .banding.tiga-kolom :is(th,td):nth-child(2){text-align:left;font-weight:400;color:var(--k-teks)}
+main.page-main .banding.tiga-kolom thead th:nth-child(2){font-weight:700;color:var(--ink)}
+main.page-main .banding.tiga-kolom :is(th,td):last-child{width:27%}
+.dua>div>.adegan{margin:0}
+.dua.sejajar{align-items:center}
+.dua .istilah{margin-top:0}
+.rugi{align-self:start;padding:18px 20px;border-radius:14px;background:var(--k-lembut)}
+.rugi-isian{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+main.page-main .rugi input{background:var(--k-latar);font-size:16px}
+.rugi-hasil{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0}
+.rugi-hasil dt{font-size:13px;line-height:1.4;color:var(--k-teks)}
+main.page-main .rugi-hasil dt{font-weight:400!important}
+.rugi-hasil dd{margin:2px 0 0;font-size:16px;line-height:1.35;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.rugi-ket{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--k-teks)}
+nav.lanjut{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}
+nav.lanjut a{display:block;color:var(--ink)}
+nav.lanjut b{display:block;font-weight:700;line-height:1.4}
+nav.lanjut span{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:var(--k-teks)}
+@media(max-width:1000px){main.page-main .jalan.alat{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+nav.lanjut{grid-template-columns:minmax(0,1fr);gap:4px}
+.dua>div>.adegan{height:170px}
+.rugi{padding:16px 14px}
+}
+@media(max-width:560px){
+main.page-main .jalan.alat{grid-template-columns:minmax(0,1fr);gap:10px}
+html body main.page-main .jalan.alat>div{padding:10px 12px 12px}
+html body main.page-main .jalan.alat div.adegan{height:112px;margin:0 0 8px}
+.alat dl{gap:3px;margin-top:4px}
+html body main.page-main .jalan.alat dl div{grid-template-columns:70px minmax(0,1fr);gap:8px}
+html body main[class][class] .alat :is(dt,dd){font-size:12.5px;line-height:1.45}
+main.page-main .banding.rata :is(th,td){padding-left:8px;font-size:13px!important}
+main.page-main .banding.rata :is(th,td):first-child{padding-left:0}
+}
