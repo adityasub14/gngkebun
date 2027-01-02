@@ -181,7 +181,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=a81d0f2c"></script>
+<script defer src="lang-en.js?v=67735bb4"></script>
 <script defer src="kemitraan-data.js"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -603,6 +603,50 @@ html:root:root:root[data-theme="dark"]::before{background:linear-gradient(rgba(6
 <link href="tiga.css?v=1" rel="stylesheet">
 <script defer src="tiga-muat.js?v=1"></script>
 <script defer src="agen.js?v=69451618"></script>
+
+<style id="isi-kemitraan">
+.langkah{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;margin:24px 0 0;padding:0;list-style:none}
+.langkah.empat{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
+.langkah li{padding-top:14px;border-top:2px solid #12853F}
+.langkah b{display:block;margin-bottom:4px;font:700 17px/1.4 var(--font-display)}
+.langkah p,.jalan p{margin:0;font-size:15px;line-height:1.65;color:var(--k-teks)}
+.langkah-judul{margin:34px 0 14px;font:700 18px/1.4 var(--font-display);line-height:1.4!important}
+.istilah{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;margin:20px 0 0}
+.istilah.satu{grid-template-columns:1fr}
+.istilah dt{font:700 16px/1.4 var(--font-display);color:var(--green-deep)}
+.istilah dd{margin:2px 0 0;font-size:15px;line-height:1.6;color:var(--k-teks)}
+.banding{width:100%;margin-top:18px;border-collapse:collapse;font-size:15px;line-height:1.5}
+.banding th,.banding td{padding:11px 0 11px 12px;border-bottom:1px solid var(--k-garis);text-align:right;font-weight:600}
+.banding :is(th,td):first-child{padding-left:0;text-align:left;font-weight:400;color:var(--k-teks)}
+.banding thead th{font-weight:700;color:var(--green-deep)}
+.banding tr:last-child :is(th,td){border-bottom:0;font-weight:700;color:var(--ink)}
+@media(max-width:480px){.dua .banding{font-size:14px}.dua .banding td,.dua .banding thead th{padding-left:6px;padding-right:0;font-size:14px}.dua .banding td{white-space:nowrap}main.page-main .dua .banding :is(th,td){padding-right:0}}
+.dua{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px}
+.nota{margin:14px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.55;color:var(--k-teks)}
+.nota li{padding:9px 0;border-bottom:1px solid var(--k-garis)}
+.nota li:last-child{border-bottom:0}
+.dua h4{margin:0;font:700 17px/1.4 var(--font-display);line-height:1.4!important}
+.catatan{margin:20px 0 0;max-width:820px;font-size:15px;line-height:1.65;color:var(--k-teks)}
+.jalan{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.jalan div{padding:20px 24px;border-radius:16px;background:var(--k-lembut)}
+.jalan h4{margin:0 0 6px;font:700 17px/1.4 var(--font-display);line-height:1.4!important}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:700;color:var(--green-deep)}
+.faq details[open] summary::after{content:"\2013"}
+.faq details p{margin:0 0 18px;max-width:820px}
+.sumber .panel-title{font-size:20px!important;margin-bottom:12px}
+.sumber-teks{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0;font-size:14px;line-height:1.6;color:var(--k-teks)}
+.page-main [id]{scroll-margin-top:96px}
+@media(max-width:1000px){.langkah,.langkah.empat{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+.langkah,.langkah.empat,.istilah,.dua,.jalan{grid-template-columns:minmax(0,1fr)}
+.langkah{gap:18px}
+.dua{gap:28px}
+.jalan{gap:12px}
+}
+</style>
+<link href="panduan.css?v=34c2a357" rel="stylesheet">
 <link href="hiasan.css?v=0b307d20" rel="stylesheet">
 </head><body>
 <header id="siteHeader">
@@ -713,6 +757,101 @@ GUNUNG<em>KEBUN</em>
 <p>Daftar ini disusun dari berita dan rilis resmi, lengkap dengan sumbernya<span class="k"></span> GunungKebun tidak berafiliasi dengan perusahaan atau koperasi di atas, jadi pastikan langsung ke pihak terkait sebelum bertransaksi<span class="k"></span> Nomor pribadi pengepul tidak kami cantumkan</p>
 <p>Punya usaha pengepul, koperasi, atau PKS yang membuka kemitraan? <a href="#kerjasamaForm">Daftarkan lewat formulir kerja sama</a> agar kami cek dan tambahkan</p>
 </div>
+</section>
+
+<section class="panel" id="arti-kemitraan">
+<h3 class="panel-title">Dua bentuk kemitraan dengan pabrik</h3>
+<p class="panel-sub">Keduanya memakai perjanjian tertulis dan harga yang ditetapkan pemerintah provinsi</p>
+<div class="geser-isi"><table class="tabel-isi kiri">
+<thead><tr><th scope="col">Yang dibandingkan</th><th scope="col">Petani plasma</th><th scope="col">Petani mandiri yang bermitra</th></tr></thead>
+<tbody>
+<tr><th scope="row">Asal kebun</th><td>Dibangun lewat program perusahaan</td><td>Dibangun petani sendiri</td></tr>
+<tr><th scope="row">Yang diberikan pabrik</th><td>Benih, pendampingan, penyuluhan, dan pembelian TBS</td><td>Paling sedikit pembelian TBS</td></tr>
+<tr><th scope="row">Lama perjanjian</th><td>Paling singkat satu siklus tanam</td><td>Paling singkat 2 tahun</td></tr>
+<tr><th scope="row">Dasar rendemen</th><td>Tabel rendemen provinsi menurut umur pohon</td><td>90% dari tabel untuk tenera dan 81% untuk dura</td></tr>
+<tr><th scope="row">Pembayaran</th><td>Lewat koperasi atau kelompok</td><td>Lewat koperasi atau kelompok</td></tr>
+</tbody>
+</table></div>
+<p class="catatan">Karena rendemennya dihitung lebih rendah, harga petani mandiri yang bermitra bisa sedikit di bawah harga plasma walau pabriknya sama<span class="k"></span> Harga ditetapkan paling sedikit sekali dalam dua minggu</p>
+<div class="form-actions"><a class="btn btn-ghost" href="harga-resmi.html">Lihat harga tiap provinsi</a><a class="btn btn-ghost" href="jual-tbs.html#denda">Pelajari aturan potongan</a></div>
+</section>
+
+<section class="panel" id="hak-kewajiban">
+<h3 class="panel-title">Hak dan kewajiban dalam perjanjian</h3>
+<div class="jalan">
+<div><h4>Kewajiban petani</h4><p>Menjual TBS hanya ke pabrik mitra dan memenuhi syarat mutu<span class="k"></span> Menjual ke tempat lain saat harga sedang tinggi termasuk melanggar perjanjian</p></div>
+<div><h4>Kewajiban pabrik</h4><p>Membeli sesuai harga yang ditetapkan dan tidak membeli buah dari petani yang terikat dengan pabrik lain</p></div>
+<div><h4>Hak menyaksikan</h4><p>Penimbangan dan sortasi disaksikan wakil petani, dan hasilnya menjadi dasar pembayaran</p></div>
+<div><h4>Hak atas kejelasan</h4><p>Petani berhak mengetahui harga, potongan, cicilan, dan sisa utang kebun secara tertulis</p></div>
+</div>
+<h4 class="langkah-judul">Isi perjanjian yang perlu dibaca sebelum tanda tangan</h4>
+<ul class="langkah">
+<li><b>Para pihak dan kebun</b><p>Nama kelompok, nama pabrik, luas, letak, dan umur kebun setiap anggota</p></li>
+<li><b>Syarat buah</b><p>Kematangan, panjang tangkai, brondolan, dan cara menghitung potongan</p></li>
+<li><b>Waktu pembayaran</b><p>Tanggal bayar yang pasti, rekening penerima, dan rincian yang diterima petani</p></li>
+<li><b>Biaya dan cicilan</b><p>Biaya pembangunan kebun, bunga, besar cicilan, dan cara memeriksanya</p></li>
+<li><b>Jaminan</b><p>Bila sertifikat tanah dijaminkan, harus jelas siapa yang menyimpan dan kapan dikembalikan</p></li>
+<li><b>Sanksi dan perselisihan</b><p>Akibat bila salah satu pihak melanggar, dan tempat menyelesaikannya</p></li>
+</ul>
+<p class="catatan">Mintalah salinan perjanjian untuk kelompok, lalu bacakan di rapat anggota<span class="k"></span> Dinas Perkebunan bisa dimintai pendapat sebelum ditandatangani</p>
+</section>
+
+<section class="panel" id="kebun-masyarakat">
+<h3 class="panel-title">Kebun masyarakat di sekitar perusahaan</h3>
+<p class="panel-sub">Permentan 18 Tahun 2021 mengatur cara perusahaan perkebunan memfasilitasi kebun untuk warga sekitar, dengan patokan 20% dari luas kebun</p>
+<dl class="istilah">
+<div><dt>Pola kredit</dt><dd>Kebun dibangun dengan pinjaman program atau bank, lalu dicicil dari hasil panen</dd></div>
+<div><dt>Pola bagi hasil</dt><dd>Perusahaan menalangi biaya, dan hasilnya dibagi sampai pinjaman lunas</dd></div>
+<div><dt>Hibah</dt><dd>Bantuan dari perusahaan yang tidak dihitung sebagai utang</dd></div>
+<div><dt>Usaha produktif</dt><dd>Bukan kebun baru, tetapi dukungan usaha lain seperti pembibitan, angkutan, atau peremajaan</dd></div>
+</dl>
+<p class="catatan">Penerimanya warga sekitar yang tergabung dalam kelompok tani atau koperasi<span class="k"></span> Kepala desa mendata calon, camat mengusulkan, lalu bupati atau wali kota menetapkan</p>
+<div class="form-actions"><a class="btn btn-ghost" href="kantor-desa.html">Kenali peran kantor desa</a></div>
+</section>
+
+<section class="panel" id="dukungan">
+<h3 class="panel-title">Dukungan dana sawit untuk petani dan keluarganya</h3>
+<p class="panel-sub">Dikelola Badan Pengelola Dana Perkebunan (BPDP) dari pungutan ekspor sawit</p>
+<div class="jalan">
+<div><h4>Beasiswa kuliah</h4><p>Pada 2026 tersedia 5.000 tempat di 42 lembaga pendidikan mitra<span class="k"></span> Anak pekebun mendaftar dengan surat keterangan keluarga pekebun dan bukti lahan seperti STDB</p></div>
+<div><h4>Pelatihan petani</h4><p>Materinya budi daya, panen, keuangan kelompok, dan pemetaan kebun<span class="k"></span> Peserta diusulkan dinas perkebunan, jadi sampaikan minat kelompok Anda ke dinas</p></div>
+<div><h4>Peremajaan kebun</h4><p>Rp60 juta per hektare untuk kebun yang tua, hasilnya rendah, atau bibitnya tidak unggul</p></div>
+<div><h4>Sarana kebun</h4><p>Benih, pupuk, alat angkut, mesin pertanian, dan jalan kebun untuk kelompok yang memenuhi syarat</p></div>
+</div>
+<div class="form-actions"><a class="btn btn-ghost" href="rawat-kebun.html#peremajaan">Lihat syarat peremajaan</a><a class="btn btn-ghost" href="proposal-jalan-kebun.html">Ajukan jalan kebun</a></div>
+</section>
+
+<section class="panel" id="sengketa">
+<h3 class="panel-title">Saat kemitraan bermasalah</h3>
+<div class="dua-isi">
+<div>
+<h4>Pelajaran dari Buol, Sulawesi Tengah</h4>
+<p>Pada 9 Juli 2024 KPPU memutus PT Hardaya Inti Plantations melanggar aturan kemitraan dengan Koperasi Tani Plasma Amanah<span class="k"></span> Biaya kebun dan pengelolaan hasilnya dinilai tidak transparan, dan TBS dibeli tidak sesuai harga pemerintah</p>
+<p>Perusahaan didenda Rp1 miliar dan laporan keuangan kebun plasma diperintahkan untuk diaudit<span class="k"></span> Pada November 2024 Pengadilan Niaga Jakarta Pusat menolak keberatan perusahaan<span class="k"></span> Kami belum menemukan kabar tentang langkah hukum berikutnya</p>
+</div>
+<div>
+<h4>Tempat menyampaikan masalah</h4>
+<ul class="daftar-isi-kotak">
+<li>Pengurus koperasi, untuk meminta rincian tertulis lebih dulu</li>
+<li>Dinas Perkebunan kabupaten, untuk mempertemukan petani dan pabrik</li>
+<li>Dinas provinsi, bila harga penetapan tidak dipakai</li>
+<li>Kantor wilayah KPPU, bila perjanjian merugikan atau tidak dijalankan</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="panel faq" id="tanya-jawab">
+<h3 class="panel-title">Yang sering ditanyakan petani</h3>
+<details><summary>Apakah harus punya kelompok untuk bermitra?</summary><p>Ya untuk kemitraan dengan harga penetapan, karena pembayaran dilakukan lewat kelembagaan petani seperti kelompok tani atau koperasi</p></details>
+<details><summary>Lahan saya belum bersertifikat, bisakah ikut?</summary><p>Bisa, aturan kemitraan juga menerima surat pernyataan penguasaan fisik atau bukti penguasaan lain selain sertifikat hak milik<span class="k"></span> Lahannya tetap harus jelas dan tidak disengketakan</p></details>
+<details><summary>Bolehkah menjual ke pengepul saat sudah bermitra?</summary><p>Tidak selama perjanjian berlaku, karena petani mitra menjual TBS hanya ke pabrik mitranya<span class="k"></span> Bila pabrik tutup atau antre panjang, minta izin tertulis lewat kelompok</p></details>
+<details><summary>Apa yang ditanyakan pada pertemuan pertama dengan pabrik?</summary><p>Jumlah buah yang sanggup diterima, jadwal kirim, cara sortasi, tanggal bayar, dan siapa yang menanggung angkutan<span class="k"></span> Tanyakan juga kelompok lain yang sudah bermitra supaya bisa mendengar pengalaman mereka</p></details>
+</section>
+
+<section class="panel sumber" id="sumber">
+<h3 class="panel-title">Sumber</h3>
+<p class="sumber-teks"><a href="https://peraturan.go.id/filespengundangan/permentan-no-13-tahun-2024.pdf" rel="noopener" target="_blank">Harga dan perjanjian kemitraan, Permentan 13 Tahun 2024</a><a href="https://peraturan.go.id/files/bn499-2021.pdf" rel="noopener" target="_blank">Kebun masyarakat sekitar, Permentan 18 Tahun 2021</a><a href="https://mongabay.co.id/2024/07/17/kppu-menangkan-gugatan-petani-plasma-sawit-di-buol-terhadap-pt-hip/" rel="noopener" target="_blank">Putusan KPPU di Buol, Mongabay 2024</a><a href="https://mongabay.co.id/2024/12/04/pengadilan-tolak-keberatan-pt-hip-harapan-baru-petani-buol/" rel="noopener" target="_blank">Keberatan ditolak pengadilan, Mongabay 2024</a><a href="https://www.metrotvnews.com/read/bJECjALy-pendaftaran-beasiswa-sdm-sawit-2026-dibuka-kuota-5-ribu-orang" rel="noopener" target="_blank">Beasiswa sawit 2026, Metro TV</a><a href="https://www.akurat.co/pendidikan/861810/beasiswa-sdm-sawit-2026-dibuka-besok-ini-syarat-dan-cara-daftarnya" rel="noopener" target="_blank">Syarat beasiswa, Akurat 2026</a><a href="https://www.metrotvnews.com/read/b3JCp0dV-bpdp-gandeng-kementan-latih-ribuan-petani-sawit-swadaya" rel="noopener" target="_blank">Pelatihan petani, Metro TV 2025</a><a href="https://jdih.pertanian.go.id/sources/files/Permentan_05-2025_sdh_TTE.pdf" rel="noopener" target="_blank">Peremajaan dan sarana kebun, Permentan 5 Tahun 2025</a></p>
 </section>
 <details class="sumber-foto"><summary>Sumber foto</summary>
 <ul>

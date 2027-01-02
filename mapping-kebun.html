@@ -166,7 +166,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=a81d0f2c"></script>
+<script defer src="lang-en.js?v=67735bb4"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -668,6 +668,8 @@ footer .footer-text{color:#DCE4DA}
 <link href="footer.css?v=283d758c" rel="stylesheet">
 <link href="simbol.css?v=2" rel="stylesheet">
 <script defer src="agen.js?v=69451618"></script>
+
+<link href="panduan.css?v=34c2a357" rel="stylesheet">
 <link href="hiasan.css?v=0b307d20" rel="stylesheet">
 </head><body>
 <header id="siteHeader">
@@ -808,6 +810,32 @@ GUNUNG<em>KEBUN</em>
 <p class="catatan">Petunjuk teknis e-STDB 2025 tidak menerima batas yang bersilangan, bertumpuk, atau bercelah dengan kebun lain</p>
 </section>
 
+<section class="panel" id="koordinat">
+<h3 class="panel-title" data-isi="Membaca koordinat|Reading coordinates">Membaca angka koordinat</h3>
+<p class="panel-sub">Angka pertama adalah lintang, angka kedua bujur<span class="k"></span> Kebun di selatan khatulistiwa memakai tanda minus pada lintang</p>
+<div class="dua-isi">
+<table class="tabel-isi">
+<thead><tr><th scope="col">Angka di belakang koma</th><th scope="col">Contoh</th><th scope="col">Ketelitian</th></tr></thead>
+<tbody>
+<tr><th scope="row">3 angka</th><td>0.512</td><td>111 meter</td></tr>
+<tr><th scope="row">4 angka</th><td>0.5123</td><td>11 meter</td></tr>
+<tr><th scope="row">5 angka</th><td>0.51234</td><td>1,1 meter</td></tr>
+<tr><th scope="row">6 angka</th><td>0.512345</td><td>11 cm</td></tr>
+</tbody>
+</table>
+<div>
+<p>Enam angka diminta untuk peta kebun, tetapi banyaknya angka tidak membuat GPS HP lebih teliti<span class="k"></span> Titiknya tetap bisa meleset beberapa meter</p>
+<p>Koordinat derajat, menit, dan detik diubah dengan membagi menit dengan 60 dan detik dengan 3600, lalu menjumlahkannya<span class="k"></span> Contohnya 1 derajat 12 menit 36 detik LS menjadi -1.21</p>
+</div>
+</div>
+<h4 class="langkah-judul">Kesalahan yang sering terjadi</h4>
+<ul class="langkah">
+<li><b>Lintang dan bujur tertukar</b><p>Titik muncul jauh dari Indonesia<span class="k"></span> Bujur di Indonesia selalu antara 95 dan 141</p></li>
+<li><b>Tanda minus hilang</b><p>Kebun di Jambi atau Lampung berpindah ke utara khatulistiwa</p></li>
+<li><b>Koma dan titik tertukar</b><p>Aplikasi peta memakai titik sebagai pemisah desimal, seperti 0.512345</p></li>
+</ul>
+</section>
+
 <section class="panel" id="ukur">
 <h3 class="panel-title" data-isi="Ukur luas dari HP|Measure by phone">Ukur luas kebun dari HP</h3>
 <p class="panel-sub">Titik hanya tersimpan di HP Anda dan tidak dikirim ke mana pun</p>
@@ -943,6 +971,17 @@ GUNUNG<em>KEBUN</em>
 <p class="catatan">Rorak adalah lubang penampung air, ukurannya sekitar 4 meter panjang, 50 cm lebar, dan 60 cm dalam, dibuat tiap 12 sampai 24 meter</p>
 </section>
 
+<section class="panel" id="satelit">
+<h3 class="panel-title" data-isi="Citra satelit|Satellite images">Melihat kebun dari satelit tanpa biaya</h3>
+<p class="panel-sub">Satelit Sentinel-2 milik Uni Eropa memotret tempat yang sama setiap 5 hari<span class="k"></span> Gambarnya bisa dilihat di Copernicus Browser dengan akun gratis</p>
+<div class="jalan">
+<div><h4>Yang terlihat</h4><p>Satu titik gambar mewakili 10 x 10 meter, jadi satu hektare terdiri dari 100 titik<span class="k"></span> Batas kebun, jalan besar, sungai, dan bagian yang gundul bisa dikenali</p></div>
+<div><h4>Yang tidak terlihat</h4><p>Pohon satu per satu, karena jaraknya sekitar 9 meter<span class="k"></span> Untuk menghitung pohon tetap perlu drone atau berjalan kaki</p></div>
+<div><h4>Gunanya untuk petani</h4><p>Membandingkan gambar lama dan baru untuk melihat luas genangan, bekas api, atau lahan yang baru dibuka di sekitar kebun</p></div>
+<div><h4>Kendalanya</h4><p>Awan sering menutupi gambar pada musim hujan, jadi pilih tanggal yang cerah</p></div>
+</div>
+</section>
+
 <section class="panel berfoto" id="drone">
 <img src="foto-drone.jpg" alt="Drone pertanian di lapangan saat matahari rendah" loading="lazy">
 <div>
@@ -990,6 +1029,29 @@ GUNUNG<em>KEBUN</em>
 <p class="catatan">Peta di gambar ini hanya contoh, bukan kebun sungguhan</p>
 </section>
 
+<section class="panel" id="kawasan">
+<h3 class="panel-title" data-isi="Status kawasan|Land status">Kebun di luar kawasan hutan atau tidak</h3>
+<p class="panel-sub">STDB, sertifikat tanah, dan dana peremajaan hanya untuk kebun di luar kawasan hutan, jadi status ini layak diketahui sebelum membeli lahan</p>
+<div class="dua-isi">
+<table class="tabel-isi warna-peta">
+<thead><tr><th scope="col">Warna di peta SIGAP</th><th scope="col">Artinya</th></tr></thead>
+<tbody>
+<tr><th scope="row"><i style="--w:#fff"></i>Putih</th><td>Areal penggunaan lain, di luar kawasan hutan</td></tr>
+<tr><th scope="row"><i style="--w:#8E5BB5"></i>Ungu</th><td>Hutan konservasi</td></tr>
+<tr><th scope="row"><i style="--w:#2E7D32"></i>Hijau tua</th><td>Hutan lindung</td></tr>
+<tr><th scope="row"><i style="--w:#F2D544"></i>Kuning</th><td>Hutan produksi tetap</td></tr>
+<tr><th scope="row"><i style="--w:#A5D66B"></i>Hijau muda</th><td>Hutan produksi terbatas</td></tr>
+<tr><th scope="row"><i style="--w:#F4A6BE"></i>Merah muda</th><td>Hutan produksi yang dapat dikonversi</td></tr>
+</tbody>
+</table>
+<div>
+<p>SIGAP adalah peta milik Kementerian Kehutanan yang bisa dibuka di peramban HP<span class="k"></span> Peta BHUMI milik Kementerian ATR/BPN menunjukkan bidang tanah yang sudah terdaftar dan bisa dicari dengan koordinat</p>
+<p>Keduanya hanya informasi dan tidak mengikat secara hukum<span class="k"></span> Titik di dekat garis batas bisa keliru karena GPS HP meleset, jadi minta keterangan resmi bila kebun Anda berada di tepi</p>
+</div>
+</div>
+<div class="form-actions"><a class="btn btn-ghost" href="https://sigap.kehutanan.go.id/" rel="noopener" target="_blank">Buka peta SIGAP</a><a class="btn btn-ghost" href="https://bhumi.atrbpn.go.id/" rel="noopener" target="_blank">Buka peta BHUMI</a><a class="btn btn-ghost" href="sertifikat-tanah.html">Pelajari sertifikat tanah</a></div>
+</section>
+
 <section class="panel" id="surat">
 <h3 class="panel-title" data-isi="Peta untuk surat|Maps for paperwork">Peta yang diminta untuk mengurus surat</h3>
 <p class="panel-sub">Tanyakan dulu ke Dinas Perkebunan kabupaten, karena tiap daerah bisa punya formulir sendiri</p>
@@ -1033,11 +1095,12 @@ GUNUNG<em>KEBUN</em>
 <details><summary>Kebun saya terpisah jalan, apakah dibuat dua peta?</summary><p>Untuk e-STDB cukup satu gambar selama surat tanahnya satu<span class="k"></span> Satu berkas SHP dipakai untuk satu kebun dan satu surat tanah</p></details>
 <details><summary>Apakah aplikasinya harus berbayar?</summary><p>Tidak, QGIS di komputer dan Google Earth bisa dipakai tanpa biaya<span class="k"></span> QGIS dapat membuka KML, menghitung luas, dan menyimpan SHP</p></details>
 <details><summary>Kapan peta perlu diperbarui?</summary><p>Setiap kali ada lahan dibeli, dijual, atau dibagi, ada jalan dan parit baru, atau ada pohon yang disisip<span class="k"></span> Tulis tanggal pengukuran dan alat yang dipakai di setiap peta</p></details>
+<details><summary>Kenapa titik di Google Maps bergeser dari patok kebun?</summary><p>Bisa karena GPS HP meleset, bisa juga karena foto satelitnya sendiri bergeser beberapa meter<span class="k"></span> Patok di lapangan tetap menjadi acuan, peta hanya membantu mencarinya</p></details>
 </section>
 
 <section class="panel sumber" id="sumber">
 <h3 class="panel-title" data-isi="Sumber|Sources">Sumber</h3>
-<p class="sumber-teks"><a href="https://peraturan.bpk.go.id/Download/152995/Lamp.%20Permentan%20Nomor%20131%20Tahun%202013.pdf" rel="noopener" target="_blank">Blok, jalan, TPH, jarak tanam, dan teras, Permentan 131 Tahun 2013</a><a href="https://dinpanpertan.bangka.go.id/sites/default/files/file/artikel/Petunjuk%20Teknis%20e-STDB%202025.pdf" rel="noopener" target="_blank">Petunjuk teknis e-STDB 2025</a><a href="https://jdih.pertanian.go.id/sources/files/Permentan_05-2025_sdh_TTE.pdf" rel="noopener" target="_blank">Syarat peremajaan, Permentan 5 Tahun 2025</a><a href="https://winrock.org/wp-content/uploads/2018/08/Buku-3-Mapping-EN-ID_FINAL_7-3-2018.pdf" rel="noopener" target="_blank">Panduan pemetaan kebun petani, SPKS, Winrock, dan WRI 2018</a><a href="https://mdpi.com/1999-4907/13/10/1591" rel="noopener" target="_blank">Uji ketelitian GPS HP, jurnal Forests 2022</a><a href="https://telkomnika.uad.ac.id/index.php/TELKOMNIKA/article/download/26244/12014" rel="noopener" target="_blank">Deteksi pohon sawit dari drone, TELKOMNIKA 2025</a><a href="https://ejournal2.undip.ac.id/index.php/elipsoida/article/download/31985/15033" rel="noopener" target="_blank">Hitung pohon di Kotabaru, jurnal Elipsoida 2026</a><a href="https://www.peraturan.go.id/files/bn820-2021.pdf" rel="noopener" target="_blank">Keselamatan drone, PM Perhubungan 63 Tahun 2021</a><a href="https://www.hukumonline.com/klinik/a/hukumnya-mengambil-video-dengan-drone-di-objek-vital-nasional-lt643e2a1a6cdf9" rel="noopener" target="_blank">Izin drone menurut PM 37 Tahun 2020, Hukumonline</a><a href="https://transition-pathways.europa.eu/system/files/media/document/2026-08/FAQ-UPDATE-5th-Iteration-EN.pdf" rel="noopener" target="_blank">Tanya jawab EUDR, Komisi Eropa 2026</a><a href="https://www.coolset.com/academy/eudr-delay-2025-explained" rel="noopener" target="_blank">Jadwal berlaku EUDR, Coolset 2026</a></p>
+<p class="sumber-teks"><a href="https://peraturan.bpk.go.id/Download/152995/Lamp.%20Permentan%20Nomor%20131%20Tahun%202013.pdf" rel="noopener" target="_blank">Blok, jalan, TPH, jarak tanam, dan teras, Permentan 131 Tahun 2013</a><a href="https://dinpanpertan.bangka.go.id/sites/default/files/file/artikel/Petunjuk%20Teknis%20e-STDB%202025.pdf" rel="noopener" target="_blank">Petunjuk teknis e-STDB 2025</a><a href="https://jdih.pertanian.go.id/sources/files/Permentan_05-2025_sdh_TTE.pdf" rel="noopener" target="_blank">Syarat peremajaan, Permentan 5 Tahun 2025</a><a href="https://winrock.org/wp-content/uploads/2018/08/Buku-3-Mapping-EN-ID_FINAL_7-3-2018.pdf" rel="noopener" target="_blank">Panduan pemetaan kebun petani, SPKS, Winrock, dan WRI 2018</a><a href="https://mdpi.com/1999-4907/13/10/1591" rel="noopener" target="_blank">Uji ketelitian GPS HP, jurnal Forests 2022</a><a href="https://telkomnika.uad.ac.id/index.php/TELKOMNIKA/article/download/26244/12014" rel="noopener" target="_blank">Deteksi pohon sawit dari drone, TELKOMNIKA 2025</a><a href="https://ejournal2.undip.ac.id/index.php/elipsoida/article/download/31985/15033" rel="noopener" target="_blank">Hitung pohon di Kotabaru, jurnal Elipsoida 2026</a><a href="https://www.peraturan.go.id/files/bn820-2021.pdf" rel="noopener" target="_blank">Keselamatan drone, PM Perhubungan 63 Tahun 2021</a><a href="https://www.hukumonline.com/klinik/a/hukumnya-mengambil-video-dengan-drone-di-objek-vital-nasional-lt643e2a1a6cdf9" rel="noopener" target="_blank">Izin drone menurut PM 37 Tahun 2020, Hukumonline</a><a href="https://transition-pathways.europa.eu/system/files/media/document/2026-08/FAQ-UPDATE-5th-Iteration-EN.pdf" rel="noopener" target="_blank">Tanya jawab EUDR, Komisi Eropa 2026</a><a href="https://www.coolset.com/academy/eudr-delay-2025-explained" rel="noopener" target="_blank">Jadwal berlaku EUDR, Coolset 2026</a><a href="https://en.wikipedia.org/wiki/Decimal_degrees" rel="noopener" target="_blank">Ketelitian angka koordinat, Wikipedia</a><a href="https://developers.google.com/earth-engine/datasets/catalog/sentinel-2?hl=id" rel="noopener" target="_blank">Data satelit Sentinel-2, Google Earth Engine</a><a href="https://documentation.dataspace.copernicus.eu/Applications/Browser.html" rel="noopener" target="_blank">Copernicus Browser, Uni Eropa</a><a href="https://www.dandapala.com/article/detail/hakim-gadget-peta-kawasan-hutan-aplikasi-penunjang-pemeriksaan-setempat" rel="noopener" target="_blank">Warna dan batas kemampuan SIGAP, Dandapala</a><a href="https://www.kapanlagi.com/feeds/cara-menggunakan-peta-online-bpn-untuk-cek-informasi-pertanahan-7f2a153c3a.html" rel="noopener" target="_blank">Isi peta BHUMI, KapanLagi</a></p>
 </section>
 <details class="sumber-foto"><summary>Sumber foto</summary>
 <ul>
