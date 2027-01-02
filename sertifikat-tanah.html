@@ -166,7 +166,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=6532ad10"></script>
+<script defer src="lang-en.js?v=a81d0f2c"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -628,7 +628,7 @@ footer .footer-text{color:#DCE4DA}
 <link href="tautan.css?v=2" rel="stylesheet">
 <link href="footer.css?v=283d758c" rel="stylesheet">
 <link href="simbol.css?v=2" rel="stylesheet">
-<link href="lahan-desa.css?v=1" rel="stylesheet">
+<link href="lahan-desa.css?v=2" rel="stylesheet">
 <link href="tiga.css?v=1" rel="stylesheet">
 <script defer src="tiga-muat.js?v=2"></script>
 <script defer src="agen.js?v=69451618"></script>
@@ -770,11 +770,57 @@ GUNUNG<em>KEBUN</em>
 </ul>
 </section>
 
+<section class="panel" id="biaya-sendiri">
+<h3 class="panel-title" data-isi="Biaya urus sendiri|Cost on your own">Biaya kalau mengurus sendiri</h3>
+<p class="panel-sub">Tarifnya diatur negara dan dibayar ke kas negara, sehingga bisa dihitung sebelum berangkat</p>
+<div class="table-wrap">
+<table class="banding tabel-kantor">
+<thead><tr><th scope="col">Biaya untuk 2 hektare</th><th scope="col">Cara menghitung</th><th scope="col">Contoh</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pengukuran</th><td>20.000 ÷ 500 × Rp80.000 + Rp100.000</td><td>Rp3.300.000</td></tr>
+<tr><th scope="row">Pemeriksaan tanah</th><td>20.000 ÷ 500 × Rp67.000 + Rp350.000</td><td>Rp3.030.000</td></tr>
+<tr><th scope="row">Pendaftaran</th><td>Tarif tetap</td><td>Rp50.000</td></tr>
+</tbody>
+</table>
+</div>
+<p class="catatan">Harga satuan Rp80.000 dan Rp67.000 hanya contoh, karena angkanya berbeda di tiap provinsi<span class="k"></span> Pajak, patok, dan perjalanan petugas belum termasuk<span class="k"></span> Batas waktu pengurusan tanah perorangan disebut 98 hari</p>
+</section>
+
+<section class="panel" id="pajak">
+<h3 class="panel-title" data-isi="Pajak jual beli|Sales taxes">Pajak saat membeli atau mewarisi kebun</h3>
+<p class="panel-sub">Contoh untuk kebun seharga Rp300.000.000</p>
+<div class="table-wrap">
+<table class="banding tabel-kantor">
+<thead><tr><th scope="col">Siapa yang membayar</th><th scope="col">Cara menghitung</th><th scope="col">Contoh</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pembeli, BPHTB</th><td>(Rp300.000.000 − Rp80.000.000) × 5%</td><td>Rp11.000.000</td></tr>
+<tr><th scope="row">Penjual, PPh</th><td>Rp300.000.000 × 2,5%</td><td>Rp7.500.000</td></tr>
+<tr><th scope="row">Ahli waris, BPHTB</th><td>Harga tidak lebih dari Rp300.000.000</td><td>Rp0</td></tr>
+</tbody>
+</table>
+</div>
+<p class="catatan">Tarif BPHTB paling tinggi 5%, dengan potongan paling sedikit Rp80.000.000 untuk perolehan pertama dan Rp300.000.000 untuk waris<span class="k"></span> Setiap daerah menetapkan angkanya sendiri, jadi tanyakan ke badan pendapatan daerah</p>
+</section>
+
+<section class="panel" id="merawat-sertifikat">
+<h3 class="panel-title" data-isi="Menjaga sertifikat|Keeping it safe">Setelah sertifikat di tangan</h3>
+<ul class="langkah">
+<li><b>Jual beli lewat PPAT</b><p>Kuitansi saja tidak cukup untuk balik nama<span class="k"></span> Kantor pertanahan meminta akta jual beli dari pejabat pembuat akta tanah</p></li>
+<li><b>Sertifikat hilang</b><p>Penggantinya diurus dengan surat kehilangan dari polisi, pernyataan di bawah sumpah, KTP, dan kartu keluarga<span class="k"></span> Tarifnya Rp50.000 dan prosesnya sekitar 40 hari kerja</p></li>
+<li><b>Sertifikat elektronik</b><p>Sertifikat kertas masih berlaku dan tidak ditarik<span class="k"></span> Pemilik bisa menggantinya ke bentuk elektronik di kantor pertanahan dengan tarif Rp50.000</p></li>
+<li><b>Terbitan 1961 sampai 1997</b><p>Banyak yang belum memuat peta bidang, sehingga pemerintah menganjurkan pemiliknya memperbarui data</p></li>
+<li><b>Jaminan pinjaman</b><p>Baca dulu jadwal cicilan dan akibat gagal bayar, karena kebun bisa dilelang</p></li>
+<li><b>Salinan di tempat lain</b><p>Simpan fotokopi dan foto sertifikat terpisah dari aslinya supaya nomornya tetap diketahui bila hilang</p></li>
+</ul>
+</section>
+
 <section class="panel faq" id="tanya-jawab">
 <h3 class="panel-title" data-isi="Tanya jawab|Questions">Yang sering ditanyakan petani</h3>
 <details><summary>Bagaimana tahu desa saya masuk PTSL?</summary><p>Tanyakan ke kantor desa atau kantor pertanahan, karena lokasi dan jatahnya ditetapkan kantor pertanahan</p></details>
 <details><summary>BPHTB belum sanggup dibayar, apakah sertifikat batal?</summary><p>Tanyakan surat pernyataan BPHTB terutang, yang pernah diatur untuk PTSL supaya sertifikat tetap bisa terbit<span class="k"></span> Pajaknya harus dilunasi sebelum tanah dijual atau dibalik nama, dan sejumlah daerah memberi keringanan</p></details>
 <details><summary>Apakah semua luas kebun bisa ikut?</summary><p>Ada batas luas, dan tanah yang melebihi batas kepemilikan tidak langsung disertifikatkan<span class="k"></span> Tanyakan batas di daerah Anda sebelum mengumpulkan berkas</p></details>
+<details><summary>Kebun dibeli dengan kuitansi, apa yang perlu dilakukan?</summary><p>Ajak penjual membuat akta jual beli di PPAT selagi masih mudah ditemui<span class="k"></span> Kalau penjual menolak, kuitansi dan saksi menjadi bukti untuk menuntut haknya di pengadilan</p></details>
+<details><summary>Kebun warisan masih atas nama orang tua, bisakah dibalik nama?</summary><p>Bisa, dengan surat kematian, surat keterangan waris, KTP semua ahli waris, dan sertifikat asli<span class="k"></span> Sepakati pembagiannya secara tertulis lebih dulu supaya tidak jadi sengketa keluarga</p></details>
 </section>
 <section class="panel" id="lanjut">
 <h3 class="panel-title">Bacaan terkait</h3>
@@ -783,7 +829,7 @@ GUNUNG<em>KEBUN</em>
 
 <section class="panel sumber" id="sumber">
 <h3 class="panel-title" data-isi="Sumber|Sources">Sumber</h3>
-<p class="sumber-teks"><a href="https://www.cnnindonesia.com/ekonomi/20211001114159-537-701986/mengenal-perbedaan-prona-dan-ptsl" rel="noopener" target="_blank">Perbedaan Prona dan PTSL, CNN Indonesia</a><a href="https://peraturan.go.id/files/bn501-2018.pdf" rel="noopener" target="_blank">Aturan PTSL dan klaster, Permen ATR/BPN 6 Tahun 2018</a><a href="https://peraturan.go.id/files/bn1127-2017.pdf" rel="noopener" target="_blank">Batas luas dan BPHTB terutang, Permen ATR/BPN 12 Tahun 2017</a><a href="https://www.detik.com/properti/kepemilikan-rumah/d-8451108/hati-hati-pungli-ini-biaya-persiapan-buat-ikut-ptsl" rel="noopener" target="_blank">Biaya persiapan per wilayah, detikcom April 2026</a><a href="https://www.detik.com/properti/kepemilikan-rumah/d-8056790/urus-sertifikat-tanah-lewat-ptsl-gratis-ini-syarat-dan-caranya" rel="noopener" target="_blank">Syarat berkas PTSL, detikcom</a><a href="https://www.detik.com/jabar/berita/d-8281620/mulai-2026-6-bukti-kepemilikan-tanah-ini-tak-lagi-berlaku" rel="noopener" target="_blank">Surat tanah lama sejak Februari 2026, detikcom</a><a href="https://peraturan.go.id/files/bn953-2021.pdf" rel="noopener" target="_blank">Pernyataan penguasaan tanah, Permen ATR/BPN 16 Tahun 2021</a><a href="https://ekonomi.bisnis.com/read/20261229/47/2032794/nusron-blak-blakan-penyebab-target-1-juta-sertifikat-tanah-gratis-tak-tercapai" rel="noopener" target="_blank">Capaian 2026 dan target 2027, Bisnis Indonesia</a><a href="https://indramayunews.id/2026/12/31/bawa-alas-hak-slip-gaji-dan-data-diri-masyarakat-berpenghasilan-rendah-bisa-urus-sertipikat-tanah-gratis/" rel="noopener" target="_blank">Cara mengajukan sertifikat gratis, Indramayu News Desember 2026</a><a href="https://jogja.antaranews.com/berita/840740/sedang-mengurus-urusan-pertanahan-cari-tahu-biayanya-di-sini" rel="noopener" target="_blank">Cek biaya di Sentuh Tanahku, ANTARA Juli 2026</a><a href="https://m.liputanoke.com/read-68506-2026-06-10-ketua-komisi-iii-dprd-riau-usul-dua-opsi-selesaikan-lahan-bersertifikat-di-kawasan-hutan.html" rel="noopener" target="_blank">Lahan bersertifikat di kawasan hutan Riau, Liputan Oke 2026</a></p>
+<p class="sumber-teks"><a href="https://www.cnnindonesia.com/ekonomi/20211001114159-537-701986/mengenal-perbedaan-prona-dan-ptsl" rel="noopener" target="_blank">Perbedaan Prona dan PTSL, CNN Indonesia</a><a href="https://peraturan.go.id/files/bn501-2018.pdf" rel="noopener" target="_blank">Aturan PTSL dan klaster, Permen ATR/BPN 6 Tahun 2018</a><a href="https://peraturan.go.id/files/bn1127-2017.pdf" rel="noopener" target="_blank">Batas luas dan BPHTB terutang, Permen ATR/BPN 12 Tahun 2017</a><a href="https://www.detik.com/properti/kepemilikan-rumah/d-8451108/hati-hati-pungli-ini-biaya-persiapan-buat-ikut-ptsl" rel="noopener" target="_blank">Biaya persiapan per wilayah, detikcom April 2026</a><a href="https://www.detik.com/properti/kepemilikan-rumah/d-8056790/urus-sertifikat-tanah-lewat-ptsl-gratis-ini-syarat-dan-caranya" rel="noopener" target="_blank">Syarat berkas PTSL, detikcom</a><a href="https://www.detik.com/jabar/berita/d-8281620/mulai-2026-6-bukti-kepemilikan-tanah-ini-tak-lagi-berlaku" rel="noopener" target="_blank">Surat tanah lama sejak Februari 2026, detikcom</a><a href="https://peraturan.go.id/files/bn953-2021.pdf" rel="noopener" target="_blank">Pernyataan penguasaan tanah, Permen ATR/BPN 16 Tahun 2021</a><a href="https://ekonomi.bisnis.com/read/20261229/47/2032794/nusron-blak-blakan-penyebab-target-1-juta-sertifikat-tanah-gratis-tak-tercapai" rel="noopener" target="_blank">Capaian 2026 dan target 2027, Bisnis Indonesia</a><a href="https://indramayunews.id/2026/12/31/bawa-alas-hak-slip-gaji-dan-data-diri-masyarakat-berpenghasilan-rendah-bisa-urus-sertipikat-tanah-gratis/" rel="noopener" target="_blank">Cara mengajukan sertifikat gratis, Indramayu News Desember 2026</a><a href="https://jogja.antaranews.com/berita/840740/sedang-mengurus-urusan-pertanahan-cari-tahu-biayanya-di-sini" rel="noopener" target="_blank">Cek biaya di Sentuh Tanahku, ANTARA Juli 2026</a><a href="https://m.liputanoke.com/read-68506-2026-06-10-ketua-komisi-iii-dprd-riau-usul-dua-opsi-selesaikan-lahan-bersertifikat-di-kawasan-hutan.html" rel="noopener" target="_blank">Lahan bersertifikat di kawasan hutan Riau, Liputan Oke 2026</a><a href="https://peraturan.go.id/files/pp128-2015bt.pdf" rel="noopener" target="_blank">Tarif layanan pertanahan, PP 128 Tahun 2015</a><a href="https://www.detik.com/jateng/bisnis/d-8210177/tata-cara-membuat-sertifikat-tanah-beserta-tips-syarat-hingga-biayanya" rel="noopener" target="_blank">Rumus biaya dan lama proses, detikcom November 2025</a><a href="https://www.hukumonline.com/klinik/a/cara-menghitung-pajak-penjual-dan-pembeli-dalam-jual-beli-tanah-cl229" rel="noopener" target="_blank">Pajak penjual dan pembeli tanah, Hukumonline</a><a href="https://www.hukumonline.com/klinik/a/bisakah-balik-nama-sertifikat-tanah-hanya-berdasarkan-kuitansi-lt50728e333143b/" rel="noopener" target="_blank">Balik nama dan akta PPAT, Hukumonline</a><a href="https://www.detik.com/properti/tips-dan-panduan/d-8274903/sertifikat-tanah-hilang-masih-bisa-diganti-ini-syarat-dan-biayanya" rel="noopener" target="_blank">Mengganti sertifikat hilang, detikcom Desember 2025</a><a href="https://www.cnnindonesia.com/nasional/20250619143222-20-1241494/sertifikat-tanah-digital-sudah-berlaku-ini-perbedaan-dengan-yang-lama" rel="noopener" target="_blank">Sertifikat elektronik dan kertas, CNN Indonesia 2025</a><a href="https://www.detik.com/properti/kepemilikan-rumah/d-8075219/mau-urus-sertifikat-tanah-elektronik-ini-syarat-cara-dan-biayanya" rel="noopener" target="_blank">Biaya sertifikat elektronik, detikcom Agustus 2025</a></p>
 </section>
 <details class="sumber-foto"><summary>Sumber foto</summary>
 <ul>

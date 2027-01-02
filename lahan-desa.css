@@ -28,3 +28,7 @@ main #surat>img{object-position:50% 82%}
 .page-main .surat{padding:60px 16px 6px}
 .page-main .tabel-patok :is(th,td){padding-left:6px;font-size:13px}
 }
+.page-main :is(#luas,#sempadan,#biaya-sendiri,#pajak,#volume) .table-wrap{overflow-x:auto;margin-bottom:16px}
+.page-main :is(#luas,#sempadan,#biaya-sendiri,#pajak,#volume) td:last-child{white-space:nowrap}
+@media(max-width:700px){.page-main :is(#luas,#sempadan,#biaya-sendiri,#pajak,#volume) .banding :is(th,td){font-size:12.5px;padding-left:8px;padding-right:0}.page-main :is(#luas,#sempadan,#biaya-sendiri,#pajak,#volume) .banding tbody th{padding-left:0;min-width:0;white-space:normal}}
+@media(max-width:480px){.page-main #ukuran .tabel-patok tbody th{min-width:0;white-space:normal}.page-main #ukuran .tabel-patok :is(th,td){font-size:12.5px}.page-main :is(#biaya-sendiri,#pajak) .banding :is(th,td){font-size:12px;padding-left:5px;word-break:normal}.page-main :is(#biaya-sendiri,#pajak) tbody th{padding-left:0}}

@@ -166,7 +166,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 </style>
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
-<script defer src="lang-en.js?v=6532ad10"></script>
+<script defer src="lang-en.js?v=a81d0f2c"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -628,7 +628,7 @@ footer .footer-text{color:#DCE4DA}
 <link href="tautan.css?v=2" rel="stylesheet">
 <link href="footer.css?v=283d758c" rel="stylesheet">
 <link href="simbol.css?v=2" rel="stylesheet">
-<link href="lahan-desa.css?v=1" rel="stylesheet">
+<link href="lahan-desa.css?v=2" rel="stylesheet">
 <link href="tiga.css?v=1" rel="stylesheet">
 <script defer src="tiga-muat.js?v=2"></script>
 <script defer src="agen.js?v=69451618"></script>
@@ -753,6 +753,55 @@ GUNUNG<em>KEBUN</em>
 </div>
 </section>
 
+<section class="panel" id="luas">
+<h3 class="panel-title" data-isi="Menghitung luas|Working out area">Menghitung luas dari jarak patok</h3>
+<p class="panel-sub">Satu hektare sama dengan 10.000 meter persegi, misalnya kebun 100 × 100 meter</p>
+<div class="table-wrap">
+<table class="banding tabel-kantor">
+<thead><tr><th scope="col">Bentuk kebun</th><th scope="col">Contoh ukuran</th><th scope="col">Luas</th></tr></thead>
+<tbody>
+<tr><th scope="row">Persegi panjang</th><td>200 × 150 m</td><td>3 ha</td></tr>
+<tr><th scope="row">Segitiga</th><td>200 × 100 m ÷ 2</td><td>1 ha</td></tr>
+<tr><th scope="row">Trapesium</th><td>(120 + 80) ÷ 2 × 100 m</td><td>1 ha</td></tr>
+</tbody>
+</table>
+</div>
+<ul class="langkah">
+<li><b>Kebun yang tidak beraturan</b><p>Kebun dibagi menjadi beberapa segitiga, lalu luas semua segitiga dijumlahkan</p></li>
+<li><b>Sudut yang benar-benar siku</b><p>Ukur 6 meter di satu sisi dan 8 meter di sisi lain<span class="k"></span> Sudutnya siku bila jarak kedua ujungnya tepat 10 meter</p></li>
+<li><b>Tanah miring</b><p>Meteran ditarik mendatar sedikit demi sedikit, karena jarak mengikuti lereng membuat kebun terlihat lebih luas</p></li>
+</ul>
+<p class="catatan">GPS HP bisa meleset beberapa meter di tiap sudut, jadi cocok untuk perkiraan luas dan bukan untuk menentukan letak patok</p>
+</section>
+
+<section class="panel" id="sempadan">
+<h3 class="panel-title" data-isi="Dekat sungai|Near a river">Jarak kebun dari sungai dan mata air</h3>
+<p class="panel-sub">Patok bisa berdiri di tepi sungai, tetapi lahan di sempadan tidak bebas dipakai</p>
+<div class="table-wrap">
+<table class="banding tabel-kantor">
+<thead><tr><th scope="col">Keadaan</th><th scope="col">Jarak minimum</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sungai besar tanpa tanggul di luar kota</th><td>100 m</td></tr>
+<tr><th scope="row">Sungai kecil tanpa tanggul di luar kota</th><td>50 m</td></tr>
+<tr><th scope="row">Sungai bertanggul di luar kota</th><td>5 m</td></tr>
+<tr><th scope="row">Mata air</th><td>200 m</td></tr>
+</tbody>
+</table>
+</div>
+<p class="catatan">Sungai disebut besar bila daerah alirannya lebih dari 500 kilometer persegi<span class="k"></span> Jarak dihitung dari tepi palung sungai atau dari kaki luar tanggul menurut PP 38 Tahun 2011<span class="k"></span> Batas resminya ditetapkan pemerintah, jadi tanyakan ke dinas yang mengurus sungai sebelum menanam di dekat air</p>
+</section>
+
+<section class="panel" id="petugas-ukur">
+<h3 class="panel-title" data-isi="Ukur ulang resmi|Official re-survey">Saat perlu petugas ukur resmi</h3>
+<p class="panel-sub">Kantor pertanahan punya layanan pengembalian batas untuk tanah bersertifikat yang patoknya hilang</p>
+<dl class="istilah">
+<div><dt>Dasar pengukurannya</dt><dd>Petugas memakai surat ukur dan peta di kantor pertanahan, jadi siapkan sertifikat dan KTP pemilik</dd></div>
+<div><dt>Rumus biaya ukur</dt><dd>Luas dalam meter persegi dibagi 500, dikali harga satuan daerah, lalu ditambah Rp100.000 untuk tanah sampai 10 hektare</dd></div>
+<div><dt>Biaya pengembalian batas</dt><dd>Sebesar 150% dari biaya ukur biasa menurut PP 128 Tahun 2015</dd></div>
+<div><dt>Contoh kebun 2 hektare</dt><dd>Kalau harga satuannya Rp80.000, biaya ukurnya Rp3.300.000 dan pengembalian batasnya Rp4.950.000<span class="k"></span> Harga satuan berbeda di tiap provinsi</dd></div>
+</dl>
+</section>
+
 <section class="panel" id="sengketa">
 <h3 class="panel-title" data-isi="Kalau ada sengketa|If there is a dispute">Kalau batas dipersoalkan</h3>
 <div class="dua">
@@ -776,6 +825,8 @@ GUNUNG<em>KEBUN</em>
 <details><summary>Tetangga tidak mau tanda tangan, apa yang dilakukan?</summary><p>Minta desa mempertemukan kedua pihak dan membuka catatan tanah yang ada<span class="k"></span> Selama masih ada keberatan, kesepakatan batas dianggap belum terpenuhi</p></details>
 <details><summary>Apakah patok sama kuatnya dengan sertifikat?</summary><p>Tidak, patok hanya menunjukkan letak batas<span class="k"></span> Bukti hak tetap sertifikat dari kantor pertanahan, dan patok menjadi salah satu syarat mengurusnya</p></details>
 <details><summary>Tanah sudah bersertifikat, perlukah patok?</summary><p>Perlu, karena pemilik tanah bertanggung jawab memelihara tanda batas, dan patok yang jelas mencegah tanaman tetangga masuk ke kebun Anda</p></details>
+<details><summary>Berapa jarak antarpatok di sisi yang panjang?</summary><p>Cukup dekat sampai patok berikutnya masih terlihat dari tempat Anda berdiri<span class="k"></span> Di kebun sawit yang rimbun jaraknya lebih rapat daripada di lahan terbuka</p></details>
+<details><summary>Bolehkah menanam sawit tepat di garis batas?</summary><p>Sebaiknya tidak, karena pelepah dan akar akan masuk ke kebun sebelah<span class="k"></span> Sisakan jalur kosong yang disepakati berdua supaya patok mudah dirawat dan buah tidak tertukar</p></details>
 </section>
 <section class="panel" id="lanjut">
 <h3 class="panel-title">Bacaan terkait</h3>
@@ -784,7 +835,7 @@ GUNUNG<em>KEBUN</em>
 
 <section class="panel sumber" id="sumber">
 <h3 class="panel-title" data-isi="Sumber|Sources">Sumber</h3>
-<p class="sumber-teks"><a href="https://www.lawyerpontianak.com/2022/08/tata-kelola-pendaftaran-tanah-dan.html" rel="noopener" target="_blank">Ukuran tanda batas, Permen Agraria 3 Tahun 1997</a><a href="https://peraturan.go.id/files/bn953-2021.pdf" rel="noopener" target="_blank">Pemasangan dan foto tanda batas, Permen ATR/BPN 16 Tahun 2021</a><a href="https://jogja.antaranews.com/berita/830947/pasang-patok-cara-sederhana-cegah-sengketa-tanah-dengan-tetangga" rel="noopener" target="_blank">Anjuran Menteri ATR/BPN, ANTARA Mei 2026</a><a href="https://jogja.antaranews.com/berita/832509/mengenal-asas-kontradiktur-delimitasi-kunci-kepastian-batas-bidang-tanah" rel="noopener" target="_blank">Kesepakatan batas dan mediasi, ANTARA Juni 2026</a><a href="https://www.lawyer-ahdanramdani.com/perbandingan-pasal-389-kuhp-lama-dan-pasal-505-kuhp-baru-tentang-tindak-pidana-pengrusakan-tanda-batas-tanah/" rel="noopener" target="_blank">Merusak tanda batas, KUHP Pasal 505</a><a href="https://jdih.kemenkeu.go.id/api/download/818c90a0-220e-4da6-a5ab-e13f560fcd81/6TAHUN2014UU.HTM" rel="noopener" target="_blank">UU 6 Tahun 2014 tentang Desa</a></p>
+<p class="sumber-teks"><a href="https://www.lawyerpontianak.com/2022/08/tata-kelola-pendaftaran-tanah-dan.html" rel="noopener" target="_blank">Ukuran tanda batas, Permen Agraria 3 Tahun 1997</a><a href="https://peraturan.go.id/files/bn953-2021.pdf" rel="noopener" target="_blank">Pemasangan dan foto tanda batas, Permen ATR/BPN 16 Tahun 2021</a><a href="https://jogja.antaranews.com/berita/830947/pasang-patok-cara-sederhana-cegah-sengketa-tanah-dengan-tetangga" rel="noopener" target="_blank">Anjuran Menteri ATR/BPN, ANTARA Mei 2026</a><a href="https://jogja.antaranews.com/berita/832509/mengenal-asas-kontradiktur-delimitasi-kunci-kepastian-batas-bidang-tanah" rel="noopener" target="_blank">Kesepakatan batas dan mediasi, ANTARA Juni 2026</a><a href="https://www.lawyer-ahdanramdani.com/perbandingan-pasal-389-kuhp-lama-dan-pasal-505-kuhp-baru-tentang-tindak-pidana-pengrusakan-tanda-batas-tanah/" rel="noopener" target="_blank">Merusak tanda batas, KUHP Pasal 505</a><a href="https://jdih.kemenkeu.go.id/api/download/818c90a0-220e-4da6-a5ab-e13f560fcd81/6TAHUN2014UU.HTM" rel="noopener" target="_blank">UU 6 Tahun 2014 tentang Desa</a><a href="https://peraturan.go.id/files/pp38-2011.pdf" rel="noopener" target="_blank">Sempadan sungai dan mata air, PP 38 Tahun 2011</a><a href="https://peraturan.go.id/files/pp128-2015bt.pdf" rel="noopener" target="_blank">Tarif layanan pertanahan, PP 128 Tahun 2015</a></p>
 </section>
 <details class="sumber-foto"><summary>Sumber foto</summary>
 <ul>
