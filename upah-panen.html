@@ -167,7 +167,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
 <script defer src="lang-en.js?v=adfb3a58"></script>
-<script defer src="lang-aman.js?v=1"></script>
+<script defer src="lang-aman.js?v=2"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -622,7 +622,7 @@ footer .footer-text{color:#DCE4DA}
 .jalan{gap:12px}
 }
 </style>
-<link href="aman-kebun.css?v=1" rel="stylesheet">
+<link href="aman-kebun.css?v=2" rel="stylesheet">
 <link href="ukuran.css?v=7" rel="stylesheet">
 <link href="daftar-isi.css?v=1" rel="stylesheet">
 <script defer src="daftar-isi.js?v=1"></script>
@@ -758,6 +758,58 @@ GUNUNG<em>KEBUN</em>
 </div>
 <p class="catatan">Sisa ini belum dikurangi pupuk, perawatan, dan potongan timbangan di pembeli</p>
 </section>
+<section class="panel" id="penghasilan">
+<h3 class="panel-title" data-isi="Penghasilan pemanen|Harvester income">Perkiraan penghasilan pemanen</h3>
+<div class="dua">
+<div class="rugi" id="hasil">
+<div class="rugi-isian">
+<div class="field"><label for="hBerat">Panen sehari (kg)</label><input id="hBerat" type="text" inputmode="numeric" value="1.000" maxlength="6" autocomplete="off"></div>
+<div class="field"><label for="hUpah">Upah per kg (Rp)</label><input id="hUpah" type="text" inputmode="numeric" value="250" maxlength="6" autocomplete="off"></div>
+<div class="field"><label for="hHari">Hari kerja sebulan</label><input id="hHari" type="text" inputmode="numeric" value="20" maxlength="2" autocomplete="off"></div>
+<div class="field"><label for="hBiaya">Bensin dan alat sehari (Rp)</label><input id="hBiaya" type="text" inputmode="numeric" value="30.000" maxlength="9" autocomplete="off"></div>
+</div>
+<dl class="rugi-hasil" aria-live="polite">
+<div><dt>Upah sehari</dt><dd id="hhKotor" data-no-tr>Rp250.000</dd></div>
+<div><dt>Setelah biaya</dt><dd id="hhBersih" data-no-tr>Rp220.000</dd></div>
+<div><dt>Bersih sebulan</dt><dd id="hhBulan" data-no-tr>Rp4.400.000</dd></div>
+<div><dt>Panen untuk menutup biaya</dt><dd id="hhImpas" data-no-tr>120 kg</dd></div>
+</dl>
+<p class="rugi-ket">Angka awal hanya contoh</p>
+</div>
+<dl class="istilah satu">
+<div><dt>Hasil harian naik turun</dt><dd>Hari hujan, kebun tergenang, dan musim trek mengurangi buah yang bisa dipotong</dd></div>
+<div><dt>Jadwal panen</dt><dd>Satu kebun dipanen kira-kira setiap 10 sampai 14 hari, jadi pemanen biasanya memegang beberapa kebun</dd></div>
+<div><dt>Bekerja berdua</dt><dd>Satu orang memotong dan satu mengangkut lebih cepat, tetapi upah per kg dibagi dua</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="panel" id="ump">
+<h3 class="panel-title" data-isi="Upah minimum 2027|Minimum wage 2027">Perbandingan dengan upah minimum 2027</h3>
+<p class="panel-sub">Kolom kanan menunjukkan buah yang perlu dipanen sebulan pada upah Rp250 per kg</p>
+<table class="banding rata">
+<thead><tr><th scope="col">Provinsi</th><th scope="col">Upah minimum sebulan</th><th scope="col">Setara panen</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bangka Belitung</th><td>Rp4.299.000</td><td>17,2 ton</td></tr>
+<tr><th scope="row">Sumatera Selatan</th><td>Rp4.210.059</td><td>16,8 ton</td></tr>
+<tr><th scope="row">Aceh</th><td>Rp4.197.000</td><td>16,8 ton</td></tr>
+<tr><th scope="row">Kalimantan Selatan</th><td>Rp4.055.221</td><td>16,2 ton</td></tr>
+<tr><th scope="row">Kalimantan Timur</th><td>Rp4.046.360</td><td>16,2 ton</td></tr>
+<tr><th scope="row">Riau</th><td>Rp4.031.142</td><td>16,1 ton</td></tr>
+<tr><th scope="row">Kalimantan Utara</th><td>Rp4.027.901</td><td>16,1 ton</td></tr>
+<tr><th scope="row">Kalimantan Tengah</th><td>Rp3.949.697</td><td>15,8 ton</td></tr>
+<tr><th scope="row">Jambi</th><td>Rp3.711.516</td><td>14,8 ton</td></tr>
+<tr><th scope="row">Sulawesi Barat</th><td>Rp3.502.000</td><td>14,0 ton</td></tr>
+<tr><th scope="row">Sulawesi Tengah</th><td>Rp3.453.372</td><td>13,8 ton</td></tr>
+<tr><th scope="row">Sumatera Utara</th><td>Rp3.410.000</td><td>13,6 ton</td></tr>
+<tr><th scope="row">Sumatera Barat</th><td>Rp3.383.258</td><td>13,5 ton</td></tr>
+<tr><th scope="row">Lampung</th><td>Rp3.285.152</td><td>13,1 ton</td></tr>
+<tr><th scope="row">Bengkulu</th><td>Rp3.059.085</td><td>12,2 ton</td></tr>
+</tbody>
+</table>
+<p class="catatan">Kalimantan Barat belum dicantumkan karena angka 2027-nya belum kami temukan</p>
+</section>
+
 <section class="panel" id="beda">
 <h3 class="panel-title" data-isi="Sebab tarif berbeda|Why rates differ">Yang membuat tarif berbeda</h3>
 <div class="jalan">
@@ -768,6 +820,19 @@ GUNUNG<em>KEBUN</em>
 </div>
 <p class="catatan">Upah juga tidak selalu ikut naik saat harga TBS naik<span class="k"></span> Penelitian di Pesisir Selatan dan Pasangkayu mencatat upah tetap sama walau harga berubah</p>
 </section>
+<section class="panel" id="aturan">
+<h3 class="panel-title" data-isi="Aturan upah|Pay rules">Aturan upah borongan</h3>
+<p class="panel-sub">PP 36 Tahun 2021 tentang Pengupahan membedakan perusahaan dengan usaha kecil</p>
+<dl class="istilah">
+<div><dt>Dasar hitungannya</dt><dd>Upah menurut hasil ditetapkan dari hasil kerja yang disepakati kedua pihak</dd></div>
+<div><dt>Rata-rata 12 bulan</dt><dd>Upah sebulan pekerja borongan dihitung dari rata-rata upah 12 bulan terakhir</dd></div>
+<div><dt>Upah minimum</dt><dd>Perusahaan dilarang membayar di bawah upah minimum<span class="k"></span> Usaha mikro dan kecil boleh memakai kesepakatan dengan batas bawah tersendiri</dd></div>
+<div><dt>Batas bawah usaha kecil</dt><dd>Paling sedikit 50% dari rata-rata konsumsi dan 25% di atas garis kemiskinan provinsi</dd></div>
+<div><dt>Waktu bayar</dt><dd>Upah boleh dibayar harian, mingguan, atau bulanan, dengan jarak paling lama satu bulan</dd></div>
+<div><dt>Bukti pembayaran</dt><dd>Pemberi kerja memberikan bukti yang memuat rincian upah saat membayar</dd></div>
+</dl>
+</section>
+
 <section class="panel" id="lain">
 <h3 class="panel-title" data-isi="Pekerjaan lain|Other work">Upah pekerjaan kebun lainnya</h3>
 <table class="banding rata tiga-kolom">
@@ -811,12 +876,69 @@ GUNUNG<em>KEBUN</em>
 <div><dt>Tidak ada pelepah sengkleh</dt><dd>Pelepah yang patah tidak dibiarkan menggantung di pohon</dd></div>
 </dl>
 </section>
+<section class="panel" id="catat">
+<h3 class="panel-title" data-isi="Catatan upah|Pay records">Contoh catatan upah yang rapi</h3>
+<p class="panel-sub">Angka di bawah hanya contoh, dengan upah Rp250 per kg</p>
+<table class="banding rata">
+<thead><tr><th scope="col">Tanggal</th><th scope="col">Tandan</th><th scope="col">Berat</th><th scope="col">Upah</th></tr></thead>
+<tbody>
+<tr><th scope="row">5 Januari</th><td>68</td><td>1.020 kg</td><td>Rp255.000</td></tr>
+<tr><th scope="row">17 Januari</th><td>61</td><td>915 kg</td><td>Rp228.750</td></tr>
+<tr><th scope="row">29 Januari</th><td>72</td><td>1.080 kg</td><td>Rp270.000</td></tr>
+<tr><th scope="row">Jumlah</th><td>201</td><td>3.015 kg</td><td>Rp753.750</td></tr>
+</tbody>
+</table>
+<dl class="istilah">
+<div><dt>Berat rata-rata tandan</dt><dd>Berat dibagi jumlah tandan, di contoh ini 15 kg<span class="k"></span> Angka yang tiba-tiba turun bisa berarti buah mentah ikut dipotong atau ada yang hilang</dd></div>
+<div><dt>Uang muka</dt><dd>Pinjaman atau uang makan ditulis di baris sendiri supaya sisa upah tidak diperdebatkan</dd></div>
+</dl>
+</section>
+
+<section class="panel" id="risiko">
+<h3 class="panel-title" data-isi="Risiko dan perlindungan|Risks and protection">Risiko kerja dan perlindungan pemanen</h3>
+<p class="panel-lead">Di satu kebun di Pelalawan, Riau, tercatat sekitar 58 kecelakaan pemanen dari Januari sampai Juli 2026<span class="k"></span> Tertimpa pelepah paling banyak, yaitu 22 kejadian</p>
+<table class="banding rata kiri">
+<thead><tr><th scope="col">Risiko</th><th scope="col">Yang mengurangi bahaya</th></tr></thead>
+<tbody>
+<tr><th scope="row">Tertimpa pelepah atau tandan</th><td>Helm, berdiri di samping arah jatuh, dan tidak ada orang lain di bawah pohon itu</td></tr>
+<tr><th scope="row">Kotoran atau serpihan masuk mata</th><td>Kacamata pelindung saat mendongak dengan egrek</td></tr>
+<tr><th scope="row">Tertusuk duri</th><td>Sarung tangan tebal dan sepatu bot</td></tr>
+<tr><th scope="row">Terpeleset atau jatuh</th><td>Jalan panen bersih dan titi yang tidak licin</td></tr>
+<tr><th scope="row">Digigit ular atau disengat serangga</th><td>Sepatu bot, piringan bersih, dan nomor puskesmas di HP</td></tr>
+<tr><th scope="row">Egrek menyentuh kabel listrik</th><td>Pohon di dekat kabel tidak dipanen dengan galah logam</td></tr>
+</tbody>
+</table>
+<p class="catatan">Di kebun Adolina, Sumatera Utara, 8 dari 20 kecelakaan pada 2022 mengenai mata</p>
+<h4 class="langkah-judul" data-isi="Manfaat BPJS|BPJS benefits" data-tingkat="1">Manfaat BPJS Ketenagakerjaan</h4>
+<dl class="istilah">
+<div><dt>Berobat karena kecelakaan kerja</dt><dd>Biaya perawatan ditanggung sesuai kebutuhan medis</dd></div>
+<div><dt>Tidak bisa bekerja sementara</dt><dd>Pengganti upah 100% selama 12 bulan pertama dan 50% sesudahnya, dihitung dari upah yang didaftarkan</dd></div>
+<div><dt>Meninggal karena kecelakaan kerja</dt><dd>Santunan 48 kali upah yang didaftarkan, ditambah biaya pemakaman dan santunan berkala</dd></div>
+<div><dt>Meninggal bukan karena kerja</dt><dd>Ahli waris menerima Rp42 juta, terdiri dari santunan, santunan berkala, dan biaya pemakaman</dd></div>
+</dl>
+</section>
+
+<section class="panel" id="istilah">
+<h3 class="panel-title" data-isi="Istilah upah|Pay terms">Istilah upah di kebun sawit</h3>
+<dl class="istilah">
+<div><dt>Borongan</dt><dd>Dibayar menurut hasil, misalnya per kg atau per tandan</dd></div>
+<div><dt>Basis</dt><dd>Jumlah panen minimal dalam sehari di kebun perusahaan</dd></div>
+<div><dt>Premi</dt><dd>Tambahan untuk hasil di atas basis atau untuk brondolan</dd></div>
+<div><dt>Langsir</dt><dd>Memindahkan buah dari dalam kebun ke jalan yang bisa dilalui truk</dd></div>
+<div><dt>Ancak</dt><dd>Bagian kebun yang menjadi tanggung jawab satu pemanen</dd></div>
+<div><dt>Kerani</dt><dd>Petugas yang mencatat jumlah dan mutu buah di TPH</dd></div>
+</dl>
+</section>
+
 <section class="panel faq" id="tanya-jawab">
 <h3 class="panel-title" data-isi="Tanya jawab|Questions">Yang sering ditanyakan petani</h3>
 <details><summary>Berapa upah panen yang wajar?</summary><p>Data yang kami temukan berkisar dari Rp200 sampai Rp800 per kg<span class="k"></span> Tanyakan kepada dua atau tiga pemilik kebun di desa Anda, lalu sesuaikan dengan medan dan pekerjaannya</p></details>
 <details><summary>Lebih baik per kg atau harian?</summary><p>Hitungan per kg mudah dicocokkan dengan nota<span class="k"></span> Upah harian lebih cocok saat buah sedang sedikit atau pekerjaannya banyak selain memotong buah</p></details>
 <details><summary>Siapa yang menanggung potongan timbangan?</summary><p>Sepakati sejak awal<span class="k"></span> Banyak salah paham muncul karena pemanen memakai berat di kebun, sedangkan pemilik memakai berat di nota</p></details>
 <details><summary>Apakah upah perlu naik saat musim trek?</summary><p>Banyak pemanen meminta kesepakatan baru karena buah per pohon sedikit, sedangkan jarak jalannya sama</p></details>
+<details><summary>Apakah brondolan dibayar terpisah?</summary><p>Bisa dibayar sama dengan tandan atau diberi tarif sendiri karena memungutnya lebih lama<span class="k"></span> Yang penting sudah jelas sebelum panen dimulai</p></details>
+<details><summary>Bolehkah upah dipotong karena buah mentah?</summary><p>Untuk kebun sendiri, sepakati dulu batas dan besar potongannya<span class="k"></span> Pemilik juga perlu memberi tahu tanda buah matang, misalnya brondolan yang sudah jatuh</p></details>
+<details><summary>Bolehkah anak ikut memanen?</summary><p>Memotong buah, membawa egrek, dan mengangkut tandan adalah pekerjaan berbahaya dan bukan untuk anak</p></details>
 </section>
 <section class="panel" id="lanjut">
 <h3 class="panel-title" data-isi="Bacaan berkaitan|Related reading">Bacaan yang berkaitan</h3>
@@ -824,7 +946,7 @@ GUNUNG<em>KEBUN</em>
 </section>
 <section class="panel sumber" id="sumber">
 <h3 class="panel-title" data-isi="Sumber|Sources">Sumber</h3>
-<p class="sumber-teks"><a href="https://aceh.tribunnews.com/2025/07/22/upah-kuli-panen-sawit-di-aceh-singkil-rp-200-per-kilogram-begini-cara-mengetahui-pemanen-terampil?page=all" rel="noopener" target="_blank">Upah di Aceh Singkil, Serambi 2025</a><a href="https://www.suluhsumatera.co.id/2026/09/petani-kelapa-sawit-pengeluaran.html" rel="noopener" target="_blank">Biaya petani Labuhanbatu Selatan, Suluh Sumatera 2026</a><a href="https://utamanews.com/ragam/Harga-TBS-Terjun-Bebas--Petani-Sawit-Labura-Minta-Pemerintah-Segera-Turun-Tangan" rel="noopener" target="_blank">Upah di Labuhanbatu Utara, Utama News 2026</a><a href="https://ojs.uma.ac.id/index.php/agrica/article/download/17562/6922" rel="noopener" target="_blank">Penelitian di Mukomuko, Jurnal Agrica 2026</a><a href="https://ejournal.uinmybatusangkar.ac.id/ojs/index.php/al-intifaq/article/download/16398/5550/47086" rel="noopener" target="_blank">Penelitian di Pesisir Selatan, Al Intifaq 2025</a><a href="https://www.detik.com/kalimantan/bisnis/d-8515091/jerit-petani-sawit-kalbar-kini-harga-turun-rp-1-000-kg" rel="noopener" target="_blank">Biaya panen Kalimantan Barat, detikcom 2026</a><a href="https://www.elaeis.co/berita/baca/petani-sawit-di-bengkulu-keluhkan-tingginya-upah-panen-dan-ongkos-angkut" rel="noopener" target="_blank">Upah di Bengkulu, Elaeis 2023</a><a href="https://e-journal.faiuim.ac.id/index.php/jariqa/article/download/903/393/1546" rel="noopener" target="_blank">Penelitian di Pasangkayu, Jariqa 2026</a><a href="https://e-journal.politanisamarinda.ac.id/index.php/jurnalloupe/article/download/3545/939/13958" rel="noopener" target="_blank">Penelitian di Samarinda, Jurnal Loupe 2024</a><a href="https://jurnal.usk.ac.id/agrisep/article/download/46157/24812" rel="noopener" target="_blank">Basis dan premi di Asahan, Agrisep 2025</a><a href="https://pontianakpost.jawapos.com/metropolis/2611190126/73744-pekerja-sawit-kalbar-jadi-sasaran-perlindungan-bpjs-ketenagakerjaan" rel="noopener" target="_blank">BPJS Ketenagakerjaan pekerja sawit, Pontianak Post 2026</a></p>
+<p class="sumber-teks"><a href="https://aceh.tribunnews.com/2025/07/22/upah-kuli-panen-sawit-di-aceh-singkil-rp-200-per-kilogram-begini-cara-mengetahui-pemanen-terampil?page=all" rel="noopener" target="_blank">Upah di Aceh Singkil, Serambi 2025</a><a href="https://www.suluhsumatera.co.id/2026/09/petani-kelapa-sawit-pengeluaran.html" rel="noopener" target="_blank">Biaya petani Labuhanbatu Selatan, Suluh Sumatera 2026</a><a href="https://utamanews.com/ragam/Harga-TBS-Terjun-Bebas--Petani-Sawit-Labura-Minta-Pemerintah-Segera-Turun-Tangan" rel="noopener" target="_blank">Upah di Labuhanbatu Utara, Utama News 2026</a><a href="https://ojs.uma.ac.id/index.php/agrica/article/download/17562/6922" rel="noopener" target="_blank">Penelitian di Mukomuko, Jurnal Agrica 2026</a><a href="https://ejournal.uinmybatusangkar.ac.id/ojs/index.php/al-intifaq/article/download/16398/5550/47086" rel="noopener" target="_blank">Penelitian di Pesisir Selatan, Al Intifaq 2025</a><a href="https://www.detik.com/kalimantan/bisnis/d-8515091/jerit-petani-sawit-kalbar-kini-harga-turun-rp-1-000-kg" rel="noopener" target="_blank">Biaya panen Kalimantan Barat, detikcom 2026</a><a href="https://www.elaeis.co/berita/baca/petani-sawit-di-bengkulu-keluhkan-tingginya-upah-panen-dan-ongkos-angkut" rel="noopener" target="_blank">Upah di Bengkulu, Elaeis 2023</a><a href="https://e-journal.faiuim.ac.id/index.php/jariqa/article/download/903/393/1546" rel="noopener" target="_blank">Penelitian di Pasangkayu, Jariqa 2026</a><a href="https://e-journal.politanisamarinda.ac.id/index.php/jurnalloupe/article/download/3545/939/13958" rel="noopener" target="_blank">Penelitian di Samarinda, Jurnal Loupe 2024</a><a href="https://jurnal.usk.ac.id/agrisep/article/download/46157/24812" rel="noopener" target="_blank">Basis dan premi di Asahan, Agrisep 2025</a><a href="https://pontianakpost.jawapos.com/metropolis/2611190126/73744-pekerja-sawit-kalbar-jadi-sasaran-perlindungan-bpjs-ketenagakerjaan" rel="noopener" target="_blank">BPJS Ketenagakerjaan pekerja sawit, Pontianak Post 2026</a><a href="https://www.hukumonline.com/berita/a/ump-2027-se-Indonesia-lt6b05767464de8/" rel="noopener" target="_blank">Upah minimum provinsi 2027, Hukumonline</a><a href="https://learning.hukumonline.com/wp-content/uploads/2021/03/Peraturan-Pemerintah-Nomor-36-tahun-2021-tentang-Pengupahan.pdf" rel="noopener" target="_blank">PP 36 Tahun 2021 tentang Pengupahan</a><a href="https://jurnal.instiperjogja.ac.id/index.php/JOM/article/download/2907/1622/21972" rel="noopener" target="_blank">Kecelakaan pemanen di Pelalawan, INSTIPER Yogyakarta 2026</a><a href="https://myjurnal.poltekkes-kdi.ac.id/index.php/hijp/article/download/937/877/5019" rel="noopener" target="_blank">Cedera mata di Adolina, Poltekkes Kendari 2023</a><a href="https://www.bpjsketenagakerjaan.go.id/download/Brosur-BPU.pdf" rel="noopener" target="_blank">Manfaat BPJS Ketenagakerjaan, brosur pekerja mandiri</a></p>
 </section>
 <details class="sumber-foto"><summary>Sumber foto</summary>
 <ul>
@@ -902,5 +1024,5 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   window.addEventListener('scroll',()=>h.classList.toggle('scrolled',window.scrollY>10),{passive:true});
 })();
 </script>
-<script src="aman-kebun.js?v=1"></script>
+<script src="aman-kebun.js?v=2"></script>
 </body></html>

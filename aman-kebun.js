@@ -25,4 +25,14 @@ if(el('potong')) pasang(['pBerat','pPotong','pHarga','pLain'],function(){
   tulis('phBayar',satu(d)+' kg'); tulis('phHilang',rp(b*h*q/100)); tulis('phUang',rp(d*h));
   tulis('phImpas',s>=0&&h?satu(s)+'%':'-');
 });
+if(el('modal')) pasang(['bHarga','bHilang','bKurang','bRutin'],function(){
+  var h=angka(el('bHarga')),c=angka(el('bHilang'))*Math.min(angka(el('bKurang')),100)/100,n=c-angka(el('bRutin')),d=n*24-h;
+  tulis('bhCegah',rp(c)); tulis('bhBersih',(n<0?'-':'')+rp(Math.abs(n)));
+  tulis('bhBulan',n>0?Math.ceil(h/n).toLocaleString('id-ID'):'-'); tulis('bhDua',(d<0?'-':'')+rp(Math.abs(d)));
+});
+if(el('hasil')) pasang(['hBerat','hUpah','hHari','hBiaya'],function(){
+  var u=angka(el('hUpah')),k=angka(el('hBerat'))*u,c=angka(el('hBiaya')),n=k-c,t=n*Math.min(angka(el('hHari')),31);
+  tulis('hhKotor',rp(k)); tulis('hhBersih',(n<0?'-':'')+rp(Math.abs(n))); tulis('hhBulan',(t<0?'-':'')+rp(Math.abs(t)));
+  tulis('hhImpas',u?Math.ceil(c/u).toLocaleString('id-ID')+' kg':'-');
+});
 })();

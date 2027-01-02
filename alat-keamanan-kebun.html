@@ -167,7 +167,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
 <script defer src="lang-en.js?v=adfb3a58"></script>
-<script defer src="lang-aman.js?v=1"></script>
+<script defer src="lang-aman.js?v=2"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -622,7 +622,7 @@ footer .footer-text{color:#DCE4DA}
 .jalan{gap:12px}
 }
 </style>
-<link href="aman-kebun.css?v=1" rel="stylesheet">
+<link href="aman-kebun.css?v=2" rel="stylesheet">
 <link href="ukuran.css?v=7" rel="stylesheet">
 <link href="daftar-isi.css?v=1" rel="stylesheet">
 <script defer src="daftar-isi.js?v=1"></script>
@@ -734,6 +734,68 @@ GUNUNG<em>KEBUN</em>
 <div><dt>Sinyal dan kuota</dt><dd>Periksa sinyal dengan HP di titik pemasangan sebelum membeli kamera 4G</dd></div>
 </dl>
 </section>
+<section class="panel" id="balik">
+<h3 class="panel-title" data-isi="Kalkulator biaya alat|Cost calculator">Hitung kapan biaya alat kembali</h3>
+<div class="dua">
+<div class="rugi" id="modal">
+<div class="rugi-isian">
+<div class="field"><label for="bHarga">Harga alat (Rp)</label><input id="bHarga" type="text" inputmode="numeric" value="3.000.000" maxlength="11" autocomplete="off"></div>
+<div class="field"><label for="bHilang">Buah hilang sebulan (Rp)</label><input id="bHilang" type="text" inputmode="numeric" value="500.000" maxlength="11" autocomplete="off"></div>
+<div class="field"><label for="bKurang">Perkiraan berkurang (%)</label><input id="bKurang" type="text" inputmode="numeric" value="50" maxlength="3" autocomplete="off"></div>
+<div class="field"><label for="bRutin">Kuota dan rawat sebulan (Rp)</label><input id="bRutin" type="text" inputmode="numeric" value="50.000" maxlength="9" autocomplete="off"></div>
+</div>
+<dl class="rugi-hasil" aria-live="polite">
+<div><dt>Kerugian yang dicegah</dt><dd id="bhCegah" data-no-tr>Rp250.000</dd></div>
+<div><dt>Hemat bersih sebulan</dt><dd id="bhBersih" data-no-tr>Rp200.000</dd></div>
+<div><dt>Biaya kembali dalam bulan</dt><dd id="bhBulan" data-no-tr>15</dd></div>
+<div><dt>Selisih setelah dua tahun</dt><dd id="bhDua" data-no-tr>Rp1.800.000</dd></div>
+</dl>
+<p class="rugi-ket">Angka awal hanya contoh</p>
+</div>
+<dl class="istilah satu">
+<div><dt>Mulai dari catatan kehilangan</dt><dd>Selisih hitungan tandan sebelum dan sesudah panen selama dua atau tiga bulan memberi angka yang lebih dekat dengan kenyataan</dd></div>
+<div><dt>Perkiraan yang hati-hati</dt><dd>Belum ada angka pasti berapa persen pencurian yang dicegah alat<span class="k"></span> Pakai angka rendah dulu supaya tidak kecewa</dd></div>
+<div><dt>Patungan lebih ringan</dt><dd>Satu kamera di jalan masuk bersama bisa dibayar beberapa pemilik kebun, jadi biayanya lebih cepat kembali</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="panel" id="kamera">
+<h3 class="panel-title" data-isi="Mengatur kamera|Camera setup">Mengatur kamera supaya rekamannya berguna</h3>
+<p class="panel-sub">Kamera yang salah arah sering hanya merekam daun atau punggung orang</p>
+<dl class="istilah">
+<div><dt>Arah dan tinggi</dt><dd>Arahkan ke jalan keluar setinggi 2,5 sampai 3 meter dan sedikit menunduk, supaya wajah dan pelat kendaraan terlihat</dd></div>
+<div><dt>Cahaya malam</dt><dd>Inframerah memberi gambar hitam putih tanpa cahaya yang tampak<span class="k"></span> Lampu putih memberi warna, tetapi letak kamera jadi ketahuan</dd></div>
+<div><dt>Daun di depan lensa</dt><dd>Pelepah yang tertiup angin memicu sensor terus-menerus, jadi pangkas yang menutupi pandangan</dd></div>
+<div><dt>Jam dan tanggal</dt><dd>Waktu di rekaman harus sesuai<span class="k"></span> Rekaman dengan jam yang salah sulit dicocokkan dengan keterangan saksi</dd></div>
+</dl>
+<h4 class="langkah-judul" data-isi="Kuota kamera|Camera data" data-tingkat="1">Kebutuhan kuota dan penyimpanan</h4>
+<table class="banding rata">
+<thead><tr><th scope="col">Cara merekam</th><th scope="col">Perkiraan data sebulan</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hanya saat ada gerakan</th><td>1 sampai 20 GB</td></tr>
+<tr><th scope="row">Sering ada gerakan atau sering ditonton langsung</th><td>20 sampai 100 GB</td></tr>
+<tr><th scope="row">Terus-menerus, 1080p</th><td>324 sampai 648 GB</td></tr>
+</tbody>
+</table>
+<p class="catatan">Angka ini perkiraan dari produsen kamera<span class="k"></span> Rekaman yang disimpan di kartu memori tidak memakai kuota sampai dibuka lewat HP</p>
+</section>
+
+<section class="panel" id="parit">
+<h3 class="panel-title" data-isi="Contoh kebun besar|A large estate example">Parit, portal, dan cap di kebun perusahaan</h3>
+<p class="panel-lead">Sebuah kebun di Kotabaru, Kalimantan Selatan, memakai penghalang fisik bersama catatan panen<span class="k"></span> Ukurannya bisa menjadi gambaran, lalu disesuaikan dengan kemampuan Anda</p>
+<table class="banding rata kiri">
+<thead><tr><th scope="col">Penghalang</th><th scope="col">Yang dipakai</th></tr></thead>
+<tbody>
+<tr><th scope="row">Parit di batas kebun warga</th><td>4 x 4 x 3 meter</td></tr>
+<tr><th scope="row">Parit di jalan akses</th><td>2 x 2 x 1 meter</td></tr>
+<tr><th scope="row">Portal</th><td>Di jalan utama dan jalan angkut, dibuka petugas keamanan saat panen</td></tr>
+<tr><th scope="row">Cap pada tandan</th><td>Nama divisi dan nomor pemanen</td></tr>
+</tbody>
+</table>
+<p class="catatan">Parit yang dalam berbahaya bagi anak dan ternak, dan bisa mengubah aliran air tetangga<span class="k"></span> Bicarakan dulu sebelum menggali, terutama di lahan gambut</p>
+</section>
+
 <section class="panel" id="bukti">
 <h3 class="panel-title" data-isi="Pengalaman lapangan|Field experience">Yang sudah dicoba di lapangan</h3>
 <div class="jalan">
@@ -744,12 +806,43 @@ GUNUNG<em>KEBUN</em>
 </div>
 <p class="catatan">Jangan memasang jebakan, apalagi yang dialiri listrik, karena bisa membunuh orang dan pemasangnya bisa dipidana</p>
 </section>
+<section class="panel" id="rekaman">
+<h3 class="panel-title" data-isi="Rekaman jadi bukti|Footage as evidence">Rekaman sebagai bukti saat melapor</h3>
+<p class="panel-sub">KUHAP baru yang berlaku sejak 2 Januari 2026 mengakui bukti elektronik sebagai alat bukti</p>
+<ul class="langkah">
+<li><b>Berkas asli</b><p>Simpan rekaman asli tanpa dipotong atau diberi tulisan, lalu salin untuk dikirim</p></li>
+<li><b>Salinan di tempat lain</b><p>Kartu memori bisa tertimpa rekaman baru dalam beberapa hari, jadi segera pindahkan ke HP atau laptop</p></li>
+<li><b>Keterangan tempat</b><p>Catat letak kamera, jam kejadian, dan siapa yang mengambil rekamannya</p></li>
+<li><b>Tidak langsung disebar</b><p>Menyebar wajah orang di media sosial sebagai pencuri bisa berbalik menjadi laporan terhadap Anda bila keliru</p></li>
+<li><b>Jumlah buah yang hilang</b><p>Rekaman lebih kuat bila disertai hitungan tandan, perkiraan berat, dan harga hari itu</p></li>
+<li><b>Saksi</b><p>Tetangga kebun atau petugas ronda yang melihat kejadian bisa menguatkan isi rekaman</p></li>
+</ul>
+</section>
+
+<section class="panel" id="rawat">
+<h3 class="panel-title" data-isi="Perawatan alat|Upkeep">Merawat alat supaya tetap bekerja</h3>
+<table class="banding rata kiri">
+<thead><tr><th scope="col">Kapan</th><th scope="col">Yang diperiksa</th></tr></thead>
+<tbody>
+<tr><th scope="row">Setiap datang ke kebun</th><td>Kamera masih tegak, lampu menyala saat dilewati, gembok utuh</td></tr>
+<tr><th scope="row">Setiap pekan</th><td>Gambar masih terbuka dari HP dan sisa kuota cukup</td></tr>
+<tr><th scope="row">Setiap bulan</th><td>Panel dilap, sarang semut dibersihkan, daun di depan lensa dipangkas</td></tr>
+<tr><th scope="row">Menjelang musim hujan</th><td>Karet penutup, sambungan kabel, dan tiang yang mulai goyang</td></tr>
+<tr><th scope="row">Setelah banjir atau petir</th><td>Baterai, sirene, dan kartu memori dicoba satu kali</td></tr>
+</tbody>
+</table>
+<p class="catatan">Catat tanggal pembelian dan simpan nota, karena masa garansi sering habis tanpa disadari</p>
+</section>
+
 <section class="panel faq" id="tanya-jawab">
 <h3 class="panel-title" data-isi="Tanya jawab|Questions">Yang sering ditanyakan petani</h3>
 <details><summary>Kamera asli atau kamera tiruan?</summary><p>Kamera tiruan hanya memberi kesan diawasi dan tidak menyimpan bukti<span class="k"></span> Satu kamera asli di pintu masuk lebih berguna saat Anda perlu melapor</p></details>
 <details><summary>Bagaimana supaya kameranya tidak ikut dicuri?</summary><p>Pasang lebih tinggi dari jangkauan orang, pakai baut pengaman, dan simpan rekaman di HP atau penyimpanan daring</p></details>
 <details><summary>Bolehkah kamera menghadap kebun tetangga?</summary><p>Sebaiknya arahkan ke kebun dan jalan masuk Anda sendiri<span class="k"></span> Bila tetangga ikut terekam, bicarakan dulu agar tidak menimbulkan masalah</p></details>
 <details><summary>Apakah alat bisa menggantikan ronda?</summary><p>Tidak sepenuhnya<span class="k"></span> Alat memberi tahu dan merekam, tetapi tetap perlu orang yang memeriksa dan melapor</p></details>
+<details><summary>Berapa kamera yang dibutuhkan untuk 2 hektare?</summary><p>Satu kamera di jalan keluar dan satu di TPH biasanya lebih berguna daripada banyak kamera di tengah kebun<span class="k"></span> Tambahkan bila jalan masuknya lebih dari satu</p></details>
+<details><summary>Apakah anjing penjaga membantu?</summary><p>Anjing bisa memberi tanda saat ada orang asing, tetapi perlu makan, vaksin rabies, dan pemilik yang dekat<span class="k"></span> Anjing yang dilepas juga bisa menggigit warga yang lewat</p></details>
+<details><summary>Kamera WiFi atau kamera 4G?</summary><p>Kamera WiFi cocok bila kebun masih terjangkau jaringan rumah<span class="k"></span> Untuk kebun yang jauh, pilih 4G atau kamera dengan kartu memori</p></details>
 </section>
 <section class="panel" id="lanjut">
 <h3 class="panel-title" data-isi="Bacaan berkaitan|Related reading">Bacaan yang berkaitan</h3>
@@ -757,7 +850,7 @@ GUNUNG<em>KEBUN</em>
 </section>
 <section class="panel sumber" id="sumber">
 <h3 class="panel-title" data-isi="Sumber|Sources">Sumber</h3>
-<p class="sumber-teks"><a href="https://rakyatempatlawang.disway.id/kabar-sumsel/read/677727/cctv-tersembunyi-bongkar-pencurian-sawit-di-empat-lawang-pria-46-tahun-ditangkap-polisi" rel="noopener" target="_blank">CCTV tersembunyi di Empat Lawang, Rakyat Empat Lawang 2026</a><a href="https://www.kabarempatlawang.com/2026/11/terekam-cctv-bawa-dodos-dua-terduga.html" rel="noopener" target="_blank">Rekaman CCTV di Ogan Ilir, Kabar Empat Lawang 2026</a><a href="http://repository.ulb.ac.id/2432/" rel="noopener" target="_blank">Alarm kebun sawit, Universitas Labuhanbatu 2025</a><a href="https://eprints.instiperjogja.ac.id/id/eprint/3994/" rel="noopener" target="_blank">Drone dan patroli mobil, INSTIPER Yogyakarta 2025</a><a href="https://baguscctv.com/cctv-solar-panel-hemat-energi/" rel="noopener" target="_blank">Harga kamera surya, Bagus CCTV 2026</a><a href="https://biotahome.com/en/blogs/news/cctv-tanpa-listrik-solusi-pengawasan-di-area-terpencil-dengan-teknologi-solar-dan-4g" rel="noopener" target="_blank">Kamera surya 4G, Biota Home</a><a href="https://productnation.co/id/28892/lampu-tenaga-surya-terang-bagus-terbaik-indonesia/" rel="noopener" target="_blank">Harga lampu tenaga surya, ProductNation</a></p>
+<p class="sumber-teks"><a href="https://rakyatempatlawang.disway.id/kabar-sumsel/read/677727/cctv-tersembunyi-bongkar-pencurian-sawit-di-empat-lawang-pria-46-tahun-ditangkap-polisi" rel="noopener" target="_blank">CCTV tersembunyi di Empat Lawang, Rakyat Empat Lawang 2026</a><a href="https://www.kabarempatlawang.com/2026/11/terekam-cctv-bawa-dodos-dua-terduga.html" rel="noopener" target="_blank">Rekaman CCTV di Ogan Ilir, Kabar Empat Lawang 2026</a><a href="http://repository.ulb.ac.id/2432/" rel="noopener" target="_blank">Alarm kebun sawit, Universitas Labuhanbatu 2025</a><a href="https://eprints.instiperjogja.ac.id/id/eprint/3994/" rel="noopener" target="_blank">Drone dan patroli mobil, INSTIPER Yogyakarta 2025</a><a href="https://baguscctv.com/cctv-solar-panel-hemat-energi/" rel="noopener" target="_blank">Harga kamera surya, Bagus CCTV 2026</a><a href="https://biotahome.com/en/blogs/news/cctv-tanpa-listrik-solusi-pengawasan-di-area-terpencil-dengan-teknologi-solar-dan-4g" rel="noopener" target="_blank">Kamera surya 4G, Biota Home</a><a href="https://productnation.co/id/28892/lampu-tenaga-surya-terang-bagus-terbaik-indonesia/" rel="noopener" target="_blank">Harga lampu tenaga surya, ProductNation</a><a href="https://jurnal.instiperjogja.ac.id/index.php/JOM/article/download/1417/949/11166" rel="noopener" target="_blank">Parit, portal, dan cap di Kotabaru, INSTIPER Yogyakarta 2024</a><a href="https://uk.eufy.com/blogs/security-camera/how-much-data-does-a-security-camera-use-a-month" rel="noopener" target="_blank">Kebutuhan data kamera, eufy</a><a href="https://www.hukumonline.com/berita/a/digital-evidence-di-era-ai-dan-sistem-pembuktian-terbuka-dalam-kuhap-baru-lt696ef1b6e10f4/" rel="noopener" target="_blank">Bukti elektronik di KUHAP baru, Hukumonline 2026</a></p>
 </section>
 <details class="sumber-foto"><summary>Sumber foto</summary>
 <ul>
@@ -835,4 +928,5 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   window.addEventListener('scroll',()=>h.classList.toggle('scrolled',window.scrollY>10),{passive:true});
 })();
 </script>
+<script src="aman-kebun.js?v=2"></script>
 </body></html>

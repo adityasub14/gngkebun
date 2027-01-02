@@ -167,7 +167,7 @@ input,select,textarea,button{font-family:var(--font-sans)}
 <script>try{if(localStorage.getItem('gk_lang')==='en'||/[?&]lang=en\b/.test(location.search))document.documentElement.classList.add('gk-lang-wait')}catch(e){}</script>
 <style>.gk-lang-wait body{opacity:0}</style>
 <script defer src="lang-en.js?v=adfb3a58"></script>
-<script defer src="lang-aman.js?v=1"></script>
+<script defer src="lang-aman.js?v=2"></script>
 <script defer src="lang.js?v=2"></script>
 <script>try{var t=localStorage.getItem('gk_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style id="gk-tema">
@@ -622,7 +622,7 @@ footer .footer-text{color:#DCE4DA}
 .jalan{gap:12px}
 }
 </style>
-<link href="aman-kebun.css?v=1" rel="stylesheet">
+<link href="aman-kebun.css?v=2" rel="stylesheet">
 <link href="ukuran.css?v=7" rel="stylesheet">
 <link href="daftar-isi.css?v=1" rel="stylesheet">
 <script defer src="daftar-isi.js?v=1"></script>
@@ -722,6 +722,19 @@ GUNUNG<em>KEBUN</em>
 <li><b>Tujuan pabrik disebut</b><p>Ramp mau menyebut pabrik tujuan, jadi harga dan syarat mutunya bisa dibandingkan</p></li>
 </ul>
 </section>
+<section class="panel" id="tanya">
+<h3 class="panel-title" data-isi="Sebelum menjual|Before you sell">Yang ditanyakan sebelum menjual pertama kali</h3>
+<p class="panel-sub">Jawaban yang jelas dan sama setiap kali datang adalah tanda yang baik</p>
+<ul class="langkah">
+<li><b>Harga hari ini</b><p>Berlaku untuk semua buah atau hanya untuk tandan besar dari pohon dewasa</p></li>
+<li><b>Besar potongan</b><p>Berapa persen, atas dasar apa, dan siapa yang memutuskan</p></li>
+<li><b>Buah yang ditolak</b><p>Dikembalikan, dibeli murah, atau tetap ditimbang tanpa dibayar</p></li>
+<li><b>Cara bayar</b><p>Tunai atau transfer, hari itu juga atau menunggu pabrik membayar</p></li>
+<li><b>Ongkos jemput</b><p>Sudah termasuk di harga atau dipotong lagi dari uang Anda</p></li>
+<li><b>Jam buka</b><p>Kapan antreannya sepi dan kapan truk berangkat ke pabrik</p></li>
+</ul>
+</section>
+
 <section class="panel" id="timbangan">
 <h3 class="panel-title" data-isi="Timbangan dan tera|Scales and marks">Memeriksa timbangan dan tanda tera</h3>
 <div class="dua sejajar">
@@ -742,6 +755,23 @@ GUNUNG<em>KEBUN</em>
 <div><h4>Aturan hukumnya</h4><p>UU 2 Tahun 1981 melarang memakai timbangan tanpa tanda tera sah atau yang segelnya rusak untuk berdagang<span class="k"></span> Ancamannya penjara paling lama 1 tahun atau denda</p></div>
 </div>
 </section>
+<section class="panel" id="nota">
+<h3 class="panel-title" data-isi="Membaca nota|Reading the receipt">Membaca angka di nota timbang</h3>
+<p class="panel-sub">Contoh satu mobil pikap dengan harga Rp3.000 per kg</p>
+<table class="banding rata tiga-kolom">
+<thead><tr><th scope="col">Di nota</th><th scope="col">Artinya</th><th scope="col">Contoh</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bruto</th><td>Berat kendaraan bersama buah</td><td>2.750 kg</td></tr>
+<tr><th scope="row">Tara</th><td>Berat kendaraan kosong setelah bongkar</td><td>1.250 kg</td></tr>
+<tr><th scope="row">Netto</th><td>Bruto dikurangi tara</td><td>1.500 kg</td></tr>
+<tr><th scope="row">Potongan 5%</th><td>Untuk buah mentah, tangkai, kotoran, atau air</td><td>75 kg</td></tr>
+<tr><th scope="row">Berat dibayar</th><td>Netto dikurangi potongan</td><td>1.425 kg</td></tr>
+<tr><th scope="row">Jumlah uang</th><td>Berat dibayar dikali harga</td><td>Rp4.275.000</td></tr>
+</tbody>
+</table>
+<p class="catatan">Tara sebaiknya ditimbang setiap kali, bukan memakai angka lama<span class="k"></span> Ban basah, lumpur, bahan bakar, dan penumpang membuat berat kosong berubah</p>
+</section>
+
 <section class="panel" id="potongan">
 <h3 class="panel-title" data-isi="Kalkulator potongan|Deduction calculator">Hitung uang yang hilang karena potongan</h3>
 <div class="dua">
@@ -767,6 +797,53 @@ GUNUNG<em>KEBUN</em>
 </dl>
 </div>
 </section>
+<section class="panel" id="sortasi">
+<h3 class="panel-title" data-isi="Alasan potongan|Reasons for deductions">Yang dilihat petugas sortasi</h3>
+<p class="panel-sub">Mengetahui alasannya membantu Anda memperbaiki buah sebelum berangkat</p>
+<dl class="istilah">
+<div><dt>Buah mentah</dt><dd>Belum ada brondolan yang lepas dan minyaknya masih sedikit</dd></div>
+<div><dt>Lewat matang dan tandan kosong</dt><dd>Asam lemak bebas naik dan buah yang tersisa tinggal sedikit</dd></div>
+<div><dt>Tangkai panjang</dt><dd>Satu pabrik di Jambi menilai tangkai di atas 5 cm sebagai tangkai panjang<span class="k"></span> Tangkai menambah berat tetapi tidak berisi minyak</dd></div>
+<div><dt>Pasir, tanah, dan sampah</dt><dd>Brondolan yang disapu dari tanah sebaiknya diayak dulu</dd></div>
+<div><dt>Tandan terlalu kecil</dt><dd>Buah pasir dari pohon muda sering dihargai lebih rendah atau ditolak</dd></div>
+<div><dt>Buah basah</dt><dd>Air hujan ikut tertimbang, jadi tutup bak saat hujan</dd></div>
+</dl>
+<p class="catatan">Di pabrik Jambi itu, bila 5% isi truk berupa tandan kosong atau sampah, berat bersihnya dipotong 5%</p>
+</section>
+
+<section class="panel" id="segar">
+<h3 class="panel-title" data-isi="Buah cepat turun mutu|Freshness">Mutu buah turun setiap hari</h3>
+<p class="panel-lead">Asam lemak bebas naik setelah buah dipotong, lebih cepat bila buahnya memar<span class="k"></span> Pabrik membayar lebih baik untuk minyak dengan asam rendah</p>
+<table class="banding rata">
+<thead><tr><th scope="col">Umur buah</th><th scope="col">Asam lemak bebas</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hari ke-1</th><td>3,2%</td></tr>
+<tr><th scope="row">Hari ke-2</th><td>5,0%</td></tr>
+<tr><th scope="row">Hari ke-3</th><td>7,0%</td></tr>
+<tr><th scope="row">Hari ke-4</th><td>9,0%</td></tr>
+</tbody>
+</table>
+<p class="catatan">Pengukuran di satu pabrik di Bengkalis, Riau, terbit 2025<span class="k"></span> Penelitian lain di Empanang, Kalimantan Barat, mencatat buah utuh naik dari 1,25% menjadi 2,29% dalam lima hari, sedangkan buah yang rusak sedang naik dari 3,34% menjadi 9,47%</p>
+<p class="catatan">Ramp yang mengirim buah ke pabrik pada hari yang sama lebih mampu memberi harga baik<span class="k"></span> Di kebun, kurangi membanting tandan dan jual secepatnya setelah panen</p>
+</section>
+
+<section class="panel" id="banding">
+<h3 class="panel-title" data-isi="Membandingkan ramp|Comparing ramps">Membandingkan dua ramp</h3>
+<p class="panel-sub">Contoh untuk 1.500 kg buah</p>
+<table class="banding rata">
+<thead><tr><th scope="col">Rincian</th><th scope="col">Ramp A</th><th scope="col">Ramp B</th></tr></thead>
+<tbody>
+<tr><th scope="row">Harga per kg</th><td>Rp3.000</td><td>Rp2.900</td></tr>
+<tr><th scope="row">Potongan</th><td>8%</td><td>3%</td></tr>
+<tr><th scope="row">Berat dibayar</th><td>1.380 kg</td><td>1.455 kg</td></tr>
+<tr><th scope="row">Uang dari ramp</th><td>Rp4.140.000</td><td>Rp4.219.500</td></tr>
+<tr><th scope="row">Biaya angkut</th><td>Rp150.000</td><td>Rp100.000</td></tr>
+<tr><th scope="row">Uang dibawa pulang</th><td>Rp3.990.000</td><td>Rp4.119.500</td></tr>
+</tbody>
+</table>
+<p class="catatan">Ramp A memasang harga lebih tinggi, tetapi ramp B memberi Rp129.500 lebih banyak</p>
+</section>
+
 <section class="panel" id="waspada">
 <h3 class="panel-title" data-isi="Tanda waspada|Warning signs">Tanda yang perlu diwaspadai</h3>
 <div class="jalan">
@@ -776,6 +853,30 @@ GUNUNG<em>KEBUN</em>
 <div><h4>Pinjaman yang mengikat</h4><p>Utang dibayar dengan buah tanpa catatan sisa, sehingga petani sulit pindah pembeli</p></div>
 </div>
 </section>
+<section class="panel" id="bagian">
+<h3 class="panel-title" data-isi="Bagian petani|The farmer's share">Berapa bagian harga yang sampai ke petani</h3>
+<table class="banding rata tiga-kolom">
+<thead><tr><th scope="col">Tempat</th><th scope="col">Jalur</th><th scope="col">Bagian petani</th></tr></thead>
+<tbody>
+<tr><th scope="row">Landak, Kalimantan Barat<small>2023</small></th><td>Petani, pengepul, pabrik</td><td>Sekitar 86%</td></tr>
+<tr><th scope="row">Desa Payung, Bangka Selatan<small>Juni dan Juli 2025</small></th><td>Petani, pengepul, pabrik</td><td>91 sampai 96%</td></tr>
+</tbody>
+</table>
+<p class="catatan">Selisihnya dipakai untuk truk, bongkar muat, buah yang susut, dan keuntungan pengepul<span class="k"></span> Bila selisih harga ramp dengan harga pabrik jauh lebih lebar dari contoh ini, tanyakan rinciannya</p>
+</section>
+
+<section class="panel" id="pinjaman">
+<h3 class="panel-title" data-isi="Pinjaman|Loans">Meminjam uang dari pengepul</h3>
+<p class="panel-lead">Pinjaman untuk pupuk atau kebutuhan mendadak bisa menolong<span class="k"></span> Yang perlu dijaga adalah catatannya, supaya harga buah Anda tetap bisa dibandingkan</p>
+<dl class="istilah">
+<div><dt>Tertulis</dt><dd>Jumlah, tanggal, dan cara membayar ditulis rangkap dua</dd></div>
+<div><dt>Harga buah tetap harga pasar</dt><dd>Harga yang diturunkan karena utang sama saja dengan bunga<span class="k"></span> Tanyakan selisihnya per kg</dd></div>
+<div><dt>Potongan per penjualan</dt><dd>Cicilan ditulis di nota dan sisa utang disebutkan setiap kali</dd></div>
+<div><dt>Kebebasan menjual</dt><dd>Sepakati apakah Anda boleh menjual ke tempat lain selama utang dicicil</dd></div>
+</dl>
+<p class="catatan">Contoh, harga diturunkan Rp100 per kg untuk 2 ton sebulan berarti Rp200.000 setiap bulan di luar cicilan</p>
+</section>
+
 <section class="panel" id="izin">
 <h3 class="panel-title" data-isi="Izin ramp|Ramp permits">Izin ramp berbeda di setiap daerah</h3>
 <dl class="istilah">
@@ -800,6 +901,9 @@ GUNUNG<em>KEBUN</em>
 <details><summary>Bolehkah meminta melihat tanda tera?</summary><p>Boleh, tanda itu memang dipasang supaya mudah dilihat pembeli dan penjual</p></details>
 <details><summary>Berapa potongan yang wajar?</summary><p>Tidak ada angka yang sama untuk semua ramp<span class="k"></span> Mintalah alasannya, misalnya buah mentah, tangkai panjang, atau air, dan bandingkan dengan ramp lain di hari yang sama</p></details>
 <details><summary>Bagaimana kalau hanya ada satu pengepul di desa?</summary><p>Kumpulkan buah bersama beberapa petani supaya truk pembeli lain mau datang, atau bicarakan lewat kelompok tani dan BUMDes</p></details>
+<details><summary>Lebih baik menjual sendiri atau dijemput?</summary><p>Mengantar sendiri biasanya memberi harga lebih tinggi, tetapi ada ongkos bensin dan waktu<span class="k"></span> Hitung uang yang dibawa pulang, bukan harga per kg saja</p></details>
+<details><summary>Mengapa harga di ramp berubah setiap hari?</summary><p>Ramp mengikuti harga beli pabrik, yang bergerak bersama harga CPO dan jumlah buah yang masuk</p></details>
+<details><summary>Perlukah menyimpan nota lama?</summary><p>Simpan paling tidak satu tahun<span class="k"></span> Nota menunjukkan rata-rata potongan, hasil kebun, dan menjadi bukti asal buah</p></details>
 </section>
 <section class="panel" id="lanjut">
 <h3 class="panel-title" data-isi="Bacaan berkaitan|Related reading">Bacaan yang berkaitan</h3>
@@ -807,7 +911,7 @@ GUNUNG<em>KEBUN</em>
 </section>
 <section class="panel sumber" id="sumber">
 <h3 class="panel-title" data-isi="Sumber|Sources">Sumber</h3>
-<p class="sumber-teks"><a href="https://klinikhukum.gorontalokota.go.id/uploads/pdf/UNDANG-UNDANG%20NOMOR%202%20TAHUN%201981.pdf" rel="noopener" target="_blank">UU 2 Tahun 1981 tentang Metrologi Legal</a><a href="https://timbangancenter.com/artikel/arti-tanda-tera-timbangan/" rel="noopener" target="_blank">Arti tanda tera, Timbangan Center</a><a href="https://radarutara.disway.id/mukomuko/read/684802/timbangan-ram-sawit-tuntas-ditera-petani-tak-perlu-khawatir" rel="noopener" target="_blank">Tera ulang di Mukomuko, Radar Utara 2026</a><a href="https://mukomukokab.go.id/berita/perketat-pengawasan-pemkab-mukomuko-tera-ulang-timbangan-pks-dan-ram" rel="noopener" target="_blank">Pengawasan timbangan, Pemkab Mukomuko</a><a href="https://elaeis.co/berita/baca/kementan-kaget-potongan-timbangan-tbs-sawit-petani-di-pesisir-selatan-capai-12-persen" rel="noopener" target="_blank">Potongan di Pesisir Selatan, Elaeis 2026</a><a href="https://beritasampit.com/2026/04/14/warga-pemilik-kebun-sawit-keluhkan-ulah-sejumlah-pelaku-peron-tbs-sawit-nakal/" rel="noopener" target="_blank">Keluhan petani Kotawaringin Barat, Berita Sampit 2026</a><a href="https://peraturan.bpk.go.id/Download/184491/9.%20TATA%20NIAGA%20DAN%20PEMBATASAN%20ANGKUTAN%20BUAH%20SAWIT.pdf?embed=True" rel="noopener" target="_blank">Perda Paser 9 Tahun 2018</a><a href="https://www.tintarakyatnusantara.com/2026/07/ram-sawit-di-aceh-timur-marak.html" rel="noopener" target="_blank">Dokumen lingkungan di Aceh Timur, Tinta Rakyat 2026</a><a href="https://siletperistiwa.com/2026/09/07/ketua-komisi-ii-dprd-siak-tegaskan-setiap-veron-harus-memiliki-izin-instansi-terkait-diminta-pro-aktif/" rel="noopener" target="_blank">Izin peron di Siak, Silet Peristiwa 2026</a><a href="https://www.elaeis.co/berita/baca/ramp-peron-tidak-dikenal-dalam-tataniaga-sawit" rel="noopener" target="_blank">Penjelasan Dinas Perkebunan Riau, Elaeis 2023</a><a href="https://peraturan.bpk.go.id/Download/372469/Permentan_13-2024_(tte).pdf" rel="noopener" target="_blank">Permentan 13 Tahun 2024</a><a href="https://journal.ipb.ac.id/jagbi/article/download/42137/25787" rel="noopener" target="_blank">Penelitian pengepul di Landak, IPB 2023</a></p>
+<p class="sumber-teks"><a href="https://klinikhukum.gorontalokota.go.id/uploads/pdf/UNDANG-UNDANG%20NOMOR%202%20TAHUN%201981.pdf" rel="noopener" target="_blank">UU 2 Tahun 1981 tentang Metrologi Legal</a><a href="https://timbangancenter.com/artikel/arti-tanda-tera-timbangan/" rel="noopener" target="_blank">Arti tanda tera, Timbangan Center</a><a href="https://radarutara.disway.id/mukomuko/read/684802/timbangan-ram-sawit-tuntas-ditera-petani-tak-perlu-khawatir" rel="noopener" target="_blank">Tera ulang di Mukomuko, Radar Utara 2026</a><a href="https://mukomukokab.go.id/berita/perketat-pengawasan-pemkab-mukomuko-tera-ulang-timbangan-pks-dan-ram" rel="noopener" target="_blank">Pengawasan timbangan, Pemkab Mukomuko</a><a href="https://elaeis.co/berita/baca/kementan-kaget-potongan-timbangan-tbs-sawit-petani-di-pesisir-selatan-capai-12-persen" rel="noopener" target="_blank">Potongan di Pesisir Selatan, Elaeis 2026</a><a href="https://beritasampit.com/2026/04/14/warga-pemilik-kebun-sawit-keluhkan-ulah-sejumlah-pelaku-peron-tbs-sawit-nakal/" rel="noopener" target="_blank">Keluhan petani Kotawaringin Barat, Berita Sampit 2026</a><a href="https://peraturan.bpk.go.id/Download/184491/9.%20TATA%20NIAGA%20DAN%20PEMBATASAN%20ANGKUTAN%20BUAH%20SAWIT.pdf?embed=True" rel="noopener" target="_blank">Perda Paser 9 Tahun 2018</a><a href="https://www.tintarakyatnusantara.com/2026/07/ram-sawit-di-aceh-timur-marak.html" rel="noopener" target="_blank">Dokumen lingkungan di Aceh Timur, Tinta Rakyat 2026</a><a href="https://siletperistiwa.com/2026/09/07/ketua-komisi-ii-dprd-siak-tegaskan-setiap-veron-harus-memiliki-izin-instansi-terkait-diminta-pro-aktif/" rel="noopener" target="_blank">Izin peron di Siak, Silet Peristiwa 2026</a><a href="https://www.elaeis.co/berita/baca/ramp-peron-tidak-dikenal-dalam-tataniaga-sawit" rel="noopener" target="_blank">Penjelasan Dinas Perkebunan Riau, Elaeis 2023</a><a href="https://peraturan.bpk.go.id/Download/372469/Permentan_13-2024_(tte).pdf" rel="noopener" target="_blank">Permentan 13 Tahun 2024</a><a href="https://journal.ipb.ac.id/jagbi/article/download/42137/25787" rel="noopener" target="_blank">Penelitian pengepul di Landak, IPB 2023</a><a href="https://jurnal.instiperjogja.ac.id/index.php/JOM/article/download/1973/1225/15668" rel="noopener" target="_blank">Asam lemak bebas di Bengkalis, INSTIPER Yogyakarta 2025</a><a href="https://journals.unpad.ac.id/teknotan/article/download/62442/pdf" rel="noopener" target="_blank">Buah rusak dan lama simpan, Universitas Padjadjaran 2025</a><a href="https://repository.unja.ac.id/104808/5/bab%205.pdf" rel="noopener" target="_blank">Sortasi di PKS Bunut, Universitas Jambi 2026</a><a href="https://e-journals.unmul.ac.id/index.php/AKP/article/download/23325/pdf" rel="noopener" target="_blank">Pemasaran TBS di Desa Payung, Universitas Mulawarman 2026</a></p>
 </section>
 <details class="sumber-foto"><summary>Sumber foto</summary>
 <ul>
@@ -885,5 +989,5 @@ GUNUNG<em style="color:#a5c331">KEBUN</em>
   window.addEventListener('scroll',()=>h.classList.toggle('scrolled',window.scrollY>10),{passive:true});
 })();
 </script>
-<script src="aman-kebun.js?v=1"></script>
+<script src="aman-kebun.js?v=2"></script>
 </body></html>

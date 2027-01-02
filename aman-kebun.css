@@ -15,6 +15,8 @@ main.page-main .banding.kiri :is(th,td):first-child{width:42%}
 main.page-main .banding.tiga-kolom :is(th,td):nth-child(2){text-align:left;font-weight:400;color:var(--k-teks)}
 main.page-main .banding.tiga-kolom thead th:nth-child(2){font-weight:700;color:var(--ink)}
 main.page-main .banding.tiga-kolom :is(th,td):last-child{width:27%}
+main.page-main .banding.rata-kiri :is(th,td){text-align:left!important}
+main.page-main .banding.rata-kiri :is(th,td):nth-child(n){width:33%}
 .dua>div>.adegan{margin:0}
 .dua.sejajar{align-items:center}
 .dua .istilah{margin-top:0}
