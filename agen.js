@@ -23,6 +23,10 @@
   IKON.tulis='<path d="M4 20l1-4.500L16.500 4a2 2 0 0 1 3 3L8 18.500z"/>';
   IKON.tidak='<g transform="rotate(180 12 12)">'+IKON.suka+'</g>';
   var HAL={
+    'proposal-jalan-kebun':["Usulan jalan kebun", "Road proposals"],
+    'kantor-desa':["Peran kantor desa", "Village office guide"],
+    'sertifikat-tanah':["Sertifikat tanah", "Land certificates"],
+    'patok-tanah':["Patok batas tanah", "Boundary markers"],
     'barcode-pohon':["Barcode pohon sawit", "Palm barcodes"],
     'pruning-gulma':["Pruning dan gulma", "Pruning and weeds"],
     'hama-sawit':["Hama sawit", "Pest guide"],
@@ -160,9 +164,13 @@
     'Istilah teknis dan singkatan dijelaskan sekali dalam kurung saat pertama muncul, misalnya rendemen (banyaknya minyak dibanding berat buah). Jangan menjelaskan TBS',
     'Kalau pengunjung ingin belajar dari nol, susun jalur belajar pendek berurutan yang tiap langkahnya berisi satu pengetahuan nyata, bukan hanya judul',
     'Contoh yang angkanya misalan wajib disebut misalan',
-    'PENUTUP WAJIB, dua baris terakhir setelah jawaban selesai. Baris pertama: SUMBER: kode fakta yang benar-benar dipakai, dipisah koma, tambahkan nama halaman barcode-pohon, pruning-gulma, hama-sawit, pupuk-sawit, rawan-pencurian, alat-keamanan-kebun, ramp-pengepul, upah-panen, panen-gambut, teknik-panen, musim-panen, sejarah-sawit, rawat-kebun, mapping-kebun, ninja-sawit, jual-tbs, mengenal-sawit, harga-resmi, cpo, berita, atau kalkulator bila isinya dipakai, atau tulis tidak. Kode fakta ditulis lebih dulu daripada nama halaman. Baris kedua: LANJUT: dua pertanyaan lanjutan yang paling berguna untuk mendalami topik ini, ditulis seperti pengunjung yang bertanya, masing-masing paling panjang 60 huruf, dipisah tanda |, jangan mengulang yang sudah dijawab, dan pilih yang bisa dijawab dari data situs atau pengetahuan budidaya, bukan angka terkini yang tidak ada datanya. Di dalam jawaban jangan menulis kodenya'
+    'PENUTUP WAJIB, dua baris terakhir setelah jawaban selesai. Baris pertama: SUMBER: kode fakta yang benar-benar dipakai, dipisah koma, tambahkan nama halaman proposal-jalan-kebun, kantor-desa, sertifikat-tanah, patok-tanah, barcode-pohon, pruning-gulma, hama-sawit, pupuk-sawit, rawan-pencurian, alat-keamanan-kebun, ramp-pengepul, upah-panen, panen-gambut, teknik-panen, musim-panen, sejarah-sawit, rawat-kebun, mapping-kebun, ninja-sawit, jual-tbs, mengenal-sawit, harga-resmi, cpo, berita, atau kalkulator bila isinya dipakai, atau tulis tidak. Kode fakta ditulis lebih dulu daripada nama halaman. Baris kedua: LANJUT: dua pertanyaan lanjutan yang paling berguna untuk mendalami topik ini, ditulis seperti pengunjung yang bertanya, masing-masing paling panjang 60 huruf, dipisah tanda |, jangan mengulang yang sudah dijawab, dan pilih yang bisa dijawab dari data situs atau pengetahuan budidaya, bukan angka terkini yang tidak ada datanya. Di dalam jawaban jangan menulis kodenya'
   ].join('\n');
   var TOPIK=[
+    ['proposal-jalan-kebun',/proposal|audiensi|musrenbang|usulan (?:warga|jalan)|jalan (?:kebun|rusak|produksi)|jembatan|infrastruktur|infrastructure|farm road/i],
+    ['kantor-desa',/kantor desa|kepala desa|kades|perangkat desa|surat keterangan|bumdes|dana desa|village office|village head/i],
+    ['sertifikat-tanah',/prona|ptsl|sertifi[kc]at tanah|\bshm\b|\bskt\b|\bsporadik\b|\bbpn\b|land certificate|land title/i],
+    ['patok-tanah',/patok|batas tanah|tapal batas|sengketa batas|gemapatas|boundary marker|land boundary/i],
     ['barcode-pohon',/barcode|bar code|qr ?code|kode qr|label pohon|nomor pohon|sensus pohon|tree tag/i],
     ['pruning-gulma',/pruning|pangkas|tunas(?:an)?\b|songgo|gulma|rumput|herbisida|racun rumput|glifosat|paraquat|parakuat|prune|weed|herbicide/i],
     ['hama-sawit',/hama|kumbang tanduk|oryctes|tirathaba|ulat|tikus|rayap|babi|landak|buah pasir|pest|beetle|caterpillar|\brats?\b/i],
@@ -325,7 +333,7 @@
     baca_panduan:{
       teks:function(a){return t('Membaca panduan ','Reading the guide ')+((HAL[a.halaman]||[])[EN()?1:0]||'');},
       jalan:function(a){
-        if(['sejarah-sawit','musim-panen','teknik-panen','panen-gambut','upah-panen','ramp-pengepul','alat-keamanan-kebun','rawan-pencurian','pupuk-sawit','hama-sawit','pruning-gulma','barcode-pohon','rawat-kebun','jual-tbs','mengenal-sawit','mapping-kebun','ninja-sawit'].indexOf(a.halaman)<0)return Promise.resolve({hasil:{galat:'halaman tidak ada'},info:''});
+        if(['sejarah-sawit','musim-panen','teknik-panen','panen-gambut','upah-panen','ramp-pengepul','alat-keamanan-kebun','rawan-pencurian','pupuk-sawit','hama-sawit','pruning-gulma','barcode-pohon','patok-tanah','sertifikat-tanah','kantor-desa','proposal-jalan-kebun','rawat-kebun','jual-tbs','mengenal-sawit','mapping-kebun','ninja-sawit'].indexOf(a.halaman)<0)return Promise.resolve({hasil:{galat:'halaman tidak ada'},info:''});
         return ambilTeks(a.halaman+'.html').then(function(h){
           var d=new DOMParser().parseFromString(h,'text/html'),m=d.querySelector('main');
           m.querySelectorAll('script,style,svg,button,select,input,#sumber').forEach(function(x){x.remove();});
@@ -524,7 +532,7 @@
         return {id:y.id,n:angkaDari(y.isi).filter(function(x){return aj.indexOf(x)>=0;}).length};
       }).sort(function(x,y){return y.n-x.n;});
       var fakta=cocok.filter(function(x){return x.n>2||x.n&&k.indexOf(x.id)>=0;}).map(function(x){return x.id;});
-      var hal=k.filter(function(x){return HAL[x]&&(!/^(sejarah-sawit|musim-panen|teknik-panen|panen-gambut|upah-panen|ramp-pengepul|alat-keamanan-kebun|rawan-pencurian|pupuk-sawit|hama-sawit|pruning-gulma|barcode-pohon|rawat-kebun|jual-tbs|mengenal-sawit|mapping-kebun|ninja-sawit)$/.test(x)||dibaca.indexOf(x)>=0&&!(cocok[0]&&cocok[0].n>2));});
+      var hal=k.filter(function(x){return HAL[x]&&(!/^(sejarah-sawit|musim-panen|teknik-panen|panen-gambut|upah-panen|ramp-pengepul|alat-keamanan-kebun|rawan-pencurian|pupuk-sawit|hama-sawit|pruning-gulma|barcode-pohon|patok-tanah|sertifikat-tanah|kantor-desa|proposal-jalan-kebun|rawat-kebun|jual-tbs|mengenal-sawit|mapping-kebun|ninja-sawit)$/.test(x)||dibaca.indexOf(x)>=0&&!(cocok[0]&&cocok[0].n>2));});
       k=fakta.concat(hal);
       if(!k.length&&cocok[0])k=[cocok[0].id];
       k.forEach(function(x){
